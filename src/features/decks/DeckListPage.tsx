@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useDeckSummaries, type DeckSummary } from '@/data/hooks';
 import { settings } from '@/data/repositories';
@@ -16,6 +16,7 @@ import { StageBar } from './StageBar';
 import { TargetDateBadge } from './TargetDateBadge';
 import { DeckFormSheet } from './DeckFormSheet';
 import { ImportSheet } from '../io/ImportSheet';
+import { studyPath } from '../study/paths';
 
 type SortKey = 'created' | 'name' | 'target' | 'due';
 
@@ -82,6 +83,10 @@ export function DeckListPage({ mode }: { mode: Mode }) {
   }, [summaries, query, sortKey]);
 
   const hasDecks = (summaries?.length ?? 0) > 0;
+  const navigate = useNavigate();
+  const learnable = summaries?.reduce((n, s) => n + s.stats.due + s.stats.fresh, 0) ?? 0;
+  // Begriffe-Lernmodus folgt in Schritt 6
+  const canStudyAll = mode === 'vocab' && learnable > 0 && (summaries?.length ?? 0) > 1;
 
   return (
     <>
@@ -128,6 +133,12 @@ export function DeckListPage({ mode }: { mode: Mode }) {
         ) : (
           <>
             <div className="flex flex-col gap-2 pt-2">
+              {canStudyAll && (
+                <Button block className="mb-2" onClick={() => navigate(studyPath({ kind: 'mode', mode }))}>
+                  <Icon name="play" className="size-5" />
+                  Alle Stapel lernen
+                </Button>
+              )}
               <SearchField value={query} onChange={setQuery} placeholder="Stapel durchsuchen" />
               <label className="flex items-center justify-end gap-2 text-sm text-slate-500 dark:text-slate-400">
                 Sortieren:

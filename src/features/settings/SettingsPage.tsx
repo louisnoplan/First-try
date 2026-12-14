@@ -3,6 +3,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { Icon, type IconName } from '@/components/Icon';
 import { useTheme, type ThemePreference } from '@/lib/theme';
 import { requestPersistentStorage } from '@/data/db';
+import { setAppSetting, useAppSetting } from '@/data/appSettings';
 
 const themeOptions: { value: ThemePreference; label: string; icon: IconName }[] = [
   { value: 'light', label: 'Hell', icon: 'sun' },
@@ -52,6 +53,71 @@ function StorageStatus() {
   );
 }
 
+function Segmented<T extends number>({
+  label,
+  hint,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  hint?: string;
+  value: T;
+  options: { value: T; label: string }[];
+  onChange: (v: T) => void;
+}) {
+  return (
+    <div className="rounded-2xl bg-white p-4 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+      <p className="font-medium">{label}</p>
+      {hint && <p className="text-sm text-slate-500 dark:text-slate-400">{hint}</p>}
+      <div role="radiogroup" aria-label={label} className="mt-3 grid gap-2" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
+        {options.map((o) => (
+          <button
+            key={o.value}
+            type="button"
+            role="radio"
+            aria-checked={value === o.value}
+            onClick={() => onChange(o.value)}
+            className={`min-h-11 rounded-xl text-sm font-medium ring-1 transition ${
+              value === o.value
+                ? 'bg-primary-50 text-primary-700 ring-primary-500 dark:bg-slate-800 dark:text-primary-400'
+                : 'ring-slate-200 hover:bg-slate-50 dark:ring-slate-700 dark:hover:bg-slate-800'
+            }`}
+          >
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function StudySettings() {
+  const size = useAppSetting('sessionSize');
+  const ratio = useAppSetting('deToEnPerCycle');
+  return (
+    <div className="flex flex-col gap-3">
+      <Segmented
+        label="Abfragen pro Runde"
+        value={size}
+        options={[10, 20, 30, 50].map((n) => ({ value: n, label: String(n) }))}
+        onChange={(v) => void setAppSetting('sessionSize', v)}
+      />
+      <Segmented
+        label="Abfragerichtung Vokabeln"
+        hint="Wie oft Deutsch → Englisch gefragt wird, bevor einmal Englisch → Deutsch kommt."
+        value={ratio}
+        options={[
+          { value: 1, label: '1 : 1' },
+          { value: 2, label: '2 : 1' },
+          { value: 3, label: '3 : 1' },
+        ]}
+        onChange={(v) => void setAppSetting('deToEnPerCycle', v)}
+      />
+    </div>
+  );
+}
+
 export function SettingsPage() {
   const [theme, setTheme] = useTheme();
 
@@ -79,6 +145,9 @@ export function SettingsPage() {
               </button>
             ))}
           </div>
+        </Section>
+        <Section title="Lernen">
+          <StudySettings />
         </Section>
         <Section title="Speicher">
           <StorageStatus />

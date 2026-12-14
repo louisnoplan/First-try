@@ -20,6 +20,7 @@ import { ImportSheet } from '../io/ImportSheet';
 import { ExportSheet } from '../io/ExportSheet';
 import { Fab } from '@/components/Fab';
 import type { Card } from '@/domain/types';
+import { studyPath } from '../study/paths';
 
 const modePath = { vocab: '/vokabeln', terms: '/begriffe' } as const;
 
@@ -145,9 +146,16 @@ export function DeckPage() {
           <StageLegend stats={stats} />
         </section>
 
-        <Button block disabled title="Kommt in Schritt 5">
-          Lernen starten
-        </Button>
+        {deck.mode === 'vocab' ? (
+          <Button block disabled={stats.total === 0} onClick={() => navigate(studyPath({ kind: 'deck', deckId: deck.id }))}>
+            <Icon name="play" className="size-5" />
+            {stats.total === 0 ? 'Lernen starten' : stats.due + stats.fresh > 0 ? 'Lernen starten' : 'Lernen (nichts fällig)'}
+          </Button>
+        ) : (
+          <Button block disabled title="Begriffe-Lernmodus folgt im nächsten Schritt">
+            Lernen starten (folgt bald)
+          </Button>
+        )}
 
         <section className="pb-16">
           <h2 className="mb-2 font-semibold">Karten</h2>

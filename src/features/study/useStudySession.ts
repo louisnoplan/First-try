@@ -1,0 +1,175 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { addAlternative, loadStudyData, recordAnswer, type StudyData, type StudyScope } from '@/data/study';
+import { getAppSetting } from '@/data/appSettings';
+import { applyAnswer, questionTypeFor, type ProgressEvent } from '@/domain/srs/answer';
+import { vocabDirection } from '@/domain/srs/direction';
+import { afterAnswer, buildSession, currentCard, isFinished, startSession, type SessionState } from '@/domain/srs/session';
+import { buildMcQuestion, chooseMcVariant, type McQuestion } from '@/domain/questions/mc';
+import type { Card, CardProgress, Direction, QuestionType } from '@/domain/types';
+
+export type Question =
+  | { type: 'mc'; card: Card; progress: CardProgress; direction: Direction; mc: McQuestion; shownAt: number }
+  | { type: 'write'; card: Card; progress: CardProgress; direction: Direction; shownAt: number };
+
+export interface SessionSummary {
+  answered: number;
+  correct: number;
+  cards: number;
+  toWrite: number;
+  toReview: number;
+  backwards: number;
+}
+
+export type StudyPhase =
+  | { kind: 'loading' }
+  | { kind: 'not-found' }
+  /** Begriffe-Lernmodus folgt in Schritt 6 */
+  | { kind: 'unsupported' }
+  | { kind: 'empty'; hasNewLeft: boolean }
+  | { kind: 'question'; question: Question; position: number; total: number }
+  | { kind: 'finished'; summary: SessionSummary; moreAvailable: boolean };
+
+export interface SubmitResult {
+  correct: boolean;
+  events: ProgressEvent[];
+}
+
+/**
+ * Steuert eine Lernrunde: lädt Karten, baut Fragen, wendet Antworten an
+ * (Lernlogik aus src/domain) und speichert jede Antwort sofort.
+ */
+export function useStudySession(scope: StudyScope) {
+  const [phase, setPhase] = useState<StudyPhase>({ kind: 'loading' });
+  const data = useRef<StudyData | null>(null);
+  const progress = useRef(new Map<string, CardProgress>());
+  const cards = useRef(new Map<string, Card>());
+  const session = useRef<SessionState>(startSession([]));
+  const ratio = useRef(2);
+  const summary = useRef<SessionSummary>({ answered: 0, correct: 0, cards: 0, toWrite: 0, toReview: 0, backwards: 0 });
+  const scopeKey = scope.kind === 'deck' ? scope.deckId : scope.mode;
+
+  const buildQuestion = useCallback((cardId: string): Question | null => {
+    const card = cards.current.get(cardId);
+    const p = progress.current.get(cardId);
+    const d = data.current;
+    if (!card || !p || !d) return null;
+    const direction: Direction = card.kind === 'vocab' ? vocabDirection(p.askCount, ratio.current) : 'term→expl';
+    const shownAt = performance.now();
+    if (questionTypeFor(p.stage) === 'mc') {
+      const primary = d.modeCards.filter((c) => c.deckId === card.deckId);
+      const fallback = d.modeCards.filter((c) => c.deckId !== card.deckId);
+      const variant = chooseMcVariant(card, direction, primary, Math.random);
+      const mc = buildMcQuestion({ card, direction, variant, primary, fallback, rng: Math.random });
+      // Zu wenige Karten für Multiple Choice ⇒ stattdessen schreiben
+      if (mc.options.length >= 2) return { type: 'mc', card, progress: p, direction, mc, shownAt };
+    }
+    return { type: 'write', card, progress: p, direction, shownAt };
+  }, []);
+
+  const showCurrent = useCallback(() => {
+    const s = session.current;
+    if (isFinished(s)) {
+      const anyDue = [...progress.current.values()].some(
+        (p) => p.stage === 'mc' || p.stage === 'write' || (p.stage === 'review' && p.dueAt <= new Date().toISOString()),
+      );
+      setPhase({ kind: 'finished', summary: { ...summary.current, cards: Object.keys(s.seen).length }, moreAvailable: anyDue });
+      return;
+    }
+    const q = buildQuestion(currentCard(s)!);
+    if (!q) {
+      session.current = { ...s, index: s.index + 1 };
+      showCurrent();
+      return;
+    }
+    setPhase({ kind: 'question', question: q, position: s.index + 1, total: s.queue.length });
+  }, [buildQuestion]);
+
+  /** Startet (oder startet erneut) eine Runde. `extraNew` erlaubt zusätzliche neue Karten über das Tageskontingent. */
+  const start = useCallback(
+    async (extraNew = 0) => {
+      setPhase({ kind: 'loading' });
+      const now = new Date();
+      const [d, size, r] = await Promise.all([loadStudyData(scope, now), getAppSetting('sessionSize'), getAppSetting('deToEnPerCycle')]);
+      if (!d) {
+        setPhase({ kind: 'not-found' });
+        return;
+      }
+      if (d.mode !== 'vocab') {
+        setPhase({ kind: 'unsupported' });
+        return;
+      }
+      data.current = d;
+      ratio.current = r;
+      progress.current = new Map(d.candidates.map((c) => [c.card.id, c.progress]));
+      cards.current = new Map(d.candidates.map((c) => [c.card.id, c.card]));
+      summary.current = { answered: 0, correct: 0, cards: 0, toWrite: 0, toReview: 0, backwards: 0 };
+
+      const introduced = new Map(d.introducedToday);
+      if (extraNew > 0) for (const id of d.decks.keys()) introduced.set(id, (introduced.get(id) ?? 0) - extraNew);
+
+      const queue = buildSession({ candidates: d.candidates, decks: d.decks, introducedToday: introduced, now, size });
+      if (queue.length === 0) {
+        setPhase({ kind: 'empty', hasNewLeft: d.candidates.some((c) => c.progress.stage === 'new') });
+        return;
+      }
+      session.current = startSession(queue);
+      showCurrent();
+    },
+    [scopeKey, showCurrent],
+  );
+
+  useEffect(() => {
+    void start();
+  }, [start]);
+
+  /** Wendet eine Antwort an und speichert sie. Danach `next()` aufrufen. */
+  const submit = useCallback(async (q: Question, questionType: QuestionType, score: number): Promise<SubmitResult> => {
+    const d = data.current!;
+    const deck = d.decks.get(q.card.deckId);
+    const before = progress.current.get(q.card.id)!;
+    const outcome = applyAnswer(before, { questionType, score }, { now: new Date(), targetDate: deck?.targetDate });
+    progress.current.set(q.card.id, outcome.progress);
+
+    const s = summary.current;
+    s.answered += 1;
+    if (outcome.correct) s.correct += 1;
+    if (outcome.events.includes('to-write')) s.toWrite += 1;
+    if (outcome.events.includes('to-review')) s.toReview += 1;
+    if (outcome.events.includes('back-to-mc') || outcome.events.includes('back-to-write')) s.backwards += 1;
+
+    session.current = afterAnswer(session.current, {
+      correct: outcome.correct,
+      requeue: outcome.requeue,
+      stillLearning: outcome.progress.stage !== 'review',
+    });
+
+    await recordAnswer(outcome.progress, {
+      cardId: q.card.id,
+      deckId: q.card.deckId,
+      mode: d.mode,
+      stage: before.stage,
+      questionType,
+      direction: q.direction,
+      score,
+      correct: outcome.correct,
+      durationMs: Math.round(performance.now() - q.shownAt),
+      graded: 'local',
+    });
+    return { correct: outcome.correct, events: outcome.events };
+  }, []);
+
+  const next = useCallback(() => showCurrent(), [showCurrent]);
+
+  /** „Meine Antwort stimmt auch“: als Alternative speichern. */
+  const acceptAsAlternative = useCallback(async (q: Question, value: string) => {
+    const field = q.direction === 'de→en' ? 'en' : 'de';
+    const updated = await addAlternative(q.card.id, field, value);
+    if (updated) {
+      cards.current.set(updated.id, updated);
+      const d = data.current!;
+      d.modeCards = d.modeCards.map((c) => (c.id === updated.id ? updated : c));
+    }
+  }, []);
+
+  return { phase, start, submit, next, acceptAsAlternative };
+}

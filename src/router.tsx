@@ -7,8 +7,11 @@ import { StatsPage } from './features/stats/StatsPage';
 import { AssistantPage } from './features/assistant/AssistantPage';
 import { SettingsPage } from './features/settings/SettingsPage';
 import { EmptyState } from './components/EmptyState';
+import { StudyPage } from './features/study/StudyPage';
 
 export const router = createBrowserRouter([
+  // Lernrunde im Vollbild, ohne Navigationsleiste
+  { path: 'lernen', element: <StudyPage /> },
   {
     element: <AppLayout />,
     children: [

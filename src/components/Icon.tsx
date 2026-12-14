@@ -29,6 +29,8 @@ const paths = {
   minus: 'M5 12h14',
   upload: 'M12 16V4m0 0-4 4m4-4 4 4M4 16v4h16v-4',
   download: 'M12 4v12m0 0-4-4m4 4 4-4M4 16v4h16v-4',
+  check: 'M5 12.5 10 17.5 19 7',
+  play: 'M8 5v14l11-7z',
 } as const;
 
 export type IconName = keyof typeof paths;
