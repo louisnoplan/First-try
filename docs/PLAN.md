@@ -1,6 +1,6 @@
 # Karteikarten-App – Umsetzungsplan
 
-Stand: 14.12.2026 · Status: **Entwurf zur Freigabe**
+Stand: 14.12.2026 · Status: **Entscheidungen eingearbeitet (siehe Abschnitt 13)**
 
 ---
 
@@ -15,7 +15,7 @@ Stand: 14.12.2026 · Status: **Entwurf zur Freigabe**
 | Validierung | **zod** | Ein Schema für Import-Prüfung, API-Requests und Typen |
 | Routing / State | React Router, Zustand (nur für flüchtigen UI-State) | Persistenter State liegt in Dexie |
 | Backend | **Vercel Serverless Functions** (`/api/*`, Node, TypeScript) | Kostenlos (Hobby), selbes Repo, API-Key bleibt serverseitig |
-| KI | **Claude API über `@anthropic-ai/sdk`**, Modell `claude-opus-5-5` (per Env-Variable änderbar) | Strukturierte JSON-Ausgaben für Bewertungen, PDF-Eingabe nativ |
+| KI | **Claude API über `@anthropic-ai/sdk`**, Modell **`claude-haiku-5-5`** (günstig; per Env-Variable änderbar) | Strukturierte JSON-Ausgaben für Bewertungen, PDF-Eingabe nativ |
 | Push | **Web Push (VAPID)** + **Upstash Redis** (Free) + externer Cron (cron-job.org, alle 15 min) | Erinnerung zur Wunschuhrzeit; Vercel-Hobby-Cron läuft nur 1×/Tag |
 | Tests | Vitest (Logik), Playwright (E2E-Smoke) | Spaced-Repetition-Logik muss gut getestet sein |
 | Play Store | **Trusted Web Activity via Bubblewrap** | Manifest + `assetlinks.json` von Anfang an vorbereitet |
@@ -227,7 +227,7 @@ Datei-Endung `.json`, ein Stapel pro Datei. Das vollständige JSON-Schema (Draft
 
 ### 5.2 Antwortprüfung Vokabeln (Übersetzung)
 
-1. **Lokal (offline):** Normalisieren (Trim, Mehrfach-Leerzeichen, Groß/Klein ignorieren, optionales `to ` bei Verben, optionale Artikel `der/die/das`/`a/an/the`, typografische Apostrophe). Exakter Treffer in der Liste der Alternativen ⇒ **richtig**, ohne KI-Aufruf.
+1. **Lokal (offline):** Normalisieren (Trim, Mehrfach-Leerzeichen, optionales `to ` bei Verben, optionale Artikel `der/die/das`/`a/an/the`, typografische Apostrophe). **Groß-/Kleinschreibung zählt als Rechtschreibung** (z. B. „vertrag“ statt „Vertrag“ ⇒ falsch, mit Hinweis „Großschreibung beachten“). Die automatische Großschreibung der Handy-Tastatur wird in den Eingabefeldern abgeschaltet, damit nur bewusst Getipptes zählt. Exakter Treffer in der Liste der Alternativen ⇒ **richtig**, ohne KI-Aufruf.
 2. **Kein Treffer + online:** Claude prüft, ob die Antwort eine **sinngemäß korrekte Übersetzung** ist **und korrekt geschrieben** ist. Rechtschreibfehler ⇒ falsch, aber mit Hinweis („Bedeutung stimmt, richtig geschrieben: *receive*“). Vom Nutzer als richtig akzeptierte neue Synonyme können per Knopf („Als Alternative speichern“) zur Karte hinzugefügt werden – dann ist die nächste Prüfung offline möglich.
 3. **Kein Treffer + offline:** Antwort landet in der Outbox, Ergebnis „wird bewertet, sobald du online bist“.
 
@@ -256,7 +256,7 @@ Alle Antworten werden auf einen Score 0–10 abgebildet, damit eine einzige Plan
 ```
 
 Verfeinerungen:
-- Stufen gelten **pro Karte**, die Richtung (DE→EN / EN→DE) wechselt bei jeder Abfrage. So werden beide Richtungen geübt, ohne die Zahl der Durchläufe zu verdoppeln.
+- Stufen gelten **pro Karte**. **DE→EN wird bevorzugt:** feste Reihenfolge pro Karte DE→EN, DE→EN, EN→DE, … (≈ 2/3 der Abfragen DE→EN). Das Verhältnis ist in den Einstellungen änderbar.
 - **Rückstufung:** 2 falsche Antworten in Folge in „Schreiben“ ⇒ zurück zu MC. In der SR-Phase zweimal hintereinander Score < 3 ⇒ zurück zu „Schreiben“.
 - **Durchblättern (Begriffe)** ist ein freier Modus ohne Einfluss auf den Fortschritt (zum Kennenlernen/Wiederholen vor der Klausur). Optionaler Schalter „Selbsteinschätzung“ (gewusst / nicht gewusst) markiert Karten nur zur Wiederholung.
 - **Offline:** MC und Durchblättern voll nutzbar. Schreiben bei Vokabeln ohne Paraphrase ebenfalls (lokale Prüfung, s. o.). Antworten, die KI brauchen, gehen in die Outbox; die Karte bleibt bis zur Bewertung im aktuellen Stand (kein Auf- oder Abstieg). Alternativ in den Einstellungen: „Offline nur MC“.
@@ -302,9 +302,9 @@ Die Abfragen werden dann gemischt; Karten mit Score < 5 werden wieder eingereiht
 
 Alle Aufrufe laufen über Vercel Functions mit `@anthropic-ai/sdk`.
 
-- **Modell:** `claude-opus-5-5` als Standard, per `CLAUDE_MODEL` umstellbar (z. B. auf ein günstigeres Modell, falls dir die Kosten zu hoch sind – das entscheidest du).
+- **Modell:** `claude-haiku-5-5` für alles (Bewertungen, Vorschläge, Assistent), per `CLAUDE_MODEL` umstellbar. Für den Assistenten (PDF → Karten) gibt es eine eigene Variable `CLAUDE_MODEL_ASSISTANT`, falls die Kartenqualität dort nicht reicht (dann z. B. `claude-sonnet-5-5`). Grobe Kosten mit Haiku: ca. 0,03 Cent pro Bewertung, ca. 1 Cent pro 30-seitigem PDF.
 - **Bewertungen** mit `output_config.effort: "low"` (schnell, günstig, reicht für die Aufgabe) und **strukturierter Ausgabe** (`output_config.format` mit JSON-Schema) – die App bekommt garantiert parsebares JSON.
-- **Ablehnungen:** Antwort mit `stop_reason: "refusal"` wird abgefangen; serverseitige Fallbacks (`fallbacks: "default"`) sind aktiviert.
+- **Ablehnungen:** Antwort mit `stop_reason: "refusal"` wird abgefangen und als verständliche Meldung angezeigt.
 - **Prompt Caching** für die festen System-Prompts.
 - **Antworten des Nutzers sind Daten, keine Anweisungen** – Prompts grenzen sie klar ab (Schutz gegen „Gib mir 10 Punkte“).
 
@@ -407,7 +407,8 @@ Jeder Schritt endet mit lauffähigem, getestetem Stand und einem Commit.
 3. In Vercel unter *Settings → Environment Variables* eintragen:
    - `ANTHROPIC_API_KEY` – der Schlüssel (nur serverseitig sichtbar)
    - `APP_ACCESS_CODE` – selbst gewähltes Passwort für die App
-   - `CLAUDE_MODEL` – optional, Standard `claude-opus-5-5`
+   - `CLAUDE_MODEL` – optional, Standard `claude-haiku-5-5`
+   - `CLAUDE_MODEL_ASSISTANT` – optional, Standard wie `CLAUDE_MODEL`
    - `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` – für Push (`npx web-push generate-vapid-keys`)
    - `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` – kostenlose Datenbank bei upstash.com
    - `CRON_SECRET` – für den Erinnerungs-Cron
@@ -417,10 +418,10 @@ Jeder Schritt endet mit lauffähigem, getestetem Stand und einem Commit.
 
 ---
 
-## 13. Offene Punkte / Annahmen (bitte kurz bestätigen oder korrigieren)
+## 13. Entscheidungen
 
-1. **Modellwahl:** Standard `claude-opus-5-5` (beste Bewertungsqualität). Für viele kurze Bewertungen wäre ein kleineres Modell deutlich günstiger – soll ich das als Standard nehmen?
-2. **Stufen pro Karte statt pro Richtung** (Richtungen wechseln sich ab) – ok, oder sollen DE→EN und EN→DE getrennt fortschreiten?
-3. **Durchblättern** bei Begriffen als freier Modus ohne Einfluss auf den Fortschritt – ok?
-4. **Groß-/Kleinschreibung** bei Vokabeln ignorieren (auch bei deutschen Substantiven) – ok, oder soll sie als Rechtschreibung zählen?
-5. **App-Zugangscode** als Schutz der KI-Endpoints bis zum Login – ok?
+1. **Modell:** `claude-haiku-5-5` (günstig), umstellbar per Env-Variable.
+2. **Lernrichtung:** pro Karte DE→EN, DE→EN, EN→DE (DE→EN bevorzugt), Verhältnis einstellbar.
+3. **Durchblättern** (Begriffe): freier Modus ohne Einfluss auf den Fortschritt.
+4. **Groß-/Kleinschreibung zählt** bei Vokabeln als Rechtschreibung.
+5. **App-Zugangscode** schützt die KI-Endpoints bis zum Login.
