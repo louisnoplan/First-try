@@ -175,6 +175,9 @@ export function DeckPage() {
                 action={
                   <div className="flex flex-col gap-2">
                     <Button onClick={() => setCardForm({ open: true })}>Erste Karte anlegen</Button>
+                    <Button variant="secondary" onClick={() => void navigate(`/assistent?stapel=${deck.id}`)}>
+                      <Icon name="sparkles" className="size-5" /> Aus PDF oder Foto erstellen
+                    </Button>
                     <Button variant="ghost" onClick={() => setImportOpen(true)}>
                       JSON importieren
                     </Button>
@@ -209,6 +212,16 @@ export function DeckPage() {
             }}
           >
             <Icon name="upload" className="size-5" /> Karten importieren (JSON)
+          </button>
+          <button
+            type="button"
+            className="flex min-h-14 items-center gap-3 rounded-xl px-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800"
+            onClick={() => {
+              setActionsOpen(false);
+              void navigate(`/assistent?stapel=${deck.id}`);
+            }}
+          >
+            <Icon name="sparkles" className="size-5" /> Karten aus Datei erstellen (KI)
           </button>
           <button
             type="button"

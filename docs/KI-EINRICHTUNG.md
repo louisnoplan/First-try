@@ -67,9 +67,16 @@ Ohne Datenbank zählt das Rate-Limit nur grob. Mit Upstash Redis gilt es zuverl�
 
 Multiple Choice und Durchblättern brauchen nie die KI.
 
+## KI-Assistent
+
+- **„Leere Felder vorschlagen“** im Kartenformular: Gib z. B. nur das englische Wort ein – die KI schlägt Übersetzung(en) und Paraphrasen vor. Es werden **nur leere Felder** gefüllt, deine Eingaben werden nie überschrieben.
+- **Karten aus Datei** (Tab „Assistent“ oder im Stapel-Menü „Karten aus Datei erstellen (KI)“): PDF, Foto/Screenshot oder eingefügter Text. Bei PDFs liest die App den Text **im Browser** aus und schickt nur den Text (günstig, auch bei großen Folien-PDFs; Seitenbereich wählbar). Nur bei eingescannten PDFs ohne Textebene wird die Datei selbst geschickt (bis ca. 3,2 MB / 100 Seiten). Fotos werden vor dem Hochladen verkleinert.
+- Die Vorschläge erscheinen als Liste: Du kannst jede Karte bearbeiten oder abwählen; Karten, die es im Stapel schon gibt, sind abgewählt. **Gespeichert wird erst, wenn du auf „… Karten speichern“ tippst.** Der Entwurf bleibt erhalten, auch wenn du die Seite zwischendurch verlässt.
+- Optional kannst du für den Assistenten ein stärkeres Modell setzen: Umgebungsvariable `CLAUDE_MODEL_ASSISTANT` (z. B. `claude-sonnet-5-5`). Ohne sie wird `CLAUDE_MODEL` bzw. Haiku genutzt.
+
 ## Kosten
 
-Die App nutzt **Claude Haiku 5.5** (0,10 $ pro Million Eingabe-Tokens, 0,50 $ pro Million Ausgabe-Tokens). Eine Bewertung braucht grob 600–1.200 Eingabe- und 100–400 Ausgabe-Tokens, also etwa **0,02–0,03 Cent**. 1.000 Bewertungen kosten damit ungefähr 25–30 Cent. Vercel und Upstash sind im kostenlosen Rahmen.
+Die App nutzt **Claude Haiku 5.5** (0,10 $ pro Million Eingabe-Tokens, 0,50 $ pro Million Ausgabe-Tokens). Eine Bewertung braucht grob 600–1.200 Eingabe- und 100–400 Ausgabe-Tokens, also etwa **0,02–0,03 Cent**. 1.000 Bewertungen kosten damit ungefähr 25–30 Cent. Karten aus 20 Folien (als Text) erstellen kostet mit Haiku grob **0,2–0,5 Cent**; ein eingescanntes PDF ist teurer, weil jede Seite als Bild gelesen wird (etwa 1.500–3.000 Tokens pro Seite). Vercel und Upstash sind im kostenlosen Rahmen.
 
 ## Lokal entwickeln (optional)
 

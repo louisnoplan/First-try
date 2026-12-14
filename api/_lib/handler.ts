@@ -10,14 +10,25 @@ export interface Deps {
 
 const MAX_BODY_BYTES = 20_000;
 
+export interface EndpointOptions {
+  /** Größere Anfragen erlauben (Datei-Uploads) */
+  maxBytes?: number;
+}
+
 /** Gemeinsamer Ablauf: Zugangscode → Größe/Format prüfen → Rate-Limit → Aufgabe. */
-export function jsonEndpoint<S extends z.ZodType, R>(schema: S, run: (input: z.infer<S>) => Promise<R>, deps: () => Deps) {
+export function jsonEndpoint<S extends z.ZodType, R>(
+  schema: S,
+  run: (input: z.infer<S>) => Promise<R>,
+  deps: () => Deps,
+  options: EndpointOptions = {},
+) {
+  const maxBytes = options.maxBytes ?? MAX_BODY_BYTES;
   return async (request: Request): Promise<Response> => {
     try {
       const d = deps();
       checkAccessCode(request, d.accessCode);
       const raw = await request.text();
-      if (raw.length > MAX_BODY_BYTES) throw new ApiError('bad_request', 'Die Anfrage ist zu groß.');
+      if (raw.length > maxBytes) throw new ApiError('bad_request', 'Die Anfrage ist zu groß.');
       let body: unknown;
       try {
         body = JSON.parse(raw);

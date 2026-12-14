@@ -23,6 +23,8 @@ export default defineConfig({
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       injectManifest: {
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,woff2}'],
+        // pdf.js nur bei Bedarf laden (Assistent braucht ohnehin Internet)
+        globIgnores: ['**/pdf-*.js', '**/pdf.worker*'],
       },
       manifest: {
         id: '/',

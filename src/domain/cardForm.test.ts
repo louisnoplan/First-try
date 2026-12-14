@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { validateTermForm, validateVocabForm } from './cardForm';
+import { applyTermSuggestion, applyVocabSuggestion, termSuggestable, validateTermForm, validateVocabForm, vocabSuggestable } from './cardForm';
 
 describe('Kartenformular', () => {
   it('bereinigt Vokabeln: trimmt, entfernt Leere und Doppelte, behält Groß/Klein', () => {
@@ -15,5 +15,29 @@ describe('Kartenformular', () => {
     expect(r.ok === false && Object.keys(r.errors)).toEqual(['en', 'de']);
     const t = validateTermForm({ term: 'NPV', explanation: ' ', aliases: [] }, 'd');
     expect(t.ok === false && t.errors.explanation).toBe('Bitte eine Erklärung eingeben.');
+  });
+});
+
+describe('KI-Vorschläge übernehmen', () => {
+  const sug = { en: ['contract', 'agreement'], de: ['Vertrag'], enParaphrase: 'a legal agreement', deParaphrase: 'rechtliche Vereinbarung' };
+
+  it('füllt nur leere Felder', () => {
+    const { values, filled } = applyVocabSuggestion({ en: ['contract'], de: [''], enParaphrase: 'meine Paraphrase', deParaphrase: ' ' }, sug);
+    expect(values).toEqual({ en: ['contract'], de: ['Vertrag'], enParaphrase: 'meine Paraphrase', deParaphrase: 'rechtliche Vereinbarung' });
+    expect(filled).toEqual(['Deutsch', 'deutsche Paraphrase']);
+  });
+
+  it('Begriff: Erklärung und Synonyme nur wenn leer', () => {
+    const r = applyTermSuggestion({ term: 'Kapitalwert', explanation: 'Eigene Erklärung', aliases: [] }, { explanation: 'KI', aliases: ['NPV'] });
+    expect(r.values).toEqual({ term: 'Kapitalwert', explanation: 'Eigene Erklärung', aliases: ['NPV'] });
+    expect(r.filled).toEqual(['Synonyme']);
+  });
+
+  it('Knopf nur, wenn es eine Quelle und eine Lücke gibt', () => {
+    expect(vocabSuggestable({ en: [''], de: [''], enParaphrase: '', deParaphrase: '' })).toBe(false);
+    expect(vocabSuggestable({ en: ['x'], de: [''], enParaphrase: '', deParaphrase: '' })).toBe(true);
+    expect(vocabSuggestable({ en: ['x'], de: ['y'], enParaphrase: 'a', deParaphrase: 'b' })).toBe(false);
+    expect(termSuggestable({ term: 'NPV', explanation: '', aliases: [] })).toBe(true);
+    expect(termSuggestable({ term: '', explanation: '', aliases: [] })).toBe(false);
   });
 });

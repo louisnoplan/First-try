@@ -8,6 +8,10 @@ import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { useToast } from '@/components/Toast';
 import { cards as cardRepo } from '@/data/repositories';
 import {
+  applyTermSuggestion,
+  applyVocabSuggestion,
+  termSuggestable,
+  vocabSuggestable,
   termFormFromCard,
   validateTermForm,
   validateVocabForm,
@@ -18,6 +22,8 @@ import {
 } from '@/domain/cardForm';
 import { duplicateKey } from '@/domain/io/importPlan';
 import type { Card, Deck } from '@/domain/types';
+import { suggestFields } from '@/data/assistant';
+import { SuggestBar } from './SuggestBar';
 
 interface Props {
   open: boolean;
@@ -39,7 +45,36 @@ export function CardFormSheet({ open, onClose, deck, card, existing }: Props) {
   const [savedCount, setSavedCount] = useState(0);
   const [formKey, setFormKey] = useState(0);
   const formRef = useRef<HTMLFormElement>(null);
+  const formKeyRef = useRef(formKey);
+  formKeyRef.current = formKey;
+  const latest = useRef({ vocab, term });
+  latest.current = { vocab, term };
   const toast = useToast();
+
+  /** KI-Vorschlag holen und nur in leere Felder übernehmen. */
+  const suggest = async (): Promise<string[] | null> => {
+    const startedFor = formKeyRef.current;
+    if (isVocab) {
+      const s = await suggestFields({
+        mode: 'vocab',
+        en: vocab.en,
+        de: vocab.de,
+        enParaphrase: vocab.enParaphrase || undefined,
+        deParaphrase: vocab.deParaphrase || undefined,
+      });
+      if (s.mode !== 'vocab' || formKeyRef.current !== startedFor) return null;
+      const r = applyVocabSuggestion(latest.current.vocab, s);
+      setVocab(r.values);
+      setErrors({});
+      return r.filled;
+    }
+    const s = await suggestFields({ mode: 'term', term: term.term, explanation: term.explanation || undefined, aliases: term.aliases });
+    if (s.mode !== 'term' || formKeyRef.current !== startedFor) return null;
+    const r = applyTermSuggestion(latest.current.term, s);
+    setTerm(r.values);
+    setErrors({});
+    return r.filled;
+  };
 
   const reset = (c?: Card) => {
     setVocab(vocabFormFromCard(c?.kind === 'vocab' ? c : undefined));
@@ -174,6 +209,7 @@ export function CardFormSheet({ open, onClose, deck, card, existing }: Props) {
                 hint="Alle Übersetzungen werden beim Abfragen als richtig akzeptiert. Groß-/Kleinschreibung zählt."
                 error={errors.de}
               />
+              <SuggestBar key={formKey} enabled={vocabSuggestable(vocab)} run={suggest} />
               <TextArea
                 label="Englische Paraphrase (optional)"
                 lang="en"
@@ -206,6 +242,7 @@ export function CardFormSheet({ open, onClose, deck, card, existing }: Props) {
                 autoFocus={!card}
                 enterKeyHint="next"
               />
+              <SuggestBar key={formKey} enabled={termSuggestable(term)} run={suggest} />
               <TextArea
                 label="Erklärung"
                 value={term.explanation}

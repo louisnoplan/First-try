@@ -30,36 +30,55 @@ const termOutput = z.object({
 
 const clampScore = (n: number) => Math.round(Math.min(10, Math.max(0, n)) * 10) / 10;
 
-export function claudeGrader(client: Anthropic, model: string): Grader {
-  async function ask<S extends z.ZodType>(system: string, content: string, schema: S): Promise<z.infer<S>> {
-    let res;
-    try {
-      res = await client.messages.parse({
-        model,
-        max_tokens: 2048,
-        system,
-        output_config: { effort: 'low', format: zodOutputFormat(schema) },
-        messages: [{ role: 'user', content }],
-      });
-    } catch (e) {
-      if (e instanceof Anthropic.RateLimitError) throw new ApiError('rate_limited', 'Die KI ist gerade ausgelastet – bitte gleich nochmal.');
-      if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) {
-        console.error('Claude API: Schlüssel ungültig', e.status);
-        throw new ApiError('not_configured', 'Der API-Schlüssel auf dem Server ist ungültig.');
-      }
-      if (e instanceof Anthropic.APIError) {
-        console.error('Claude API-Fehler', e.status, e.message);
-        throw new ApiError('upstream', 'Die KI ist gerade nicht erreichbar.');
-      }
-      throw e;
+export interface StructuredCall<S extends z.ZodType> {
+  model: string;
+  system: string;
+  content: string | Anthropic.ContentBlockParam[];
+  schema: S;
+  maxTokens?: number;
+  effort?: 'low' | 'medium' | 'high';
+  /** Wofür (für Fehlermeldungen), z. B. „die Bewertung“ */
+  what?: string;
+}
+
+/** Ein Claude-Aufruf mit strukturierter Ausgabe; SDK-Fehler werden zu ApiError. */
+export async function askStructured<S extends z.ZodType>(client: Anthropic, c: StructuredCall<S>): Promise<z.infer<S>> {
+  const what = c.what ?? 'die Bewertung';
+  let res;
+  try {
+    res = await client.messages.parse({
+      model: c.model,
+      max_tokens: c.maxTokens ?? 2048,
+      system: c.system,
+      output_config: { effort: c.effort ?? 'low', format: zodOutputFormat(c.schema) },
+      messages: [{ role: 'user', content: c.content }],
+    });
+  } catch (e) {
+    if (e instanceof Anthropic.RateLimitError) throw new ApiError('rate_limited', 'Die KI ist gerade ausgelastet – bitte gleich nochmal.');
+    if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) {
+      console.error('Claude API: Schlüssel ungültig', e.status);
+      throw new ApiError('not_configured', 'Der API-Schlüssel auf dem Server ist ungültig.');
     }
-    if (res.stop_reason === 'refusal') throw new ApiError('refused', 'Die KI hat die Bewertung abgelehnt.');
-    if (!res.parsed_output) {
-      console.error('Claude API: keine gültige Ausgabe', res.stop_reason);
-      throw new ApiError('upstream', 'Die KI hat keine gültige Bewertung geliefert.');
+    if (e instanceof Anthropic.BadRequestError || e instanceof Anthropic.ContentTooLargeError) {
+      console.error('Claude API: Anfrage abgelehnt', e.message);
+      throw new ApiError('bad_request', 'Die KI konnte die Anfrage nicht verarbeiten (z. B. Datei zu groß oder zu viele Seiten).');
     }
-    return res.parsed_output as z.infer<S>;
+    if (e instanceof Anthropic.APIError) {
+      console.error('Claude API-Fehler', e.status, e.message);
+      throw new ApiError('upstream', 'Die KI ist gerade nicht erreichbar.');
+    }
+    throw e;
   }
+  if (res.stop_reason === 'refusal') throw new ApiError('refused', `Die KI hat ${what} abgelehnt.`);
+  if (!res.parsed_output) {
+    console.error('Claude API: keine gültige Ausgabe', res.stop_reason);
+    throw new ApiError('upstream', `Die KI hat keine gültige Antwort für ${what} geliefert.`);
+  }
+  return res.parsed_output as z.infer<S>;
+}
+
+export function claudeGrader(client: Anthropic, model: string): Grader {
+  const ask = <S extends z.ZodType>(system: string, content: string, schema: S) => askStructured(client, { model, system, content, schema });
 
   return {
     async gradeVocab(r) {

@@ -58,6 +58,84 @@ export interface TermGradeResponse {
   wrong: string[];
 }
 
+// ─── Assistent: Vorschläge im Kartenformular ───────────────────────────────
+
+const optionalWords = z.array(z.string().trim().max(200)).max(20).transform((l) => l.filter(Boolean));
+
+export const suggestRequestSchema = z.discriminatedUnion('mode', [
+  z
+    .object({
+      mode: z.literal('vocab'),
+      en: optionalWords,
+      de: optionalWords,
+      enParaphrase: z.string().trim().max(1000).optional(),
+      deParaphrase: z.string().trim().max(1000).optional(),
+    })
+    .refine((r) => r.en.length > 0 || r.de.length > 0, { message: 'Englisch oder Deutsch angeben' }),
+  z.object({
+    mode: z.literal('term'),
+    term: text(300),
+    explanation: z.string().trim().max(4000).optional(),
+    aliases: optionalWords.optional(),
+  }),
+]);
+export type SuggestRequest = z.infer<typeof suggestRequestSchema>;
+
+/** Vorschläge – der Client übernimmt sie nur in leere Felder. */
+export interface VocabSuggestion {
+  mode: 'vocab';
+  en: string[];
+  de: string[];
+  enParaphrase: string;
+  deParaphrase: string;
+}
+export interface TermSuggestion {
+  mode: 'term';
+  explanation: string;
+  aliases: string[];
+}
+export type SuggestResponse = VocabSuggestion | TermSuggestion;
+
+// ─── Assistent: Karten aus Datei/Text ──────────────────────────────────────
+
+/** Vercel nimmt höchstens ~4,5 MB pro Anfrage an. */
+export const MAX_FILE_REQUEST_BYTES = 4_400_000;
+export const MAX_SOURCE_TEXT_CHARS = 200_000;
+
+export const FILE_MEDIA_TYPES = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/gif'] as const;
+
+export const cardsFromSourceRequestSchema = z
+  .object({
+    mode: z.enum(['vocab', 'term']),
+    /** Datei als Base64 (PDF ohne Textebene oder Bild) */
+    file: z
+      .object({
+        mediaType: z.enum(FILE_MEDIA_TYPES),
+        data: z.string().min(1).max(MAX_FILE_REQUEST_BYTES).regex(/^[A-Za-z0-9+/=]+$/),
+        name: z.string().max(200).optional(),
+      })
+      .optional(),
+    /** Bereits extrahierter Text (z. B. aus einem PDF) oder eingefügter Text */
+    text: z.string().trim().min(1).max(MAX_SOURCE_TEXT_CHARS).optional(),
+    /** Optionaler Hinweis, z. B. „nur Kapitel 3“ */
+    focus: z.string().trim().max(500).optional(),
+    maxCards: z.number().int().min(1).max(60),
+    /** Karten, die es im Zielstapel schon gibt (nur die Vorderseite) */
+    existing: z.array(z.string().max(200)).max(400).optional(),
+  })
+  .refine((r) => r.file !== undefined || r.text !== undefined, { message: 'Datei oder Text angeben' });
+export type CardsFromSourceRequest = z.infer<typeof cardsFromSourceRequestSchema>;
+
+export type GeneratedCard =
+  | { kind: 'vocab'; en: string[]; de: string[]; enParaphrase?: string; deParaphrase?: string }
+  | { kind: 'term'; term: string; explanation: string; aliases?: string[] };
+
+export interface CardsFromSourceResponse {
+  cards: GeneratedCard[];
+  /** Kurzer Hinweis der KI auf Deutsch (z. B. „Kaum Fachbegriffe gefunden“) */
+  note: string;
+}
+
 export type ApiErrorCode = 'unauthorized' | 'rate_limited' | 'bad_request' | 'refused' | 'upstream' | 'not_configured';
 
 export interface ApiErrorBody {
