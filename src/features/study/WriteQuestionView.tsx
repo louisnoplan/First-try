@@ -2,40 +2,57 @@ import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { Button } from '@/components/Button';
 import { checkVocabTranslation, type TranslationCheck } from '@/domain/grading/vocabWrite';
 import { scoreVocabWrite } from '@/domain/srs/scoring';
-import type { VocabCard } from '@/domain/types';
+import type { ReviewLog, VocabCard } from '@/domain/types';
+import { gradeVocab, useAiAvailability, type VocabGradeRequest, type VocabGradeResponse } from '@/data/aiGrading';
+import type { OutboxPayload } from '@/data/outbox';
+import { AiRequestError } from '@/lib/aiClient';
 import type { Question, SubmitResult } from './useStudySession';
 import { DIRECTION_BADGE, WRITE_PROMPT_LABEL } from './labels';
 import { Feedback } from './Feedback';
 import { EventNote } from './EventNote';
+import { AiFeedback, GradingSpinner, Note, ScoreBadge } from './AiNotes';
 
 const inputClass =
   'w-full rounded-xl bg-white px-4 py-3 text-lg ring-1 ring-slate-300 placeholder:text-slate-400 focus:ring-2 focus:ring-primary-500 focus:outline-none dark:bg-slate-950 dark:ring-slate-700';
 
-/** Selbstbewertung der Paraphrase, bis die KI-Bewertung (Schritt 7) kommt */
+/** Selbstbewertung der Paraphrase, wenn keine KI verfügbar ist */
 const SELF_RATINGS = [
   { label: 'Passt', score: 10, variant: 'primary' },
   { label: 'Teilweise', score: 5, variant: 'secondary' },
   { label: 'Daneben', score: 0, variant: 'secondary' },
 ] as const;
 
-type Phase = { kind: 'input' } | { kind: 'checked'; check: TranslationCheck; accepted: boolean } | { kind: 'done'; result: SubmitResult };
+interface Result {
+  check: TranslationCheck;
+  ai?: VocabGradeResponse;
+  aiError?: string;
+  /** KI wäre nötig, ist aber gerade nicht erreichbar ⇒ „Später bewerten“ anbieten */
+  canDefer: boolean;
+  override: boolean;
+  savedAlt: boolean;
+}
+
+type Phase = { kind: 'input' } | { kind: 'grading' } | { kind: 'result'; r: Result } | { kind: 'done'; result: SubmitResult };
 
 export function WriteQuestionView({
   question,
   onSubmit,
+  onDefer,
   onNext,
   onAcceptAlternative,
 }: {
   question: Extract<Question, { type: 'write' }>;
-  onSubmit: (score: number) => Promise<SubmitResult>;
+  onSubmit: (score: number, graded: ReviewLog['graded']) => Promise<SubmitResult>;
+  onDefer: (payload: OutboxPayload) => Promise<void>;
   onNext: () => void;
   onAcceptAlternative: (value: string) => Promise<void>;
 }) {
   const card = question.card as VocabCard;
   const { direction } = question;
   const toEnglish = direction === 'de→en';
-  const prompt = (toEnglish ? card.de : card.en).join(', ');
+  const promptForms = toEnglish ? card.de : card.en;
   const hasParaphrase = !!card.enParaphrase;
+  const ai = useAiAvailability();
   const [answer, setAnswer] = useState('');
   const [paraphrase, setParaphrase] = useState('');
   const [phase, setPhase] = useState<Phase>({ kind: 'input' });
@@ -43,33 +60,52 @@ export function WriteQuestionView({
   const answerId = useId();
   const paraId = useId();
   const nextRef = useRef<HTMLButtonElement>(null);
+  const typed = answer.trim();
+  const para = paraphrase.trim();
 
   useEffect(() => {
-    if (phase.kind !== 'input') nextRef.current?.focus();
+    if (phase.kind === 'result' || phase.kind === 'done') nextRef.current?.focus();
   }, [phase.kind]);
+
+  const buildRequest = (c: TranslationCheck, withTranslation: boolean): VocabGradeRequest => ({
+    direction: direction === 'en→de' ? 'en→de' : 'de→en',
+    prompt: promptForms,
+    accepted: c.expected,
+    answer: withTranslation ? typed : undefined,
+    ...(hasParaphrase && para ? { referenceParaphrase: card.enParaphrase!, paraphrase: para } : {}),
+  });
+
+  const evaluate = async (input: string) => {
+    const c = checkVocabTranslation(card, direction, input);
+    const needTranslation = c.verdict.result === 'no-match';
+    const needParaphrase = hasParaphrase && !!para;
+    const needAi = needTranslation || needParaphrase;
+    const base: Result = { check: c, canDefer: false, override: false, savedAlt: false };
+    if (!needAi || ai === 'off') return setPhase({ kind: 'result', r: base });
+    if (ai === 'offline') return setPhase({ kind: 'result', r: { ...base, canDefer: true } });
+    setPhase({ kind: 'grading' });
+    try {
+      const res = await gradeVocab(buildRequest(c, needTranslation));
+      setPhase({ kind: 'result', r: { ...base, ai: res } });
+    } catch (e) {
+      if (!(e instanceof AiRequestError)) throw e;
+      const offline = e.kind === 'offline' || e.kind === 'timeout';
+      setPhase({ kind: 'result', r: { ...base, aiError: e.message, canDefer: offline } });
+    }
+  };
 
   const check = (e?: FormEvent) => {
     e?.preventDefault();
-    const c = checkVocabTranslation(card, direction, answer);
-    setPhase({ kind: 'checked', check: c, accepted: c.verdict.result === 'correct' });
+    void evaluate(answer);
   };
-  const giveUp = () => setPhase({ kind: 'checked', check: checkVocabTranslation(card, direction, ''), accepted: false });
 
-  const finish = async (translationCorrect: boolean, opts: { paraphraseScore?: number; hard?: boolean } = {}) => {
+  const finish = async (score: number, graded: ReviewLog['graded']) => {
     setBusy(true);
-    const score = scoreVocabWrite({ translationCorrect, ...opts });
-    const result = await onSubmit(score);
+    const result = await onSubmit(score, graded);
     setBusy(false);
     // Nur bei Stufenwechsel kurz anhalten, sonst direkt weiter
     if (result.events.some((e) => e !== 'started')) setPhase({ kind: 'done', result });
     else onNext();
-  };
-
-  const acceptOwn = async () => {
-    setBusy(true);
-    await onAcceptAlternative(answer.trim());
-    setBusy(false);
-    if (phase.kind === 'checked') setPhase({ ...phase, accepted: true });
   };
 
   const header = (
@@ -81,12 +117,13 @@ export function WriteQuestionView({
         </span>
       </div>
       <p lang={toEnglish ? 'de' : 'en'} className="mt-5 mb-3 text-3xl leading-tight font-semibold break-words">
-        {prompt}
+        {promptForms.join(', ')}
       </p>
     </div>
   );
 
-  if (phase.kind === 'input') {
+  if (phase.kind === 'input' || phase.kind === 'grading') {
+    const grading = phase.kind === 'grading';
     return (
       <form onSubmit={check} className="flex flex-1 flex-col gap-4">
         {header}
@@ -99,6 +136,7 @@ export function WriteQuestionView({
             className={inputClass}
             lang={toEnglish ? 'en' : 'de'}
             value={answer}
+            readOnly={grading}
             onChange={(e) => setAnswer(e.target.value)}
             autoFocus
             autoCapitalize="none"
@@ -125,6 +163,7 @@ export function WriteQuestionView({
               lang="en"
               rows={3}
               value={paraphrase}
+              readOnly={grading}
               onChange={(e) => setParaphrase(e.target.value)}
               placeholder="Beschreibe das Wort auf Englisch"
               autoCapitalize="none"
@@ -132,11 +171,12 @@ export function WriteQuestionView({
             />
           </div>
         )}
+        {grading && <GradingSpinner />}
         <div className="mt-auto grid grid-cols-[auto_1fr] gap-3">
-          <Button variant="secondary" onClick={giveUp}>
+          <Button variant="secondary" disabled={grading} onClick={() => void evaluate('')}>
             Weiß ich nicht
           </Button>
-          <Button type="submit" disabled={!answer.trim()}>
+          <Button type="submit" disabled={!typed} loading={grading}>
             Prüfen
           </Button>
         </div>
@@ -156,48 +196,116 @@ export function WriteQuestionView({
     );
   }
 
-  const { check: c, accepted } = phase;
+  const r = phase.r;
+  const c = r.check;
   const v = c.verdict;
+  const aiT = r.ai?.translation ?? null;
+  const update = (patch: Partial<Result>) => setPhase({ kind: 'result', r: { ...r, ...patch } });
+  const accepted = v.result === 'correct' || r.override || !!aiT?.correct;
+  const needTranslation = v.result === 'no-match';
+  const paraphraseByAi = hasParaphrase && !!para && r.ai?.paraphraseScore != null;
+  const needsSelfRating = hasParaphrase && !!para && !paraphraseByAi;
+  const graded: ReviewLog['graded'] = r.ai && !r.override ? 'ai' : 'local';
   const expected = c.expected.join(', ');
   const others = v.result === 'correct' ? c.expected.filter((e) => e !== v.match) : [];
-  const typed = answer.trim();
 
-  const translationFeedback = accepted ? (
-    <Feedback tone="good" title={v.result === 'correct' ? 'Richtig!' : 'Als richtig gewertet'}>
-      {v.result !== 'correct' && (
+  const saveAlternative = async () => {
+    setBusy(true);
+    await onAcceptAlternative(typed);
+    setBusy(false);
+    update({ savedAlt: true });
+  };
+  const overrideOwn = async () => {
+    setBusy(true);
+    await onAcceptAlternative(typed);
+    setBusy(false);
+    update({ override: true, savedAlt: true });
+  };
+  const defer = async () => {
+    setBusy(true);
+    const translationCorrect = accepted ? true : needTranslation ? null : false;
+    await onDefer({ kind: 'vocab', request: buildRequest(c, translationCorrect === null), translationCorrect, hasParaphrase });
+    setBusy(false);
+    onNext();
+  };
+
+  let translationFeedback;
+  if (v.result === 'correct') {
+    translationFeedback = (
+      <Feedback tone="good" title="Richtig!">
+        {others.length > 0 && (
+          <p>
+            Auch richtig: <span lang={c.lang} className="font-medium">{others.join(', ')}</span>
+          </p>
+        )}
+      </Feedback>
+    );
+  } else if (r.override) {
+    translationFeedback = (
+      <Feedback tone="good" title="Als richtig gewertet">
         <p>
           „<span lang={c.lang}>{typed}</span>“ ist jetzt als weitere Antwort gespeichert.
         </p>
-      )}
-      {others.length > 0 && (
+      </Feedback>
+    );
+  } else if (aiT?.correct) {
+    translationFeedback = (
+      <Feedback tone="good" title="Richtig – das passt auch">
         <p>
-          Auch richtig: <span lang={c.lang} className="font-medium">{others.join(', ')}</span>
+          Gespeicherte Lösung: <span lang={c.lang} className="font-medium">{expected}</span>
         </p>
-      )}
-    </Feedback>
-  ) : v.result === 'case' ? (
-    <Feedback tone="warn" title="Fast – Groß-/Kleinschreibung beachten">
-      <p>
-        Richtig geschrieben: <span lang={c.lang} className="font-semibold">{v.match}</span>
-      </p>
-      <p>
-        Deine Antwort: <span lang={c.lang}>{typed}</span>
-      </p>
-    </Feedback>
-  ) : (
-    <Feedback tone="bad" title={v.result === 'empty' ? 'Die Lösung' : 'Leider falsch'}>
-      <p>
-        Richtig: <span lang={c.lang} className="font-semibold">{expected}</span>
-      </p>
-      {v.result === 'no-match' && (
+        {r.savedAlt ? (
+          <p>„{typed}“ ist jetzt als weitere Antwort gespeichert.</p>
+        ) : (
+          <button type="button" disabled={busy} onClick={() => void saveAlternative()} className="font-medium underline underline-offset-2">
+            Als weitere Antwort speichern
+          </button>
+        )}
+      </Feedback>
+    );
+  } else if (v.result === 'case') {
+    translationFeedback = (
+      <Feedback tone="warn" title="Fast – Groß-/Kleinschreibung beachten">
+        <p>
+          Richtig geschrieben: <span lang={c.lang} className="font-semibold">{v.match}</span>
+        </p>
         <p>
           Deine Antwort: <span lang={c.lang}>{typed}</span>
         </p>
-      )}
-    </Feedback>
-  );
+      </Feedback>
+    );
+  } else if (aiT?.meaningCorrect) {
+    translationFeedback = (
+      <Feedback tone="warn" title="Bedeutung stimmt – aber die Schreibweise nicht">
+        {aiT.correction && (
+          <p>
+            Richtig geschrieben: <span lang={c.lang} className="font-semibold">{aiT.correction}</span>
+          </p>
+        )}
+        <p>
+          Deine Antwort: <span lang={c.lang}>{typed}</span>
+        </p>
+        <p>
+          Gespeicherte Lösung: <span lang={c.lang}>{expected}</span>
+        </p>
+      </Feedback>
+    );
+  } else {
+    translationFeedback = (
+      <Feedback tone="bad" title={v.result === 'empty' ? 'Die Lösung' : 'Leider falsch'}>
+        <p>
+          Richtig: <span lang={c.lang} className="font-semibold">{expected}</span>
+        </p>
+        {v.result === 'no-match' && (
+          <p>
+            Deine Antwort: <span lang={c.lang}>{typed}</span>
+          </p>
+        )}
+      </Feedback>
+    );
+  }
 
-  const canOverride = !accepted && v.result === 'no-match';
+  const canOverride = !accepted && needTranslation && !aiT?.meaningCorrect;
 
   return (
     <div className="flex flex-1 flex-col gap-4">
@@ -207,7 +315,7 @@ export function WriteQuestionView({
         <button
           type="button"
           disabled={busy}
-          onClick={() => void acceptOwn()}
+          onClick={() => void overrideOwn()}
           className="-mt-2 self-start rounded-lg px-1 py-2 text-sm font-medium text-primary-600 underline-offset-2 hover:underline dark:text-primary-400"
         >
           Meine Antwort stimmt auch
@@ -216,11 +324,14 @@ export function WriteQuestionView({
 
       {hasParaphrase && (
         <div className="space-y-3 rounded-2xl bg-white p-4 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
-          <div>
-            <p className="text-sm text-slate-500 dark:text-slate-400">Deine Umschreibung</p>
-            <p lang="en" className="whitespace-pre-wrap">
-              {paraphrase.trim() || <span className="text-slate-400 italic">– keine –</span>}
-            </p>
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="text-sm text-slate-500 dark:text-slate-400">Deine Umschreibung</p>
+              <p lang="en" className="whitespace-pre-wrap">
+                {para || <span className="text-slate-400 italic">– keine –</span>}
+              </p>
+            </div>
+            {paraphraseByAi && <ScoreBadge score={r.ai!.paraphraseScore!} label="Umschreibung" />}
           </div>
           <div>
             <p className="text-sm text-slate-500 dark:text-slate-400">Beispiel</p>
@@ -228,32 +339,41 @@ export function WriteQuestionView({
               {card.enParaphrase}
             </p>
           </div>
-          {paraphrase.trim() && <p className="text-sm text-slate-600 dark:text-slate-300">Trifft deine Umschreibung die Bedeutung?</p>}
+          {needsSelfRating && <p className="text-sm text-slate-600 dark:text-slate-300">Trifft deine Umschreibung die Bedeutung?</p>}
         </div>
       )}
 
-      <div className="mt-auto">
-        {hasParaphrase && paraphrase.trim() ? (
+      {r.ai && <AiFeedback text={r.ai.feedback} />}
+      {r.aiError && <Note>KI-Bewertung nicht möglich: {r.aiError}{needsSelfRating ? ' Bitte schätze dich selbst ein.' : ''}</Note>}
+      {r.canDefer && !r.aiError && <Note>Du bist offline. Die KI kann deine Antwort bewerten, sobald du wieder online bist.</Note>}
+
+      <div className="mt-auto flex flex-col gap-3">
+        {r.canDefer && !r.override && (
+          <Button variant="secondary" block disabled={busy} onClick={() => void defer()}>
+            Später von der KI bewerten lassen
+          </Button>
+        )}
+        {needsSelfRating ? (
           <div className="grid grid-cols-3 gap-2">
-            {SELF_RATINGS.map((r, i) => (
+            {SELF_RATINGS.map((s, i) => (
               <Button
-                key={r.label}
+                key={s.label}
                 ref={i === 0 ? nextRef : undefined}
-                variant={r.variant}
+                variant={s.variant}
                 disabled={busy}
-                onClick={() => void finish(accepted, { paraphraseScore: r.score })}
+                onClick={() => void finish(scoreVocabWrite({ translationCorrect: accepted, paraphraseScore: s.score }), 'local')}
                 className="px-2"
               >
-                {r.label}
+                {s.label}
               </Button>
             ))}
           </div>
         ) : accepted && !hasParaphrase ? (
           <div className="grid grid-cols-[auto_1fr] gap-3">
-            <Button variant="secondary" disabled={busy} onClick={() => void finish(true, { hard: true })}>
+            <Button variant="secondary" disabled={busy} onClick={() => void finish(scoreVocabWrite({ translationCorrect: true, hard: true }), graded)}>
               War schwer
             </Button>
-            <Button ref={nextRef} loading={busy} onClick={() => void finish(true)}>
+            <Button ref={nextRef} loading={busy} onClick={() => void finish(scoreVocabWrite({ translationCorrect: true }), graded)}>
               Weiter
             </Button>
           </div>
@@ -262,7 +382,12 @@ export function WriteQuestionView({
             ref={nextRef}
             block
             loading={busy}
-            onClick={() => void finish(accepted, hasParaphrase ? { paraphraseScore: 0 } : {})}
+            onClick={() =>
+              void finish(
+                scoreVocabWrite({ translationCorrect: accepted, paraphraseScore: hasParaphrase ? (r.ai?.paraphraseScore ?? 0) : undefined }),
+                graded,
+              )
+            }
           >
             Weiter
           </Button>

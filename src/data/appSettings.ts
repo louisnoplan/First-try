@@ -3,11 +3,15 @@ import { settings } from './repositories';
 import { SRS } from '@/domain/srs/config';
 
 /** Einstellungen mit Standardwerten. */
-export const APP_SETTINGS: { sessionSize: number; deToEnPerCycle: number } = {
+export const APP_SETTINGS: { sessionSize: number; deToEnPerCycle: number; accessCode: string; aiGrading: boolean } = {
   /** Abfragen pro Lernrunde */
   sessionSize: 20,
   /** DE→EN-Abfragen je EN→DE-Abfrage */
   deToEnPerCycle: SRS.deToEnPerCycle,
+  /** Selbstgewählter Zugangscode für die KI-Funktionen (steht nur auf diesem Gerät) */
+  accessCode: '',
+  /** KI-Bewertung verwenden (sonst Selbsteinschätzung) */
+  aiGrading: true,
 };
 
 export type AppSettingKey = keyof typeof APP_SETTINGS;

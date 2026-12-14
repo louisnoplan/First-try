@@ -4,6 +4,7 @@ import { Icon, type IconName } from '@/components/Icon';
 import { useTheme, type ThemePreference } from '@/lib/theme';
 import { requestPersistentStorage } from '@/data/db';
 import { setAppSetting, useAppSetting } from '@/data/appSettings';
+import { AiSettings } from './AiSettings';
 
 const themeOptions: { value: ThemePreference; label: string; icon: IconName }[] = [
   { value: 'light', label: 'Hell', icon: 'sun' },
@@ -67,7 +68,7 @@ function Segmented<T extends number>({
   onChange: (v: T) => void;
 }) {
   return (
-    <div className="rounded-2xl bg-white p-4 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+    <div>
       <p className="font-medium">{label}</p>
       {hint && <p className="text-sm text-slate-500 dark:text-slate-400">{hint}</p>}
       <div role="radiogroup" aria-label={label} className="mt-3 grid gap-2" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
@@ -96,7 +97,7 @@ function StudySettings() {
   const size = useAppSetting('sessionSize');
   const ratio = useAppSetting('deToEnPerCycle');
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-6">
       <Segmented
         label="Abfragen pro Runde"
         value={size}
@@ -148,6 +149,9 @@ export function SettingsPage() {
         </Section>
         <Section title="Lernen">
           <StudySettings />
+        </Section>
+        <Section title="KI">
+          <AiSettings />
         </Section>
         <Section title="Speicher">
           <StorageStatus />

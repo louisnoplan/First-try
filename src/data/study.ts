@@ -48,10 +48,12 @@ export async function loadStudyData(scope: StudyScope, now: Date, db: AppDatabas
   const cards = modeCards.filter((c) => ids.has(c.deckId));
   const progress = new Map((await db.progress.where('deckId').anyOf([...ids]).toArray()).map((p) => [p.cardId, p]));
 
+  // Karten mit offener KI-Bewertung (Outbox) bleiben bis dahin außen vor
+  const pending = new Set((await db.pendingGradings.toArray()).map((p) => p.cardId));
   const candidates: SessionCandidate[] = [];
   for (const card of cards) {
     const p = progress.get(card.id);
-    if (p) candidates.push({ card, progress: p });
+    if (p && !pending.has(card.id)) candidates.push({ card, progress: p });
   }
 
   return {

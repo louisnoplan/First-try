@@ -35,10 +35,15 @@ export function SessionSummaryView({
       </div>
       <div className="grid grid-cols-2 gap-3">
         <Stat value={summary.cards} label={summary.cards === 1 ? 'Karte' : 'Karten'} />
-        <Stat value={`${rate} %`} label="richtig" />
+        <Stat value={summary.answered ? `${rate} %` : "–"} label="richtig" />
         <Stat value={summary.toWrite} label="jetzt zum Schreiben" />
         <Stat value={summary.toReview} label="in die Wiederholung" />
       </div>
+      {summary.pending > 0 && (
+        <p className="rounded-xl bg-primary-50 px-4 py-3 text-center text-sm text-primary-900 dark:bg-slate-800 dark:text-primary-100">
+          {summary.pending === 1 ? '1 Antwort wird' : `${summary.pending} Antworten werden`} von der KI bewertet, sobald du wieder online bist.
+        </p>
+      )}
       {summary.backwards > 0 && (
         <p className="text-center text-sm text-slate-500 dark:text-slate-400">
           {summary.backwards === 1 ? '1 Karte ist eine Stufe zurückgegangen.' : `${summary.backwards} Karten sind eine Stufe zurückgegangen.`}

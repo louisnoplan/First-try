@@ -312,6 +312,7 @@ Verfeinerungen gegenüber oben:
 
 - **Selbsteinschätzung als Platzhalter für die KI** (bis Schritt 7): Paraphrasen werden mit Passt/Teilweise/Daneben (10/5/0) bewertet, Begriffserklärungen mit Daneben/Teilweise/Größtenteils/Vollständig (1/4/7/10; ab 7 = richtig). Ab Schritt 7 bewertet online die KI; offline kann man sich weiter selbst einschätzen oder die Antwort in die Outbox legen.
 - **Unbekanntes Synonym:** „Meine Antwort stimmt auch“ wertet die Antwort als richtig und speichert sie als Alternative. Groß-/Kleinschreibungsfehler lassen sich bewusst nicht so überstimmen.
+- **KI-Bewertung (Schritt 7):** Endpunkte `api/grade/vocab.ts`, `api/grade/term.ts`, `api/ping.ts` (Web-Standard-Signatur `POST(request)`), gemeinsamer Ablauf in `api/_lib/handler.ts`: Zugangscode → Größe/Format (zod) → Rate-Limit (Upstash, sonst pro Instanz) → Claude mit strukturierter Ausgabe und `effort: low`. Eine Vokabel-Anfrage prüft Übersetzung (nur wenn lokal kein Treffer) und Paraphrase zusammen. Ohne Code oder bei ausgeschalteter KI bleibt die Selbsteinschätzung; offline wahlweise Outbox oder Selbsteinschätzung. Karten mit offener Bewertung werden aus Lernrunden herausgehalten. Einrichtung: [`docs/KI-EINRICHTUNG.md`](KI-EINRICHTUNG.md).
 - **Durchblättern** gibt es für beide Modi (Vokabeln: Vorderseite Deutsch). „Nochmal“ hängt die Karte ans Rundenende, am Ende lassen sich die schwierigen Karten gezielt wiederholen. Es wird nichts gespeichert (kein Fortschritt, kein Lernprotokoll).
 
 ---

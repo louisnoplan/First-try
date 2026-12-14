@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { addAlternative, loadStudyData, recordAnswer, type StudyData, type StudyScope } from '@/data/study';
+import { enqueueGrading, type OutboxPayload } from '@/data/outbox';
 import { getAppSetting } from '@/data/appSettings';
 import { applyAnswer, questionTypeFor, type ProgressEvent } from '@/domain/srs/answer';
 import { vocabDirection } from '@/domain/srs/direction';
 import { afterAnswer, buildSession, currentCard, isFinished, startSession, type SessionState } from '@/domain/srs/session';
 import { buildMcQuestion, chooseMcVariant, type McQuestion } from '@/domain/questions/mc';
-import type { Card, CardProgress, Direction, QuestionType } from '@/domain/types';
+import type { Card, CardProgress, Direction, QuestionType, ReviewLog } from '@/domain/types';
 
 export type Question =
   | { type: 'mc'; card: Card; progress: CardProgress; direction: Direction; mc: McQuestion; shownAt: number }
@@ -18,6 +19,8 @@ export interface SessionSummary {
   toWrite: number;
   toReview: number;
   backwards: number;
+  /** Antworten, die auf die KI-Bewertung warten (offline) */
+  pending: number;
 }
 
 export type StudyPhase =
@@ -43,7 +46,9 @@ export function useStudySession(scope: StudyScope) {
   const cards = useRef(new Map<string, Card>());
   const session = useRef<SessionState>(startSession([]));
   const ratio = useRef(2);
-  const summary = useRef<SessionSummary>({ answered: 0, correct: 0, cards: 0, toWrite: 0, toReview: 0, backwards: 0 });
+  /** In dieser Runde zur späteren KI-Bewertung zurückgestellte Karten */
+  const deferred = useRef(new Set<string>());
+  const summary = useRef<SessionSummary>({ answered: 0, correct: 0, cards: 0, toWrite: 0, toReview: 0, backwards: 0, pending: 0 });
   const scopeKey = scope.kind === 'deck' ? scope.deckId : scope.mode;
 
   const buildQuestion = useCallback((cardId: string): Question | null => {
@@ -68,7 +73,9 @@ export function useStudySession(scope: StudyScope) {
     const s = session.current;
     if (isFinished(s)) {
       const anyDue = [...progress.current.values()].some(
-        (p) => p.stage === 'mc' || p.stage === 'write' || (p.stage === 'review' && p.dueAt <= new Date().toISOString()),
+        (p) =>
+          !deferred.current.has(p.cardId) &&
+          (p.stage === 'mc' || p.stage === 'write' || (p.stage === 'review' && p.dueAt <= new Date().toISOString())),
       );
       setPhase({ kind: 'finished', summary: { ...summary.current, cards: Object.keys(s.seen).length }, moreAvailable: anyDue });
       return;
@@ -96,7 +103,7 @@ export function useStudySession(scope: StudyScope) {
       ratio.current = r;
       progress.current = new Map(d.candidates.map((c) => [c.card.id, c.progress]));
       cards.current = new Map(d.candidates.map((c) => [c.card.id, c.card]));
-      summary.current = { answered: 0, correct: 0, cards: 0, toWrite: 0, toReview: 0, backwards: 0 };
+      summary.current = { answered: 0, correct: 0, cards: 0, toWrite: 0, toReview: 0, backwards: 0, pending: 0 };
 
       const introduced = new Map(d.introducedToday);
       if (extraNew > 0) for (const id of d.decks.keys()) introduced.set(id, (introduced.get(id) ?? 0) - extraNew);
@@ -117,7 +124,7 @@ export function useStudySession(scope: StudyScope) {
   }, [start]);
 
   /** Wendet eine Antwort an und speichert sie. Danach `next()` aufrufen. */
-  const submit = useCallback(async (q: Question, questionType: QuestionType, score: number): Promise<SubmitResult> => {
+  const submit = useCallback(async (q: Question, questionType: QuestionType, score: number, graded: ReviewLog['graded'] = 'local'): Promise<SubmitResult> => {
     const d = data.current!;
     const deck = d.decks.get(q.card.deckId);
     const before = progress.current.get(q.card.id)!;
@@ -147,9 +154,27 @@ export function useStudySession(scope: StudyScope) {
       score,
       correct: outcome.correct,
       durationMs: Math.round(performance.now() - q.shownAt),
-      graded: 'local',
+      graded,
     });
     return { correct: outcome.correct, events: outcome.events };
+  }, []);
+
+  /** Antwort für die spätere KI-Bewertung zurückstellen (offline). Karte bleibt auf ihrer Stufe. */
+  const defer = useCallback(async (q: Question, payload: OutboxPayload) => {
+    const d = data.current!;
+    const p = progress.current.get(q.card.id)!;
+    summary.current.pending += 1;
+    deferred.current.add(q.card.id);
+    session.current = afterAnswer(session.current, { correct: true, requeue: false, stillLearning: false });
+    await enqueueGrading({
+      cardId: q.card.id,
+      deckId: q.card.deckId,
+      mode: d.mode,
+      stage: p.stage,
+      direction: q.direction,
+      durationMs: Math.round(performance.now() - q.shownAt),
+      payload,
+    });
   }, []);
 
   const next = useCallback(() => showCurrent(), [showCurrent]);
@@ -165,5 +190,5 @@ export function useStudySession(scope: StudyScope) {
     }
   }, []);
 
-  return { phase, start, submit, next, acceptAsAlternative };
+  return { phase, start, submit, defer, next, acceptAsAlternative };
 }

@@ -35,7 +35,7 @@ export function StudyPage() {
 
 function StudySession({ scope }: { scope: StudyScope }) {
   const navigate = useNavigate();
-  const { phase, start, submit, next, acceptAsAlternative } = useStudySession(scope);
+  const { phase, start, submit, defer, next, acceptAsAlternative } = useStudySession(scope);
   const [confirmExit, setConfirmExit] = useState(false);
   const dismissToast = useDismissToast();
   // Meldungen anderer Seiten (z. B. „Importiert“) würden die Antworten verdecken
@@ -118,14 +118,16 @@ function StudySession({ scope }: { scope: StudyScope }) {
             <TermWriteView
               key={`${phase.position}-${phase.question.card.id}`}
               question={phase.question}
-              onSubmit={(score) => submit(phase.question, 'write', score)}
+              onSubmit={(score, graded) => submit(phase.question, 'write', score, graded)}
+              onDefer={(payload) => defer(phase.question, payload)}
               onNext={next}
             />
           ) : (
             <WriteQuestionView
               key={`${phase.position}-${phase.question.card.id}`}
               question={phase.question}
-              onSubmit={(score) => submit(phase.question, 'write', score)}
+              onSubmit={(score, graded) => submit(phase.question, 'write', score, graded)}
+              onDefer={(payload) => defer(phase.question, payload)}
               onNext={next}
               onAcceptAlternative={(value) => acceptAsAlternative(phase.question, value)}
             />

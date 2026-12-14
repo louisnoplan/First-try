@@ -1,0 +1,104 @@
+# KI-Bewertung einrichten (Claude API + Vercel)
+
+Diese Anleitung bringt die App ins Internet und schaltet die KI-Bewertung frei. Dauer: etwa 20 Minuten. Du brauchst:
+
+- einen GitHub-Account (das Repository liegt dort schon),
+- einen kostenlosen **Vercel**-Account (Hosting),
+- einen **Claude-Console**-Account mit etwas Guthaben (API-Schlüssel).
+
+> **Wichtig:** Der API-Schlüssel kommt **nur** in Vercel, nie in die App, nie ins Repository und nie in einen Chat. Die App spricht ausschließlich mit deinem eigenen Server (`/api/...`), und nur der kennt den Schlüssel.
+
+---
+
+## 1. API-Schlüssel erstellen
+
+1. Öffne <https://console.anthropic.com> und melde dich an (oder registriere dich).
+2. **Billing:** Guthaben aufladen (5 $ reichen sehr lange, siehe Kosten unten).
+3. **Limits** (empfohlen): Unter *Settings → Limits* ein monatliches Ausgabenlimit setzen, z. B. 5 $. Dann kann nie mehr ausgegeben werden – egal was passiert.
+4. **API Keys → Create Key**, Name z. B. „Karteikarten“. Den Schlüssel (`sk-ant-…`) kopieren – er wird nur einmal angezeigt. Bis Schritt 3 nur in einem Passwort-Manager zwischenspeichern.
+
+## 2. Zugangscode ausdenken
+
+Der Zugangscode schützt deinen Server: Ohne ihn kann niemand die KI auf deine Kosten nutzen, auch wenn er die Adresse der App kennt.
+
+- Wähle etwas Langes, das niemand errät, z. B. vier zufällige Wörter: `wolke-tisch-orange-mantel-42`.
+- Du gibst ihn später **einmal pro Gerät** in der App ein. Er bleibt nur auf dem Gerät gespeichert.
+
+## 3. App auf Vercel veröffentlichen
+
+1. Auf <https://vercel.com> mit GitHub anmelden.
+2. **Add New… → Project** → das Repository `First-try` auswählen → **Import**.
+3. Vercel erkennt **Vite** automatisch. Build-Einstellungen nicht ändern.
+4. **Environment Variables** aufklappen und eintragen:
+
+   | Name | Wert |
+   |---|---|
+   | `ANTHROPIC_API_KEY` | dein Schlüssel aus Schritt 1 |
+   | `APP_ACCESS_CODE` | dein Zugangscode aus Schritt 2 |
+
+   Optional: `CLAUDE_MODEL` (Standard `claude-haiku-5-5`), `RATE_LIMIT_PER_MINUTE` (Standard 30), `RATE_LIMIT_PER_DAY` (Standard 500).
+5. **Deploy**. Nach ca. einer Minute bekommst du eine Adresse wie `https://first-try-xyz.vercel.app`.
+
+> Willst du einen anderen Branch als `main` veröffentlichen: In Vercel unter *Settings → Git → Production Branch* einstellen.
+
+## 4. Rate-Limit zuverlässig machen (empfohlen, kostenlos)
+
+Ohne Datenbank zählt das Rate-Limit nur grob. Mit Upstash Redis gilt es zuverlässig:
+
+1. Im Vercel-Projekt: **Storage → Create Database → Upstash for Redis** (Marketplace), kostenloser Plan, Region Frankfurt.
+2. Mit dem Projekt verbinden. Vercel trägt die Variablen (`KV_REST_API_URL`, `KV_REST_API_TOKEN`) selbst ein.
+3. **Deployments → … → Redeploy**, damit die neuen Variablen gelten.
+
+## 5. In der App freischalten
+
+1. Die Vercel-Adresse auf dem Handy öffnen (Chrome: Menü → **Zum Startbildschirm hinzufügen**, dann läuft sie wie eine App).
+2. **Einstellungen → KI → Zugangscode** eintragen → **Prüfen**.
+3. Erscheint „Verbunden – die KI-Bewertung ist bereit.“, ist alles fertig.
+
+## Was die KI bewertet
+
+| Situation | Ohne KI | Mit KI |
+|---|---|---|
+| Vokabel exakt richtig (auch Alternativen) | lokal, sofort | lokal, sofort – kein KI-Aufruf |
+| Vokabel: anderes Wort getippt | gilt als falsch („Meine Antwort stimmt auch“ möglich) | Claude prüft: Synonym? Rechtschreibung? Richtige Synonyme kannst du als weitere Antwort speichern |
+| Englische Umschreibung | Selbsteinschätzung | Score 0–10 + Feedback |
+| Begriff erklären | Selbsteinschätzung | Score 0–10, Feedback, was fehlt / was nicht stimmt |
+| Offline | – | „Später von der KI bewerten lassen“: wird automatisch bewertet, sobald du wieder online bist (oder du schätzt dich selbst ein) |
+
+Multiple Choice und Durchblättern brauchen nie die KI.
+
+## Kosten
+
+Die App nutzt **Claude Haiku 5.5** (0,10 $ pro Million Eingabe-Tokens, 0,50 $ pro Million Ausgabe-Tokens). Eine Bewertung braucht grob 600–1.200 Eingabe- und 100–400 Ausgabe-Tokens, also etwa **0,02–0,03 Cent**. 1.000 Bewertungen kosten damit ungefähr 25–30 Cent. Vercel und Upstash sind im kostenlosen Rahmen.
+
+## Lokal entwickeln (optional)
+
+`npm run dev` startet nur die App, ohne `/api`. Für beides zusammen:
+
+```bash
+npm install -g vercel
+vercel link            # mit dem Vercel-Projekt verbinden
+vercel env pull .env.local   # Variablen holen (Datei ist in .gitignore)
+vercel dev             # App + API unter http://localhost:3000
+```
+
+## Sicherheit
+
+- Der API-Schlüssel liegt nur in Vercel. Die App und das Repository enthalten ihn nicht.
+- Jede KI-Anfrage braucht den Zugangscode (Header `X-App-Code`, zeitkonstanter Vergleich auf dem Server).
+- Rate-Limit pro Minute und pro Tag; dazu das Ausgabenlimit in der Claude Console als harte Grenze.
+- Eingaben werden auf Größe geprüft. Deine Antworten gehen als reine Daten an Claude, Anweisungen darin werden ignoriert.
+- **Code verraten?** In Vercel `APP_ACCESS_CODE` ändern → Redeploy → neuen Code in der App eintragen.
+- **Schlüssel verraten?** In der Claude Console den Schlüssel löschen, neuen erstellen, in Vercel ersetzen → Redeploy.
+
+## Fehlerbehebung
+
+| Meldung in der App | Ursache | Lösung |
+|---|---|---|
+| „Der Zugangscode stimmt nicht.“ | Tippfehler oder Code in Vercel geändert | Code prüfen; nach Änderungen in Vercel Redeploy nicht vergessen |
+| „Der Server ist noch nicht eingerichtet …“ | Variable fehlt oder App läuft ohne `/api` (z. B. `npm run dev`) | Variablen in Vercel prüfen, Redeploy |
+| „Der API-Schlüssel auf dem Server ist ungültig.“ | Schlüssel falsch, gelöscht oder kein Guthaben | Neuen Schlüssel erstellen / Guthaben aufladen |
+| „Zu viele Anfragen …“ / „Tageslimit erreicht“ | Rate-Limit | Kurz warten bzw. `RATE_LIMIT_PER_DAY` erhöhen |
+| „Die KI ist gerade nicht erreichbar.“ | Störung bei Anthropic oder Netz | Später erneut; offline gegebene Antworten werden automatisch nachbewertet |
+
+Logs findest du in Vercel unter **Logs** (Funktionen `/api/grade/...`).
