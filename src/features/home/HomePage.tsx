@@ -1,6 +1,5 @@
 import { Link } from 'react-router';
-import { useLiveQuery } from 'dexie-react-hooks';
-import { db } from '@/data/db';
+import { useDeckSummaries } from '@/data/hooks';
 import { Icon, type IconName } from '@/components/Icon';
 import { Skeleton } from '@/components/Skeleton';
 import { MODE_LABELS, type Mode } from '@/domain/types';
@@ -11,17 +10,13 @@ const modes: { mode: Mode; icon: IconName; text: string }[] = [
 ];
 
 function useModeStats(mode: Mode) {
-  return useLiveQuery(async () => {
-    const decks = (await db.decks.where('mode').equals(mode).toArray()).filter((d) => !d.deletedAt);
-    const deckIds = new Set(decks.map((d) => d.id));
-    const now = new Date().toISOString();
-    const due = await db.progress
-      .where('dueAt')
-      .belowOrEqual(now)
-      .filter((p) => deckIds.has(p.deckId) && p.stage !== 'new')
-      .count();
-    return { decks: decks.length, due };
-  }, [mode]);
+  const summaries = useDeckSummaries(mode);
+  if (!summaries) return undefined;
+  return {
+    decks: summaries.length,
+    due: summaries.reduce((n, s) => n + s.stats.due, 0),
+    fresh: summaries.reduce((n, s) => n + s.stats.fresh, 0),
+  };
 }
 
 function ModeTile({ mode, icon, text }: (typeof modes)[number]) {
@@ -40,6 +35,7 @@ function ModeTile({ mode, icon, text }: (typeof modes)[number]) {
         {stats ? (
           <p className="mt-1 text-sm">
             <span className="font-medium text-primary-600 dark:text-primary-400">{stats.due} fällig</span>
+            {stats.fresh > 0 && <span className="text-slate-500 dark:text-slate-400"> · {stats.fresh} neu</span>}
             <span className="text-slate-400"> · {stats.decks} Stapel</span>
           </p>
         ) : (
