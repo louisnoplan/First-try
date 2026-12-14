@@ -25,3 +25,14 @@ export function scoreVocabWrite({ translationCorrect, paraphraseScore, hard }: V
   const score = 5 + p / 2;
   return round1(hard ? Math.min(score, 6) : score);
 }
+
+/**
+ * Selbsteinschätzung einer geschriebenen Begriffserklärung (Platzhalter, bis die
+ * KI-Bewertung verfügbar ist). „Größtenteils“ liegt genau auf der Richtig-Schwelle (7).
+ */
+export const TERM_SELF_SCORES = [
+  { label: 'Daneben', score: 1 },
+  { label: 'Teilweise', score: 4 },
+  { label: 'Größtenteils', score: 7 },
+  { label: 'Vollständig', score: 10 },
+] as const;

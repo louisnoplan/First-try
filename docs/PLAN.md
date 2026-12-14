@@ -308,6 +308,12 @@ Verfeinerungen gegenüber oben:
 - **Multiple Choice:** Ausgeschlossen werden auch Karten, deren *Frage* überlappt (z. B. „agreement“ = „Vertrag“ bei der Frage „Vertrag“), weil ihre Antwort sonst ebenfalls richtig wäre.
 - **Tageslast glätten** (5.6, Punkt 4) folgt später, wenn echte Lerndaten vorliegen.
 
+### 5.9 Umsetzungsnotizen (Schritte 5 und 6)
+
+- **Selbsteinschätzung als Platzhalter für die KI** (bis Schritt 7): Paraphrasen werden mit Passt/Teilweise/Daneben (10/5/0) bewertet, Begriffserklärungen mit Daneben/Teilweise/Größtenteils/Vollständig (1/4/7/10; ab 7 = richtig). Ab Schritt 7 bewertet online die KI; offline kann man sich weiter selbst einschätzen oder die Antwort in die Outbox legen.
+- **Unbekanntes Synonym:** „Meine Antwort stimmt auch“ wertet die Antwort als richtig und speichert sie als Alternative. Groß-/Kleinschreibungsfehler lassen sich bewusst nicht so überstimmen.
+- **Durchblättern** gibt es für beide Modi (Vokabeln: Vorderseite Deutsch). „Nochmal“ hängt die Karte ans Rundenende, am Ende lassen sich die schwierigen Karten gezielt wiederholen. Es wird nichts gespeichert (kein Fortschritt, kein Lernprotokoll).
+
 ---
 
 ## 6. KI-Funktionen (Claude API)

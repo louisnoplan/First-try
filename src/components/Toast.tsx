@@ -7,8 +7,11 @@ interface ToastOptions {
 }
 
 const ToastContext = createContext<(t: ToastOptions) => void>(() => {});
+const DismissContext = createContext<() => void>(() => {});
 
 export const useToast = () => useContext(ToastContext);
+/** Blendet eine offene Meldung sofort aus (z. B. beim Start einer Lernrunde). */
+export const useDismissToast = () => useContext(DismissContext);
 
 /** Snackbar über der Navigationsleiste, z. B. „Stapel gelöscht – Rückgängig“. */
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -19,6 +22,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     setToast({ ...t, key: Date.now() });
   }, []);
 
+  const dismiss = useCallback(() => setToast(null), []);
+
   useEffect(() => {
     if (!toast) return;
     clearTimeout(timer.current);
@@ -28,7 +33,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
   return (
     <ToastContext.Provider value={show}>
-      {children}
+      <DismissContext.Provider value={dismiss}>{children}</DismissContext.Provider>
       <div aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-24 z-40 mx-auto max-w-md">
         {toast && (
           <div

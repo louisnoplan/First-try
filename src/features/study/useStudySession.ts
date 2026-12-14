@@ -23,8 +23,6 @@ export interface SessionSummary {
 export type StudyPhase =
   | { kind: 'loading' }
   | { kind: 'not-found' }
-  /** Begriffe-Lernmodus folgt in Schritt 6 */
-  | { kind: 'unsupported' }
   | { kind: 'empty'; hasNewLeft: boolean }
   | { kind: 'question'; question: Question; position: number; total: number }
   | { kind: 'finished'; summary: SessionSummary; moreAvailable: boolean };
@@ -92,10 +90,6 @@ export function useStudySession(scope: StudyScope) {
       const [d, size, r] = await Promise.all([loadStudyData(scope, now), getAppSetting('sessionSize'), getAppSetting('deToEnPerCycle')]);
       if (!d) {
         setPhase({ kind: 'not-found' });
-        return;
-      }
-      if (d.mode !== 'vocab') {
-        setPhase({ kind: 'unsupported' });
         return;
       }
       data.current = d;

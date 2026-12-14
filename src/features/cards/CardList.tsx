@@ -75,10 +75,8 @@ export function CardList({
                     </>
                   ) : (
                     <>
-                      <p className="font-medium">
-                        {c.term}
-                        {c.aliases?.length ? <span className="font-normal text-slate-400"> · {c.aliases.join(', ')}</span> : null}
-                      </p>
+                      <p className="font-medium">{c.term}</p>
+                      {c.aliases?.length ? <p className="text-sm text-slate-400">auch: {c.aliases.join(', ')}</p> : null}
                       <p className="line-clamp-2 text-sm text-slate-600 dark:text-slate-300">{c.explanation}</p>
                     </>
                   )}

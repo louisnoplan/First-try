@@ -85,8 +85,7 @@ export function DeckListPage({ mode }: { mode: Mode }) {
   const hasDecks = (summaries?.length ?? 0) > 0;
   const navigate = useNavigate();
   const learnable = summaries?.reduce((n, s) => n + s.stats.due + s.stats.fresh, 0) ?? 0;
-  // Begriffe-Lernmodus folgt in Schritt 6
-  const canStudyAll = mode === 'vocab' && learnable > 0 && (summaries?.length ?? 0) > 1;
+  const canStudyAll = learnable > 0 && (summaries?.length ?? 0) > 1;
 
   return (
     <>

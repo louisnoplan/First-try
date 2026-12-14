@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { Button } from '@/components/Button';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
@@ -11,6 +11,8 @@ import type { Mode } from '@/domain/types';
 import { useStudySession } from './useStudySession';
 import { McQuestionView } from './McQuestionView';
 import { WriteQuestionView } from './WriteQuestionView';
+import { TermWriteView } from './TermWriteView';
+import { useDismissToast } from '@/components/Toast';
 import { SessionSummaryView } from './SessionSummaryView';
 
 /** Zusätzliche neue Karten, wenn das Tageskontingent aufgebraucht ist */
@@ -35,6 +37,9 @@ function StudySession({ scope }: { scope: StudyScope }) {
   const navigate = useNavigate();
   const { phase, start, submit, next, acceptAsAlternative } = useStudySession(scope);
   const [confirmExit, setConfirmExit] = useState(false);
+  const dismissToast = useDismissToast();
+  // Meldungen anderer Seiten (z. B. „Importiert“) würden die Antworten verdecken
+  useEffect(dismissToast, [dismissToast]);
   const backPath = scope.kind === 'deck' ? `/stapel/${scope.deckId}` : scope.mode === 'vocab' ? '/vokabeln' : '/begriffe';
 
   const leave = () => {
@@ -86,14 +91,6 @@ function StudySession({ scope }: { scope: StudyScope }) {
         {phase.kind === 'not-found' && (
           <EmptyState icon="layers" title="Stapel nicht gefunden" text="Vielleicht wurde er gelöscht." action={<Button onClick={() => navigate('/', { replace: true })}>Zur Startseite</Button>} />
         )}
-        {phase.kind === 'unsupported' && (
-          <EmptyState
-            icon="book"
-            title="Kommt bald"
-            text="Das Lernen von Begriffen folgt im nächsten Ausbauschritt."
-            action={<Button onClick={leave}>Zurück</Button>}
-          />
-        )}
         {phase.kind === 'empty' && (
           <EmptyState
             icon="check"
@@ -115,6 +112,13 @@ function StudySession({ scope }: { scope: StudyScope }) {
               key={`${phase.position}-${phase.question.card.id}`}
               question={phase.question}
               onSubmit={(score) => submit(phase.question, 'mc', score)}
+              onNext={next}
+            />
+          ) : phase.question.card.kind === 'term' ? (
+            <TermWriteView
+              key={`${phase.position}-${phase.question.card.id}`}
+              question={phase.question}
+              onSubmit={(score) => submit(phase.question, 'write', score)}
               onNext={next}
             />
           ) : (
