@@ -45,3 +45,8 @@ export function formatRemaining(days: number): string {
   if (days === 0) return 'Heute';
   return days === 1 ? 'Noch 1 Tag' : `Noch ${days} Tage`;
 }
+
+/** Lokaler Tagesbeginn (00:00) von `d` plus `days` Tage. */
+export function startOfDay(d: Date, days = 0): Date {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + days);
+}

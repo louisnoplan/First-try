@@ -296,6 +296,18 @@ Standardgröße 20 Abfragen (einstellbar). Reihenfolge der Auswahl:
 
 Die Abfragen werden dann gemischt; Karten mit Score < 5 werden wieder eingereiht. Start „Alle fälligen“ vom Startbildschirm (über alle Stapel eines Modus) oder pro Stapel. Zusätzlich „Freies Üben“ (beliebige Stufe, ohne Einfluss auf SR – nützlich kurz vor der Klausur).
 
+### 5.8 Umsetzungsnotizen (Schritt 4)
+
+Code: `src/domain/srs/` (Stufen, Scores, Zieldatum, Lernrunde), `src/domain/grading/local.ts`, `src/domain/questions/mc.ts`. Alle Stellschrauben stehen in `src/domain/srs/config.ts`.
+
+Verfeinerungen gegenüber oben:
+- **Lernkarten mehrfach pro Runde:** Karten in MC/Schreiben kommen nach einer richtigen Antwort in derselben Runde bis zu 3× dran (Abstand 4–7 Karten). Eine neue Karte kann so in einer Runde von MC nach Schreiben aufsteigen. Falsche Antworten kommen nach 3–5 Karten wieder (max. 5× pro Runde).
+- **Übergang Schreiben → Wiederholung:** Die dritte richtige Antwort zählt gleich als erste Wiederholung (Score 7 ⇒ morgen, 8–10 ⇒ in 3 Tagen).
+- **Rückstufung Schreiben → MC:** Die bisherigen richtigen Schreib-Antworten bleiben erhalten.
+- **MC-Antworten in Schreib-/Wiederholungsphase** (z. B. offline) ändern Stufe und Abstände nicht; falsche Antworten werden aber in der Runde wiederholt.
+- **Multiple Choice:** Ausgeschlossen werden auch Karten, deren *Frage* überlappt (z. B. „agreement“ = „Vertrag“ bei der Frage „Vertrag“), weil ihre Antwort sonst ebenfalls richtig wäre.
+- **Tageslast glätten** (5.6, Punkt 4) folgt später, wenn echte Lerndaten vorliegen.
+
 ---
 
 ## 6. KI-Funktionen (Claude API)
