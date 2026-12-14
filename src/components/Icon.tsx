@@ -27,6 +27,8 @@ const paths = {
   x: 'M6 6l12 12M18 6 6 18',
   layers: 'M12 3 2 8l10 5 10-5-10-5zM2 13l10 5 10-5',
   minus: 'M5 12h14',
+  upload: 'M12 16V4m0 0-4 4m4-4 4 4M4 16v4h16v-4',
+  download: 'M12 4v12m0 0-4-4m4 4 4-4M4 16v4h16v-4',
 } as const;
 
 export type IconName = keyof typeof paths;

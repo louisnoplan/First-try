@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://karteikarten.app/schema/deck-v1.json",
+  "title": "Karteikarten-Stapel (Version 1)",
+  "description": "Ein Stapel Karteikarten zum Import/Export. Siehe docs/IMPORT.md.",
+  "type": "object",
+  "required": ["format", "version", "deck", "cards"],
+  "properties": {
+    "format": { "const": "karteikarten-deck", "description": "Kennung des Dateiformats." },
+    "version": { "const": 1, "description": "Version des Dateiformats." },
+    "exportedAt": { "type": "string", "format": "date-time", "description": "Nur beim Export gesetzt." },
+    "app": { "type": "string", "description": "Nur beim Export gesetzt." },
+    "deck": {
+      "type": "object",
+      "required": ["name", "mode"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "mode": { "enum": ["vocab", "terms"], "description": "vocab = Vokabeln (Englisch–Deutsch), terms = Begriffe mit Erklärung" },
+        "description": { "type": ["string", "null"], "maxLength": 500 },
+        "targetDate": {
+          "type": ["string", "null"],
+          "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$",
+          "description": "Optionales Zieldatum (z. B. Klausur), Format JJJJ-MM-TT."
+        },
+        "newPerDay": { "type": "integer", "minimum": 1, "maximum": 200 }
+      }
+    },
+    "cards": { "type": "array", "items": { "$ref": "#/$defs/card" } }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "deck": { "properties": { "mode": { "const": "vocab" } } } } },
+      "then": { "properties": { "cards": { "items": { "$ref": "#/$defs/vocabCard" } } } },
+      "else": { "properties": { "cards": { "items": { "$ref": "#/$defs/termCard" } } } }
+    }
+  ],
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "optionalText": { "type": ["string", "null"] },
+    "textList": {
+      "description": "Ein String oder eine Liste von Strings. Der erste Eintrag ist die Hauptform, weitere sind akzeptierte Alternativen. In einem String trennt „;“ Alternativen.",
+      "oneOf": [
+        { "$ref": "#/$defs/text" },
+        { "type": "array", "items": { "type": "string" }, "minItems": 1, "contains": { "$ref": "#/$defs/text" } }
+      ]
+    },
+    "optionalTextList": {
+      "oneOf": [{ "type": ["string", "null"] }, { "type": "array", "items": { "type": "string" } }]
+    },
+    "card": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Nur beim Export gesetzt; beim Re-Import werden Karten mit gleicher ID aktualisiert." },
+        "tags": { "$ref": "#/$defs/optionalTextList" },
+        "note": { "$ref": "#/$defs/optionalText" },
+        "progress": { "$ref": "#/$defs/progress" }
+      }
+    },
+    "vocabCard": {
+      "type": "object",
+      "required": ["en", "de"],
+      "properties": {
+        "en": { "$ref": "#/$defs/textList", "description": "Englisches Wort (Pflicht)." },
+        "de": { "$ref": "#/$defs/textList", "description": "Deutsche Übersetzung(en) (Pflicht)." },
+        "enParaphrase": { "$ref": "#/$defs/optionalText", "description": "Englische Paraphrase/Erklärung (optional, wird abgefragt)." },
+        "deParaphrase": { "$ref": "#/$defs/optionalText", "description": "Deutsche Paraphrase (optional, wird vorerst nicht abgefragt)." }
+      }
+    },
+    "termCard": {
+      "type": "object",
+      "required": ["term", "explanation"],
+      "properties": {
+        "term": { "$ref": "#/$defs/text", "description": "Begriff (Deutsch oder Englisch)." },
+        "explanation": { "$ref": "#/$defs/text", "description": "Erklärung (meist Deutsch)." },
+        "aliases": { "$ref": "#/$defs/optionalTextList", "description": "Synonyme oder Abkürzungen (optional)." }
+      }
+    },
+    "progress": {
+      "type": ["object", "null"],
+      "description": "Lernfortschritt – nur vorhanden, wenn er mitexportiert wurde.",
+      "required": ["stage", "dueAt"],
+      "properties": {
+        "stage": { "enum": ["new", "mc", "write", "review"] },
+        "mcStreak": { "type": "integer", "minimum": 0 },
+        "writeCorrect": { "type": "integer", "minimum": 0 },
+        "writeWrongStreak": { "type": "integer", "minimum": 0 },
+        "askCount": { "type": "integer", "minimum": 0 },
+        "ease": { "type": "number", "minimum": 1, "maximum": 5 },
+        "intervalDays": { "type": "number", "minimum": 0 },
+        "reps": { "type": "integer", "minimum": 0 },
+        "lapses": { "type": "integer", "minimum": 0 },
+        "reviewFailStreak": { "type": "integer", "minimum": 0 },
+        "dueAt": { "type": "string", "format": "date-time" },
+        "lastReviewedAt": { "type": "string", "format": "date-time" },
+        "lastScore": { "type": "number", "minimum": 0, "maximum": 10 }
+      }
+    }
+  }
+}

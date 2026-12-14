@@ -1,0 +1,17 @@
+{
+  "format": "karteikarten-deck",
+  "version": 1,
+  "deck": { "name": "Englisch Business-Vokabeln", "mode": "vocab" },
+  "cards": [
+    {
+      "en": "contract",
+      "de": ["Vertrag", "Kontrakt"],
+      "enParaphrase": "a legally binding agreement between two or more parties"
+    },
+    { "en": "to negotiate", "de": "verhandeln", "enParaphrase": "to discuss something in order to reach an agreement" },
+    { "en": ["revenue", "turnover"], "de": "Umsatz", "enParaphrase": "" },
+    { "en": "supplier", "de": "Lieferant", "enParaphrase": "a company that provides goods or services to another company" },
+    { "en": "invoice", "de": "Rechnung" },
+    { "en": "deadline", "de": "Frist; Abgabetermin", "enParaphrase": "the latest time by which something must be done" }
+  ]
+}

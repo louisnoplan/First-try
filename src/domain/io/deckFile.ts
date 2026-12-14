@@ -1,0 +1,303 @@
+import { z } from 'zod';
+import { isValidDateString } from '../dates';
+import { NEW_PER_DAY_MAX, NEW_PER_DAY_MIN } from '../deckForm';
+import type { Card, CardProgress, Deck, Mode, Stage } from '../types';
+
+/**
+ * JSON-Format für Import/Export eines Stapels („karteikarten-deck“, Version 1).
+ * Dokumentation: docs/IMPORT.md · JSON-Schema: docs/deck.schema.json
+ *
+ * Der Import ist bewusst tolerant (z. B. für KI-erzeugte Dateien):
+ * - Übersetzungen als String oder Liste; „;“ trennt Alternativen in einem String
+ * - optionale Felder dürfen fehlen, null oder leer sein
+ * - unbekannte Felder werden ignoriert
+ * - fehlerhafte Karten werden übersprungen (mit Meldung), der Rest importiert
+ */
+
+export const FILE_FORMAT = 'karteikarten-deck';
+export const FILE_VERSION = 1;
+
+// ---------- Bausteine ----------
+
+const dedupe = (list: string[]) => [...new Set(list)];
+
+/** String oder Liste von Strings → bereinigte, nicht-leere Liste */
+const textList = z.preprocess(
+  (v) => (typeof v === 'string' ? v.split(';') : v),
+  z
+    .array(z.string())
+    .transform((a) => dedupe(a.map((s) => s.trim().replace(/\s+/g, ' ')).filter(Boolean)))
+    .refine((a) => a.length > 0, 'ist leer'),
+);
+
+/** Wie textList, aber optional (fehlend/leer ⇒ undefined) */
+const optionalTextList = z.preprocess(
+  (v) => (typeof v === 'string' ? v.split(';') : v),
+  z
+    .array(z.string())
+    .nullish()
+    .transform((a) => {
+      const r = dedupe((a ?? []).map((s) => s.trim()).filter(Boolean));
+      return r.length ? r : undefined;
+    }),
+);
+
+const optionalText = z
+  .string()
+  .nullish()
+  .transform((s) => s?.trim() || undefined);
+
+const requiredText = z
+  .string()
+  .transform((s) => s.trim())
+  .refine((s) => s.length > 0, 'ist leer');
+
+const STAGES = ['new', 'mc', 'write', 'review'] as const satisfies readonly Stage[];
+
+const isoDate = z.string().refine((s) => !Number.isNaN(Date.parse(s)), 'ist kein gültiger Zeitpunkt');
+
+export const progressSchema = z.object({
+  stage: z.enum(STAGES),
+  mcStreak: z.number().int().min(0).default(0),
+  writeCorrect: z.number().int().min(0).default(0),
+  writeWrongStreak: z.number().int().min(0).default(0),
+  askCount: z.number().int().min(0).default(0),
+  ease: z.number().min(1).max(5).default(2.3),
+  intervalDays: z.number().min(0).default(0),
+  reps: z.number().int().min(0).default(0),
+  lapses: z.number().int().min(0).default(0),
+  reviewFailStreak: z.number().int().min(0).default(0),
+  dueAt: isoDate,
+  lastReviewedAt: isoDate.optional(),
+  lastScore: z.number().min(0).max(10).optional(),
+});
+
+export type ProgressData = z.output<typeof progressSchema>;
+
+const common = {
+  id: z.string().optional(),
+  tags: optionalTextList,
+  note: optionalText,
+  progress: z.unknown().optional(),
+};
+
+export const vocabCardSchema = z.object({
+  ...common,
+  en: textList,
+  de: textList,
+  enParaphrase: optionalText,
+  deParaphrase: optionalText,
+});
+
+export const termCardSchema = z.object({
+  ...common,
+  term: requiredText,
+  explanation: requiredText,
+  aliases: optionalTextList,
+});
+
+const deckSchema = z.object({
+  name: requiredText.pipe(z.string().max(100, 'ist länger als 100 Zeichen')),
+  mode: z.enum(['vocab', 'terms'], { error: 'muss "vocab" oder "terms" sein' }),
+  description: optionalText,
+  targetDate: z
+    .string()
+    .nullish()
+    .transform((s) => s?.trim() || undefined)
+    .refine((s) => s === undefined || isValidDateString(s), 'muss im Format JJJJ-MM-TT sein'),
+  newPerDay: z.number().int().min(NEW_PER_DAY_MIN).max(NEW_PER_DAY_MAX).optional(),
+});
+
+// ---------- Ergebnis-Typen ----------
+
+/** Felder, die `undefined` sein können, auch wirklich optional machen */
+type Optionalize<T> = { [K in keyof T as undefined extends T[K] ? K : never]?: T[K] } & {
+  [K in keyof T as undefined extends T[K] ? never : K]: T[K];
+};
+
+export type ParsedVocab = Optionalize<Omit<z.output<typeof vocabCardSchema>, 'progress'>> & {
+  kind: 'vocab';
+  progress?: ProgressData;
+};
+export type ParsedTerm = Optionalize<Omit<z.output<typeof termCardSchema>, 'progress'>> & {
+  kind: 'term';
+  progress?: ProgressData;
+};
+export type ParsedCard = ParsedVocab | ParsedTerm;
+
+export interface ParsedDeckFile {
+  deck: z.output<typeof deckSchema>;
+  cards: ParsedCard[];
+  /** Karten, die nicht importiert werden können */
+  errors: string[];
+  /** Hinweise, die den Import nicht verhindern */
+  warnings: string[];
+  /** Mindestens eine Karte bringt Lernfortschritt mit */
+  hasProgress: boolean;
+}
+
+export type ParseResult = { ok: true; file: ParsedDeckFile } | { ok: false; error: string };
+
+// ---------- Parser ----------
+
+const FIELD_NAMES: Record<string, string> = {
+  en: 'en (Englisch)',
+  de: 'de (Deutsch)',
+  term: 'term (Begriff)',
+  explanation: 'explanation (Erklärung)',
+};
+
+function describeIssue(raw: unknown, issue: z.core.$ZodIssue, prefix: string): string {
+  const path = issue.path.map(String);
+  let value: unknown = raw;
+  for (const key of path) value = value && typeof value === 'object' ? (value as Record<string, unknown>)[key] : undefined;
+  const field = path[0] ? `Feld „${FIELD_NAMES[path[0]] ?? path.join('.')}“` : 'Eintrag';
+  if (value === undefined || value === null) return `${prefix}: ${field} fehlt`;
+  if (issue.code === 'custom' || issue.message.startsWith('ist') || issue.message.startsWith('muss'))
+    return `${prefix}: ${field} ${issue.message}`;
+  return `${prefix}: ${field} ist ungültig`;
+}
+
+const cardLabel = (raw: unknown, index: number): string => {
+  const r = (raw ?? {}) as Record<string, unknown>;
+  const name = [r.en, r.term].find((v) => typeof v === 'string' || Array.isArray(v));
+  const text = Array.isArray(name) ? name[0] : name;
+  return typeof text === 'string' && text.trim() ? `Karte ${index + 1} („${text.trim().slice(0, 40)}“)` : `Karte ${index + 1}`;
+};
+
+/** Liest den Inhalt einer Stapel-Datei. */
+export function parseDeckFile(text: string): ParseResult {
+  let data: unknown;
+  try {
+    data = JSON.parse(text.replace(/^﻿/, ''));
+  } catch (e) {
+    return {
+      ok: false,
+      error: `Die Datei ist kein gültiges JSON – oft fehlt ein Komma, eine Klammer oder ein Anführungszeichen. (Details: ${e instanceof Error ? e.message : 'Syntaxfehler'})`,
+    };
+  }
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    return { ok: false, error: 'Die Datei muss ein JSON-Objekt mit „deck“ und „cards“ enthalten.' };
+  }
+  const root = data as Record<string, unknown>;
+  const warnings: string[] = [];
+
+  if (root.format !== undefined && root.format !== FILE_FORMAT) {
+    return { ok: false, error: `Unbekanntes Format „${String(root.format)}“ – erwartet wird „${FILE_FORMAT}“.` };
+  }
+  if (root.format === undefined) warnings.push(`Feld „format“ fehlt – Datei wird als „${FILE_FORMAT}“ gelesen.`);
+  if (typeof root.version === 'number' && root.version > FILE_VERSION) {
+    return { ok: false, error: `Die Datei hat Version ${root.version}, diese App kann nur bis Version ${FILE_VERSION} lesen. Bitte App aktualisieren.` };
+  }
+
+  const deckResult = deckSchema.safeParse(root.deck);
+  if (!deckResult.success) {
+    const first = deckResult.error.issues[0]!;
+    return { ok: false, error: describeIssue(root.deck, first, 'Stapel').replace('Stapel: Eintrag fehlt', 'Feld „deck“ fehlt') };
+  }
+  const deck = deckResult.data;
+
+  if (!Array.isArray(root.cards)) return { ok: false, error: 'Feld „cards“ fehlt oder ist keine Liste.' };
+
+  const cards: ParsedCard[] = [];
+  const errors: string[] = [];
+  let progressIgnored = 0;
+  const schema = deck.mode === 'vocab' ? vocabCardSchema : termCardSchema;
+
+  root.cards.forEach((raw, i) => {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      errors.push(`Karte ${i + 1}: ist kein Objekt`);
+      return;
+    }
+    const r = schema.safeParse(raw);
+    if (!r.success) {
+      errors.push(describeIssue(raw, r.error.issues[0]!, cardLabel(raw, i)));
+      return;
+    }
+    let progress: ProgressData | undefined;
+    if (r.data.progress !== undefined && r.data.progress !== null) {
+      const p = progressSchema.safeParse(r.data.progress);
+      if (p.success) progress = p.data;
+      else progressIgnored++;
+    }
+    cards.push({ ...r.data, kind: deck.mode === 'vocab' ? 'vocab' : 'term', progress } as ParsedCard);
+  });
+
+  if (progressIgnored) warnings.push(`Bei ${progressIgnored} Karte(n) war der Lernfortschritt ungültig und wird ignoriert.`);
+  if (root.cards.length === 0) warnings.push('Die Datei enthält keine Karten.');
+
+  return { ok: true, file: { deck, cards, errors, warnings, hasProgress: cards.some((c) => c.progress) } };
+}
+
+// ---------- Export ----------
+
+const single = (list: string[]): string | string[] => (list.length === 1 ? list[0]! : list);
+
+function exportProgress(p: CardProgress): ProgressData {
+  const { cardId: _c, deckId: _d, updatedAt: _u, ...rest } = p;
+  return rest;
+}
+
+/** Erzeugt den Datei-Inhalt für einen Stapel. */
+export function buildDeckFile(
+  deck: Deck,
+  cards: Card[],
+  progressById: ReadonlyMap<string, CardProgress> | null,
+  appVersion: string,
+  now: Date = new Date(),
+): object {
+  return {
+    format: FILE_FORMAT,
+    version: FILE_VERSION,
+    exportedAt: now.toISOString(),
+    app: `Karteikarten ${appVersion}`,
+    deck: {
+      name: deck.name,
+      mode: deck.mode,
+      ...(deck.description && { description: deck.description }),
+      ...(deck.targetDate && { targetDate: deck.targetDate }),
+      newPerDay: deck.newPerDay,
+    },
+    cards: cards.map((c) => {
+      const progress = progressById?.get(c.id);
+      const base =
+        c.kind === 'vocab'
+          ? {
+              en: single(c.en),
+              de: single(c.de),
+              ...(c.enParaphrase && { enParaphrase: c.enParaphrase }),
+              ...(c.deParaphrase && { deParaphrase: c.deParaphrase }),
+            }
+          : {
+              term: c.term,
+              explanation: c.explanation,
+              ...(c.aliases?.length && { aliases: c.aliases }),
+            };
+      return {
+        id: c.id,
+        ...base,
+        ...(c.tags?.length && { tags: c.tags }),
+        ...(c.note && { note: c.note }),
+        ...(progress && { progress: exportProgress(progress) }),
+      };
+    }),
+  };
+}
+
+/** Dateiname aus dem Stapelnamen, z. B. „modul-finance.json“ */
+export function exportFileName(deck: Pick<Deck, 'name'>): string {
+  const slug = deck.name
+    .toLowerCase()
+    .replace(/ä/g, 'ae')
+    .replace(/ö/g, 'oe')
+    .replace(/ü/g, 'ue')
+    .replace(/ß/g, 'ss')
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 60);
+  return `${slug || 'stapel'}.json`;
+}
+
+export const modeOf = (kind: Card['kind']): Mode => (kind === 'vocab' ? 'vocab' : 'terms');

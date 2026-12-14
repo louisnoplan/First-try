@@ -15,6 +15,7 @@ import { MODE_LABELS, type Mode } from '@/domain/types';
 import { StageBar } from './StageBar';
 import { TargetDateBadge } from './TargetDateBadge';
 import { DeckFormSheet } from './DeckFormSheet';
+import { ImportSheet } from '../io/ImportSheet';
 
 type SortKey = 'created' | 'name' | 'target' | 'due';
 
@@ -72,6 +73,7 @@ export function DeckListPage({ mode }: { mode: Mode }) {
   const sortKey = useLiveQuery(() => settings.get<SortKey>(`deckSort.${mode}`, 'created'), [mode]) ?? 'created';
   const [query, setQuery] = useState('');
   const [formOpen, setFormOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
 
   const visible = useMemo(() => {
     if (!summaries) return undefined;
@@ -83,7 +85,21 @@ export function DeckListPage({ mode }: { mode: Mode }) {
 
   return (
     <>
-      <PageHeader title={MODE_LABELS[mode]} back="/" />
+      <PageHeader
+        title={MODE_LABELS[mode]}
+        back="/"
+        actions={
+          <button
+            type="button"
+            aria-label="Stapel importieren"
+            title="Stapel importieren (JSON)"
+            onClick={() => setImportOpen(true)}
+            className="-mr-2 grid size-12 place-items-center rounded-xl hover:bg-slate-200/60 dark:hover:bg-slate-800"
+          >
+            <Icon name="upload" />
+          </button>
+        }
+      />
       <div className="mx-auto max-w-xl px-4">
         {summaries === undefined ? (
           <div className="flex flex-col gap-3 pt-2">
@@ -100,7 +116,14 @@ export function DeckListPage({ mode }: { mode: Mode }) {
                 ? 'Lege einen Stapel an, z. B. „Englisch Business-Vokabeln“.'
                 : 'Lege einen Stapel an, z. B. „Modul Finance“ – optional mit Klausurtermin.'
             }
-            action={<Button onClick={() => setFormOpen(true)}>Ersten Stapel anlegen</Button>}
+            action={
+              <div className="flex flex-col gap-2">
+                <Button onClick={() => setFormOpen(true)}>Ersten Stapel anlegen</Button>
+                <Button variant="ghost" onClick={() => setImportOpen(true)}>
+                  Stapel importieren (JSON)
+                </Button>
+              </div>
+            }
           />
         ) : (
           <>
@@ -143,6 +166,7 @@ export function DeckListPage({ mode }: { mode: Mode }) {
         )}
       </div>
       {hasDecks && <Fab label="Neuer Stapel" onClick={() => setFormOpen(true)} />}
+      <ImportSheet open={importOpen} onClose={() => setImportOpen(false)} mode={mode} />
       <DeckFormSheet open={formOpen} onClose={() => setFormOpen(false)} mode={mode} />
     </>
   );

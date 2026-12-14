@@ -1,0 +1,20 @@
+{
+  "format": "karteikarten-deck",
+  "version": 1,
+  "deck": { "name": "Modul Finance", "mode": "terms", "targetDate": "2027-02-10" },
+  "cards": [
+    {
+      "term": "Kapitalwert (Net Present Value, NPV)",
+      "explanation": "Summe aller auf den heutigen Zeitpunkt abgezinsten Ein- und Auszahlungen einer Investition. Ist der Kapitalwert positiv, ist die Investition bei gegebenem Kalkulationszins vorteilhaft.",
+      "aliases": ["NPV", "Net Present Value"]
+    },
+    {
+      "term": "Liquidität",
+      "explanation": "Fähigkeit eines Unternehmens, seinen Zahlungsverpflichtungen fristgerecht und in voller Höhe nachzukommen."
+    },
+    {
+      "term": "Eigenkapitalrentabilität",
+      "explanation": "Verhältnis von Jahresüberschuss zu Eigenkapital; zeigt, wie stark sich das eingesetzte Eigenkapital in einer Periode verzinst hat."
+    }
+  ]
+}

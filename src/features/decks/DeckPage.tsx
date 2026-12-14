@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { useDeckSummary } from '@/data/hooks';
+import { useDeckCards, useDeckSummary } from '@/data/hooks';
 import { decks } from '@/data/repositories';
 import { PageHeader } from '@/components/PageHeader';
 import { EmptyState } from '@/components/EmptyState';
@@ -14,6 +14,12 @@ import { daysUntil, formatDateDe, formatRemaining } from '@/domain/dates';
 import { MODE_LABELS } from '@/domain/types';
 import { StageBar, StageLegend } from './StageBar';
 import { DeckFormSheet } from './DeckFormSheet';
+import { CardList } from '../cards/CardList';
+import { CardFormSheet } from '../cards/CardFormSheet';
+import { ImportSheet } from '../io/ImportSheet';
+import { ExportSheet } from '../io/ExportSheet';
+import { Fab } from '@/components/Fab';
+import type { Card } from '@/domain/types';
 
 const modePath = { vocab: '/vokabeln', terms: '/begriffe' } as const;
 
@@ -35,6 +41,10 @@ export function DeckPage() {
   const [editOpen, setEditOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
+  const [cardForm, setCardForm] = useState<{ open: boolean; card?: Card }>({ open: false });
+  const deckCards = useDeckCards(deckId);
 
   if (summary === undefined) {
     return (
@@ -139,15 +149,29 @@ export function DeckPage() {
           Lernen starten
         </Button>
 
-        <section>
+        <section className="pb-16">
           <h2 className="mb-2 font-semibold">Karten</h2>
-          <div className="rounded-2xl bg-white ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
-            <EmptyState
-              icon="layers"
-              title="Noch keine Karten"
-              text="Karten anlegen und per JSON importieren kommt im nächsten Schritt."
-            />
-          </div>
+          {deckCards === undefined ? (
+            <Skeleton className="h-40" />
+          ) : deckCards.cards.length === 0 ? (
+            <div className="rounded-2xl bg-white ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+              <EmptyState
+                icon="layers"
+                title="Noch keine Karten"
+                text="Lege Karten direkt an oder importiere eine JSON-Datei."
+                action={
+                  <div className="flex flex-col gap-2">
+                    <Button onClick={() => setCardForm({ open: true })}>Erste Karte anlegen</Button>
+                    <Button variant="ghost" onClick={() => setImportOpen(true)}>
+                      JSON importieren
+                    </Button>
+                  </div>
+                }
+              />
+            </div>
+          ) : (
+            <CardList cards={deckCards.cards} progress={deckCards.progress} onSelect={(card) => setCardForm({ open: true, card })} />
+          )}
         </section>
       </div>
 
@@ -165,6 +189,26 @@ export function DeckPage() {
           </button>
           <button
             type="button"
+            className="flex min-h-14 items-center gap-3 rounded-xl px-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800"
+            onClick={() => {
+              setActionsOpen(false);
+              setImportOpen(true);
+            }}
+          >
+            <Icon name="upload" className="size-5" /> Karten importieren (JSON)
+          </button>
+          <button
+            type="button"
+            className="flex min-h-14 items-center gap-3 rounded-xl px-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800"
+            onClick={() => {
+              setActionsOpen(false);
+              setExportOpen(true);
+            }}
+          >
+            <Icon name="download" className="size-5" /> Exportieren (JSON)
+          </button>
+          <button
+            type="button"
             className="flex min-h-14 items-center gap-3 rounded-xl px-2 text-left text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950"
             onClick={() => {
               setActionsOpen(false);
@@ -176,6 +220,16 @@ export function DeckPage() {
         </div>
       </Sheet>
 
+      {(deckCards?.cards.length ?? 0) > 0 && <Fab label="Karte" onClick={() => setCardForm({ open: true })} />}
+      <CardFormSheet
+        open={cardForm.open}
+        onClose={() => setCardForm((f) => ({ ...f, open: false }))}
+        deck={deck}
+        card={cardForm.card}
+        existing={deckCards?.cards ?? []}
+      />
+      <ImportSheet open={importOpen} onClose={() => setImportOpen(false)} mode={deck.mode} deck={deck} />
+      <ExportSheet open={exportOpen} onClose={() => setExportOpen(false)} deck={deck} cardCount={stats.total} />
       <DeckFormSheet open={editOpen} onClose={() => setEditOpen(false)} mode={deck.mode} deck={deck} />
 
       <ConfirmDialog

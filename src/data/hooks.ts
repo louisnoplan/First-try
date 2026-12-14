@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from './db';
 import { computeDeckStats, type DeckStats } from '@/domain/deckStats';
-import type { Deck, Mode } from '@/domain/types';
+import type { Card, CardProgress, Deck, Mode } from '@/domain/types';
 
 export interface DeckSummary {
   deck: Deck;
@@ -43,4 +43,32 @@ export function useDeckSummary(id: string | undefined): DeckSummary | null | und
     if (!deck || deck.deletedAt) return null;
     return (await summarize([deck]))[0]!;
   }, [id]);
+}
+
+export interface DeckCards {
+  cards: Card[];
+  progress: Map<string, CardProgress>;
+}
+
+/** Aktive Karten eines Stapels (nach Erstellung sortiert) inkl. Lernstand. */
+export function useDeckCards(deckId: string | undefined): DeckCards | undefined {
+  return useLiveQuery(async () => {
+    if (!deckId) return { cards: [], progress: new Map() };
+    const [cards, progress] = await Promise.all([
+      db.cards.where('deckId').equals(deckId).toArray(),
+      db.progress.where('deckId').equals(deckId).toArray(),
+    ]);
+    return {
+      cards: cards.filter((c) => !c.deletedAt).sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
+      progress: new Map(progress.map((p) => [p.cardId, p])),
+    };
+  }, [deckId]);
+}
+
+/** Alle Stapel eines Modus (ohne Statistik), z. B. für Auswahllisten. */
+export function useDecks(mode: Mode | undefined): Deck[] | undefined {
+  return useLiveQuery(
+    async () => (mode ? activeDecks(await db.decks.where('mode').equals(mode).toArray()) : []),
+    [mode],
+  );
 }
