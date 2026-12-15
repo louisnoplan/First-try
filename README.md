@@ -2,7 +2,7 @@
 
 Persönliche Lern-App (PWA, mobile first) für **Vokabeln** (Englisch–Deutsch) und **Begriffe** (Fachbegriffe mit Erklärung) – mit Spaced Repetition, Zieldatum pro Stapel und KI-Bewertung über die Claude API.
 
-Plan und Entscheidungen: [`docs/PLAN.md`](docs/PLAN.md) · Import/Export-Format: [`docs/IMPORT.md`](docs/IMPORT.md) · **KI und Hosting einrichten: [`docs/KI-EINRICHTUNG.md`](docs/KI-EINRICHTUNG.md)**
+Plan und Entscheidungen: [`docs/PLAN.md`](docs/PLAN.md) · Import/Export-Format: [`docs/IMPORT.md`](docs/IMPORT.md) · **KI und Hosting einrichten: [`docs/KI-EINRICHTUNG.md`](docs/KI-EINRICHTUNG.md)** · **Erinnerungen: [`docs/ERINNERUNGEN.md`](docs/ERINNERUNGEN.md)**
 
 ## Entwicklung
 

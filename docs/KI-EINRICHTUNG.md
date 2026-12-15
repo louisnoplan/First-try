@@ -49,6 +49,8 @@ Ohne Datenbank zählt das Rate-Limit nur grob. Mit Upstash Redis gilt es zuverl�
 2. Mit dem Projekt verbinden. Vercel trägt die Variablen (`KV_REST_API_URL`, `KV_REST_API_TOKEN`) selbst ein.
 3. **Deployments → … → Redeploy**, damit die neuen Variablen gelten.
 
+> Für die täglichen **Lernerinnerungen** ist Redis Pflicht. Die Einrichtung (Push-Schlüssel, Zeitdienst) steht in [`ERINNERUNGEN.md`](ERINNERUNGEN.md).
+
 ## 5. In der App freischalten
 
 1. Die Vercel-Adresse auf dem Handy öffnen (Chrome: Menü → **Zum Startbildschirm hinzufügen**, dann läuft sie wie eine App).

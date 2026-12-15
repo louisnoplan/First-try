@@ -3,7 +3,14 @@ import { settings } from './repositories';
 import { SRS } from '@/domain/srs/config';
 
 /** Einstellungen mit Standardwerten. */
-export const APP_SETTINGS: { sessionSize: number; deToEnPerCycle: number; accessCode: string; aiGrading: boolean } = {
+export const APP_SETTINGS: {
+  sessionSize: number;
+  deToEnPerCycle: number;
+  accessCode: string;
+  aiGrading: boolean;
+  reminderTime: string;
+  reminderEndpoint: string;
+} = {
   /** Abfragen pro Lernrunde */
   sessionSize: 20,
   /** DE→EN-Abfragen je EN→DE-Abfrage */
@@ -12,6 +19,10 @@ export const APP_SETTINGS: { sessionSize: number; deToEnPerCycle: number; access
   accessCode: '',
   /** KI-Bewertung verwenden (sonst Selbsteinschätzung) */
   aiGrading: true,
+  /** Uhrzeit der täglichen Erinnerung (HH:MM) */
+  reminderTime: '19:00',
+  /** Push-Endpunkt dieses Geräts, wenn Erinnerungen eingeschaltet sind (leer = aus) */
+  reminderEndpoint: '',
 };
 
 export type AppSettingKey = keyof typeof APP_SETTINGS;

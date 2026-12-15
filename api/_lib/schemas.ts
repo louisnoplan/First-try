@@ -136,6 +136,50 @@ export interface CardsFromSourceResponse {
   note: string;
 }
 
+// ─── Erinnerungen (Web Push) ───────────────────────────────────────────────
+
+const pushEndpoint = z
+  .string()
+  .max(1000)
+  .refine((u) => {
+    try {
+      return new URL(u).protocol === 'https:';
+    } catch {
+      return false;
+    }
+  }, 'Ungültiger Push-Endpunkt');
+
+const reminderTime = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
+const localDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
+export const deviceStateSchema = z.object({
+  studiedOn: localDate.optional(),
+  streak: z.number().int().min(0).max(100_000).optional(),
+  due: z.number().int().min(0).max(1_000_000).optional(),
+});
+export type DeviceStateInput = z.infer<typeof deviceStateSchema>;
+
+export const reminderSubscribeSchema = z.object({
+  subscription: z.object({
+    endpoint: pushEndpoint,
+    keys: z.object({ p256dh: z.string().min(1).max(200), auth: z.string().min(1).max(100) }),
+  }),
+  time: reminderTime,
+  timeZone: z.string().min(1).max(64),
+  state: deviceStateSchema.optional(),
+});
+export type ReminderSubscribeRequest = z.infer<typeof reminderSubscribeSchema>;
+
+export const reminderUpdateSchema = z.object({
+  endpoint: pushEndpoint,
+  time: reminderTime.optional(),
+  timeZone: z.string().min(1).max(64).optional(),
+  state: deviceStateSchema.optional(),
+});
+export type ReminderUpdateRequest = z.infer<typeof reminderUpdateSchema>;
+
+export const reminderEndpointSchema = z.object({ endpoint: pushEndpoint });
+
 export type ApiErrorCode = 'unauthorized' | 'rate_limited' | 'bad_request' | 'refused' | 'upstream' | 'not_configured';
 
 export interface ApiErrorBody {

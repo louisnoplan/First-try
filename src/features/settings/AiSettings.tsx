@@ -1,6 +1,7 @@
 import { useEffect, useId, useState, type FormEvent } from 'react';
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
+import { Switch } from '@/components/Switch';
 import { setAppSetting, useAppSetting } from '@/data/appSettings';
 import { pingAi } from '@/data/aiGrading';
 import { processOutbox, useOutboxCount } from '@/data/outbox';
@@ -8,28 +9,6 @@ import { AiRequestError } from '@/lib/aiClient';
 import { useOnline } from '@/lib/useOnline';
 
 type Status = { kind: 'idle' } | { kind: 'checking' } | { kind: 'ok' } | { kind: 'error'; message: string };
-
-function Switch({ checked, onChange, label, hint }: { checked: boolean; onChange: (v: boolean) => void; label: string; hint?: string }) {
-  const id = useId();
-  return (
-    <div className="flex items-center justify-between gap-4">
-      <label htmlFor={id} className="flex-1">
-        <span className="block font-medium">{label}</span>
-        {hint && <span className="block text-sm text-slate-500 dark:text-slate-400">{hint}</span>}
-      </label>
-      <button
-        id={id}
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        onClick={() => onChange(!checked)}
-        className={`relative h-8 w-14 shrink-0 rounded-full transition-colors ${checked ? 'bg-primary-600 dark:bg-primary-500' : 'bg-slate-300 dark:bg-slate-700'}`}
-      >
-        <span className={`absolute top-1 left-1 size-6 rounded-full bg-white shadow transition-transform ${checked ? 'translate-x-6' : ''}`} />
-      </button>
-    </div>
-  );
-}
 
 export function AiSettings() {
   const enabled = useAppSetting('aiGrading');

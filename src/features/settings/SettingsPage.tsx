@@ -6,6 +6,7 @@ import { requestPersistentStorage } from '@/data/db';
 import { setAppSetting, useAppSetting } from '@/data/appSettings';
 import { AiSettings } from './AiSettings';
 import { Segmented } from '@/components/Segmented';
+import { ReminderSettings } from './ReminderSettings';
 
 const themeOptions: { value: ThemePreference; label: string; icon: IconName }[] = [
   { value: 'light', label: 'Hell', icon: 'sun' },
@@ -114,6 +115,9 @@ export function SettingsPage() {
         </Section>
         <Section title="KI">
           <AiSettings />
+        </Section>
+        <Section title="Erinnerungen">
+          <ReminderSettings />
         </Section>
         <Section title="Speicher">
           <StorageStatus />
