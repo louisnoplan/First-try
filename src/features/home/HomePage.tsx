@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { useDeckSummaries } from '@/data/hooks';
+import { useStreak } from '@/data/stats';
 import { Icon, type IconName } from '@/components/Icon';
 import { Skeleton } from '@/components/Skeleton';
 import { MODE_LABELS, type Mode } from '@/domain/types';
@@ -47,6 +48,21 @@ function ModeTile({ mode, icon, text }: (typeof modes)[number]) {
   );
 }
 
+function StreakBadge() {
+  const streak = useStreak();
+  const n = streak?.current ?? 0;
+  return (
+    <Link
+      to="/statistik"
+      className="flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-sm font-medium ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"
+      aria-label={`Lernserie: ${n} ${n === 1 ? 'Tag' : 'Tage'} in Folge${streak && !streak.studiedToday && n > 0 ? ', heute noch nicht gelernt' : ''}`}
+    >
+      <Icon name="flame" className={`size-4 ${streak?.studiedToday ? 'text-orange-500' : 'text-slate-400'}`} />
+      {n}
+    </Link>
+  );
+}
+
 export function HomePage() {
   return (
     <div className="pt-safe mx-auto max-w-xl px-4">
@@ -57,12 +73,7 @@ export function HomePage() {
           </p>
           <h1 className="text-3xl font-bold tracking-tight">Karteikarten</h1>
         </div>
-        <div
-          className="flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-sm font-medium ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"
-          title="Lernstreak (Tage in Folge)"
-        >
-          <Icon name="flame" className="size-4 text-orange-500" />0
-        </div>
+        <StreakBadge />
       </header>
       <div className="flex flex-col gap-4">
         {modes.map((m) => (
