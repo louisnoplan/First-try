@@ -14,6 +14,7 @@ import { downloadFile } from '@/lib/download';
 import vocabExample from '../../../docs/examples/vokabeln-beispiel.json?raw';
 import termsExample from '../../../docs/examples/begriffe-beispiel.json?raw';
 import grammarExample from '../../../docs/examples/grammatik-beispiel.json?raw';
+import grammarStrictExample from '../../../docs/examples/grammatik-streng-beispiel.json?raw';
 import { deckLanguage } from '@/domain/languages';
 
 const MAX_BYTES = 20 * 1024 * 1024;
@@ -200,7 +201,10 @@ export function ImportSheet({ open, onClose, mode, deck, language: pageLanguage 
             <div className="mt-1 flex flex-wrap gap-x-4">
               {(
                 (mode === 'grammar'
-                  ? [['grammatik-beispiel.json', grammarExample]]
+                  ? [
+                      ['grammatik-beispiel.json', grammarExample],
+                      ['grammatik-streng-beispiel.json', grammarStrictExample],
+                    ]
                   : [
                       ['vokabeln-beispiel.json', vocabExample],
                       ['begriffe-beispiel.json', termsExample],

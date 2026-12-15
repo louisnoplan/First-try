@@ -42,10 +42,19 @@ describe('Grammatik-Datei', () => {
     const first = r.file.cards[0]!;
     expect(first.kind).toBe('grammar');
     if (first.kind !== 'grammar') return;
-    expect(first.name).toBe('Simple Present');
+    expect(first.name).toBe('Present Simple');
+    expect(first.fixes).toHaveLength(3);
     expect(first.gaps?.[0]).toMatchObject({ answer: ['plays'], hint: '(play)' });
     expect(first.translate?.[1]?.answer).toHaveLength(2);
     expect(r.file.warnings).toEqual([]);
+  });
+
+  it('liest die strenge Beispieldatei (Kommas, kein Artikel)', () => {
+    const text = read('docs/examples/grammatik-streng-beispiel.json');
+    expect(validateGrammarSchema(JSON.parse(text)), JSON.stringify(validateGrammarSchema.errors)).toBe(true);
+    const r = parseDeckFile(text);
+    expect(r.ok && r.file.warnings).toEqual([]);
+    expect(r.ok && r.file.cards[0]).toMatchObject({ strict: true });
   });
 
   it('akzeptiert Kurzformen und überspringt kaputte Übungen', () => {
@@ -126,6 +135,8 @@ describe('Grammatik-Formular', () => {
       examples: 'I played. | Ich spielte.\nShe went.',
       gaps: 'He ___ yesterday. | worked; did work | works; working | (work)',
       translate: 'Ich ging. | I went.',
+      fixes: 'He go home. | He went home. | past form | \nShe work here. | She works here.; She does work here.',
+      strict: false,
     };
     const r = validateGrammarForm(values, 'd1');
     expect(r.ok).toBe(true);
@@ -136,18 +147,24 @@ describe('Grammatik-Formular', () => {
       examples: [{ sentence: 'I played.', translation: 'Ich spielte.' }, { sentence: 'She went.' }],
       gaps: [{ sentence: 'He ___ yesterday.', answer: ['worked', 'did work'], options: ['works', 'working'], hint: '(work)' }],
       translate: [{ de: 'Ich ging.', answer: ['I went.'] }],
+      fixes: [
+        { wrong: 'He go home.', correct: ['He went home.'], why: 'past form' },
+        { wrong: 'She work here.', correct: ['She works here.', 'She does work here.'] },
+      ],
     });
+    expect(r.card.strict).toBeUndefined();
     const back = grammarFormFromCard({ ...r.card, id: 'x', createdAt: now, updatedAt: now } as GrammarCard);
-    expect(back).toEqual(values);
+    expect(back).toEqual({ ...values, fixes: 'He go home. | He went home. | past form\nShe work here. | She works here.; She does work here.' });
   });
 
   it('meldet fehlende Lücken und Pflichtfelder', () => {
-    const r = validateGrammarForm({ name: '', use: 'x', form: 'y', signalWords: '', examples: '', gaps: 'Kein Platzhalter | a', translate: 'Nur Deutsch' }, 'd1');
+    const r = validateGrammarForm({ name: '', use: 'x', form: 'y', signalWords: '', examples: '', gaps: 'Kein Platzhalter | a', translate: 'Nur Deutsch', fixes: 'Nur falsch', strict: false }, 'd1');
     expect(r.ok).toBe(false);
     if (r.ok) return;
     expect(r.errors.name).toBeDefined();
     expect(r.errors.gaps).toContain('___');
     expect(r.errors.translate).toContain('Zeile 1');
+    expect(r.errors.fixes).toContain('Zeile 1');
   });
 });
 

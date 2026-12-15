@@ -90,6 +90,18 @@ export interface GrammarGap {
   hint?: string;
 }
 
+/** Fehler korrigieren bzw. Satz umformen */
+export interface GrammarFix {
+  /** Falscher Satz (bzw. Ausgangssatz bei einer Umform-Aufgabe) */
+  wrong: string;
+  /** Richtige Fassung(en); [0] ist die Hauptform */
+  correct: string[];
+  /** Kurze Begründung, wird nach der Antwort gezeigt */
+  why?: string;
+  /** Anweisung zum Umformen, z. B. „Rewrite with a possessive“ – ohne: Fehler korrigieren */
+  task?: string;
+}
+
 export interface GrammarTranslation {
   /** Deutscher Satz */
   de: string;
@@ -110,6 +122,9 @@ export interface GrammarCard extends SyncMeta {
   examples?: GrammarExample[];
   gaps?: GrammarGap[];
   translate?: GrammarTranslation[];
+  fixes?: GrammarFix[];
+  /** Strenge Prüfung: Groß-/Kleinschreibung und Satzzeichen zählen (Kommas, Großschreibung, Zahlen) */
+  strict?: boolean;
   tags?: string[];
   note?: string;
 }

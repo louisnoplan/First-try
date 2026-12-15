@@ -25,6 +25,8 @@ export function mcPromptLabel(variant: McVariant, lang: LanguageInfo): string {
       return 'Welche Regel steckt in diesem Satz?';
     case 'grammar-gap':
       return 'Was gehört in die Lücke?';
+    case 'grammar-fix':
+      return 'Welcher Satz ist richtig?';
   }
 }
 

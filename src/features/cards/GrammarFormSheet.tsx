@@ -3,6 +3,7 @@ import { Sheet } from '@/components/Sheet';
 import { Button } from '@/components/Button';
 import { TextArea, TextField } from '@/components/Field';
 import { Icon } from '@/components/Icon';
+import { Switch } from '@/components/Switch';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { useToast } from '@/components/Toast';
 import { cards as cardRepo } from '@/data/repositories';
@@ -26,13 +27,13 @@ export function GrammarFormSheet({ open, onClose, deck, card }: { open: boolean;
     }
   }, [open, card]);
 
-  const set = (key: keyof GrammarFormValues) => (e: { target: { value: string } }) => {
+  const set = (key: keyof GrammarFormErrors) => (e: { target: { value: string } }) => {
     setValues((v) => ({ ...v, [key]: e.target.value }));
     if (errors[key]) setErrors((x) => ({ ...x, [key]: undefined }));
   };
 
   const save = async () => {
-    const r = validateGrammarForm(values, deck.id);
+    const r = validateGrammarForm(values, deck.id, card);
     if (!r.ok) return setErrors(r.errors);
     setSaving(true);
     try {
@@ -125,6 +126,23 @@ export function GrammarFormSheet({ open, onClose, deck, card }: { open: boolean;
             hint={`Pro Zeile: deutscher Satz | Lösung auf ${lang.name} (weitere mit „;“). Die KI bewertet deine Übersetzung.`}
             rows={3}
             spellCheck={false}
+          />
+          <TextArea
+            label="Fehler korrigieren / umformen (optional)"
+            lang={lang.code}
+            value={values.fixes}
+            onChange={set('fixes')}
+            error={errors.fixes}
+            placeholder="She work here. | She works here. | he / she / it + -s"
+            hint="Pro Zeile: falscher Satz | richtiger Satz (weitere mit „;“) | Warum | Aufgabe, z. B. „Make it a question“. Die letzten beiden sind optional."
+            rows={3}
+            spellCheck={false}
+          />
+          <Switch
+            checked={values.strict}
+            onChange={(strict) => setValues((v) => ({ ...v, strict }))}
+            label="Streng prüfen"
+            hint="Groß-/Kleinschreibung und Satzzeichen zählen – für Kommas, Großschreibung, Zahlen."
           />
           <button type="submit" hidden />
         </form>

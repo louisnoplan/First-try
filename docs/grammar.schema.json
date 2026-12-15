@@ -182,7 +182,7 @@
             "array",
             "null"
           ],
-          "description": "Lückensätze für Auswahl und Eintippen.",
+          "description": "Lückensätze für Auswahl und Eintippen. „Kein Artikel“ als Lösung: „Ø“ (beim Tippen gehen auch „0“ und „-“).",
           "items": {
             "type": "object",
             "required": [
@@ -231,6 +231,45 @@
               }
             }
           }
+        },
+        "fixes": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "Fehler korrigieren bzw. Satz umformen: falscher Satz → richtige Fassung(en). Ohne „task“ auch als „Welcher Satz ist richtig?“ im Zuordnen.",
+          "items": {
+            "type": "object",
+            "required": [
+              "wrong",
+              "correct"
+            ],
+            "properties": {
+              "wrong": {
+                "$ref": "#/$defs/text",
+                "description": "Falscher Satz (bei „task“: Ausgangssatz)."
+              },
+              "correct": {
+                "$ref": "#/$defs/textList",
+                "description": "Richtige Fassung(en), die üblichste zuerst."
+              },
+              "why": {
+                "$ref": "#/$defs/optionalText",
+                "description": "Kurze Begründung, wird nach der Antwort gezeigt."
+              },
+              "task": {
+                "$ref": "#/$defs/optionalText",
+                "description": "Anweisung zum Umformen, z. B. „Rewrite with a possessive“. Ohne: Fehler korrigieren."
+              }
+            }
+          }
+        },
+        "strict": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Strenge Prüfung: Groß-/Kleinschreibung und Satzzeichen zählen (Kommas, Großschreibung, Zahlen). Apostroph-Varianten (’ ') und ein fehlender Schlusspunkt zählen nicht."
         },
         "tags": {
           "$ref": "#/$defs/optionalTextList"

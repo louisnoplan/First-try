@@ -17,7 +17,9 @@ export type McVariant =
   /** Grammatik: Beispielsatz gezeigt ⇒ passende Regel wählen */
   | 'grammar-example'
   /** Grammatik: Lückensatz ⇒ richtige Form wählen */
-  | 'grammar-gap';
+  | 'grammar-gap'
+  /** Grammatik: Welcher Satz ist richtig? (aus „fixes“) */
+  | 'grammar-fix';
 
 export interface McOption {
   text: string;
@@ -38,6 +40,8 @@ export interface McQuestion {
   answerLang: 'en' | 'de' | undefined;
   options: McOption[];
   correctIndex: number;
+  /** Erklärung, die nach dem Auflösen gezeigt wird (z. B. „why“ bei Fehlersätzen) */
+  explain?: string;
   /** Zweite Auswahl (nur „de→en-both“: Umschreibung); richtig nur, wenn beide stimmen */
   second?: { options: McOption[]; correctIndex: number };
 }

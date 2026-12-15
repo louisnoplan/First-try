@@ -2,15 +2,17 @@
   "format": "explain-it-grammar",
   "version": 1,
   "deck": {
-    "name": "Zeitformen (Beispiel)",
+    "name": "Present Tenses (Beispiel)",
     "language": "Englisch"
   },
   "topics": [
     {
-      "name": "Simple Present",
-      "use": "Gewohnheiten und Routinen; allgemeine Tatsachen; Fahrpläne",
-      "form": "Grundform des Verbs; bei he/she/it + -s. Verneinung und Frage mit do/does",
+      "name": "Present Simple",
+      "use": "What is the rule: facts, habits, long-term states, timetables and state verbs.",
+      "form": "Base form; he / she / it + -s. Negatives and questions with do / does + base form.",
       "signalWords": ["always", "usually", "often", "every day", "never"],
+      "tags": ["Chapter 6"],
+      "note": "Present simple = the rule (neutral fact). Present progressive only for the exception.",
       "examples": [
         { "sentence": "She works in London.", "translation": "Sie arbeitet in London." },
         { "sentence": "The train leaves at 8 o'clock.", "translation": "Der Zug fährt um 8 Uhr ab." }
@@ -22,13 +24,19 @@
       "translate": [
         { "de": "Ich trinke jeden Morgen Kaffee.", "answer": "I drink coffee every morning." },
         { "de": "Sie geht nie ins Kino.", "answer": ["She never goes to the cinema.", "She never goes to the movies."] }
+      ],
+      "fixes": [
+        { "wrong": "She work here.", "correct": "She works here.", "why": "he / she / it + -s" },
+        { "wrong": "We are owning 40%.", "correct": "We own 40%.", "why": "own is a state verb: no progressive" },
+        { "wrong": "We own 40%.", "correct": ["Do we own 40%?"], "task": "Make it a question" }
       ]
     },
     {
       "name": "Present Progressive",
-      "use": "Handlungen, die gerade jetzt passieren; vorübergehende Situationen; feste Pläne für die nahe Zukunft",
-      "form": "am/is/are + Verb mit -ing",
-      "signalWords": ["now", "at the moment", "right now", "Look!", "Listen!"],
+      "use": "The exception: actions in progress now, temporary or changing situations, fixed arrangements.",
+      "form": "am / is / are + -ing",
+      "signalWords": ["now", "at the moment", "right now", "currently", "Look!"],
+      "tags": ["Chapter 6"],
       "examples": [
         { "sentence": "I am reading a book right now.", "translation": "Ich lese gerade ein Buch." }
       ],
@@ -37,6 +45,9 @@
       ],
       "translate": [
         { "de": "Wir essen gerade zu Abend.", "answer": ["We are having dinner at the moment.", "We're having dinner right now."] }
+      ],
+      "fixes": [
+        { "wrong": "Our team finalises it currently.", "correct": ["Our team is currently finalising it.", "Our team is currently finalizing it.", "Our team is finalising it currently."], "why": "currently = in progress → progressive" }
       ]
     }
   ]

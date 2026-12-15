@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { isValidDateString } from '../dates';
 import { NEW_PER_DAY_MAX, NEW_PER_DAY_MIN } from '../deckForm';
 import type { Card, CardProgress, Deck, Mode, Stage } from '../types';
+import { strictSentence } from '../grammar/tasks';
 
 /**
  * JSON-Format für Import/Export eines Stapels („karteikarten-deck“, Version 1).
@@ -121,9 +122,24 @@ const gapSchema = z
     hint: optionalText,
   })
   .transform((g) => {
-    const wrong = g.options?.filter((o) => !g.answer.some((a) => a.toLowerCase() === o.toLowerCase()));
+    // Nur exakt gleiche Optionen entfernen: „monday“ bleibt als falsche Option zu „Monday“ erhalten
+    const wrong = g.options?.filter((o) => !g.answer.some((a) => strictSentence(a) === strictSentence(o)));
     return { ...g, options: wrong?.length ? wrong : undefined };
   });
+
+/** Fehler korrigieren / umformen: falscher Satz → richtige Fassung(en) */
+const fixSchema = z
+  .object({
+    wrong: requiredText,
+    correct: textList,
+    why: optionalText,
+    task: optionalText,
+  })
+  .transform((f) => {
+    const correct = f.correct.filter((c) => strictSentence(c) !== strictSentence(f.wrong));
+    return { ...f, correct };
+  })
+  .refine((f) => f.correct.length > 0, 'die richtige Fassung fehlt oder ist gleich dem falschen Satz');
 
 const translateSchema = z.object({
   de: requiredText,
@@ -154,6 +170,11 @@ export const grammarCardSchema = z.object({
   examples: lenientList(exampleSchema),
   gaps: lenientList(gapSchema),
   translate: lenientList(translateSchema),
+  fixes: lenientList(fixSchema),
+  strict: z
+    .union([z.boolean(), z.literal('true'), z.literal('false')])
+    .nullish()
+    .transform((v) => (v === true || v === 'true' ? true : undefined)),
 });
 
 const deckSchema = z.object({
@@ -306,8 +327,8 @@ export function parseDeckFile(text: string): ParseResult {
   if (progressIgnored) warnings.push(`Bei ${progressIgnored} ${itemLabel === 'Thema' ? 'Thema/Themen' : 'Karte(n)'} war der Lernfortschritt ungültig und wird ignoriert.`);
   if (root.cards.length === 0) warnings.push(deck.mode === 'grammar' ? 'Die Datei enthält keine Themen.' : 'Die Datei enthält keine Karten.');
   if (deck.mode === 'grammar') {
-    const bare = cards.filter((c) => c.kind === 'grammar' && !c.translate && !c.gaps).length;
-    if (bare) warnings.push(`${bare} ${bare === 1 ? 'Thema hat' : 'Themen haben'} keine Lücken- oder Übersetzungssätze – dort erklärst du die Regel stattdessen selbst.`);
+    const bare = cards.filter((c) => c.kind === 'grammar' && !c.translate && !c.gaps && !c.fixes).length;
+    if (bare) warnings.push(`${bare} ${bare === 1 ? 'Thema hat' : 'Themen haben'} keine Lücken-, Fehler- oder Übersetzungssätze – dort erklärst du die Regel stattdessen selbst.`);
   }
 
   return { ok: true, file: { deck, cards, errors, warnings, hasProgress: cards.some((c) => c.progress) } };
@@ -350,6 +371,8 @@ export function buildDeckFile(
         ...(c.examples?.length && { examples: c.examples }),
         ...(c.gaps?.length && { gaps: c.gaps.map((g) => ({ ...g, answer: single(g.answer) })) }),
         ...(c.translate?.length && { translate: c.translate.map((t) => ({ ...t, answer: single(t.answer) })) }),
+        ...(c.fixes?.length && { fixes: c.fixes.map((f) => ({ ...f, correct: single(f.correct) })) }),
+        ...(c.strict && { strict: true }),
       };
     } else {
       base = { term: c.term, explanation: c.explanation, ...(c.aliases?.length && { aliases: c.aliases }) };

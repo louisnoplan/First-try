@@ -78,10 +78,11 @@ export function McQuestionView({
 
   // Richtig ⇒ automatisch weiter (außer bei Stufenwechsel, der kurz gezeigt wird)
   useEffect(() => {
-    if (!result?.correct) return;
+    // Mit Erklärung nicht automatisch weiter, damit man sie lesen kann
+    if (!result?.correct || mc.explain) return;
     const t = setTimeout(onNext, result.events.length ? AUTO_ADVANCE_MS * 2 : AUTO_ADVANCE_MS);
     return () => clearTimeout(t);
-  }, [result, onNext]);
+  }, [result, onNext, mc.explain]);
 
   const resolve = async (first: number, second: number | null) => {
     setRevealed(true);
@@ -112,12 +113,14 @@ export function McQuestionView({
             {directionBadge(mc.direction, lang)}
           </span>
         </div>
-        <p
-          lang={langAttr(mc.promptLang, lang)}
-          className={`leading-tight font-semibold break-words ${two ? 'mt-3 mb-1' : 'mt-5 mb-3'} ${mc.prompt.length > 60 ? 'text-xl' : 'text-3xl'}`}
-        >
-          {mc.prompt}
-        </p>
+        {mc.prompt && (
+          <p
+            lang={langAttr(mc.promptLang, lang)}
+            className={`leading-tight font-semibold break-words ${two ? 'mt-3 mb-1' : 'mt-5 mb-3'} ${mc.prompt.length > 60 ? 'text-xl' : 'text-3xl'}`}
+          >
+            {mc.prompt}
+          </p>
+        )}
         {mc.promptHint && <p className="text-sm text-slate-500 dark:text-slate-400">{mc.promptHint}</p>}
       </div>
 
@@ -146,8 +149,14 @@ export function McQuestionView({
         </div>
       )}
 
+      {revealed && mc.explain && (
+        <p className="rounded-2xl bg-white p-4 text-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+          <span className="font-medium">Warum: </span>
+          <span lang={langAttr('en', lang)}>{mc.explain}</span>
+        </p>
+      )}
       {result && <EventNote events={result.events} />}
-      {result && !result.correct && (
+      {result && (!result.correct || mc.explain) && (
         <Button block onClick={onNext} autoFocus>
           Weiter
         </Button>

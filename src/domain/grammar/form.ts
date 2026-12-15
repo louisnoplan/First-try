@@ -1,5 +1,5 @@
 import type { NewCard } from '@/data/repositories/types';
-import type { GrammarCard, GrammarExample, GrammarGap, GrammarTranslation } from '../types';
+import type { GrammarCard, GrammarExample, GrammarFix, GrammarGap, GrammarTranslation } from '../types';
 
 /**
  * Formular für Grammatik-Themen. Beispiele und Übungen werden zeilenweise
@@ -16,9 +16,13 @@ export interface GrammarFormValues {
   gaps: string;
   /** Deutscher Satz | Übersetzung(en) */
   translate: string;
+  /** Falscher Satz | richtige Fassung(en) | Warum (optional) | Aufgabe (optional) */
+  fixes: string;
+  /** Strenge Prüfung (Groß/Klein, Satzzeichen) */
+  strict: boolean;
 }
 
-export type GrammarFormErrors = Partial<Record<keyof GrammarFormValues, string>>;
+export type GrammarFormErrors = Partial<Record<Exclude<keyof GrammarFormValues, 'strict'>, string>>;
 
 const list = (s: string | undefined, sep = ';') =>
   [...new Set((s ?? '').split(sep).map((x) => x.trim().replace(/\s+/g, ' ')).filter(Boolean))];
@@ -45,12 +49,26 @@ export function grammarFormFromCard(c?: GrammarCard): GrammarFormValues {
       })
       .join('\n'),
     translate: (c?.translate ?? []).map((t) => `${t.de} | ${t.answer.join('; ')}`).join('\n'),
+    fixes: fixesToText(c?.fixes),
+    strict: !!c?.strict,
   };
+}
+
+function fixesToText(fixes: GrammarFix[] | undefined): string {
+  return (fixes ?? [])
+    .map((f) => {
+      const parts = [f.wrong, f.correct.join('; ')];
+      if (f.why || f.task) parts.push(f.why ?? '');
+      if (f.task) parts.push(f.task);
+      return parts.join(' | ');
+    })
+    .join('\n');
 }
 
 type Result = { ok: true; card: Extract<NewCard, { kind: 'grammar' }> } | { ok: false; errors: GrammarFormErrors };
 
-export function validateGrammarForm(v: GrammarFormValues, deckId: string): Result {
+/** original: bearbeitetes Thema – unveränderte Fehlersätze werden unverändert übernommen (z. B. Sätze mit „;“) */
+export function validateGrammarForm(v: GrammarFormValues, deckId: string, original?: GrammarCard): Result {
   const errors: GrammarFormErrors = {};
   if (!v.name.trim()) errors.name = 'Bitte einen Namen eingeben, z. B. „Simple Present“.';
   if (!v.use.trim()) errors.use = 'Bitte kurz beschreiben, wofür man es benutzt.';
@@ -81,6 +99,16 @@ export function validateGrammarForm(v: GrammarFormValues, deckId: string): Resul
     else translate.push({ de, answer });
   });
 
+  let fixes: GrammarFix[] = [];
+  if (original?.fixes?.length && v.fixes.trim() === fixesToText(original.fixes).trim()) fixes = original.fixes;
+  else
+    lines(v.fixes).forEach((l, i) => {
+      const [wrong = '', answers, why, task] = cols(l);
+      const correct = list(answers);
+      if (!wrong || !correct.length) errors.fixes ??= `Zeile ${i + 1}: Format „Falscher Satz | Richtiger Satz“.`;
+      else fixes.push({ wrong, correct, ...(why && { why }), ...(task && { task }) });
+    });
+
   if (Object.keys(errors).length) return { ok: false, errors };
   const signalWords = list(v.signalWords, ',');
   return {
@@ -95,6 +123,8 @@ export function validateGrammarForm(v: GrammarFormValues, deckId: string): Resul
       examples: examples.length ? examples : undefined,
       gaps: gaps.length ? gaps : undefined,
       translate: translate.length ? translate : undefined,
+      fixes: fixes.length ? fixes : undefined,
+      strict: v.strict || undefined,
     },
   };
 }

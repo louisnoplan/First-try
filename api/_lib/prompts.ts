@@ -83,6 +83,9 @@ export function grammarUserMessage(r: GrammarGradeRequest): string {
     `Form: ${r.form}`,
     `German sentence: ${r.prompt}`,
     `Reference translation(s): ${r.reference.join(' | ')}`,
+    ...(r.strict
+      ? ['This rule is about punctuation, capitalization or number/date format: every mistake in these counts as applying the rule incorrectly.']
+      : []),
     `Learner's translation:\n<answer>${esc(r.answer)}</answer>`,
   ].join('\n');
 }

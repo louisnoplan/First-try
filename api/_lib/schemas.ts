@@ -68,6 +68,8 @@ export const grammarGradeRequestSchema = z.object({
   /** Hinterlegte richtige Übersetzung(en) */
   reference: z.array(text(1000)).min(1).max(10),
   answer: text(1000),
+  /** Strenges Thema (Kommas, Großschreibung, Zahlen): Zeichensetzung zählt zur Regel */
+  strict: z.boolean().optional(),
 });
 export type GrammarGradeRequest = z.infer<typeof grammarGradeRequestSchema>;
 

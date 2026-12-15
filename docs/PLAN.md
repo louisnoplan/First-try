@@ -425,6 +425,7 @@ Jeder Schritt endet mit lauffähigem, getestetem Stand und einem Commit.
 | **14** | Grammatik lernen: Kennenlernen (Stufe *neu*, zählt nicht zur Trefferquote) → Zuordnen (MC) → Übersetzen (`/api/grade/grammar`, Lücken lokal) → Wiederholen; Statistik-Filter | Grammatik lernbar |
 | **15** | Umbenennung in **Explain It** (Titel, Manifest, Sicherung, Doku); Dateiformate und DB-Name bleiben kompatibel | Neuer Name |
 | **16** | Lernrunde: Zähler zeigt geschaffte Karten von der festen Kartenzahl (Wiederholungen verlängern die Runde, nicht die Zahl). Umschreibungen: Richtung `en→para` (MC + Schreiben, KI bewertet nur die Umschreibung), MC „Wort und Umschreibung“ (zwei Listen, beides muss stimmen); Karten ohne Deutsch, wenn eine Umschreibung da ist | Mehr Übung mit Umschreibungen |
+| **17** | Grammatik: `fixes` (Fehler korrigieren / umformen mit `why`, `task`) im Kennenlernen, als MC „Welcher Satz ist richtig?“ und als Schreibaufgabe; `strict` (Groß/Klein und Satzzeichen zählen, automatisch bei Fehlern, die sich nur darin unterscheiden); „kein Artikel“ (Ø, 0, -) | Ganzes Grammatikbuch übbar |
 
 ---
 

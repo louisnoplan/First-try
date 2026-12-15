@@ -1,11 +1,13 @@
 import type { Card, GrammarCard } from '../types';
 import { MC_OPTIONS, type McOption, type McQuestion, type McVariant } from './mc';
 import { pickOne, shuffle, type Rng } from '@/lib/random';
+import { strictSentence } from '../grammar/tasks';
 
 /**
  * Multiple Choice für Grammatik-Themen („Zuordnen“):
  * - Regel → Verwendung, Verwendung → Regel, Beispielsatz → Regel (falsche Optionen aus anderen Themen)
  * - Lückensatz → richtige Form (falsche Optionen aus der Datei)
+ * - Welcher Satz ist richtig? (richtige Fassung eines Fehlers gegen die falschen Sätze des Themas)
  */
 
 const lc = (s: string) => s.toLocaleLowerCase('de-DE').replace(/\s+/g, ' ').trim();
@@ -21,13 +23,17 @@ export function grammarMcVariants(card: GrammarCard, primary: readonly Card[], f
     if (card.examples?.length) out.push('grammar-example');
   }
   if (card.gaps?.some((g) => g.options?.length)) out.push('grammar-gap');
+  if (fixesForMc(card).length) out.push('grammar-fix');
   return out;
 }
 
-/** Wählt eine Variante (Lückensätze und Beispielsätze etwas häufiger, weil näher an der Anwendung). */
+/** Fehler ohne Umform-Anweisung eignen sich für „Welcher Satz ist richtig?“ */
+const fixesForMc = (card: GrammarCard) => (card.fixes ?? []).filter((f) => !f.task && f.correct.length);
+
+/** Wählt eine Variante (Lücken-, Fehler- und Beispielsätze etwas häufiger, weil näher an der Anwendung). */
 export function chooseGrammarVariant(variants: McVariant[], rng: Rng): McVariant | undefined {
   if (!variants.length) return undefined;
-  const weighted = variants.flatMap((v) => (v === 'grammar-gap' || v === 'grammar-example' ? [v, v] : [v]));
+  const weighted = variants.flatMap((v) => (v === 'grammar-gap' || v === 'grammar-example' || v === 'grammar-fix' ? [v, v] : [v]));
   return pickOne(weighted, rng);
 }
 
@@ -85,16 +91,36 @@ export function buildGrammarMc(args: {
     case 'grammar-gap': {
       const gap = pickOne((card.gaps ?? []).filter((g) => g.options?.length), rng);
       if (!gap) throw new Error('Kein Lückensatz mit Auswahl.');
-      const used = new Set(gap.answer.map(lc));
+      // Exakter Vergleich: Optionen, die sich nur in Groß/Klein unterscheiden, bleiben erhalten (strenge Themen)
+      const used = new Set(gap.answer.map(strictSentence));
       const wrong: McOption[] = [];
       for (const o of shuffle(gap.options ?? [], rng)) {
-        if (wrong.length >= MC_OPTIONS - 1 || used.has(lc(o))) continue;
-        used.add(lc(o));
+        if (wrong.length >= MC_OPTIONS - 1 || used.has(strictSentence(o))) continue;
+        used.add(strictSentence(o));
         wrong.push({ text: o, cardId: card.id });
       }
       return finish(
         { prompt: gap.sentence, promptHint: gap.hint, promptLang: 'en', answerLang: 'en' },
         { text: gap.answer[0]!, cardId: card.id },
+        wrong,
+      );
+    }
+    case 'grammar-fix': {
+      const fixes = fixesForMc(card);
+      const fix = pickOne(fixes, rng);
+      if (!fix) throw new Error('Kein Fehlersatz.');
+      const right = pickOne(fix.correct, rng)!;
+      // Falsch: der Fehler selbst, dazu falsche Sätze anderer Fehler des Themas
+      const used = new Set([...fix.correct.map(strictSentence)]);
+      const wrong: McOption[] = [];
+      for (const w of [fix.wrong, ...shuffle(fixes.filter((f) => f !== fix).map((f) => f.wrong), rng)]) {
+        if (wrong.length >= MC_OPTIONS - 1 || used.has(strictSentence(w))) continue;
+        used.add(strictSentence(w));
+        wrong.push({ text: w, cardId: card.id });
+      }
+      return finish(
+        { prompt: '', promptHint: card.name, promptLang: undefined, answerLang: 'en', explain: fix.why },
+        { text: right, cardId: card.id },
         wrong,
       );
     }

@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { Button } from '@/components/Button';
-import { checkGap, matchesReference, type GapCheck } from '@/domain/grammar/tasks';
-import type { GrammarGap, GrammarTranslation, ReviewLog } from '@/domain/types';
+import { checkFix, checkGap, isNoArticle, matchesReference, type FixCheck, type GapCheck } from '@/domain/grammar/tasks';
+import type { GrammarFix, GrammarGap, GrammarTranslation, ReviewLog } from '@/domain/types';
 import { gradeGrammar, useAiAvailability, type GrammarGradeRequest, type GrammarGradeResponse } from '@/data/aiGrading';
 import type { OutboxPayload } from '@/data/outbox';
 import { AiRequestError } from '@/lib/aiClient';
@@ -72,6 +72,7 @@ export function GrammarWriteView(props: Props) {
   const { task } = props.question;
   if (task.kind === 'translate') return <TranslateView {...props} item={task.item} />;
   if (task.kind === 'gap') return <GapView {...props} item={task.item} />;
+  if (task.kind === 'fix') return <FixView {...props} item={task.item} />;
   return null; // „explain“ übernimmt TermWriteView
 }
 
@@ -106,12 +107,13 @@ function TranslateView({ question, onSubmit, onDefer, onNext, item }: Props & { 
     prompt: item.de,
     reference: item.answer,
     answer: typed,
+    ...(card.strict && { strict: true }),
   });
 
   const check = async (e?: FormEvent) => {
     e?.preventDefault();
     if (!typed) return;
-    if (matchesReference(typed, item.answer)) return setPhase({ kind: 'exact' });
+    if (matchesReference(typed, item.answer, card.strict)) return setPhase({ kind: 'exact' });
     if (ai === 'off') return setPhase({ kind: 'rate', canDefer: false });
     if (ai === 'offline') return setPhase({ kind: 'rate', canDefer: true });
     setPhase({ kind: 'grading' });
@@ -282,6 +284,9 @@ function TranslateView({ question, onSubmit, onDefer, onNext, item }: Props & { 
 
 // ─── Lücke ausfüllen ────────────────────────────────────────────────────────
 
+/** „kein Artikel“ einheitlich als Ø anzeigen */
+const showFill = (s: string) => (isNoArticle(s) ? 'Ø' : s);
+
 /** Satz mit hervorgehobener Lücke */
 function GapSentence({ sentence, fill, lang }: { sentence: string; fill?: string; lang?: string }) {
   const parts = sentence.split(/_{2,}/);
@@ -311,15 +316,19 @@ function GapView({ question, onSubmit, onNext, item }: Props & { item: GrammarGa
     if (result || done) nextRef.current?.focus();
   }, [result, done]);
 
+  // Hinweis auf „kein Artikel“ nur, wenn das hier vorkommen kann
+  const zeroArticle = [...item.answer, ...(item.options ?? [])].some(isNoArticle);
+
   const check = (e?: FormEvent) => {
     e?.preventDefault();
-    if (answer.trim()) setResult(checkGap(answer, item));
+    if (answer.trim()) setResult(checkGap(answer, item, question.card.strict));
   };
 
   const header = (
     <Header question={question} label="Füll die Lücke">
-      <GapSentence sentence={item.sentence} fill={result ? (result.correct ? result.match : answer.trim()) : undefined} lang={lang.code} />
+      <GapSentence sentence={item.sentence} fill={result ? showFill(result.correct ? result.match : answer.trim()) : undefined} lang={lang.code} />
       {item.hint && <p className="text-sm text-slate-500 dark:text-slate-400">{item.hint}</p>}
+      {zeroArticle && !result && <p className="text-sm text-slate-500 dark:text-slate-400">Kein Artikel? Dann „Ø“, „0“ oder „-“ eingeben.</p>}
     </Header>
   );
 
@@ -344,7 +353,7 @@ function GapView({ question, onSubmit, onNext, item }: Props & { item: GrammarGa
         ) : (
           <Feedback tone="bad" title="Leider falsch">
             <p>
-              Richtig: <span lang={lang.code} className="font-semibold">{result.expected}</span>
+              Richtig: <span lang={lang.code} className="font-semibold">{showFill(result.expected)}</span>
             </p>
             {answer.trim() && (
               <p>
@@ -387,6 +396,148 @@ function GapView({ question, onSubmit, onNext, item }: Props & { item: GrammarGa
           Weiß ich nicht
         </Button>
         <Button type="submit" disabled={!answer.trim()}>
+          Prüfen
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+// ─── Fehler korrigieren / umformen ──────────────────────────────────────────
+
+function FixView({ question, onSubmit, onNext, item }: Props & { item: GrammarFix }) {
+  const { lang, card } = question;
+  // Vorbelegt mit dem falschen Satz: man korrigiert, statt alles neu zu tippen
+  const [answer, setAnswer] = useState(item.wrong);
+  const [result, setResult] = useState<FixCheck | null>(null);
+  const [gaveUp, setGaveUp] = useState(false);
+  const { busy, done, finish } = useFinish(onSubmit, onNext);
+  const id = useId();
+  const nextRef = useRef<HTMLButtonElement>(null);
+  const typed = answer.trim();
+
+  useEffect(() => {
+    if (result || done) nextRef.current?.focus();
+  }, [result, done]);
+
+  const check = (e?: FormEvent) => {
+    e?.preventDefault();
+    if (typed) setResult(checkFix(typed, item, card.strict));
+  };
+
+  const header = (
+    <Header question={question} label={item.task ? 'Forme um' : 'Korrigiere den Satz'}>
+      {item.task && (
+        <p lang={lang.code} className="mt-4 text-base font-medium text-slate-700 dark:text-slate-200">
+          {item.task}
+        </p>
+      )}
+      <p lang={lang.code} className={`${item.task ? 'mt-2' : 'mt-5'} mb-2 text-2xl leading-snug font-semibold break-words`}>
+        {item.wrong}
+      </p>
+      {card.strict && <p className="text-sm text-slate-500 dark:text-slate-400">Achte auf Kommas, Groß- und Kleinschreibung.</p>}
+    </Header>
+  );
+
+  if (done) {
+    return (
+      <div className="flex flex-1 flex-col gap-4">
+        {header}
+        <EventNote events={done.events} />
+        <Button ref={nextRef} block className="mt-auto" onClick={onNext}>
+          Weiter
+        </Button>
+      </div>
+    );
+  }
+
+  if (result) {
+    return (
+      <div className="flex flex-1 flex-col gap-4">
+        {header}
+        {result.correct ? (
+          <Feedback tone="good" title="Richtig!">
+            <p lang={lang.code}>{result.match}</p>
+          </Feedback>
+        ) : (
+          <Feedback tone="bad" title={gaveUp ? 'Lösung' : result.unchanged ? 'Da steckt noch der Fehler drin' : 'Leider falsch'}>
+            <p>
+              {item.correct.length > 1 ? 'Richtig z. B.: ' : 'Richtig: '}
+              <span lang={lang.code} className="font-semibold">
+                {result.expected}
+              </span>
+            </p>
+            {item.correct.length > 1 && (
+              <p className="text-sm">
+                Auch richtig:{' '}
+                <span lang={lang.code}>{item.correct.slice(1).join(' · ')}</span>
+              </p>
+            )}
+            {typed && !gaveUp && (
+              <p>
+                Deine Antwort: <span lang={lang.code}>{typed}</span>
+              </p>
+            )}
+          </Feedback>
+        )}
+        {item.why && (
+          <p className="rounded-2xl bg-white p-4 text-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+            <span className="font-medium">Warum: </span>
+            <span lang={lang.code}>{item.why}</span>
+          </p>
+        )}
+        {!result.correct && <RuleHint question={question} />}
+        <div className="mt-auto flex flex-col gap-3">
+          {!result.correct && typed && !result.unchanged && !gaveUp && (
+            <Button variant="secondary" block disabled={busy} onClick={() => void finish(10, 'local')}>
+              Meine Antwort stimmt auch
+            </Button>
+          )}
+          <Button ref={nextRef} block loading={busy} onClick={() => void finish(result.correct ? 10 : 2, 'local')}>
+            Weiter
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={check} className="flex flex-1 flex-col gap-4">
+      {header}
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor={id} className="text-sm font-medium text-slate-700 dark:text-slate-300">
+          {item.task ? 'Dein Satz' : 'Richtiger Satz'}
+        </label>
+        <textarea
+          id={id}
+          lang={lang.code}
+          autoFocus
+          rows={3}
+          value={answer}
+          onChange={(e) => setAnswer(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              check();
+            }
+          }}
+          autoCapitalize="sentences"
+          autoCorrect="off"
+          spellCheck={false}
+          className={`${inputClass} min-h-24 text-base`}
+        />
+      </div>
+      <div className="mt-auto grid grid-cols-[auto_1fr] gap-3">
+        <Button
+          variant="secondary"
+          onClick={() => {
+            setGaveUp(true);
+            setResult({ correct: false, expected: item.correct[0]!, unchanged: false });
+          }}
+        >
+          Weiß ich nicht
+        </Button>
+        <Button type="submit" disabled={!typed}>
           Prüfen
         </Button>
       </div>

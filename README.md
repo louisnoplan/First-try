@@ -8,7 +8,7 @@ Persönliche Lern-App (PWA, mobile first) für **Sprachen** (Vokabeln und Gramma
 - **Stapel** für Vokabeln (Fremdsprache/Deutsch, optional Umschreibung), Grammatikthemen und Begriffe (Begriff/Erklärung), beliebig viele, mit optionalem Zieldatum
 - **Lernen:** Multiple Choice → Schreiben → Spaced Repetition; Deutsch → Fremdsprache doppelt so oft (einstellbar), Groß-/Kleinschreibung zählt, Synonyme zählen; die Runde endet bei der angezeigten Kartenzahl
 - **Umschreibungen:** Wort → Umschreibung (Auswahl und Schreiben), Deutsch → Wort und Umschreibung (beides anklicken bzw. beides schreiben); Karten auch ohne Deutsch, nur mit Umschreibung
-- **Grammatik:** Kennenlernen → Zuordnen → Übersetzen (KI prüft Satz und Zeitform) → Wiederholen; Regeln als Datei hochladen ([`docs/GRAMMATIK.md`](docs/GRAMMATIK.md))
+- **Grammatik:** Kennenlernen → Zuordnen → Übersetzen (KI prüft Satz und Zeitform), Lücken füllen und Fehler korrigieren (lokal geprüft, auf Wunsch streng mit Kommas und Großschreibung) → Wiederholen; Regeln als Datei hochladen ([`docs/GRAMMATIK.md`](docs/GRAMMATIK.md))
 - **KI-Bewertung** (Claude) für Umschreibungen und Begriffserklärungen mit 0–10 Punkten und Feedback; offline Selbsteinschätzung oder Bewertung später
 - **KI-Assistent:** Karten aus PDF/Fotos vorschlagen lassen, Felder per „Vorschlag“ ergänzen
 - **Durchblättern** ohne Einfluss auf den Fortschritt

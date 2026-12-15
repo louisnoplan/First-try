@@ -17,7 +17,7 @@ const searchFields = (c: Card) =>
 
 /** Wie viele Übungssätze ein Grammatik-Thema hat */
 function exerciseCount(c: Extract<Card, { kind: 'grammar' }>): string {
-  const n = (c.gaps?.length ?? 0) + (c.translate?.length ?? 0);
+  const n = (c.gaps?.length ?? 0) + (c.translate?.length ?? 0) + (c.fixes?.length ?? 0);
   return n === 0 ? 'keine Übungssätze' : `${n} ${n === 1 ? 'Übungssatz' : 'Übungssätze'}`;
 }
 
