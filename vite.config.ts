@@ -46,8 +46,8 @@ export default defineConfig({
           { name: 'Statistik', url: '/statistik', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
         ],
         screenshots: [
-          { src: '/screenshots/1-start.png', sizes: '1080x1920', type: 'image/png', form_factor: 'narrow', label: 'Startseite mit fälligen Karten' },
-          { src: '/screenshots/2-lernen.png', sizes: '1080x1920', type: 'image/png', form_factor: 'narrow', label: 'Vokabeln lernen mit Multiple Choice' },
+          { src: '/screenshots/1-start.png', sizes: '1080x1920', type: 'image/png', form_factor: 'narrow', label: 'Startseite: Sprachen und Begriffe' },
+          { src: '/screenshots/2-lernen.png', sizes: '1080x1920', type: 'image/png', form_factor: 'narrow', label: 'Vokabeln lernen' },
           { src: '/screenshots/3-statistik.png', sizes: '1080x1920', type: 'image/png', form_factor: 'narrow', label: 'Statistik mit Lernserie' },
           { src: '/screenshots/4-assistent.png', sizes: '1080x1920', type: 'image/png', form_factor: 'narrow', label: 'KI-Assistent erstellt Karten aus Folien' },
         ],
