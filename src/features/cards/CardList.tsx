@@ -78,7 +78,11 @@ export function CardList({
                       <p className="font-medium">
                         <span lang={lang}>{c.en.join(', ')}</span>
                       </p>
-                      <p className="text-sm text-slate-600 dark:text-slate-300">{c.de.join(', ')}</p>
+                      {c.de.length > 0 ? (
+                        <p className="text-sm text-slate-600 dark:text-slate-300">{c.de.join(', ')}</p>
+                      ) : (
+                        <p className="text-sm text-slate-500 dark:text-slate-400">nur Umschreibung</p>
+                      )}
                       {c.enParaphrase && (
                         <p lang={lang} className="mt-0.5 truncate text-sm text-slate-500 dark:text-slate-400 italic">
                           {c.enParaphrase}

@@ -14,6 +14,7 @@ import type { ReviewLog } from '@/domain/types';
 import { McQuestionView } from './McQuestionView';
 import { WriteQuestionView } from './WriteQuestionView';
 import { TermWriteView } from './TermWriteView';
+import { ParaphraseWriteView } from './ParaphraseWriteView';
 import { useDismissToast } from '@/components/Toast';
 import { SessionSummaryView } from './SessionSummaryView';
 import { GrammarIntroView } from './GrammarIntroView';
@@ -56,9 +57,9 @@ function StudySession({ scope }: { scope: StudyScope }) {
     if (idx > 0) void navigate(-1);
     else void navigate(backPath, { replace: true });
   };
-  const exit = () => (phase.kind === 'question' && phase.position > 1 ? setConfirmExit(true) : leave());
+  const exit = () => (phase.kind === 'question' && phase.step > 1 ? setConfirmExit(true) : leave());
 
-  const progress = phase.kind === 'question' ? (phase.position - 1) / phase.total : phase.kind === 'finished' ? 1 : 0;
+  const progress = phase.kind === 'question' ? phase.done / phase.total : phase.kind === 'finished' ? 1 : 0;
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -83,8 +84,12 @@ function StudySession({ scope }: { scope: StudyScope }) {
           >
             <div className="h-full rounded-full bg-primary-600 transition-[width] duration-300 dark:bg-primary-600" style={{ width: `${progress * 100}%` }} />
           </div>
-          <span className="min-w-12 text-right text-sm text-slate-500 tabular-nums dark:text-slate-400">
-            {phase.kind === 'question' ? `${phase.position}/${phase.total}` : ''}
+          <span
+            className="min-w-12 text-right text-sm text-slate-500 tabular-nums dark:text-slate-400"
+            title="Geschaffte Karten von allen Karten dieser Runde"
+            aria-label={phase.kind === 'question' ? `${phase.done} von ${phase.total} Karten geschafft` : undefined}
+          >
+            {phase.kind === 'question' ? `${phase.done}/${phase.total}` : ''}
           </span>
         </div>
       </header>
@@ -117,7 +122,7 @@ function StudySession({ scope }: { scope: StudyScope }) {
             }
           />
         )}
-        {phase.kind === 'question' && <QuestionView key={`${phase.position}-${phase.question.card.id}`} q={phase.question} {...{ submit, defer, next, acceptAsAlternative }} />}
+        {phase.kind === 'question' && <QuestionView key={`${phase.step}-${phase.question.card.id}`} q={phase.question} {...{ submit, defer, next, acceptAsAlternative }} />}
         {phase.kind === 'finished' && (
           <SessionSummaryView summary={phase.summary} moreAvailable={phase.moreAvailable} onContinue={() => void start()} onDone={leave} />
         )}
@@ -168,6 +173,7 @@ function QuestionView({
         );
       return <GrammarWriteView question={q} onSubmit={onSubmit} onDefer={onDefer} onNext={next} />;
     case 'write':
+      if (q.direction === 'en→para') return <ParaphraseWriteView question={q} onSubmit={onSubmit} onDefer={onDefer} onNext={next} />;
       return q.card.kind === 'term' ? (
         <TermWriteView question={q} onSubmit={onSubmit} onDefer={onDefer} onNext={next} />
       ) : (

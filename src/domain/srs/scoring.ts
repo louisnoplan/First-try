@@ -27,6 +27,15 @@ export function scoreVocabWrite({ translationCorrect, paraphraseScore, hard }: V
 }
 
 /**
+ * „Wort → Umschreibung“: nur die Umschreibung zählt (0–10 wie von KI oder Selbsteinschätzung).
+ * „War schwer“ deckelt bei 7 (gerade noch richtig).
+ */
+export function scoreParaphraseOnly(paraphraseScore: number, hard = false): number {
+  const p = round1(clamp(paraphraseScore));
+  return hard ? Math.min(p, 7) : p;
+}
+
+/**
  * Selbsteinschätzung einer geschriebenen Begriffserklärung (Platzhalter, bis die
  * KI-Bewertung verfügbar ist). „Größtenteils“ liegt genau auf der Richtig-Schwelle (7).
  */

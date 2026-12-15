@@ -11,6 +11,10 @@ export function mcPromptLabel(variant: McVariant, lang: LanguageInfo): string {
       return `Welche Umschreibung (${lang.name}) passt?`;
     case 'en→de-word':
       return 'Was heißt das auf Deutsch?';
+    case 'en→para':
+      return 'Welche Umschreibung passt?';
+    case 'de→en-both':
+      return `Wort und Umschreibung (${lang.name})`;
     case 'term→expl':
       return 'Welche Erklärung passt?';
     case 'grammar-use':
@@ -30,6 +34,8 @@ export function writePromptLabel(direction: Direction, lang: LanguageInfo): stri
       return `Schreib es auf ${lang.name}`;
     case 'en→de':
       return 'Schreib die deutsche Übersetzung';
+    case 'en→para':
+      return `Beschreibe das Wort auf ${lang.name}`;
     case 'term→expl':
       return 'Erkläre den Begriff';
     case 'grammar':
@@ -43,6 +49,8 @@ export function directionBadge(direction: Direction, lang: LanguageInfo): string
       return `DE → ${lang.short}`;
     case 'en→de':
       return `${lang.short} → DE`;
+    case 'en→para':
+      return 'Umschreibung';
     case 'term→expl':
       return 'Begriff';
     case 'grammar':

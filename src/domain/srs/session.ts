@@ -95,6 +95,17 @@ export const currentCard = (s: SessionState): string | undefined => s.queue[s.in
 export const isFinished = (s: SessionState): boolean => s.index >= s.queue.length;
 
 /**
+ * Fortschritt für die Anzeige: Karten der Runde (steht von Anfang an fest) und
+ * wie viele davon fertig sind, also in dieser Runde nicht mehr drankommen.
+ * Wiederholungen einer Karte verlängern die Runde, ändern aber nicht die Gesamtzahl.
+ */
+export function sessionProgress(s: SessionState): { done: number; total: number } {
+  const total = new Set(s.queue).size;
+  const open = new Set(s.queue.slice(s.index)).size;
+  return { done: total - open, total };
+}
+
+/**
  * Nächster Zustand nach einer Antwort. Falsche Antworten (requeue) kommen
  * nach 3–5 anderen Karten wieder; richtige Antworten auf Lernkarten nach 4–7,
  * bis die Karte genug gesehen wurde.

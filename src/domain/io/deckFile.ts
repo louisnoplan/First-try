@@ -85,13 +85,16 @@ const common = {
   progress: z.unknown().optional(),
 };
 
-export const vocabCardSchema = z.object({
-  ...common,
-  en: textList,
-  de: textList,
-  enParaphrase: optionalText,
-  deParaphrase: optionalText,
-});
+export const vocabCardSchema = z
+  .object({
+    ...common,
+    en: textList,
+    /** Darf fehlen, wenn es eine Umschreibung gibt (dann nur „Wort → Umschreibung“) */
+    de: optionalTextList.transform((a) => a ?? []),
+    enParaphrase: optionalText,
+    deParaphrase: optionalText,
+  })
+  .refine((c) => c.de.length > 0 || !!c.enParaphrase, { path: ['de'], message: 'fehlt (ohne Deutsch braucht die Karte eine Umschreibung „enParaphrase“)' });
 
 export const termCardSchema = z.object({
   ...common,
@@ -218,7 +221,7 @@ function describeIssue(raw: unknown, issue: z.core.$ZodIssue, prefix: string): s
   let value: unknown = raw;
   for (const key of path) value = value && typeof value === 'object' ? (value as Record<string, unknown>)[key] : undefined;
   const field = path[0] ? `Feld „${FIELD_NAMES[path[0]] ?? path.join('.')}“` : 'Eintrag';
-  if (value === undefined || value === null) return `${prefix}: ${field} fehlt`;
+  if (value === undefined || value === null) return issue.code === 'custom' ? `${prefix}: ${field} ${issue.message}` : `${prefix}: ${field} fehlt`;
   if (issue.code === 'custom' || issue.message.startsWith('ist') || issue.message.startsWith('muss'))
     return `${prefix}: ${field} ${issue.message}`;
   return `${prefix}: ${field} ist ungültig`;
@@ -334,7 +337,7 @@ export function buildDeckFile(
     if (c.kind === 'vocab') {
       base = {
         en: single(c.en),
-        de: single(c.de),
+        ...(c.de.length && { de: single(c.de) }),
         ...(c.enParaphrase && { enParaphrase: c.enParaphrase }),
         ...(c.deParaphrase && { deParaphrase: c.deParaphrase }),
       };

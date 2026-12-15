@@ -4,7 +4,7 @@ import { enqueueGrading, type OutboxPayload } from '@/data/outbox';
 import { getAppSetting } from '@/data/appSettings';
 import { applyAnswer, questionTypeFor, type ProgressEvent } from '@/domain/srs/answer';
 import { vocabDirection } from '@/domain/srs/direction';
-import { afterAnswer, buildSession, currentCard, isFinished, startSession, type SessionState } from '@/domain/srs/session';
+import { afterAnswer, buildSession, currentCard, isFinished, sessionProgress, startSession, type SessionState } from '@/domain/srs/session';
 import { buildMcQuestion, chooseMcVariant, type McQuestion } from '@/domain/questions/mc';
 import { buildGrammarMc, chooseGrammarVariant, grammarMcVariants } from '@/domain/questions/grammarMc';
 import { chooseGrammarTask, taskKey, type GrammarTask } from '@/domain/grammar/tasks';
@@ -43,7 +43,8 @@ export type StudyPhase =
   | { kind: 'loading' }
   | { kind: 'not-found' }
   | { kind: 'empty'; hasNewLeft: boolean }
-  | { kind: 'question'; question: Question; position: number; total: number }
+  /** step: laufende Nummer der Frage; done/total: fertige Karten von allen Karten der Runde */
+  | { kind: 'question'; question: Question; step: number; done: number; total: number }
   | { kind: 'finished'; summary: SessionSummary; moreAvailable: boolean };
 
 export interface SubmitResult {
@@ -93,7 +94,7 @@ export function useStudySession(scope: StudyScope) {
       return { ...base, type: 'grammar-write', task };
     }
 
-    const direction: Direction = card.kind === 'vocab' ? vocabDirection(p.askCount, ratio.current) : 'term→expl';
+    const direction: Direction = card.kind === 'vocab' ? vocabDirection(card, p.askCount, ratio.current) : 'term→expl';
     if (questionTypeFor(p.stage) === 'mc') {
       const primary = d.modeCards.filter((c) => c.deckId === card.deckId);
       const fallback = d.modeCards.filter((c) => c.deckId !== card.deckId);
@@ -122,7 +123,7 @@ export function useStudySession(scope: StudyScope) {
       showCurrent();
       return;
     }
-    setPhase({ kind: 'question', question: q, position: s.index + 1, total: s.queue.length });
+    setPhase({ kind: 'question', question: q, step: s.index + 1, ...sessionProgress(s) });
   }, [buildQuestion]);
 
   /** Startet (oder startet erneut) eine Runde. `extraNew` erlaubt zusätzliche neue Karten über das Tageskontingent. */

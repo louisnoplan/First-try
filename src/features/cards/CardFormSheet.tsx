@@ -209,7 +209,7 @@ export function CardFormSheet({ open, onClose, deck, card, existing }: Props) {
                 }}
                 placeholder="z. B. Vertrag"
                 addLabel="Weitere Übersetzung"
-                hint="Alle Übersetzungen werden beim Abfragen als richtig akzeptiert. Groß-/Kleinschreibung zählt."
+                hint="Alle Übersetzungen werden beim Abfragen als richtig akzeptiert. Groß-/Kleinschreibung zählt. Leer lassen geht, wenn du unten eine Umschreibung einträgst – dann wird nur Wort → Umschreibung abgefragt."
                 error={errors.de}
               />
               <SuggestBar key={formKey} enabled={vocabSuggestable(vocab)} run={suggest} />
@@ -217,9 +217,12 @@ export function CardFormSheet({ open, onClose, deck, card, existing }: Props) {
                 label={`Umschreibung auf ${lang.name} (optional)`}
                 lang={lang.code}
                 value={vocab.enParaphrase}
-                onChange={(e) => setVocab((v) => ({ ...v, enParaphrase: e.target.value }))}
+                onChange={(e) => {
+                  setVocab((v) => ({ ...v, enParaphrase: e.target.value }));
+                  clearError('de');
+                }}
                 placeholder={lang.code === 'en' ? 'z. B. a legally binding agreement between two parties' : undefined}
-                hint="Wird mit abgefragt – sinngemäß richtig reicht."
+                hint="Wird mit abgefragt (Wort → Umschreibung, Deutsch → Wort + Umschreibung) – sinngemäß richtig reicht."
                 rows={2}
               />
               <TextArea

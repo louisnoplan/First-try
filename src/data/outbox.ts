@@ -19,7 +19,8 @@ import {
  * brauchen. Die Karte bleibt bis zur Bewertung auf ihrer Stufe (kein Auf-/Abstieg).
  */
 export type OutboxPayload =
-  | { kind: 'vocab'; request: VocabGradeRequest; translationCorrect: boolean | null; hasParaphrase: boolean }
+  /** paraphraseOnly: „Wort → Umschreibung“ – Score ist allein die Umschreibung */
+  | { kind: 'vocab'; request: VocabGradeRequest; translationCorrect: boolean | null; hasParaphrase: boolean; paraphraseOnly?: boolean }
   | { kind: 'term'; request: TermGradeRequest }
   | { kind: 'grammar'; request: GrammarGradeRequest };
 

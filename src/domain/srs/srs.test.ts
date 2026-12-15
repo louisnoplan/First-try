@@ -42,11 +42,15 @@ describe('Scores (Plan 5.3)', () => {
 });
 
 describe('Lernrichtung', () => {
-  it('DE→EN, DE→EN, EN→DE, … (2:1)', () => {
-    expect([0, 1, 2, 3, 4, 5].map((n) => vocabDirection(n))).toEqual(['de→en', 'de→en', 'en→de', 'de→en', 'de→en', 'en→de']);
+  const plain = { de: ['Vertrag'] };
+  it('DE→EN, DE→EN, EN→DE, … (2:1), mit Umschreibung auch Wort → Umschreibung', () => {
+    expect([0, 1, 2, 3, 4, 5].map((n) => vocabDirection(plain, n))).toEqual(['de→en', 'de→en', 'en→de', 'de→en', 'de→en', 'en→de']);
+    const withPara = { de: ['Vertrag'], enParaphrase: 'an agreement' };
+    expect([0, 1, 2, 3, 4].map((n) => vocabDirection(withPara, n))).toEqual(['de→en', 'de→en', 'en→de', 'en→para', 'de→en']);
+    expect([0, 1, 2].map((n) => vocabDirection({ de: [], enParaphrase: 'x' }, n))).toEqual(['en→para', 'en→para', 'en→para']);
   });
   it('Verhältnis einstellbar (1:1)', () => {
-    expect([0, 1, 2, 3].map((n) => vocabDirection(n, 1))).toEqual(['de→en', 'en→de', 'de→en', 'en→de']);
+    expect([0, 1, 2, 3].map((n) => vocabDirection(plain, n, 1))).toEqual(['de→en', 'en→de', 'de→en', 'en→de']);
   });
 });
 

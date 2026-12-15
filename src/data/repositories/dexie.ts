@@ -98,8 +98,9 @@ export function createDeckRepository(db: AppDatabase): DeckRepository {
 function validateCard(input: Partial<NewCard> & { kind: Card['kind'] }): void {
   if (input.kind === 'vocab') {
     const v = input as Partial<Extract<NewCard, { kind: 'vocab' }>>;
-    if (v.en !== undefined && !v.en.some((s) => s.trim())) throw new Error('Englisches Wort fehlt.');
-    if (v.de !== undefined && !v.de.some((s) => s.trim())) throw new Error('Deutsches Wort fehlt.');
+    if (v.en !== undefined && !v.en.some((s) => s.trim())) throw new Error('Wort in der Fremdsprache fehlt.');
+    // Ohne deutsche Übersetzung nur mit Umschreibung (dann wird „Wort → Umschreibung“ abgefragt)
+    if (v.de !== undefined && !v.de.some((s) => s.trim()) && !v.enParaphrase?.trim()) throw new Error('Deutsche Übersetzung oder Umschreibung fehlt.');
   } else if (input.kind === 'grammar') {
     const g = input as Partial<Extract<NewCard, { kind: 'grammar' }>>;
     if (g.name !== undefined && !g.name.trim()) throw new Error('Name des Themas fehlt.');
@@ -140,7 +141,7 @@ export function createCardRepository(db: AppDatabase): CardRepository {
     async update(id, patch) {
       const card = await db.cards.get(id);
       if (!active(card)) throw new Error('Karte nicht gefunden.');
-      validateCard({ ...patch, kind: card.kind } as Partial<NewCard> & { kind: Card['kind'] });
+      validateCard({ ...card, ...patch, kind: card.kind } as Partial<NewCard> & { kind: Card['kind'] });
       const updated = { ...card, ...patch, kind: card.kind, id, updatedAt: nowIso() } as Card;
       await db.cards.put(updated);
       return updated;

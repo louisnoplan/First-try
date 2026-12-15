@@ -11,7 +11,8 @@ const language = z.string().trim().min(1).max(40).optional();
 
 export const vocabGradeRequestSchema = z
   .object({
-    direction: z.enum(['de→en', 'en→de']),
+    /** en→para: Wort in der Fremdsprache gezeigt, nur die Umschreibung wird bewertet */
+    direction: z.enum(['de→en', 'en→de', 'en→para']),
     /** Fremdsprache des Stapels; „en“ in direction steht für sie */
     language,
     /** Gezeigtes Wort (alle Formen der Fragenseite) */
@@ -25,6 +26,9 @@ export const vocabGradeRequestSchema = z
   })
   .refine((r) => r.answer !== undefined || (r.paraphrase !== undefined && r.referenceParaphrase !== undefined), {
     message: 'Nichts zu bewerten',
+  })
+  .refine((r) => r.direction !== 'en→para' || (r.answer === undefined && r.paraphrase !== undefined && r.referenceParaphrase !== undefined), {
+    message: 'Bei „Wort → Umschreibung“ wird nur die Umschreibung bewertet',
   });
 export type VocabGradeRequest = z.infer<typeof vocabGradeRequestSchema>;
 

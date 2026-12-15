@@ -31,7 +31,8 @@ export function validateVocabForm(v: VocabFormValues, deckId: string): Result<Ex
   const de = cleanList(v.de);
   const errors: CardFormErrors = {};
   if (!en.length) errors.en = 'Bitte das Wort in der Fremdsprache eingeben.';
-  if (!de.length) errors.de = 'Bitte die deutsche Übersetzung eingeben.';
+  // Ohne Deutsch geht es nur mit Umschreibung – dann wird „Wort → Umschreibung“ abgefragt
+  if (!de.length && !v.enParaphrase.trim()) errors.de = 'Bitte die deutsche Übersetzung eingeben – oder unten eine Umschreibung.';
   if (Object.keys(errors).length) return { ok: false, errors };
   return {
     ok: true,

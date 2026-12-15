@@ -186,8 +186,7 @@
     "vocabCard": {
       "type": "object",
       "required": [
-        "en",
-        "de"
+        "en"
       ],
       "properties": {
         "en": {
@@ -196,17 +195,29 @@
         },
         "de": {
           "$ref": "#/$defs/textList",
-          "description": "Deutsche Übersetzung(en) (Pflicht)."
+          "description": "Deutsche Übersetzung(en). Darf fehlen, wenn es eine Umschreibung (enParaphrase) gibt – dann wird nur „Wort → Umschreibung“ abgefragt."
         },
         "enParaphrase": {
           "$ref": "#/$defs/optionalText",
-          "description": "Umschreibung in der Fremdsprache (optional, wird abgefragt)."
+          "description": "Umschreibung in der Fremdsprache (optional, wird abgefragt: Wort → Umschreibung, Deutsch → Wort + Umschreibung). Pflicht, wenn „de“ fehlt."
         },
         "deParaphrase": {
           "$ref": "#/$defs/optionalText",
           "description": "Deutsche Paraphrase (optional, wird vorerst nicht abgefragt)."
         }
-      }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "de"
+          ]
+        },
+        {
+          "required": [
+            "enParaphrase"
+          ]
+        }
+      ]
     },
     "termCard": {
       "type": "object",

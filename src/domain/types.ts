@@ -51,7 +51,10 @@ export interface VocabCard extends SyncMeta {
    * ≥ 1 Eintrag; [0] ist die Hauptform, weitere Einträge sind akzeptierte Alternativen
    */
   en: string[];
-  /** ≥ 1 Eintrag; [0] ist die Hauptform, weitere Einträge sind akzeptierte Alternativen */
+  /**
+   * Deutsche Übersetzung(en); [0] ist die Hauptform. Darf leer sein, wenn es eine
+   * Umschreibung gibt – dann wird nur „Wort → Umschreibung“ abgefragt.
+   */
   de: string[];
   /** Paraphrase in der Fremdsprache – wird (falls vorhanden) mit abgefragt */
   enParaphrase?: string;
@@ -116,7 +119,8 @@ export type Card = VocabCard | TermCard | GrammarCard;
 export type Stage = 'new' | 'mc' | 'write' | 'review';
 
 /** Bei Vokabeln steht „en“ für die Fremdsprache des Stapels. */
-export type Direction = 'de→en' | 'en→de' | 'term→expl' | 'grammar';
+/** en→para: Wort in der Fremdsprache gezeigt ⇒ Umschreibung in der Fremdsprache */
+export type Direction = 'de→en' | 'en→de' | 'en→para' | 'term→expl' | 'grammar';
 
 /** Lernstand einer Karte (1:1 zu Card, getrennt gespeichert). */
 export interface CardProgress {

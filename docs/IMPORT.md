@@ -41,9 +41,15 @@ Formale Beschreibung: [`deck.schema.json`](deck.schema.json), für Grammatik [`g
 | Feld | Pflicht | Beschreibung |
 |---|---|---|
 | `en` | ja | Wort in der Fremdsprache (heißt aus Kompatibilitätsgründen immer `en`, auch bei Französisch usw.) |
-| `de` | ja | Deutsche Übersetzung |
-| `enParaphrase` | nein | Umschreibung in der Fremdsprache – wird mit abgefragt |
+| `de` | ja* | Deutsche Übersetzung. *Darf fehlen, wenn `enParaphrase` gesetzt ist – dann wird nur „Wort → Umschreibung“ abgefragt. |
+| `enParaphrase` | nein | Umschreibung in der Fremdsprache – wird abgefragt: Wort → Umschreibung (Auswahl und Schreiben), Deutsch → Wort + Umschreibung (beides anklicken bzw. beides schreiben) |
 | `deParaphrase` | nein | Deutsche Paraphrase – wird vorerst nicht abgefragt |
+
+**Nur Wort und Umschreibung (ohne Deutsch):**
+
+```json
+{ "en": "gist", "enParaphrase": "the main point or general meaning of something" }
+```
 
 **Mehrere richtige Antworten:** `en` und `de` dürfen ein String oder eine Liste sein. Der erste Eintrag ist die Hauptform (wird angezeigt), alle weiteren werden beim Abfragen ebenfalls als richtig akzeptiert:
 

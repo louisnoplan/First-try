@@ -57,7 +57,7 @@ describe('parseDeckFile – Vokabeln', () => {
     if (!r.ok) return;
     expect(r.file.cards).toHaveLength(1);
     expect(r.file.errors).toEqual([
-      'Karte 2 („invoice“): Feld „de (Deutsch)“ fehlt',
+      'Karte 2 („invoice“): Feld „de (Deutsch)“ fehlt (ohne Deutsch braucht die Karte eine Umschreibung „enParaphrase“)',
       'Karte 3: Feld „en (Englisch)“ ist leer',
       'Karte 4: ist kein Objekt',
     ]);

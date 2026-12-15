@@ -79,3 +79,16 @@ describe('Ablauf einer Runde', () => {
     expect(r.queue).toEqual(['rev', 'other']);
   });
 });
+
+describe('sessionProgress', () => {
+  it('Gesamtzahl bleibt fest, auch wenn Karten erneut eingereiht werden', async () => {
+    const { sessionProgress } = await import('./session');
+    let s = startSession(['a', 'b', 'c']);
+    expect(sessionProgress(s)).toEqual({ done: 0, total: 3 });
+    s = afterAnswer(s, { correct: false, requeue: true, stillLearning: true }, seededRng(1));
+    expect(s.queue.length).toBe(4);
+    expect(sessionProgress(s)).toEqual({ done: 0, total: 3 });
+    while (!isFinished(s)) s = afterAnswer(s, { correct: true, requeue: false, stillLearning: false });
+    expect(sessionProgress(s)).toEqual({ done: 3, total: 3 });
+  });
+});

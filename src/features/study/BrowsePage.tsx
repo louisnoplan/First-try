@@ -12,7 +12,7 @@ import { shuffle } from '@/lib/random';
 import { deckLanguage, languageInfo } from '@/domain/languages';
 import { GrammarDetails } from './GrammarDetails';
 
-function Front({ card }: { card: Card }) {
+function Front({ card, lang }: { card: Card; lang?: string }) {
   if (card.kind === 'grammar') return <p className="text-3xl leading-tight font-semibold break-words">{card.name}</p>;
   if (card.kind === 'term')
     return (
@@ -20,6 +20,13 @@ function Front({ card }: { card: Card }) {
         <p className="text-3xl leading-tight font-semibold break-words">{card.term}</p>
         {card.aliases && card.aliases.length > 0 && <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">auch: {card.aliases.join(', ')}</p>}
       </>
+    );
+  // Ohne Deutsch: Wort vorn, Umschreibung hinten
+  if (!card.de.length)
+    return (
+      <p lang={lang} className="text-3xl leading-tight font-semibold break-words">
+        {card.en.join(', ')}
+      </p>
     );
   return (
     <p lang="de" className="text-3xl leading-tight font-semibold break-words">
@@ -38,9 +45,11 @@ function Back({ card, lang }: { card: Card; lang?: string }) {
   if (card.kind === 'term') return <p className="text-lg leading-relaxed whitespace-pre-wrap">{card.explanation}</p>;
   return (
     <div className="space-y-3">
-      <p lang={lang} className="text-3xl leading-tight font-semibold break-words">
-        {card.en.join(', ')}
-      </p>
+      {card.de.length > 0 && (
+        <p lang={lang} className="text-3xl leading-tight font-semibold break-words">
+          {card.en.join(', ')}
+        </p>
+      )}
       {card.enParaphrase && (
         <p lang={lang} className="text-slate-600 dark:text-slate-300">
           {card.enParaphrase}
@@ -60,6 +69,7 @@ export function BrowsePage() {
   const [params] = useSearchParams();
   const deckId = params.get('stapel') ?? undefined;
   const summary = useDeckSummary(deckId);
+  const cardLang = summary?.deck.mode === 'terms' ? undefined : languageInfo(summary ? deckLanguage(summary.deck) : undefined).code;
   const deckCards = useDeckCards(deckId);
   const navigate = useNavigate();
   const dismissToast = useDismissToast();
@@ -155,11 +165,11 @@ export function BrowsePage() {
         >
           <div className={`relative h-full min-h-80 transition-transform duration-500 transform-3d ${flipped ? 'rotate-y-180' : ''}`}>
             <div className="absolute inset-0 flex flex-col items-center justify-center rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-200 backface-hidden dark:bg-slate-900 dark:ring-slate-800">
-              <Front card={card} />
+              <Front card={card} lang={cardLang} />
               <p className="absolute bottom-4 text-sm text-slate-500 dark:text-slate-400">Tippen zum Umdrehen</p>
             </div>
             <div className="absolute inset-0 flex rotate-y-180 flex-col items-center justify-center overflow-y-auto rounded-3xl bg-primary-50 p-6 text-center shadow-sm ring-1 ring-primary-100 backface-hidden dark:bg-slate-800 dark:ring-slate-700">
-              <Back card={card} lang={summary?.deck.mode === 'terms' ? undefined : languageInfo(summary ? deckLanguage(summary.deck) : undefined).code} />
+              <Back card={card} lang={cardLang} />
             </div>
           </div>
         </button>

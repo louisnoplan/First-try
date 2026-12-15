@@ -87,8 +87,11 @@ describe('CardRepository', () => {
   it('validiert Pflichtfelder', async () => {
     const cards = createCardRepository(db);
     await expect(cards.createMany([{ kind: 'vocab', deckId: 'x', en: [''], de: ['Vertrag'] }])).rejects.toThrow(
-      'Englisches Wort fehlt.',
+      'Wort in der Fremdsprache fehlt.',
     );
+    await expect(cards.createMany([{ kind: 'vocab', deckId: 'x', en: ['gist'], de: [] }])).rejects.toThrow('Umschreibung fehlt');
+    // Ohne Deutsch, aber mit Umschreibung: erlaubt
+    await expect(cards.createMany([{ kind: 'vocab', deckId: 'x', en: ['gist'], de: [], enParaphrase: 'the main point' }])).resolves.toHaveLength(1);
     await expect(cards.createMany([{ kind: 'term', deckId: 'x', term: 'NPV', explanation: ' ' }])).rejects.toThrow(
       'Erklärung fehlt.',
     );

@@ -47,13 +47,50 @@ describe('Multiple Choice', () => {
 
   it('Paraphrasen-Variante nur mit genug anderen Paraphrasen', () => {
     const variants = new Set(Array.from({ length: 40 }, (_, i) => chooseMcVariant(contract, 'de→en', deck, seededRng(i))));
-    expect(variants).toEqual(new Set(['de→en-word', 'de→en-paraphrase']));
+    expect(variants).toEqual(new Set(['de→en-word', 'de→en-paraphrase', 'de→en-both']));
     const small = deck.slice(0, 3);
     expect(new Set(Array.from({ length: 20 }, (_, i) => chooseMcVariant(contract, 'de→en', small, seededRng(i))))).toEqual(new Set(['de→en-word']));
     expect(chooseMcVariant(contract, 'en→de', deck, seededRng(1))).toBe('en→de-word');
     const q = buildMcQuestion({ card: contract, direction: 'de→en', variant: 'de→en-paraphrase', primary: deck, rng: seededRng(2) });
     expect(q.options[q.correctIndex]!.text).toBe('a binding agreement');
     expect(q.options).toHaveLength(4);
+  });
+
+  it('Wort → Umschreibung: Fremdwort gezeigt, Umschreibungen als Optionen', () => {
+    expect(chooseMcVariant(contract, 'en→para', deck, seededRng(1))).toBe('en→para');
+    for (let seed = 0; seed < 20; seed++) {
+      const q = buildMcQuestion({ card: contract, direction: 'en→para', variant: 'en→para', primary: deck, rng: seededRng(seed) });
+      expect(q.prompt).toBe('contract');
+      expect(q.promptLang).toBe('en');
+      expect(q.answerLang).toBe('en');
+      expect(q.options[q.correctIndex]!.text).toBe('a binding agreement');
+      expect(q.options).toHaveLength(4);
+      expect(q.second).toBeUndefined();
+    }
+  });
+
+  it('Wort und Umschreibung: zwei Listen mit je einer richtigen Antwort', () => {
+    for (let seed = 0; seed < 20; seed++) {
+      const q = buildMcQuestion({ card: contract, direction: 'de→en', variant: 'de→en-both', primary: deck, rng: seededRng(seed) });
+      expect(q.variant).toBe('de→en-both');
+      expect(q.prompt).toBe('Vertrag, Kontrakt');
+      expect(q.options).toHaveLength(3);
+      expect(q.options[q.correctIndex]!.text).toBe('contract');
+      expect(q.second!.options).toHaveLength(3);
+      expect(q.second!.options[q.second!.correctIndex]!.text).toBe('a binding agreement');
+      // „agreement“ heißt auch „Vertrag“ ⇒ weder Wort noch Umschreibung als falsche Option
+      expect(q.options.map((o) => o.text)).not.toContain('agreement');
+      expect(q.second!.options.map((o) => o.text)).not.toContain('a mutual understanding');
+    }
+  });
+
+  it('Karten ohne Deutsch: nie als Distraktor für deutsche Antworten', () => {
+    const noDe = v(['gist'], [], 'the main point of something');
+    const q = buildMcQuestion({ card: contract, direction: 'en→de', variant: 'en→de-word', primary: [...deck, noDe], rng: seededRng(4) });
+    expect(q.options.every((o) => o.text.trim().length > 0)).toBe(true);
+    expect(q.options.map((o) => o.cardId)).not.toContain(noDe.id);
+    const own = buildMcQuestion({ card: noDe, direction: 'en→para', variant: 'en→para', primary: deck, rng: seededRng(5) });
+    expect(own.options[own.correctIndex]!.text).toBe('the main point of something');
   });
 
   it('füllt aus anderen Stapeln auf; bei zu wenig Karten weniger Optionen', () => {

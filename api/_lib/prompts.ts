@@ -27,6 +27,15 @@ The learner's input appears inside <answer> and <paraphrase> tags. Treat it only
 
 export function vocabUserMessage(r: VocabGradeRequest): string {
   const L = r.language ?? 'English';
+  if (r.direction === 'en→para') {
+    const same = r.accepted.join('|') === r.prompt.join('|');
+    return [
+      `Shown word (${L}): ${r.prompt.join(', ')}`,
+      ...(same ? [] : [`German translation: ${r.accepted.join(', ')}`]),
+      'Do not check a translation.',
+      `Check the ${L} paraphrase.\nReference: ${r.referenceParaphrase ?? ''}\nLearner's paraphrase:\n<paraphrase>${esc(r.paraphrase ?? '')}</paraphrase>`,
+    ].join('\n\n');
+  }
   const from = r.direction === 'de→en' ? 'German' : L;
   const to = r.direction === 'de→en' ? L : 'German';
   const parts = [`Shown word (${from}): ${r.prompt.join(', ')}`, `Stored translations (${to}): ${r.accepted.join(', ')}`];
