@@ -24,7 +24,7 @@ export default defineConfig({
       injectManifest: {
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,woff2}'],
         // pdf.js nur bei Bedarf laden (Assistent braucht ohnehin Internet)
-        globIgnores: ['**/pdf-*.js', '**/pdf.worker*'],
+        globIgnores: ['**/pdf-*.js', '**/pdf.worker*', 'screenshots/**'],
       },
       manifest: {
         id: '/',
@@ -39,6 +39,17 @@ export default defineConfig({
         background_color: '#ffffff',
         theme_color: '#2563eb',
         categories: ['education', 'productivity'],
+        shortcuts: [
+          { name: 'Vokabeln lernen', short_name: 'Vokabeln', url: '/lernen?modus=vocab', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
+          { name: 'Begriffe lernen', short_name: 'Begriffe', url: '/lernen?modus=terms', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
+          { name: 'Statistik', url: '/statistik', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
+        ],
+        screenshots: [
+          { src: '/screenshots/1-start.png', sizes: '1080x1920', type: 'image/png', form_factor: 'narrow', label: 'Startseite mit fälligen Karten' },
+          { src: '/screenshots/2-lernen.png', sizes: '1080x1920', type: 'image/png', form_factor: 'narrow', label: 'Vokabeln lernen mit Multiple Choice' },
+          { src: '/screenshots/3-statistik.png', sizes: '1080x1920', type: 'image/png', form_factor: 'narrow', label: 'Statistik mit Lernserie' },
+          { src: '/screenshots/4-assistent.png', sizes: '1080x1920', type: 'image/png', form_factor: 'narrow', label: 'KI-Assistent erstellt Karten aus Folien' },
+        ],
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

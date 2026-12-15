@@ -280,7 +280,7 @@ function SetupView({ offline, onDraft }: { offline: boolean; onDraft: (d: Draft)
                 <p className="text-sm font-medium text-slate-700 dark:text-slate-300">Seiten</p>
                 <div className="mt-1.5 flex items-center gap-2">
                   <PageInput label="Von Seite" value={pdf.from} max={pdf.pdf.pages} onChange={(from) => setPdf({ ...pdf, from })} />
-                  <span className="text-slate-400">–</span>
+                  <span className="text-slate-500 dark:text-slate-400">–</span>
                   <PageInput label="Bis Seite" value={pdf.to} max={pdf.pdf.pages} onChange={(to) => setPdf({ ...pdf, to })} />
                   <span className="text-sm text-slate-500 dark:text-slate-400">von {pdf.pdf.pages}</span>
                 </div>
@@ -496,7 +496,7 @@ function DraftItem({ card, invalid, onChange }: { card: DraftCard; invalid: bool
               <>
                 <p className="font-medium">
                   <span lang="en">{f.en}</span>
-                  <span className="px-1.5 text-slate-400">→</span>
+                  <span className="px-1.5 text-slate-500 dark:text-slate-400">→</span>
                   <span lang="de">{f.de}</span>
                 </p>
                 {f.enParaphrase && (

@@ -27,7 +27,7 @@ function ModeTile({ mode, icon, text }: (typeof modes)[number]) {
       to={`/${mode === 'vocab' ? 'vokabeln' : 'begriffe'}`}
       className="group flex items-center gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition hover:ring-primary-500 active:scale-[0.99] dark:bg-slate-900 dark:ring-slate-800"
     >
-      <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-primary-600 text-white dark:bg-primary-500">
+      <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-primary-600 text-white dark:bg-primary-600">
         <Icon name={icon} className="size-7" />
       </div>
       <div className="min-w-0 flex-1">
@@ -37,13 +37,13 @@ function ModeTile({ mode, icon, text }: (typeof modes)[number]) {
           <p className="mt-1 text-sm">
             <span className="font-medium text-primary-600 dark:text-primary-400">{stats.due} fällig</span>
             {stats.fresh > 0 && <span className="text-slate-500 dark:text-slate-400"> · {stats.fresh} neu</span>}
-            <span className="text-slate-400"> · {stats.decks} Stapel</span>
+            <span className="text-slate-500 dark:text-slate-400"> · {stats.decks} Stapel</span>
           </p>
         ) : (
           <Skeleton className="mt-2 h-4 w-28" />
         )}
       </div>
-      <Icon name="chevronRight" className="size-5 text-slate-400 group-hover:text-primary-500" />
+      <Icon name="chevronRight" className="size-5 text-slate-500 dark:text-slate-400 group-hover:text-primary-500" />
     </Link>
   );
 }
@@ -57,7 +57,7 @@ function StreakBadge() {
       className="flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-sm font-medium ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"
       aria-label={`Lernserie: ${n} ${n === 1 ? 'Tag' : 'Tage'} in Folge${streak && !streak.studiedToday && n > 0 ? ', heute noch nicht gelernt' : ''}`}
     >
-      <Icon name="flame" className={`size-4 ${streak?.studiedToday ? 'text-orange-500' : 'text-slate-400'}`} />
+      <Icon name="flame" className={`size-4 ${streak?.studiedToday ? 'text-orange-500' : 'text-slate-500 dark:text-slate-400'}`} />
       {n}
     </Link>
   );

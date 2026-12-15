@@ -78,7 +78,7 @@ export function AiSettings() {
             <button
               type="button"
               onClick={() => setShow((s) => !s)}
-              className="absolute inset-y-0 right-0 grid w-16 place-items-center text-xs font-medium text-slate-500"
+              className="absolute inset-y-0 right-0 grid w-16 place-items-center text-xs font-medium text-slate-500 dark:text-slate-400"
               aria-label={show ? 'Code verbergen' : 'Code anzeigen'}
             >
               {show ? 'Aus' : 'Zeigen'}

@@ -68,7 +68,7 @@ export function CardList({
                       </p>
                       <p className="text-sm text-slate-600 dark:text-slate-300">{c.de.join(', ')}</p>
                       {c.enParaphrase && (
-                        <p lang="en" className="mt-0.5 truncate text-sm text-slate-400 italic">
+                        <p lang="en" className="mt-0.5 truncate text-sm text-slate-500 dark:text-slate-400 italic">
                           {c.enParaphrase}
                         </p>
                       )}
@@ -76,7 +76,7 @@ export function CardList({
                   ) : (
                     <>
                       <p className="font-medium">{c.term}</p>
-                      {c.aliases?.length ? <p className="text-sm text-slate-400">auch: {c.aliases.join(', ')}</p> : null}
+                      {c.aliases?.length ? <p className="text-sm text-slate-500 dark:text-slate-400">auch: {c.aliases.join(', ')}</p> : null}
                       <p className="line-clamp-2 text-sm text-slate-600 dark:text-slate-300">{c.explanation}</p>
                     </>
                   )}

@@ -61,7 +61,7 @@ function DeckRow({ deck, stats }: DeckSummary) {
             </p>
           </div>
           {deck.targetDate && <TargetDateBadge targetDate={deck.targetDate} />}
-          <Icon name="chevronRight" className="mt-0.5 size-5 shrink-0 text-slate-400" />
+          <Icon name="chevronRight" className="mt-0.5 size-5 shrink-0 text-slate-500 dark:text-slate-400" />
         </div>
         <StageBar stats={stats} className="mt-3 h-1.5" />
       </Link>

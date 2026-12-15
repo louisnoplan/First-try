@@ -2,7 +2,29 @@
 
 Persönliche Lern-App (PWA, mobile first) für **Vokabeln** (Englisch–Deutsch) und **Begriffe** (Fachbegriffe mit Erklärung) – mit Spaced Repetition, Zieldatum pro Stapel und KI-Bewertung über die Claude API.
 
-Plan und Entscheidungen: [`docs/PLAN.md`](docs/PLAN.md) · Import/Export-Format: [`docs/IMPORT.md`](docs/IMPORT.md) · **KI und Hosting einrichten: [`docs/KI-EINRICHTUNG.md`](docs/KI-EINRICHTUNG.md)** · **Erinnerungen: [`docs/ERINNERUNGEN.md`](docs/ERINNERUNGEN.md)**
+## Funktionen
+
+- **Stapel** für Vokabeln (Englisch/Deutsch, optional englische Umschreibung) und Begriffe (Begriff/Erklärung), beliebig viele, mit optionalem Zieldatum
+- **Lernen:** Multiple Choice → Schreiben → Spaced Repetition; Deutsch → Englisch doppelt so oft (einstellbar), Groß-/Kleinschreibung zählt, Synonyme zählen
+- **KI-Bewertung** (Claude) für Umschreibungen und Begriffserklärungen mit 0–10 Punkten und Feedback; offline Selbsteinschätzung oder Bewertung später
+- **KI-Assistent:** Karten aus PDF/Fotos vorschlagen lassen, Felder per „Vorschlag“ ergänzen
+- **Durchblättern** ohne Einfluss auf den Fortschritt
+- **Statistik**, Lernserie, tägliche **Erinnerung** per Push
+- **Import/Export** (JSON) pro Stapel und **komplette Sicherung**
+- Offline nutzbar, installierbar, hell/dunkel, keine Anmeldung, Daten bleiben auf dem Gerät
+
+## Anleitungen
+
+| Dokument | Inhalt |
+|---|---|
+| **[`docs/DEPLOY.md`](docs/DEPLOY.md)** | **Veröffentlichen: Checkliste, alle Umgebungsvariablen, Updates, Fehlersuche** |
+| [`docs/KI-EINRICHTUNG.md`](docs/KI-EINRICHTUNG.md) | API-Schlüssel, Zugangscode, Vercel, Kosten |
+| [`docs/ERINNERUNGEN.md`](docs/ERINNERUNGEN.md) | Push-Erinnerungen (VAPID, Zeitdienst) |
+| [`docs/PLAY-STORE.md`](docs/PLAY-STORE.md) | Optional: Veröffentlichung im Google Play Store (TWA) |
+| [`docs/IMPORT.md`](docs/IMPORT.md) | Import/Export-Format |
+| [`docs/PLAN.md`](docs/PLAN.md) | Plan, Entscheidungen, Umsetzungsnotizen |
+
+Die Datenschutzerklärung der App liegt unter `/datenschutz` (Kontaktdaten über `VITE_CONTACT_NAME`/`VITE_CONTACT_EMAIL`).
 
 ## Entwicklung
 
@@ -24,4 +46,5 @@ npm run preview    # Produktions-Build lokal ansehen (auch offline testbar)
 | `src/components/` | Wiederverwendbare UI-Bausteine |
 | `src/sw.ts` | Service Worker (Offline-Cache, Push-Benachrichtigungen) |
 | `api/` | Serverless-Funktionen (Vercel): Zugangscode, Rate-Limit, KI-Bewertung über die Claude API |
-| `public/.well-known/assetlinks.json` | Für die Play-Store-Veröffentlichung (TWA), wird später befüllt |
+| `api/assetlinks.ts` | Liefert `/.well-known/assetlinks.json` für die Play-Store-App (TWA) aus Umgebungsvariablen |
+| `public/screenshots/`, `docs/store/` | Screenshots fürs Manifest und den Store-Eintrag |

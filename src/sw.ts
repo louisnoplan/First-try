@@ -20,7 +20,7 @@ self.addEventListener('message', (event) => {
   if (event.data?.type === 'SKIP_WAITING') void self.skipWaiting();
 });
 
-// Lernerinnerungen (Inhalt kommt in Schritt 10 vom Server)
+// Lernerinnerungen: Titel/Text/Ziel kommen vom Server (api/reminders/cron)
 self.addEventListener('push', (event) => {
   const data = (() => {
     try {

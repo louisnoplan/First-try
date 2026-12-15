@@ -147,7 +147,7 @@ export function BrowsePage() {
           <div className={`relative h-full min-h-80 transition-transform duration-500 transform-3d ${flipped ? 'rotate-y-180' : ''}`}>
             <div className="absolute inset-0 flex flex-col items-center justify-center rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-200 backface-hidden dark:bg-slate-900 dark:ring-slate-800">
               <Front card={card} />
-              <p className="absolute bottom-4 text-sm text-slate-400">Tippen zum Umdrehen</p>
+              <p className="absolute bottom-4 text-sm text-slate-500 dark:text-slate-400">Tippen zum Umdrehen</p>
             </div>
             <div className="absolute inset-0 flex rotate-y-180 flex-col items-center justify-center overflow-y-auto rounded-3xl bg-primary-50 p-6 text-center shadow-sm ring-1 ring-primary-100 backface-hidden dark:bg-slate-800 dark:ring-slate-700">
               <Back card={card} />
@@ -185,7 +185,7 @@ export function BrowsePage() {
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium">{summary?.deck.name ?? ''}</p>
             <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-              <div className="h-full rounded-full bg-primary-600 transition-[width] duration-300 dark:bg-primary-500" style={{ width: `${(done ? 1 : progress) * 100}%` }} />
+              <div className="h-full rounded-full bg-primary-600 transition-[width] duration-300 dark:bg-primary-600" style={{ width: `${(done ? 1 : progress) * 100}%` }} />
             </div>
           </div>
           <span className="min-w-12 text-right text-sm text-slate-500 tabular-nums dark:text-slate-400">
@@ -193,7 +193,9 @@ export function BrowsePage() {
           </span>
         </div>
       </header>
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-4 pt-2 pb-[max(1.5rem,env(safe-area-inset-bottom))]">{body}</main>
+      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-4 pt-2 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+        <h1 className="sr-only">Durchblättern</h1>
+        {body}</main>
     </div>
   );
 }

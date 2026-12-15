@@ -328,7 +328,7 @@ export function WriteQuestionView({
             <div>
               <p className="text-sm text-slate-500 dark:text-slate-400">Deine Umschreibung</p>
               <p lang="en" className="whitespace-pre-wrap">
-                {para || <span className="text-slate-400 italic">– keine –</span>}
+                {para || <span className="text-slate-500 dark:text-slate-400 italic">– keine –</span>}
               </p>
             </div>
             {paraphraseByAi && <ScoreBadge score={r.ai!.paraphraseScore!} label="Umschreibung" />}

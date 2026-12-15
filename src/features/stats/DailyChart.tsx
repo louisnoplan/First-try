@@ -39,7 +39,7 @@ export function DailyChart({ data }: { data: DayCount[] }) {
       </p>
       <div className="relative mt-1 flex">
         {/* recessive Achse: nur Obergrenze und Null */}
-        <div className="flex h-36 w-7 shrink-0 flex-col justify-between pr-1.5 text-right text-xs text-slate-400 tabular-nums" aria-hidden>
+        <div className="flex h-36 w-7 shrink-0 flex-col justify-between pr-1.5 text-right text-xs text-slate-500 dark:text-slate-400 tabular-nums" aria-hidden>
           <span className="-translate-y-1/2">{max}</span>
           <span className="translate-y-1/2">0</span>
         </div>
@@ -76,7 +76,7 @@ export function DailyChart({ data }: { data: DayCount[] }) {
           </div>
         </div>
       </div>
-      <div className="ml-7 flex text-[0.7rem] text-slate-400" aria-hidden>
+      <div className="ml-7 flex text-[0.7rem] text-slate-500 dark:text-slate-400" aria-hidden>
         {data.map((d, i) => (
           <span key={d.date} className={`flex-1 overflow-visible text-center whitespace-nowrap ${i === active ? 'font-semibold text-slate-700 dark:text-slate-200' : ''}`}>
             {dense ? ((data.length - 1 - i) % 7 === 0 ? shortDate(d.date) : '') : weekday(d.date)}

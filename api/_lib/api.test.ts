@@ -131,3 +131,14 @@ describe('claudeGrader mit echtem SDK (simulierte API)', () => {
     expect(sent).not.toHaveProperty('temperature');
   });
 });
+
+describe('Digital Asset Links (TWA)', () => {
+  it('nur mit gültigem Paketnamen und Fingerabdruck', async () => {
+    const { assetLinks } = await import('../assetlinks.js');
+    const fp = Array.from({ length: 32 }, (_, i) => (i * 7 % 256).toString(16).padStart(2, '0')).join(':');
+    expect(assetLinks({})).toEqual([]);
+    expect(assetLinks({ TWA_PACKAGE_NAME: 'app.karteikarten', TWA_SHA256_FINGERPRINTS: 'kaputt' })).toEqual([]);
+    const res = assetLinks({ TWA_PACKAGE_NAME: 'app.karteikarten', TWA_SHA256_FINGERPRINTS: `${fp}, ${fp.toUpperCase()}` });
+    expect(res[0]!.target).toEqual({ namespace: 'android_app', package_name: 'app.karteikarten', sha256_cert_fingerprints: [fp.toUpperCase()] });
+  });
+});

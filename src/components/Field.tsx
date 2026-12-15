@@ -83,7 +83,7 @@ export function SearchField({
       <svg
         viewBox="0 0 24 24"
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-slate-400"
+        className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-slate-500 dark:text-slate-400"
         fill="none"
         stroke="currentColor"
         strokeWidth={1.8}

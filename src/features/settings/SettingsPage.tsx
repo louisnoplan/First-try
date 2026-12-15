@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { Link } from 'react-router';
 import { PageHeader } from '@/components/PageHeader';
 import { Icon, type IconName } from '@/components/Icon';
 import { useTheme, type ThemePreference } from '@/lib/theme';
@@ -7,6 +8,7 @@ import { setAppSetting, useAppSetting } from '@/data/appSettings';
 import { AiSettings } from './AiSettings';
 import { Segmented } from '@/components/Segmented';
 import { ReminderSettings } from './ReminderSettings';
+import { BackupSettings } from './BackupSettings';
 
 const themeOptions: { value: ThemePreference; label: string; icon: IconName }[] = [
   { value: 'light', label: 'Hell', icon: 'sun' },
@@ -120,9 +122,17 @@ export function SettingsPage() {
           <ReminderSettings />
         </Section>
         <Section title="Speicher">
-          <StorageStatus />
+          <div className="flex flex-col gap-5">
+            <StorageStatus />
+            <BackupSettings />
+          </div>
         </Section>
-        <p className="pb-4 text-center text-xs text-slate-400">Version {__APP_VERSION__}</p>
+        <p className="pb-4 text-center text-xs text-slate-500 dark:text-slate-400">
+          Version {__APP_VERSION__} ·{' '}
+          <Link to="/datenschutz" className="underline hover:text-slate-600 dark:hover:text-slate-300">
+            Datenschutz
+          </Link>
+        </p>
       </div>
     </>
   );

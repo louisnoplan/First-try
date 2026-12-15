@@ -1,5 +1,7 @@
 # KI-Bewertung einrichten (Claude API + Vercel)
 
+> Die Gesamt-Checkliste mit allen Umgebungsvariablen (auch Erinnerungen, Datenschutz, Play Store) steht in [`DEPLOY.md`](DEPLOY.md).
+
 Diese Anleitung bringt die App ins Internet und schaltet die KI-Bewertung frei. Dauer: etwa 20 Minuten. Du brauchst:
 
 - einen GitHub-Account (das Repository liegt dort schon),

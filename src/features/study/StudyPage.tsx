@@ -72,7 +72,7 @@ function StudySession({ scope }: { scope: StudyScope }) {
             aria-valuemax={100}
             aria-valuenow={Math.round(progress * 100)}
           >
-            <div className="h-full rounded-full bg-primary-600 transition-[width] duration-300 dark:bg-primary-500" style={{ width: `${progress * 100}%` }} />
+            <div className="h-full rounded-full bg-primary-600 transition-[width] duration-300 dark:bg-primary-600" style={{ width: `${progress * 100}%` }} />
           </div>
           <span className="min-w-12 text-right text-sm text-slate-500 tabular-nums dark:text-slate-400">
             {phase.kind === 'question' ? `${phase.position}/${phase.total}` : ''}
@@ -81,6 +81,8 @@ function StudySession({ scope }: { scope: StudyScope }) {
       </header>
 
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-4 pt-2 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+        <h1 className="sr-only">Lernrunde</h1>
+        
         {phase.kind === 'loading' && (
           <div className="flex flex-1 flex-col gap-4" aria-busy="true" aria-label="Lädt">
             <Skeleton className="h-44" />

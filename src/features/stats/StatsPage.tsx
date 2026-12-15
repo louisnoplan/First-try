@@ -92,7 +92,7 @@ export function StatsPage() {
               <div className="flex items-center gap-4">
                 <div
                   className={`grid size-16 shrink-0 place-items-center rounded-2xl ${
-                    streak.studiedToday ? 'bg-orange-100 text-orange-600 dark:bg-orange-950 dark:text-orange-400' : 'bg-slate-100 text-slate-400 dark:bg-slate-800'
+                    streak.studiedToday ? 'bg-orange-100 text-orange-600 dark:bg-orange-950 dark:text-orange-400' : 'bg-slate-100 text-slate-500 dark:bg-slate-800'
                   }`}
                 >
                   <Icon name="flame" className="size-9" />
