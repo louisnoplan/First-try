@@ -9,6 +9,8 @@ import { AiSettings } from './AiSettings';
 import { Segmented } from '@/components/Segmented';
 import { ReminderSettings } from './ReminderSettings';
 import { BackupSettings } from './BackupSettings';
+import { BulkImportSheet } from '@/features/io/BulkImportSheet';
+import { Button } from '@/components/Button';
 
 const themeOptions: { value: ThemePreference; label: string; icon: IconName }[] = [
   { value: 'light', label: 'Hell', icon: 'sun' },
@@ -54,6 +56,22 @@ function StorageStatus() {
           Absichern
         </button>
       )}
+    </div>
+  );
+}
+
+function ImportSettings() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="flex flex-col gap-3">
+      <div>
+        <p className="font-medium">Dateien importieren</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">Grammatik, Vokabeln und Begriffe – mehrere Dateien auf einmal. Die App sortiert sie selbst ein.</p>
+      </div>
+      <Button variant="secondary" onClick={() => setOpen(true)}>
+        Dateien importieren
+      </Button>
+      <BulkImportSheet open={open} onClose={() => setOpen(false)} />
     </div>
   );
 }
@@ -111,6 +129,9 @@ export function SettingsPage() {
               </button>
             ))}
           </div>
+        </Section>
+        <Section title="Importieren">
+          <ImportSettings />
         </Section>
         <Section title="Lernen">
           <StudySettings />

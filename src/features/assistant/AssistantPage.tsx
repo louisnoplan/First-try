@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { v4 as uuid } from 'uuid';
 import { PageHeader } from '@/components/PageHeader';
+import { CopyPromptCard } from '@/features/io/CopyPromptCard';
 import { EmptyState } from '@/components/EmptyState';
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
@@ -51,6 +52,12 @@ export function AssistantPage() {
           />
         ) : (
           <SetupView offline={ai === 'offline'} onDraft={setDraft} />
+        )}
+        {/* Ohne Zugangscode oder für große Unterlagen: Dateien im normalen Claude-Chat erstellen lassen */}
+        {!draft && (
+          <div className="pb-8">
+            <CopyPromptCard />
+          </div>
         )}
       </div>
     </>

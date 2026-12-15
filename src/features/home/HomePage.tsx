@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
+import { BulkImportSheet } from '@/features/io/BulkImportSheet';
 import { useDeckSummaries } from '@/data/hooks';
 import { useLanguages } from '@/data/languages';
 import { useStreak } from '@/data/stats';
@@ -75,6 +77,23 @@ function StreakBadge() {
   );
 }
 
+function ImportButton() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="flex min-h-12 items-center justify-center gap-2 rounded-2xl px-4 text-sm font-medium text-primary-600 ring-1 ring-slate-200 hover:bg-primary-50 dark:text-primary-400 dark:ring-slate-800 dark:hover:bg-slate-900"
+      >
+        <Icon name="upload" className="size-5" />
+        Dateien importieren
+      </button>
+      <BulkImportSheet open={open} onClose={() => setOpen(false)} />
+    </>
+  );
+}
+
 export function HomePage() {
   return (
     <div className="pt-safe mx-auto max-w-xl px-4">
@@ -90,6 +109,7 @@ export function HomePage() {
       <div className="flex flex-col gap-4">
         <LanguagesTile />
         <TermsTile />
+        <ImportButton />
       </div>
     </div>
   );

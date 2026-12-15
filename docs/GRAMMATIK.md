@@ -19,6 +19,8 @@ Hat ein Thema keine Übungssätze, erklärst du in Stufe 3 und 4 die Regel in ei
 
 ## Datei hochladen
 
+Am schnellsten: auf der Startseite **Dateien importieren** und alle Kapitel-Dateien auf einmal wählen (siehe [`IMPORT.md`](IMPORT.md#dateien-importieren-zentral)). Einzeln geht es so:
+
 1. **Sprachen → Englisch** (oder eine andere Sprache) **→ Grammatik**
 2. Oben rechts auf das **Import-Symbol** tippen und die Datei auswählen.
 3. In der Vorschau siehst du, wie viele Themen neu sind und welche fehlerhaft sind. Dann auf **Importieren** tippen.
@@ -98,38 +100,14 @@ Tipps:
 
 ## Datei von Claude erstellen lassen
 
-Lade deine Grammatik-Unterlagen (PDF, Fotos, Notizen) in Claude hoch und nutze diesen Prompt:
+Am einfachsten geht das mit **„Prompt kopieren“** in der App (unter *Assistent* oder *Dateien importieren*):
 
-```text
-Erstelle aus den angehängten Unterlagen eine Grammatik-Lerndatei als JSON in genau diesem Format:
+1. Fremdsprache wählen, auf **Prompt kopieren** tippen.
+2. In einem normalen Claude-Chat einfügen und dein Material anhängen (z. B. das Grammatikbuch als PDF).
+3. Claude listet zuerst die geplanten Dateien auf (Grammatik pro Kapitel, Vokabeln, Begriffe) und schreibt dann **eine Datei pro Antwort**. Mit „weiter“ kommt die nächste.
+4. Die Dateien speichern und in der App unter **Dateien importieren** alle auf einmal auswählen.
 
-{
-  "format": "explain-it-grammar",
-  "version": 1,
-  "deck": { "name": "<passender Name>", "language": "<Sprache auf Deutsch, z. B. Englisch>" },
-  "topics": [
-    {
-      "name": "<Name der Regel/Zeitform>",
-      "use": "<wofür man sie benutzt, auf Deutsch, 1–2 Sätze>",
-      "form": "<wie sie gebildet wird, kurz>",
-      "signalWords": ["<Signalwort>"],
-      "examples": [{ "sentence": "<Beispielsatz>", "translation": "<deutsche Übersetzung>" }],
-      "gaps": [{ "sentence": "<Satz mit ___>", "hint": "(<Grundform>)", "answer": "<richtige Form>", "options": ["<falsche Form>", "<falsche Form>", "<falsche Form>"] }],
-      "translate": [{ "de": "<deutscher Satz>", "answer": ["<Übersetzung>", "<weitere korrekte Variante>"] }],
-      "fixes": [{ "wrong": "<typischer falscher Satz>", "correct": ["<richtige Fassung>"], "why": "<kurze Begründung>" }]
-    }
-  ]
-}
-
-Regeln:
-- Ein Thema pro Regel bzw. Zeitform aus den Unterlagen. Halte dich an deren Inhalt und Begriffe.
-- Pro Thema 2 Beispiele, 3–5 Lückensätze, 3–5 Übersetzungssätze und 2–5 typische Fehler.
-- Geht es um Kommas, Großschreibung oder Zahlen, setze beim Thema "strict": true.
-- Die deutschen Sätze bei "translate" müssen eindeutig die Regel des Themas verlangen
-  (z. B. durch Signalwörter), damit die richtige Zeitform klar ist.
-- "options" sind typische Verwechslungen, nie die richtige Lösung.
-- Gib nur das JSON aus, ohne weiteren Text.
-```
+Der Prompt enthält alle drei Formate mit Beispielen und Regeln. Den vollständigen Text (Fassung für Englisch) findest du in [`PROMPT.md`](PROMPT.md). Er wird aus dem App-Code erzeugt und ist deshalb immer aktuell.
 
 ## Themen von Hand anlegen
 

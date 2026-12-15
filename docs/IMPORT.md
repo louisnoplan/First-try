@@ -2,12 +2,32 @@
 
 Jeder Stapel lässt sich als JSON-Datei exportieren und wieder importieren – zum Sichern, um Karten auf ein anderes Gerät zu übertragen, oder um Karten extern erstellen zu lassen (z. B. von Claude aus Vorlesungsfolien).
 
+- **Mehrere Dateien auf einmal (empfohlen):** Startseite oder *Einstellungen → Importieren* → **Dateien importieren**. Siehe unten.
 - **Exportieren:** Stapel öffnen → `⋯` → *Exportieren (JSON)*. Optional mit Lernfortschritt.
 - **Importieren als neuer Stapel:** *Sprachen → (Sprache) → Vokabeln* bzw. *Begriffe* öffnen → Import-Symbol oben rechts.
 - **Grammatik:** eigenes Format mit Themen statt Karten – siehe [`GRAMMATIK.md`](GRAMMATIK.md).
 - **Importieren in einen bestehenden Stapel:** Stapel öffnen → `⋯` → *Karten importieren (JSON)*.
 
 Vor dem Import zeigt die App eine Vorschau: wie viele Karten neu sind, welche es schon gibt (überspringen oder aktualisieren) und welche fehlerhaft sind. Fehlerhafte Karten werden übersprungen, der Rest wird importiert.
+
+## Dateien importieren (zentral)
+
+Unter **Dateien importieren** (Startseite oder *Einstellungen*) wählst du eine oder mehrere Dateien auf einmal. Die Art ist egal, die App sortiert jede Datei selbst ein:
+
+| Datei | Ziel |
+|---|---|
+| `"format": "explain-it-grammar"` | *Sprachen → (deck.language) → Grammatik* |
+| `"karteikarten-deck"` / `"explain-it-deck"` mit `"mode": "vocab"` | *Sprachen → (deck.language) → Vokabeln* |
+| `"mode": "terms"` | *Begriffe* |
+| Sicherung (`"karteikarten-backup"`) | wird nicht still eingespielt; du kannst sie einzeln **wiederherstellen** (ersetzt alle Daten) |
+
+- Fehlt die Sprache in der App, wird sie angelegt. Fehlt `deck.language` in der Datei, nimmt die App Englisch an und zeigt einen Hinweis.
+- Gibt es im selben Bereich schon einen Stapel mit gleichem Namen (Groß/Klein egal), kommen die Karten dort hinzu. Duplikate werden übersprungen, der Lernfortschritt bleibt. Sonst entsteht ein neuer Stapel.
+- Mehrere Dateien mit gleichem Stapelnamen (z. B. `-teil1`, `-teil2`) landen im selben Stapel.
+- In der Vorschau siehst du pro Datei das Ziel (z. B. „Englisch → Grammatik → Present Tenses (neu)“), wie viele Einträge neu sind, übersprungen werden oder fehlerhaft sind. Du kannst Dateien abwählen und unter **Ziel ändern** Sprache, Stapel oder Namen anpassen.
+- Danach führt eine Zusammenfassung mit Links zu den Stapeln.
+
+Die Import-Knöpfe in den einzelnen Stapeln gibt es weiterhin (dort auch mit „Duplikate aktualisieren“).
 
 Formale Beschreibung: [`deck.schema.json`](deck.schema.json), für Grammatik [`grammar.schema.json`](grammar.schema.json) (JSON Schema, Draft 2020-12) · Beispiele: [`examples/`](examples/)
 
@@ -85,53 +105,11 @@ Innerhalb eines Strings trennt `;` Alternativen. **Groß-/Kleinschreibung zählt
 
 ## Karten von Claude erstellen lassen
 
-Lade die PDF / Folien in Claude hoch und verwende diesen Prompt. Die erzeugte Datei kannst du direkt importieren.
+Am einfachsten geht das mit **„Prompt kopieren“** in der App (unter *Assistent* oder *Dateien importieren*):
 
-### Vokabeln
+1. Fremdsprache wählen, auf **Prompt kopieren** tippen.
+2. In einem normalen Claude-Chat einfügen und dein Material anhängen (PDF, Fotos, Notizen).
+3. Claude listet zuerst die geplanten Dateien auf (Grammatik pro Kapitel, Vokabeln, Begriffe) und schreibt dann **eine Datei pro Antwort**. Mit „weiter“ kommt die nächste.
+4. Die Dateien speichern und in der App unter **Dateien importieren** alle auf einmal auswählen.
 
-```text
-Erstelle aus dem angehängten Dokument Vokabel-Karteikarten (Englisch–Deutsch;
-bei einer anderen Sprache "language" anpassen und "en" ist dann das Wort in dieser Sprache)
-als JSON-Datei in genau diesem Format:
-
-{
-  "format": "karteikarten-deck",
-  "version": 1,
-  "deck": { "name": "<passender Name>", "mode": "vocab", "language": "Englisch" },
-  "cards": [
-    { "en": "contract", "de": ["Vertrag", "Kontrakt"], "enParaphrase": "a legally binding agreement between two or more parties" }
-  ]
-}
-
-Regeln:
-- "en": englisches Wort bzw. Ausdruck; Verben mit "to" (z. B. "to negotiate").
-- "de": deutsche Übersetzung; mehrere gängige Übersetzungen als Liste, die üblichste zuerst.
-- Korrekte Groß-/Kleinschreibung (deutsche Substantive groß, englische Wörter klein).
-- "enParaphrase": kurze englische Erklärung in eigenen Worten (max. ca. 15 Wörter),
-  nur wenn sie beim Lernen hilft – sonst weglassen.
-- Keine Duplikate. Nur relevante Fachvokabeln, keine Allerweltswörter.
-- Gib nur das JSON aus, ohne weiteren Text.
-```
-
-### Begriffe
-
-```text
-Erstelle aus dem angehängten Dokument Karteikarten zu den wichtigsten Fachbegriffen
-als JSON-Datei in genau diesem Format:
-
-{
-  "format": "karteikarten-deck",
-  "version": 1,
-  "deck": { "name": "<passender Name>", "mode": "terms", "targetDate": "<Klausurdatum JJJJ-MM-TT oder weglassen>" },
-  "cards": [
-    { "term": "Kapitalwert (NPV)", "explanation": "Summe aller auf heute abgezinsten Zahlungen einer Investition …", "aliases": ["NPV"] }
-  ]
-}
-
-Regeln:
-- "term": der Begriff so, wie er in der Vorlesung verwendet wird.
-- "explanation": präzise Erklärung auf Deutsch in 1–3 Sätzen, die in einer Klausur
-  volle Punkte bringen würde; Formeln in Textform.
-- "aliases": Abkürzungen oder Synonyme, falls vorhanden – sonst weglassen.
-- Keine Duplikate. Gib nur das JSON aus, ohne weiteren Text.
-```
+Der Prompt enthält alle drei Formate mit Beispielen und Regeln. Den vollständigen Text (Fassung für Englisch) findest du in [`PROMPT.md`](PROMPT.md). Er wird aus dem App-Code erzeugt und ist deshalb immer aktuell.

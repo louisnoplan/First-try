@@ -13,6 +13,7 @@ Persönliche Lern-App (PWA, mobile first) für **Sprachen** (Vokabeln und Gramma
 - **KI-Assistent:** Karten aus PDF/Fotos vorschlagen lassen, Felder per „Vorschlag“ ergänzen
 - **Durchblättern** ohne Einfluss auf den Fortschritt
 - **Statistik**, Lernserie, tägliche **Erinnerung** per Push
+- **Dateien importieren:** mehrere Dateien auf einmal, die App sortiert sie selbst ein (Grammatik, Vokabeln, Begriffe); **Prompt kopieren** für den Claude-Chat, der aus PDFs/Fotos passende Dateien erstellt
 - **Import/Export** (JSON) pro Stapel und **komplette Sicherung**
 - Offline nutzbar, installierbar, hell/dunkel, keine Anmeldung, Daten bleiben auf dem Gerät
 
@@ -24,7 +25,8 @@ Persönliche Lern-App (PWA, mobile first) für **Sprachen** (Vokabeln und Gramma
 | [`docs/KI-EINRICHTUNG.md`](docs/KI-EINRICHTUNG.md) | API-Schlüssel, Zugangscode, Vercel, Kosten |
 | [`docs/ERINNERUNGEN.md`](docs/ERINNERUNGEN.md) | Push-Erinnerungen (VAPID, Zeitdienst) |
 | [`docs/PLAY-STORE.md`](docs/PLAY-STORE.md) | Optional: Veröffentlichung im Google Play Store (TWA) |
-| [`docs/IMPORT.md`](docs/IMPORT.md) | Import/Export-Format (Vokabeln, Begriffe) |
+| [`docs/IMPORT.md`](docs/IMPORT.md) | Import/Export-Format (Vokabeln, Begriffe), zentraler Import |
+| [`docs/PROMPT.md`](docs/PROMPT.md) | Prompt für den Claude-Chat (aus dem Code erzeugt) |
 | [`docs/GRAMMATIK.md`](docs/GRAMMATIK.md) | Grammatik: Lernablauf, Dateiformat, Prompt zum Erstellen mit Claude |
 | [`docs/PLAN.md`](docs/PLAN.md) | Plan, Entscheidungen, Umsetzungsnotizen |
 
