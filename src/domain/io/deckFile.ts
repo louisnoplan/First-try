@@ -15,6 +15,10 @@ import type { Card, CardProgress, Deck, Mode, Stage } from '../types';
  */
 
 export const FILE_FORMAT = 'karteikarten-deck';
+/** Grammatik-Dateien (Themen statt Karten): docs/GRAMMATIK.md */
+export const GRAMMAR_FORMAT = 'explain-it-grammar';
+/** Ebenfalls akzeptiert (gleicher Aufbau wie FILE_FORMAT) */
+const FORMAT_ALIASES = [FILE_FORMAT, 'explain-it-deck', GRAMMAR_FORMAT];
 export const FILE_VERSION = 1;
 
 // ---------- Bausteine ----------
@@ -96,9 +100,64 @@ export const termCardSchema = z.object({
   aliases: optionalTextList,
 });
 
+/** „Satz | Übersetzung“ als String oder Objekt */
+const exampleSchema = z.preprocess(
+  (v) => {
+    if (typeof v !== 'string') return v;
+    const [sentence, translation] = v.split('|');
+    return { sentence, translation };
+  },
+  z.object({ sentence: requiredText, translation: optionalText }),
+);
+
+const gapSchema = z
+  .object({
+    sentence: requiredText.refine((s) => /_{2,}/.test(s), 'braucht eine Lücke „___“'),
+    answer: textList,
+    options: optionalTextList,
+    hint: optionalText,
+  })
+  .transform((g) => {
+    const wrong = g.options?.filter((o) => !g.answer.some((a) => a.toLowerCase() === o.toLowerCase()));
+    return { ...g, options: wrong?.length ? wrong : undefined };
+  });
+
+const translateSchema = z.object({
+  de: requiredText,
+  answer: textList,
+});
+
+/** Listen, in denen einzelne fehlerhafte Einträge übersprungen werden (statt das ganze Thema zu verwerfen) */
+function lenientList<T extends z.ZodType>(item: T) {
+  return z
+    .array(z.unknown())
+    .nullish()
+    .transform((list) => {
+      const out: z.output<T>[] = [];
+      for (const raw of list ?? []) {
+        const r = item.safeParse(raw);
+        if (r.success) out.push(r.data);
+      }
+      return out.length ? out : undefined;
+    });
+}
+
+export const grammarCardSchema = z.object({
+  ...common,
+  name: requiredText,
+  use: requiredText,
+  form: requiredText,
+  signalWords: optionalTextList,
+  examples: lenientList(exampleSchema),
+  gaps: lenientList(gapSchema),
+  translate: lenientList(translateSchema),
+});
+
 const deckSchema = z.object({
   name: requiredText.pipe(z.string().max(100, 'ist länger als 100 Zeichen')),
-  mode: z.enum(['vocab', 'terms'], { error: 'muss "vocab" oder "terms" sein' }),
+  mode: z.enum(['vocab', 'terms', 'grammar'], { error: 'muss "vocab", "terms" oder "grammar" sein' }),
+  /** Sprache bei Vokabeln/Grammatik, z. B. „Englisch“ */
+  language: optionalText.pipe(z.string().max(40, 'ist länger als 40 Zeichen').optional()),
   description: optionalText,
   targetDate: z
     .string()
@@ -123,7 +182,11 @@ export type ParsedTerm = Optionalize<Omit<z.output<typeof termCardSchema>, 'prog
   kind: 'term';
   progress?: ProgressData;
 };
-export type ParsedCard = ParsedVocab | ParsedTerm;
+export type ParsedGrammar = Optionalize<Omit<z.output<typeof grammarCardSchema>, 'progress'>> & {
+  kind: 'grammar';
+  progress?: ProgressData;
+};
+export type ParsedCard = ParsedVocab | ParsedTerm | ParsedGrammar;
 
 export interface ParsedDeckFile {
   deck: z.output<typeof deckSchema>;
@@ -145,6 +208,9 @@ const FIELD_NAMES: Record<string, string> = {
   de: 'de (Deutsch)',
   term: 'term (Begriff)',
   explanation: 'explanation (Erklärung)',
+  name: 'name (Name des Themas)',
+  use: 'use (Wofür)',
+  form: 'form (Bildung)',
 };
 
 function describeIssue(raw: unknown, issue: z.core.$ZodIssue, prefix: string): string {
@@ -160,9 +226,10 @@ function describeIssue(raw: unknown, issue: z.core.$ZodIssue, prefix: string): s
 
 const cardLabel = (raw: unknown, index: number): string => {
   const r = (raw ?? {}) as Record<string, unknown>;
-  const name = [r.en, r.term].find((v) => typeof v === 'string' || Array.isArray(v));
+  const name = [r.en, r.term, r.name].find((v) => typeof v === 'string' || Array.isArray(v));
   const text = Array.isArray(name) ? name[0] : name;
-  return typeof text === 'string' && text.trim() ? `Karte ${index + 1} („${text.trim().slice(0, 40)}“)` : `Karte ${index + 1}`;
+  const what = r.name !== undefined || r.use !== undefined ? 'Thema' : 'Karte';
+  return typeof text === 'string' && text.trim() ? `${what} ${index + 1} („${text.trim().slice(0, 40)}“)` : `${what} ${index + 1}`;
 };
 
 /** Liest den Inhalt einer Stapel-Datei. */
@@ -177,15 +244,21 @@ export function parseDeckFile(text: string): ParseResult {
     };
   }
   if (!data || typeof data !== 'object' || Array.isArray(data)) {
-    return { ok: false, error: 'Die Datei muss ein JSON-Objekt mit „deck“ und „cards“ enthalten.' };
+    return { ok: false, error: 'Die Datei muss ein JSON-Objekt mit „deck“ und „cards“ (bzw. „topics“) enthalten.' };
   }
-  const root = data as Record<string, unknown>;
+  const root = { ...(data as Record<string, unknown>) };
   const warnings: string[] = [];
 
-  if (root.format !== undefined && root.format !== FILE_FORMAT) {
-    return { ok: false, error: `Unbekanntes Format „${String(root.format)}“ – erwartet wird „${FILE_FORMAT}“.` };
+  if (root.format !== undefined && !FORMAT_ALIASES.includes(String(root.format))) {
+    return { ok: false, error: `Unbekanntes Format „${String(root.format)}“ – erwartet wird „${FILE_FORMAT}“ oder „${GRAMMAR_FORMAT}“.` };
   }
-  if (root.format === undefined) warnings.push(`Feld „format“ fehlt – Datei wird als „${FILE_FORMAT}“ gelesen.`);
+  // Grammatik: „topics“ statt „cards“, Modus darf fehlen
+  const isGrammarFile = root.format === GRAMMAR_FORMAT || (root.cards === undefined && Array.isArray(root.topics));
+  if (root.cards === undefined && Array.isArray(root.topics)) root.cards = root.topics;
+  if (isGrammarFile && root.deck && typeof root.deck === 'object' && !Array.isArray(root.deck)) {
+    root.deck = { mode: 'grammar', ...(root.deck as object) };
+  }
+  if (root.format === undefined) warnings.push(`Feld „format“ fehlt – Datei wird als „${isGrammarFile ? GRAMMAR_FORMAT : FILE_FORMAT}“ gelesen.`);
   if (typeof root.version === 'number' && root.version > FILE_VERSION) {
     return { ok: false, error: `Die Datei hat Version ${root.version}, diese App kann nur bis Version ${FILE_VERSION} lesen. Bitte App aktualisieren.` };
   }
@@ -197,16 +270,20 @@ export function parseDeckFile(text: string): ParseResult {
   }
   const deck = deckResult.data;
 
-  if (!Array.isArray(root.cards)) return { ok: false, error: 'Feld „cards“ fehlt oder ist keine Liste.' };
+  if (!Array.isArray(root.cards)) {
+    return { ok: false, error: deck.mode === 'grammar' ? 'Feld „topics“ fehlt oder ist keine Liste.' : 'Feld „cards“ fehlt oder ist keine Liste.' };
+  }
 
   const cards: ParsedCard[] = [];
   const errors: string[] = [];
   let progressIgnored = 0;
-  const schema = deck.mode === 'vocab' ? vocabCardSchema : termCardSchema;
+  const schema = deck.mode === 'vocab' ? vocabCardSchema : deck.mode === 'grammar' ? grammarCardSchema : termCardSchema;
+  const kind = deck.mode === 'vocab' ? 'vocab' : deck.mode === 'grammar' ? 'grammar' : 'term';
+  const itemLabel = deck.mode === 'grammar' ? 'Thema' : 'Karte';
 
   root.cards.forEach((raw, i) => {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
-      errors.push(`Karte ${i + 1}: ist kein Objekt`);
+      errors.push(`${itemLabel} ${i + 1}: ist kein Objekt`);
       return;
     }
     const r = schema.safeParse(raw);
@@ -220,11 +297,15 @@ export function parseDeckFile(text: string): ParseResult {
       if (p.success) progress = p.data;
       else progressIgnored++;
     }
-    cards.push({ ...r.data, kind: deck.mode === 'vocab' ? 'vocab' : 'term', progress } as ParsedCard);
+    cards.push({ ...r.data, kind, progress } as ParsedCard);
   });
 
-  if (progressIgnored) warnings.push(`Bei ${progressIgnored} Karte(n) war der Lernfortschritt ungültig und wird ignoriert.`);
-  if (root.cards.length === 0) warnings.push('Die Datei enthält keine Karten.');
+  if (progressIgnored) warnings.push(`Bei ${progressIgnored} ${itemLabel === 'Thema' ? 'Thema/Themen' : 'Karte(n)'} war der Lernfortschritt ungültig und wird ignoriert.`);
+  if (root.cards.length === 0) warnings.push(deck.mode === 'grammar' ? 'Die Datei enthält keine Themen.' : 'Die Datei enthält keine Karten.');
+  if (deck.mode === 'grammar') {
+    const bare = cards.filter((c) => c.kind === 'grammar' && !c.translate && !c.gaps).length;
+    if (bare) warnings.push(`${bare} ${bare === 1 ? 'Thema hat' : 'Themen haben'} keine Lücken- oder Übersetzungssätze – dort erklärst du die Regel stattdessen selbst.`);
+  }
 
   return { ok: true, file: { deck, cards, errors, warnings, hasProgress: cards.some((c) => c.progress) } };
 }
@@ -246,41 +327,52 @@ export function buildDeckFile(
   appVersion: string,
   now: Date = new Date(),
 ): object {
+  const grammar = deck.mode === 'grammar';
+  const items = cards.map((c) => {
+    const progress = progressById?.get(c.id);
+    let base: object;
+    if (c.kind === 'vocab') {
+      base = {
+        en: single(c.en),
+        de: single(c.de),
+        ...(c.enParaphrase && { enParaphrase: c.enParaphrase }),
+        ...(c.deParaphrase && { deParaphrase: c.deParaphrase }),
+      };
+    } else if (c.kind === 'grammar') {
+      base = {
+        name: c.name,
+        use: c.use,
+        form: c.form,
+        ...(c.signalWords?.length && { signalWords: c.signalWords }),
+        ...(c.examples?.length && { examples: c.examples }),
+        ...(c.gaps?.length && { gaps: c.gaps.map((g) => ({ ...g, answer: single(g.answer) })) }),
+        ...(c.translate?.length && { translate: c.translate.map((t) => ({ ...t, answer: single(t.answer) })) }),
+      };
+    } else {
+      base = { term: c.term, explanation: c.explanation, ...(c.aliases?.length && { aliases: c.aliases }) };
+    }
+    return {
+      id: c.id,
+      ...base,
+      ...(c.tags?.length && { tags: c.tags }),
+      ...(c.note && { note: c.note }),
+      ...(progress && { progress: exportProgress(progress) }),
+    };
+  });
   return {
-    format: FILE_FORMAT,
+    format: grammar ? GRAMMAR_FORMAT : FILE_FORMAT,
     version: FILE_VERSION,
     exportedAt: now.toISOString(),
-    app: `Karteikarten ${appVersion}`,
+    app: `Explain It ${appVersion}`,
     deck: {
       name: deck.name,
       mode: deck.mode,
+      ...(deck.mode !== 'terms' && { language: deck.language || 'Englisch' }),
       ...(deck.description && { description: deck.description }),
       ...(deck.targetDate && { targetDate: deck.targetDate }),
       newPerDay: deck.newPerDay,
     },
-    cards: cards.map((c) => {
-      const progress = progressById?.get(c.id);
-      const base =
-        c.kind === 'vocab'
-          ? {
-              en: single(c.en),
-              de: single(c.de),
-              ...(c.enParaphrase && { enParaphrase: c.enParaphrase }),
-              ...(c.deParaphrase && { deParaphrase: c.deParaphrase }),
-            }
-          : {
-              term: c.term,
-              explanation: c.explanation,
-              ...(c.aliases?.length && { aliases: c.aliases }),
-            };
-      return {
-        id: c.id,
-        ...base,
-        ...(c.tags?.length && { tags: c.tags }),
-        ...(c.note && { note: c.note }),
-        ...(progress && { progress: exportProgress(progress) }),
-      };
-    }),
+    ...(grammar ? { topics: items } : { cards: items }),
   };
 }
 
@@ -300,4 +392,4 @@ export function exportFileName(deck: Pick<Deck, 'name'>): string {
   return `${slug || 'stapel'}.json`;
 }
 
-export const modeOf = (kind: Card['kind']): Mode => (kind === 'vocab' ? 'vocab' : 'terms');
+export const modeOf = (kind: Card['kind']): Mode => (kind === 'vocab' ? 'vocab' : kind === 'grammar' ? 'grammar' : 'terms');

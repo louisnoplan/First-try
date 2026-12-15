@@ -1,4 +1,4 @@
-# Karteikarten-App – Umsetzungsplan
+# Explain It (früher „Karteikarten“) – Umsetzungsplan
 
 Stand: 14.12.2026 · Status: **Entscheidungen eingearbeitet (siehe Abschnitt 13)**
 
@@ -420,6 +420,10 @@ Jeder Schritt endet mit lauffähigem, getestetem Stand und einem Commit.
 | **9** | Statistik: Streak, Tagesverlauf, Heatmap, Stufenverteilung, Zieldatum-Prognose | Statistik-Tab |
 | **10** | Erinnerungen: Push-Abo, Einstellungen, Cron-Endpoint, Upstash | Tägliche Erinnerungen |
 | **11** | Feinschliff: Barrierefreiheit, Lighthouse, E2E-Tests, `DEPLOY.md`, TWA-Anleitung (Bubblewrap, assetlinks) | Release-fähig |
+| **12** | Sprachen: Start mit *Sprachen* / *Begriffe*; Sprachen frei anlegen, umbenennen, entfernen; Vokabeln pro Sprache (Stapel haben `language`, DB-Version 2 setzt bestehende auf Englisch); KI-Prompts sprachabhängig | Mehrere Fremdsprachen |
+| **13** | Grammatik-System ohne eingebaute Inhalte: Themen (Name, Wofür, Bildung, Signalwörter, Beispiele, Lücken- und Übersetzungssätze), Datei-Import (`explain-it-grammar`), Formular, KI-Assistent | Eigene Regeln hochladen |
+| **14** | Grammatik lernen: Kennenlernen (Stufe *neu*, zählt nicht zur Trefferquote) → Zuordnen (MC) → Übersetzen (`/api/grade/grammar`, Lücken lokal) → Wiederholen; Statistik-Filter | Grammatik lernbar |
+| **15** | Umbenennung in **Explain It** (Titel, Manifest, Sicherung, Doku); Dateiformate und DB-Name bleiben kompatibel | Neuer Name |
 
 ---
 

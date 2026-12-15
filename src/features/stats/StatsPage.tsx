@@ -47,6 +47,7 @@ export function StatsPage() {
   const logs = useRecentLogs(30);
   const vocab = useDeckSummaries('vocab');
   const terms = useDeckSummaries('terms');
+  const grammar = useDeckSummaries('grammar');
   const today = useMemo(() => new Date(), []);
 
   const filtered = useMemo(() => (logs ?? []).filter((l) => filter === 'all' || l.mode === filter), [logs, filter]);
@@ -60,9 +61,10 @@ export function StatsPage() {
   }, [filtered, today]);
   const chart = useMemo(() => dailyCounts(filtered, range, today), [filtered, range, today]);
 
-  const loading = !streak || !logs || !vocab || !terms;
-  const decks = filter === 'all' ? [...(vocab ?? []), ...(terms ?? [])] : filter === 'vocab' ? (vocab ?? []) : (terms ?? []);
-  const noData = !loading && streak.longest === 0 && vocab.length + terms.length === 0;
+  const loading = !streak || !logs || !vocab || !terms || !grammar;
+  const byMode = { vocab: vocab ?? [], grammar: grammar ?? [], terms: terms ?? [] };
+  const decks = filter === 'all' ? [...byMode.vocab, ...byMode.grammar, ...byMode.terms] : byMode[filter];
+  const noData = !loading && streak.longest === 0 && vocab.length + terms.length + grammar.length === 0;
   const rate = accuracy(week);
 
   return (
@@ -122,6 +124,7 @@ export function StatsPage() {
               options={[
                 { value: 'all', label: 'Alle' },
                 { value: 'vocab', label: 'Vokabeln' },
+                { value: 'grammar', label: 'Grammatik' },
                 { value: 'terms', label: 'Begriffe' },
               ]}
               onChange={setFilter}
@@ -168,7 +171,7 @@ export function StatsPage() {
               )}
             </Card>
             <p className="px-1 text-xs text-slate-500 dark:text-slate-400">
-              Gezählt werden Antworten in Lernrunden. Durchblättern zählt nicht; Antworten, die noch auf die KI-Bewertung warten, fließen erst danach in die Trefferquote ein.
+              Gezählt werden Antworten in Lernrunden. Durchblättern und das Kennenlernen von Grammatikthemen zählen nicht zur Trefferquote; Antworten, die noch auf die KI-Bewertung warten, fließen erst danach in die Trefferquote ein.
             </p>
           </>
         )}

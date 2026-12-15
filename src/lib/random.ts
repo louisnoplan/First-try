@@ -24,3 +24,7 @@ export function shuffle<T>(list: readonly T[], rng: Rng = Math.random): T[] {
 }
 
 export const randomInt = (min: number, max: number, rng: Rng = Math.random) => min + Math.floor(rng() * (max - min + 1));
+
+/** Zufälliges Element (undefined bei leerer Liste). */
+export const pickOne = <T>(list: readonly T[], rng: Rng = Math.random): T | undefined =>
+  list.length ? list[Math.floor(rng() * list.length)] : undefined;

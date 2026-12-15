@@ -42,7 +42,7 @@ export async function createBackup(db: AppDatabase = defaultDb, now = new Date()
 
 export async function exportBackupFile(db: AppDatabase = defaultDb, now = new Date()): Promise<File> {
   const backup = await createBackup(db, now);
-  return new File([JSON.stringify(backup)], `karteikarten-sicherung-${toLocalDateString(now)}.json`, { type: 'application/json' });
+  return new File([JSON.stringify(backup)], `explain-it-sicherung-${toLocalDateString(now)}.json`, { type: 'application/json' });
 }
 
 const isRecordArray = (v: unknown, key: string) =>
@@ -68,9 +68,9 @@ export function parseBackup(text: string): { backup: Backup; summary: BackupSumm
   const b = raw as Partial<Backup>;
   if (b?.format !== BACKUP_FORMAT) {
     throw new BackupError(
-      (raw as { format?: string })?.format === 'karteikarten-deck'
+      ['karteikarten-deck', 'explain-it-deck', 'explain-it-grammar'].includes(String((raw as { format?: string })?.format))
         ? 'Das ist ein einzelner Stapel – den importierst du über „Stapel importieren“.'
-        : 'Das ist keine Karteikarten-Sicherung.',
+        : 'Das ist keine Explain-It-Sicherung.',
     );
   }
   if (typeof b.version !== 'number' || b.version > BACKUP_VERSION) throw new BackupError('Diese Sicherung stammt aus einer neueren App-Version.');

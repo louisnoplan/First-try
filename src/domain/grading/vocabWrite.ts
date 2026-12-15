@@ -9,9 +9,10 @@ export interface TranslationCheck {
 }
 
 /** Prüft die getippte Übersetzung einer Vokabel lokal. */
-export function checkVocabTranslation(card: VocabCard, direction: Direction, input: string): TranslationCheck {
-  const toEnglish = direction === 'de→en';
-  const expected = toEnglish ? card.en : card.de;
-  const lang: Lang = toEnglish ? 'en' : 'de';
+/** `foreign` = Sprachcode der Fremdsprache des Stapels (Standard Englisch) */
+export function checkVocabTranslation(card: VocabCard, direction: Direction, input: string, foreign: Lang = 'en'): TranslationCheck {
+  const toForeign = direction === 'de→en';
+  const expected = toForeign ? card.en : card.de;
+  const lang: Lang = toForeign ? foreign : 'de';
   return { verdict: checkTranslation(input, expected, lang), expected, lang };
 }

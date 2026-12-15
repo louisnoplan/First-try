@@ -9,8 +9,11 @@ import { useDeckCards, useDeckSummary } from '@/data/hooks';
 import { browseAnswer, browseCurrent, browseFinished, browseTotal, startBrowse, type BrowseState } from '@/domain/browse';
 import type { Card } from '@/domain/types';
 import { shuffle } from '@/lib/random';
+import { deckLanguage, languageInfo } from '@/domain/languages';
+import { GrammarDetails } from './GrammarDetails';
 
 function Front({ card }: { card: Card }) {
+  if (card.kind === 'grammar') return <p className="text-3xl leading-tight font-semibold break-words">{card.name}</p>;
   if (card.kind === 'term')
     return (
       <>
@@ -25,15 +28,21 @@ function Front({ card }: { card: Card }) {
   );
 }
 
-function Back({ card }: { card: Card }) {
+function Back({ card, lang }: { card: Card; lang?: string }) {
+  if (card.kind === 'grammar')
+    return (
+      <div className="w-full self-stretch">
+        <GrammarDetails card={card} lang={lang} compact />
+      </div>
+    );
   if (card.kind === 'term') return <p className="text-lg leading-relaxed whitespace-pre-wrap">{card.explanation}</p>;
   return (
     <div className="space-y-3">
-      <p lang="en" className="text-3xl leading-tight font-semibold break-words">
+      <p lang={lang} className="text-3xl leading-tight font-semibold break-words">
         {card.en.join(', ')}
       </p>
       {card.enParaphrase && (
-        <p lang="en" className="text-slate-600 dark:text-slate-300">
+        <p lang={lang} className="text-slate-600 dark:text-slate-300">
           {card.enParaphrase}
         </p>
       )}
@@ -150,7 +159,7 @@ export function BrowsePage() {
               <p className="absolute bottom-4 text-sm text-slate-500 dark:text-slate-400">Tippen zum Umdrehen</p>
             </div>
             <div className="absolute inset-0 flex rotate-y-180 flex-col items-center justify-center overflow-y-auto rounded-3xl bg-primary-50 p-6 text-center shadow-sm ring-1 ring-primary-100 backface-hidden dark:bg-slate-800 dark:ring-slate-700">
-              <Back card={card} />
+              <Back card={card} lang={summary?.deck.mode === 'terms' ? undefined : languageInfo(summary ? deckLanguage(summary.deck) : undefined).code} />
             </div>
           </div>
         </button>

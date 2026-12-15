@@ -17,7 +17,7 @@ Diese Anleitung bringt die App ins Internet und schaltet die KI-Bewertung frei. 
 1. Öffne <https://console.anthropic.com> und melde dich an (oder registriere dich).
 2. **Billing:** Guthaben aufladen (5 $ reichen sehr lange, siehe Kosten unten).
 3. **Limits** (empfohlen): Unter *Settings → Limits* ein monatliches Ausgabenlimit setzen, z. B. 5 $. Dann kann nie mehr ausgegeben werden – egal was passiert.
-4. **API Keys → Create Key**, Name z. B. „Karteikarten“. Den Schlüssel (`sk-ant-…`) kopieren – er wird nur einmal angezeigt. Bis Schritt 3 nur in einem Passwort-Manager zwischenspeichern.
+4. **API Keys → Create Key**, Name z. B. „Explain It“. Den Schlüssel (`sk-ant-…`) kopieren – er wird nur einmal angezeigt. Bis Schritt 3 nur in einem Passwort-Manager zwischenspeichern.
 
 ## 2. Zugangscode ausdenken
 

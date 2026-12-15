@@ -1,21 +1,55 @@
 import type { McVariant } from '@/domain/questions/mc';
+import type { LanguageInfo } from '@/domain/languages';
 import type { Direction } from '@/domain/types';
 
-export const MC_PROMPT_LABEL: Record<McVariant, string> = {
-  'de→en-word': 'Wie heißt das auf Englisch?',
-  'de→en-paraphrase': 'Welche englische Umschreibung passt?',
-  'en→de-word': 'Was heißt das auf Deutsch?',
-  'term→expl': 'Welche Erklärung passt?',
-};
+/** „en“ in Varianten und Richtungen steht für die Fremdsprache des Stapels. */
+export function mcPromptLabel(variant: McVariant, lang: LanguageInfo): string {
+  switch (variant) {
+    case 'de→en-word':
+      return `Wie heißt das auf ${lang.name}?`;
+    case 'de→en-paraphrase':
+      return `Welche Umschreibung (${lang.name}) passt?`;
+    case 'en→de-word':
+      return 'Was heißt das auf Deutsch?';
+    case 'term→expl':
+      return 'Welche Erklärung passt?';
+    case 'grammar-use':
+      return 'Wofür benutzt man das?';
+    case 'grammar-name-for-use':
+      return 'Welche Regel passt dazu?';
+    case 'grammar-example':
+      return 'Welche Regel steckt in diesem Satz?';
+    case 'grammar-gap':
+      return 'Was gehört in die Lücke?';
+  }
+}
 
-export const WRITE_PROMPT_LABEL: Record<Direction, string> = {
-  'de→en': 'Schreib das englische Wort',
-  'en→de': 'Schreib die deutsche Übersetzung',
-  'term→expl': 'Erkläre den Begriff',
-};
+export function writePromptLabel(direction: Direction, lang: LanguageInfo): string {
+  switch (direction) {
+    case 'de→en':
+      return `Schreib es auf ${lang.name}`;
+    case 'en→de':
+      return 'Schreib die deutsche Übersetzung';
+    case 'term→expl':
+      return 'Erkläre den Begriff';
+    case 'grammar':
+      return 'Grammatik';
+  }
+}
 
-export const DIRECTION_BADGE: Record<Direction, string> = {
-  'de→en': 'DE → EN',
-  'en→de': 'EN → DE',
-  'term→expl': 'Begriff',
-};
+export function directionBadge(direction: Direction, lang: LanguageInfo): string {
+  switch (direction) {
+    case 'de→en':
+      return `DE → ${lang.short}`;
+    case 'en→de':
+      return `${lang.short} → DE`;
+    case 'term→expl':
+      return 'Begriff';
+    case 'grammar':
+      return 'Grammatik';
+  }
+}
+
+/** lang-Attribut für Fragen/Antworten: „en“ = Fremdsprache */
+export const langAttr = (side: 'en' | 'de' | undefined, lang: LanguageInfo): string | undefined =>
+  side === 'de' ? 'de' : side === 'en' ? lang.code : undefined;

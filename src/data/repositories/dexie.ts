@@ -10,6 +10,7 @@ import type {
 } from './types';
 import type { Card, CardProgress, Deck, Mode } from '@/domain/types';
 import { initialProgress } from '@/domain/progress';
+import { deckLanguage } from '@/domain/languages';
 import { newId, nowIso } from '@/lib/ids';
 
 const active = <T extends { deletedAt?: string }>(x: T | undefined): x is T => !!x && !x.deletedAt;
@@ -37,6 +38,7 @@ export function createDeckRepository(db: AppDatabase): DeckRepository {
         id: newId(),
         mode: input.mode,
         name,
+        ...(input.mode !== 'terms' && { language: deckLanguage(input) }),
         description: input.description?.trim() || undefined,
         targetDate: input.targetDate || undefined,
         newPerDay: input.newPerDay ?? DEFAULT_NEW_PER_DAY,
@@ -98,6 +100,11 @@ function validateCard(input: Partial<NewCard> & { kind: Card['kind'] }): void {
     const v = input as Partial<Extract<NewCard, { kind: 'vocab' }>>;
     if (v.en !== undefined && !v.en.some((s) => s.trim())) throw new Error('Englisches Wort fehlt.');
     if (v.de !== undefined && !v.de.some((s) => s.trim())) throw new Error('Deutsches Wort fehlt.');
+  } else if (input.kind === 'grammar') {
+    const g = input as Partial<Extract<NewCard, { kind: 'grammar' }>>;
+    if (g.name !== undefined && !g.name.trim()) throw new Error('Name des Themas fehlt.');
+    if (g.use !== undefined && !g.use.trim()) throw new Error('„Wofür“ fehlt.');
+    if (g.form !== undefined && !g.form.trim()) throw new Error('„Bildung“ fehlt.');
   } else {
     const t = input as Partial<Extract<NewCard, { kind: 'term' }>>;
     if (t.term !== undefined && !t.term.trim()) throw new Error('Begriff fehlt.');

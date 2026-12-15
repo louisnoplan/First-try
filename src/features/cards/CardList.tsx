@@ -11,7 +11,15 @@ const PAGE = 100;
 const searchFields = (c: Card) =>
   c.kind === 'vocab'
     ? [...c.en, ...c.de, c.enParaphrase, c.deParaphrase, c.note]
-    : [c.term, c.explanation, ...(c.aliases ?? []), c.note];
+    : c.kind === 'grammar'
+      ? [c.name, c.use, c.form, ...(c.signalWords ?? []), c.note]
+      : [c.term, c.explanation, ...(c.aliases ?? []), c.note];
+
+/** Wie viele Übungssätze ein Grammatik-Thema hat */
+function exerciseCount(c: Extract<Card, { kind: 'grammar' }>): string {
+  const n = (c.gaps?.length ?? 0) + (c.translate?.length ?? 0);
+  return n === 0 ? 'keine Übungssätze' : `${n} ${n === 1 ? 'Übungssatz' : 'Übungssätze'}`;
+}
 
 function StageChip({ progress }: { progress?: CardProgress }) {
   const stage = progress?.stage ?? 'new';
@@ -27,11 +35,15 @@ export function CardList({
   cards,
   progress,
   onSelect,
+  lang,
 }: {
   cards: Card[];
   progress: Map<string, CardProgress>;
   onSelect: (c: Card) => void;
+  /** Sprachcode der Fremdsprache */
+  lang?: string;
 }) {
+  const noun = cards[0]?.kind === 'grammar' ? 'Themen' : 'Karten';
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(PAGE);
 
@@ -46,11 +58,11 @@ export function CardList({
             setQuery(v);
             setLimit(PAGE);
           }}
-          placeholder={`${cards.length} Karten durchsuchen`}
+          placeholder={`${cards.length} ${noun} durchsuchen`}
         />
       )}
       {filtered.length === 0 ? (
-        <EmptyState icon="search" title="Keine Karte gefunden" text={`Nichts passt zu „${query}“.`} />
+        <EmptyState icon="search" title={noun === 'Themen' ? 'Kein Thema gefunden' : 'Keine Karte gefunden'} text={`Nichts passt zu „${query}“.`} />
       ) : (
         <ul className="divide-y divide-slate-100 overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200 dark:divide-slate-800 dark:bg-slate-900 dark:ring-slate-800">
           {filtered.slice(0, limit).map((c) => (
@@ -64,14 +76,20 @@ export function CardList({
                   {c.kind === 'vocab' ? (
                     <>
                       <p className="font-medium">
-                        <span lang="en">{c.en.join(', ')}</span>
+                        <span lang={lang}>{c.en.join(', ')}</span>
                       </p>
                       <p className="text-sm text-slate-600 dark:text-slate-300">{c.de.join(', ')}</p>
                       {c.enParaphrase && (
-                        <p lang="en" className="mt-0.5 truncate text-sm text-slate-500 dark:text-slate-400 italic">
+                        <p lang={lang} className="mt-0.5 truncate text-sm text-slate-500 dark:text-slate-400 italic">
                           {c.enParaphrase}
                         </p>
                       )}
+                    </>
+                  ) : c.kind === 'grammar' ? (
+                    <>
+                      <p className="font-medium">{c.name}</p>
+                      <p className="line-clamp-2 text-sm text-slate-600 dark:text-slate-300">{c.use}</p>
+                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{exerciseCount(c)}</p>
                     </>
                   ) : (
                     <>

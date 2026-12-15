@@ -24,6 +24,7 @@ import { duplicateKey } from '@/domain/io/importPlan';
 import type { Card, Deck } from '@/domain/types';
 import { suggestFields } from '@/data/assistant';
 import { SuggestBar } from './SuggestBar';
+import { deckLanguage, languageInfo } from '@/domain/languages';
 
 interface Props {
   open: boolean;
@@ -37,6 +38,7 @@ interface Props {
 
 export function CardFormSheet({ open, onClose, deck, card, existing }: Props) {
   const isVocab = deck.mode === 'vocab';
+  const lang = languageInfo(deckLanguage(deck));
   const [vocab, setVocab] = useState<VocabFormValues>(vocabFormFromCard());
   const [term, setTerm] = useState<TermFormValues>(termFormFromCard());
   const [errors, setErrors] = useState<CardFormErrors>({});
@@ -57,6 +59,7 @@ export function CardFormSheet({ open, onClose, deck, card, existing }: Props) {
     if (isVocab) {
       const s = await suggestFields({
         mode: 'vocab',
+        ...(lang.english !== 'English' && { language: lang.english }),
         en: vocab.en,
         de: vocab.de,
         enParaphrase: vocab.enParaphrase || undefined,
@@ -184,15 +187,15 @@ export function CardFormSheet({ open, onClose, deck, card, existing }: Props) {
           {isVocab ? (
             <>
               <ListInput
-                label="Englisch"
-                lang="en"
+                label={lang.name}
+                lang={lang.code}
                 values={vocab.en}
                 onChange={(en) => {
                   setVocab((v) => ({ ...v, en }));
                   clearError('en');
                 }}
-                placeholder="z. B. contract"
-                addLabel="Weitere englische Form"
+                placeholder={lang.code === 'en' ? 'z. B. contract' : undefined}
+                addLabel="Weitere Form"
                 error={errors.en}
                 autoFocus={!card}
               />
@@ -211,11 +214,11 @@ export function CardFormSheet({ open, onClose, deck, card, existing }: Props) {
               />
               <SuggestBar key={formKey} enabled={vocabSuggestable(vocab)} run={suggest} />
               <TextArea
-                label="Englische Paraphrase (optional)"
-                lang="en"
+                label={`Umschreibung auf ${lang.name} (optional)`}
+                lang={lang.code}
                 value={vocab.enParaphrase}
                 onChange={(e) => setVocab((v) => ({ ...v, enParaphrase: e.target.value }))}
-                placeholder="z. B. a legally binding agreement between two parties"
+                placeholder={lang.code === 'en' ? 'z. B. a legally binding agreement between two parties' : undefined}
                 hint="Wird mit abgefragt – sinngemäß richtig reicht."
                 rows={2}
               />

@@ -1,7 +1,7 @@
 import { SRS } from './config';
 import { clampDueToTarget, maxIntervalForTarget } from './target';
 import { startOfDay } from '../dates';
-import type { CardProgress, QuestionType, Stage } from '../types';
+import type { Card, CardProgress, QuestionType, Stage } from '../types';
 import type { Rng } from '@/lib/random';
 
 export interface AnswerInput {
@@ -116,6 +116,13 @@ export function applyAnswer(progress: CardProgress, answer: AnswerInput, context
     return { progress, correct: true, requeue: false, events };
   }
 
+  // Grammatik „Kennenlernen“: neue Themen gehen danach in „Zuordnen“ (MC)
+  if (answer.questionType === 'intro') {
+    if (p.stage !== 'new') return { progress, correct: true, requeue: false, events };
+    p = { ...p, stage: 'mc', mcStreak: 0, dueAt: nowIso, lastReviewedAt: nowIso, updatedAt: nowIso };
+    return { progress: p, correct: true, requeue: false, events: ['started'] };
+  }
+
   const isMc = answer.questionType === 'mc';
   const correct = isMc ? answer.score >= 10 : answer.score >= SRS.writeCorrectScore;
   let requeue = false;
@@ -200,7 +207,8 @@ export function applyAnswer(progress: CardProgress, answer: AnswerInput, context
   return { progress: p, correct, requeue, events };
 }
 
-/** Welcher Fragetyp passt zur Stufe? */
-export function questionTypeFor(stage: Stage): Exclude<QuestionType, 'flip'> {
+/** Welcher Fragetyp passt zur Stufe? Grammatik-Themen werden zuerst vorgestellt. */
+export function questionTypeFor(stage: Stage, kind: Card['kind'] = 'vocab'): Exclude<QuestionType, 'flip'> {
+  if (stage === 'new' && kind === 'grammar') return 'intro';
   return stage === 'new' || stage === 'mc' ? 'mc' : 'write';
 }

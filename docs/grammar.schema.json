@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://explain-it.app/schema/grammar-v1.json",
+  "title": "Explain It – Grammatik (Version 1)",
+  "description": "Grammatikthemen zum Import in „Explain It“. Siehe docs/GRAMMATIK.md.",
+  "type": "object",
+  "required": [
+    "deck",
+    "topics"
+  ],
+  "properties": {
+    "format": {
+      "const": "explain-it-grammar",
+      "description": "Kennung des Dateiformats."
+    },
+    "version": {
+      "const": 1
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Nur beim Export gesetzt."
+    },
+    "app": {
+      "type": "string",
+      "description": "Nur beim Export gesetzt."
+    },
+    "deck": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "mode": {
+          "const": "grammar",
+          "description": "Optional – Grammatikdateien sind immer grammar."
+        },
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 40,
+          "description": "Sprache, z. B. „Englisch“. Fehlt sie, gilt die Sprache, in die importiert wird."
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500
+        },
+        "targetDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+        },
+        "newPerDay": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      }
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/topic"
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "optionalText": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "textList": {
+      "description": "Ein String oder eine Liste. Der erste Eintrag ist die Musterlösung, weitere sind akzeptierte Alternativen. In einem String trennt „;“ Alternativen.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "contains": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      ]
+    },
+    "optionalTextList": {
+      "oneOf": [
+        {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "topic": {
+      "type": "object",
+      "required": [
+        "name",
+        "use",
+        "form"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Nur beim Export gesetzt."
+        },
+        "name": {
+          "$ref": "#/$defs/text",
+          "description": "Name des Themas, z. B. „Simple Past“."
+        },
+        "use": {
+          "$ref": "#/$defs/text",
+          "description": "Wofür wird es verwendet? (Deutsch)"
+        },
+        "form": {
+          "$ref": "#/$defs/text",
+          "description": "Wie wird es gebildet?"
+        },
+        "signalWords": {
+          "$ref": "#/$defs/optionalTextList",
+          "description": "Signalwörter (optional)."
+        },
+        "examples": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "Beispielsätze. Auch als String „Satz | Übersetzung“.",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "sentence"
+                ],
+                "properties": {
+                  "sentence": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "translation": {
+                    "$ref": "#/$defs/optionalText"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "gaps": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "Lückensätze für Auswahl und Eintippen.",
+          "items": {
+            "type": "object",
+            "required": [
+              "sentence",
+              "answer"
+            ],
+            "properties": {
+              "sentence": {
+                "type": "string",
+                "pattern": "_{2,}",
+                "description": "Satz mit Lücke „___“."
+              },
+              "answer": {
+                "$ref": "#/$defs/textList"
+              },
+              "options": {
+                "$ref": "#/$defs/optionalTextList",
+                "description": "Falsche Auswahlmöglichkeiten (optional)."
+              },
+              "hint": {
+                "$ref": "#/$defs/optionalText",
+                "description": "Hinweis, z. B. die Grundform „(play)“."
+              }
+            }
+          }
+        },
+        "translate": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "Deutsche Sätze zum Übersetzen – die KI bewertet die Übersetzung.",
+          "items": {
+            "type": "object",
+            "required": [
+              "de",
+              "answer"
+            ],
+            "properties": {
+              "de": {
+                "$ref": "#/$defs/text"
+              },
+              "answer": {
+                "$ref": "#/$defs/textList",
+                "description": "Musterlösung(en) in der Fremdsprache."
+              }
+            }
+          }
+        },
+        "tags": {
+          "$ref": "#/$defs/optionalTextList"
+        },
+        "note": {
+          "$ref": "#/$defs/optionalText"
+        },
+        "progress": {
+          "description": "Lernfortschritt – wie in deck.schema.json."
+        }
+      }
+    }
+  }
+}

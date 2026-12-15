@@ -45,7 +45,7 @@ export function ExportSheet({ open, onClose, deck, cardCount }: { open: boolean;
       }
     >
       <p className="text-slate-600 dark:text-slate-300">
-        „{deck.name}“ mit {cardCount} {cardCount === 1 ? 'Karte' : 'Karten'} als JSON-Datei – zum Sichern oder um sie
+        „{deck.name}“ mit {cardCount} {deck.mode === 'grammar' ? (cardCount === 1 ? 'Thema' : 'Themen') : cardCount === 1 ? 'Karte' : 'Karten'} als JSON-Datei – zum Sichern oder um sie
         auf ein anderes Gerät zu übertragen.
       </p>
       <label className="mt-4 flex min-h-14 cursor-pointer items-center gap-3 rounded-xl px-1">

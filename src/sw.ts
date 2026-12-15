@@ -31,7 +31,7 @@ self.addEventListener('push', (event) => {
   })();
   event.waitUntil(
     self.registration.showNotification(data?.title ?? 'Zeit zu lernen', {
-      body: data?.body ?? 'Deine Karteikarten warten auf dich.',
+      body: data?.body ?? 'Deine Karten warten auf dich.',
       icon: '/icons/icon-192.png',
       badge: '/icons/badge-96.png',
       data: { url: data?.url ?? '/' },

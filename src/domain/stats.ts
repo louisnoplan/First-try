@@ -6,7 +6,7 @@
 import { startOfDay, toLocalDateString } from './dates';
 import type { ReviewLog } from './types';
 
-export type LogEntry = Pick<ReviewLog, 'at' | 'correct' | 'graded'>;
+export type LogEntry = Pick<ReviewLog, 'at' | 'correct' | 'graded'> & Partial<Pick<ReviewLog, 'questionType'>>;
 
 export interface DayCount {
   /** YYYY-MM-DD (lokal) */
@@ -28,7 +28,7 @@ export function dailyCounts(logs: LogEntry[], days: number, today: Date): DayCou
     const d = index.get(toLocalDateString(new Date(l.at)));
     if (!d) continue;
     d.answered++;
-    if (l.graded !== 'pending' && l.correct) d.correct++;
+    if (l.graded !== 'pending' && l.questionType !== 'intro' && l.correct) d.correct++;
   }
   return out;
 }
@@ -60,8 +60,8 @@ export function learningStreak(timestamps: Iterable<string>, today: Date): Strea
   return { current, longest: Math.max(longest, current), studiedToday };
 }
 
-/** Trefferquote 0–1 (null ohne bewertete Antworten). */
+/** Trefferquote 0–1 (null ohne bewertete Antworten). Kennenlernen (Grammatik) zählt nicht. */
 export function accuracy(logs: LogEntry[]): number | null {
-  const graded = logs.filter((l) => l.graded !== 'pending');
+  const graded = logs.filter((l) => l.graded !== 'pending' && l.questionType !== 'intro');
   return graded.length ? graded.filter((l) => l.correct).length / graded.length : null;
 }

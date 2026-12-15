@@ -16,6 +16,6 @@ export function useRecentLogs(days: number): StatsLogEntry[] | undefined {
   return useLiveQuery(async () => {
     const since = startOfDay(new Date(), -(days - 1)).toISOString();
     const logs = await db.reviewLog.where('at').aboveOrEqual(since).toArray();
-    return logs.map((l) => ({ at: l.at, correct: l.correct, graded: l.graded, mode: l.mode }));
+    return logs.map((l) => ({ at: l.at, correct: l.correct, graded: l.graded, questionType: l.questionType, mode: l.mode }));
   }, [days]);
 }

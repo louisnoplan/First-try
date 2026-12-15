@@ -1,51 +1,63 @@
 import { Link } from 'react-router';
 import { useDeckSummaries } from '@/data/hooks';
+import { useLanguages } from '@/data/languages';
 import { useStreak } from '@/data/stats';
 import { Icon, type IconName } from '@/components/Icon';
 import { Skeleton } from '@/components/Skeleton';
-import { MODE_LABELS, type Mode } from '@/domain/types';
 
-const modes: { mode: Mode; icon: IconName; text: string }[] = [
-  { mode: 'vocab', icon: 'language', text: 'Englisch – Deutsch' },
-  { mode: 'terms', icon: 'book', text: 'Fachbegriffe mit Erklärung' },
-];
-
-function useModeStats(mode: Mode) {
-  const summaries = useDeckSummaries(mode);
-  if (!summaries) return undefined;
-  return {
-    decks: summaries.length,
-    due: summaries.reduce((n, s) => n + s.stats.due, 0),
-    fresh: summaries.reduce((n, s) => n + s.stats.fresh, 0),
-  };
+interface TileStats {
+  due: number;
+  fresh: number;
+  /** z. B. „2 Stapel“ oder „2 Sprachen“ */
+  count: string;
 }
 
-function ModeTile({ mode, icon, text }: (typeof modes)[number]) {
-  const stats = useModeStats(mode);
+function Tile({ to, icon, title, text, stats }: { to: string; icon: IconName; title: string; text: string; stats?: TileStats }) {
   return (
     <Link
-      to={`/${mode === 'vocab' ? 'vokabeln' : 'begriffe'}`}
+      to={to}
       className="group flex items-center gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition hover:ring-primary-500 active:scale-[0.99] dark:bg-slate-900 dark:ring-slate-800"
     >
       <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-primary-600 text-white dark:bg-primary-600">
         <Icon name={icon} className="size-7" />
       </div>
       <div className="min-w-0 flex-1">
-        <h2 className="text-lg font-semibold">{MODE_LABELS[mode]}</h2>
-        <p className="text-sm text-slate-500 dark:text-slate-400">{text}</p>
+        <h2 className="text-lg font-semibold">{title}</h2>
+        <p className="truncate text-sm text-slate-500 dark:text-slate-400">{text}</p>
         {stats ? (
           <p className="mt-1 text-sm">
             <span className="font-medium text-primary-600 dark:text-primary-400">{stats.due} fällig</span>
             {stats.fresh > 0 && <span className="text-slate-500 dark:text-slate-400"> · {stats.fresh} neu</span>}
-            <span className="text-slate-500 dark:text-slate-400"> · {stats.decks} Stapel</span>
+            <span className="text-slate-500 dark:text-slate-400"> · {stats.count}</span>
           </p>
         ) : (
           <Skeleton className="mt-2 h-4 w-28" />
         )}
       </div>
-      <Icon name="chevronRight" className="size-5 text-slate-500 dark:text-slate-400 group-hover:text-primary-500" />
+      <Icon name="chevronRight" className="size-5 text-slate-500 group-hover:text-primary-500 dark:text-slate-400" />
     </Link>
   );
+}
+
+function LanguagesTile() {
+  const languages = useLanguages();
+  const stats: TileStats | undefined = languages && {
+    due: languages.reduce((n, l) => n + l.stats.vocab.due + l.stats.grammar.due, 0),
+    fresh: languages.reduce((n, l) => n + l.stats.vocab.fresh + l.stats.grammar.fresh, 0),
+    count: `${languages.length} ${languages.length === 1 ? 'Sprache' : 'Sprachen'}`,
+  };
+  const names = languages?.map((l) => l.name).join(', ');
+  return <Tile to="/sprachen" icon="globe" title="Sprachen" text={names ? `Vokabeln & Grammatik · ${names}` : 'Vokabeln & Grammatik'} stats={stats} />;
+}
+
+function TermsTile() {
+  const summaries = useDeckSummaries('terms');
+  const stats: TileStats | undefined = summaries && {
+    due: summaries.reduce((n, s) => n + s.stats.due, 0),
+    fresh: summaries.reduce((n, s) => n + s.stats.fresh, 0),
+    count: `${summaries.length} Stapel`,
+  };
+  return <Tile to="/begriffe" icon="book" title="Begriffe" text="Fachbegriffe mit Erklärung" stats={stats} />;
 }
 
 function StreakBadge() {
@@ -71,14 +83,13 @@ export function HomePage() {
           <p className="text-sm text-slate-500 dark:text-slate-400">
             {new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}
           </p>
-          <h1 className="text-3xl font-bold tracking-tight">Karteikarten</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Explain It</h1>
         </div>
         <StreakBadge />
       </header>
       <div className="flex flex-col gap-4">
-        {modes.map((m) => (
-          <ModeTile key={m.mode} {...m} />
-        ))}
+        <LanguagesTile />
+        <TermsTile />
       </div>
     </div>
   );

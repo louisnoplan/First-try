@@ -2,7 +2,7 @@
  * GET /.well-known/assetlinks.json (per Rewrite) – Digital Asset Links für die
  * Play-Store-App (TWA). Ohne passende Einträge zeigt die Android-App eine
  * Adressleiste. Werte kommen aus Vercel:
- *   TWA_PACKAGE_NAME          z. B. app.vercel.karteikarten.twa
+ *   TWA_PACKAGE_NAME          z. B. de.deinname.explainit
  *   TWA_SHA256_FINGERPRINTS   SHA-256-Fingerabdrücke, mit Komma getrennt
  *                             (Upload-Schlüssel und App-Signaturschlüssel aus der Play Console)
  */

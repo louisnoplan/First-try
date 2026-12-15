@@ -6,11 +6,27 @@ import { applyAnswer, questionTypeFor, type ProgressEvent } from '@/domain/srs/a
 import { vocabDirection } from '@/domain/srs/direction';
 import { afterAnswer, buildSession, currentCard, isFinished, startSession, type SessionState } from '@/domain/srs/session';
 import { buildMcQuestion, chooseMcVariant, type McQuestion } from '@/domain/questions/mc';
-import type { Card, CardProgress, Direction, QuestionType, ReviewLog } from '@/domain/types';
+import { buildGrammarMc, chooseGrammarVariant, grammarMcVariants } from '@/domain/questions/grammarMc';
+import { chooseGrammarTask, taskKey, type GrammarTask } from '@/domain/grammar/tasks';
+import { deckLanguage, languageInfo, type LanguageInfo } from '@/domain/languages';
+import type { Card, CardProgress, Direction, GrammarCard, QuestionType, ReviewLog } from '@/domain/types';
+
+interface QuestionBase {
+  card: Card;
+  progress: CardProgress;
+  direction: Direction;
+  /** Sprache des Stapels (bei Begriffen bedeutungslos) */
+  lang: LanguageInfo;
+  shownAt: number;
+}
 
 export type Question =
-  | { type: 'mc'; card: Card; progress: CardProgress; direction: Direction; mc: McQuestion; shownAt: number }
-  | { type: 'write'; card: Card; progress: CardProgress; direction: Direction; shownAt: number };
+  | (QuestionBase & { type: 'mc'; mc: McQuestion })
+  | (QuestionBase & { type: 'write' })
+  /** Grammatik: Thema kennenlernen */
+  | (QuestionBase & { type: 'intro'; card: GrammarCard })
+  /** Grammatik: übersetzen, Lücke schreiben oder Regel erklären */
+  | (QuestionBase & { type: 'grammar-write'; card: GrammarCard; task: GrammarTask });
 
 export interface SessionSummary {
   answered: number;
@@ -48,6 +64,8 @@ export function useStudySession(scope: StudyScope) {
   const ratio = useRef(2);
   /** In dieser Runde zur späteren KI-Bewertung zurückgestellte Karten */
   const deferred = useRef(new Set<string>());
+  /** Zuletzt gestellte Grammatik-Aufgabe je Karte (nicht zweimal dieselbe hintereinander) */
+  const lastTask = useRef(new Map<string, string>());
   const summary = useRef<SessionSummary>({ answered: 0, correct: 0, cards: 0, toWrite: 0, toReview: 0, backwards: 0, pending: 0 });
   const scopeKey = scope.kind === 'deck' ? scope.deckId : scope.mode;
 
@@ -56,17 +74,35 @@ export function useStudySession(scope: StudyScope) {
     const p = progress.current.get(cardId);
     const d = data.current;
     if (!card || !p || !d) return null;
-    const direction: Direction = card.kind === 'vocab' ? vocabDirection(p.askCount, ratio.current) : 'term→expl';
+    const deck = d.decks.get(card.deckId);
+    const lang = languageInfo(deck ? deckLanguage(deck) : undefined);
     const shownAt = performance.now();
+
+    if (card.kind === 'grammar') {
+      const base = { card, progress: p, direction: 'grammar' as const, lang, shownAt };
+      const type = questionTypeFor(p.stage, 'grammar');
+      if (type === 'intro') return { ...base, type: 'intro' };
+      if (type === 'mc') {
+        const primary = d.modeCards.filter((c) => c.deckId === card.deckId);
+        const fallback = d.modeCards.filter((c) => c.deckId !== card.deckId);
+        const variant = chooseGrammarVariant(grammarMcVariants(card, primary, fallback), Math.random);
+        if (variant) return { ...base, type: 'mc', mc: buildGrammarMc({ card, variant, primary, fallback, rng: Math.random }) };
+      }
+      const task = chooseGrammarTask(card, Math.random, lastTask.current.get(card.id));
+      lastTask.current.set(card.id, taskKey(task));
+      return { ...base, type: 'grammar-write', task };
+    }
+
+    const direction: Direction = card.kind === 'vocab' ? vocabDirection(p.askCount, ratio.current) : 'term→expl';
     if (questionTypeFor(p.stage) === 'mc') {
       const primary = d.modeCards.filter((c) => c.deckId === card.deckId);
       const fallback = d.modeCards.filter((c) => c.deckId !== card.deckId);
       const variant = chooseMcVariant(card, direction, primary, Math.random);
       const mc = buildMcQuestion({ card, direction, variant, primary, fallback, rng: Math.random });
       // Zu wenige Karten für Multiple Choice ⇒ stattdessen schreiben
-      if (mc.options.length >= 2) return { type: 'mc', card, progress: p, direction, mc, shownAt };
+      if (mc.options.length >= 2) return { type: 'mc', card, progress: p, direction, lang, mc, shownAt };
     }
-    return { type: 'write', card, progress: p, direction, shownAt };
+    return { type: 'write', card, progress: p, direction, lang, shownAt };
   }, []);
 
   const showCurrent = useCallback(() => {

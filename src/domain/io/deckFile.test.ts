@@ -86,7 +86,7 @@ describe('parseDeckFile – Fehler auf Dateiebene', () => {
     [JSON.stringify({ format: 'anki', deck: {}, cards: [] }), 'Unbekanntes Format'],
     [JSON.stringify({ format: 'karteikarten-deck', version: 2, deck: {}, cards: [] }), 'Version 2'],
     [JSON.stringify({ format: 'karteikarten-deck', version: 1, cards: [] }), 'Feld „deck“ fehlt'],
-    [file({ name: 'X', mode: 'quiz' }, []), 'muss "vocab" oder "terms" sein'],
+    [file({ name: 'X', mode: 'quiz' }, []), 'muss "vocab", "terms" oder "grammar" sein'],
     [file({ name: 'X', mode: 'terms', targetDate: '10.02.2027' }, []), 'JJJJ-MM-TT'],
     [JSON.stringify({ format: 'karteikarten-deck', version: 1, deck: { name: 'X', mode: 'terms' } }), '„cards“ fehlt'],
   ])('%s → %s', (text, msg) => {

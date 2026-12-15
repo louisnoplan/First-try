@@ -3,11 +3,15 @@ import { startOfDay } from '@/domain/dates';
 import type { Card, CardProgress, Deck, Mode, ReviewLog } from '@/domain/types';
 import type { SessionCandidate } from '@/domain/srs/session';
 import { newId, nowIso } from '@/lib/ids';
+import { deckLanguage, sameLanguage } from '@/domain/languages';
 
-export type StudyScope = { kind: 'deck'; deckId: string } | { kind: 'mode'; mode: Mode };
+/** Lernrunde für einen Stapel oder alle Stapel eines Modus (bei Vokabeln/Grammatik optional einer Sprache) */
+export type StudyScope = { kind: 'deck'; deckId: string } | { kind: 'mode'; mode: Mode; language?: string };
 
 export interface StudyData {
   mode: Mode;
+  /** Sprache (Vokabeln/Grammatik) */
+  language?: string;
   decks: Map<string, Deck>;
   candidates: SessionCandidate[];
   /** Alle Karten des Modus (für MC-Optionen aus anderen Stapeln) */
@@ -32,17 +36,22 @@ export async function introducedToday(deckIds: string[], now: Date, db: AppDatab
 export async function loadStudyData(scope: StudyScope, now: Date, db: AppDatabase = defaultDb): Promise<StudyData | null> {
   let decks: Deck[];
   let mode: Mode;
+  let language: string | undefined;
+  const ofLanguage = (d: Deck) => mode === 'terms' || language === undefined || sameLanguage(deckLanguage(d), language);
   if (scope.kind === 'deck') {
     const deck = await db.decks.get(scope.deckId);
     if (!deck || deck.deletedAt) return null;
     decks = [deck];
     mode = deck.mode;
+    language = mode === 'terms' ? undefined : deckLanguage(deck);
   } else {
     mode = scope.mode;
-    decks = (await db.decks.where('mode').equals(mode).toArray()).filter((d) => !d.deletedAt);
+    language = mode === 'terms' ? undefined : scope.language;
+    decks = (await db.decks.where('mode').equals(mode).toArray()).filter((d) => !d.deletedAt && ofLanguage(d));
   }
 
-  const allModeDecks = (await db.decks.where('mode').equals(mode).toArray()).filter((d) => !d.deletedAt);
+  // MC-Optionen auch aus anderen Stapeln – aber nur derselben Sprache
+  const allModeDecks = (await db.decks.where('mode').equals(mode).toArray()).filter((d) => !d.deletedAt && ofLanguage(d));
   const modeCards = (await db.cards.where('deckId').anyOf(allModeDecks.map((d) => d.id)).toArray()).filter((c) => !c.deletedAt);
   const ids = new Set(decks.map((d) => d.id));
   const cards = modeCards.filter((c) => ids.has(c.deckId));
@@ -58,6 +67,7 @@ export async function loadStudyData(scope: StudyScope, now: Date, db: AppDatabas
 
   return {
     mode,
+    language,
     decks: new Map(decks.map((d) => [d.id, d])),
     candidates,
     modeCards,

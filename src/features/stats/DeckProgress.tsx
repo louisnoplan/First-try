@@ -65,9 +65,17 @@ export function DeckProgressItem({ summary, today }: { summary: DeckSummary; tod
     <li>
       <Link to={`/stapel/${deck.id}`} className="block rounded-xl px-1 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50">
         <div className="flex items-baseline justify-between gap-3">
-          <span className="truncate font-medium">{deck.name}</span>
+          <span className="truncate font-medium">
+            {deck.name}
+            {deck.mode !== 'terms' && deck.language && (
+              <span className="font-normal text-slate-500 dark:text-slate-400">
+                {' '}
+                · {deck.language} {deck.mode === 'grammar' ? 'Grammatik' : 'Vokabeln'}
+              </span>
+            )}
+          </span>
           <span className="shrink-0 text-sm text-slate-500 dark:text-slate-400">
-            {stats.total} {stats.total === 1 ? 'Karte' : 'Karten'}
+            {stats.total} {deck.mode === 'grammar' ? (stats.total === 1 ? 'Thema' : 'Themen') : stats.total === 1 ? 'Karte' : 'Karten'}
           </span>
         </div>
         <div className="mt-2">

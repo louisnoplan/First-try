@@ -7,7 +7,7 @@ import { gradeVocab, useAiAvailability, type VocabGradeRequest, type VocabGradeR
 import type { OutboxPayload } from '@/data/outbox';
 import { AiRequestError } from '@/lib/aiClient';
 import type { Question, SubmitResult } from './useStudySession';
-import { DIRECTION_BADGE, WRITE_PROMPT_LABEL } from './labels';
+import { directionBadge, writePromptLabel } from './labels';
 import { Feedback } from './Feedback';
 import { EventNote } from './EventNote';
 import { AiFeedback, GradingSpinner, Note, ScoreBadge } from './AiNotes';
@@ -48,8 +48,9 @@ export function WriteQuestionView({
   onAcceptAlternative: (value: string) => Promise<void>;
 }) {
   const card = question.card as VocabCard;
-  const { direction } = question;
+  const { direction, lang } = question;
   const toEnglish = direction === 'de→en';
+  const foreign = lang.code ?? '';
   const promptForms = toEnglish ? card.de : card.en;
   const hasParaphrase = !!card.enParaphrase;
   const ai = useAiAvailability();
@@ -69,6 +70,7 @@ export function WriteQuestionView({
 
   const buildRequest = (c: TranslationCheck, withTranslation: boolean): VocabGradeRequest => ({
     direction: direction === 'en→de' ? 'en→de' : 'de→en',
+    ...(lang.english !== 'English' && { language: lang.english }),
     prompt: promptForms,
     accepted: c.expected,
     answer: withTranslation ? typed : undefined,
@@ -76,7 +78,7 @@ export function WriteQuestionView({
   });
 
   const evaluate = async (input: string) => {
-    const c = checkVocabTranslation(card, direction, input);
+    const c = checkVocabTranslation(card, direction, input, foreign);
     const needTranslation = c.verdict.result === 'no-match';
     const needParaphrase = hasParaphrase && !!para;
     const needAi = needTranslation || needParaphrase;
@@ -111,12 +113,12 @@ export function WriteQuestionView({
   const header = (
     <div className="rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
       <div className="flex items-center justify-between text-sm text-slate-500 dark:text-slate-400">
-        <span>{WRITE_PROMPT_LABEL[direction]}</span>
+        <span>{writePromptLabel(direction, lang)}</span>
         <span className="rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700 dark:bg-slate-800 dark:text-primary-300">
-          {DIRECTION_BADGE[direction]}
+          {directionBadge(direction, lang)}
         </span>
       </div>
-      <p lang={toEnglish ? 'de' : 'en'} className="mt-5 mb-3 text-3xl leading-tight font-semibold break-words">
+      <p lang={toEnglish ? 'de' : foreign || undefined} className="mt-5 mb-3 text-3xl leading-tight font-semibold break-words">
         {promptForms.join(', ')}
       </p>
     </div>
@@ -129,12 +131,12 @@ export function WriteQuestionView({
         {header}
         <div className="flex flex-col gap-1.5">
           <label htmlFor={answerId} className="text-sm font-medium text-slate-700 dark:text-slate-300">
-            {toEnglish ? 'Englisch' : 'Deutsch'}
+            {toEnglish ? lang.name : 'Deutsch'}
           </label>
           <input
             id={answerId}
             className={inputClass}
-            lang={toEnglish ? 'en' : 'de'}
+            lang={toEnglish ? foreign || undefined : 'de'}
             value={answer}
             readOnly={grading}
             onChange={(e) => setAnswer(e.target.value)}
@@ -155,17 +157,17 @@ export function WriteQuestionView({
         {hasParaphrase && (
           <div className="flex flex-col gap-1.5">
             <label htmlFor={paraId} className="text-sm font-medium text-slate-700 dark:text-slate-300">
-              Englische Umschreibung
+              Umschreibung auf {lang.name}
             </label>
             <textarea
               id={paraId}
               className={`${inputClass} min-h-24 text-base`}
-              lang="en"
+              lang={foreign || undefined}
               rows={3}
               value={paraphrase}
               readOnly={grading}
               onChange={(e) => setParaphrase(e.target.value)}
-              placeholder="Beschreibe das Wort auf Englisch"
+              placeholder={`Beschreibe das Wort auf ${lang.name}`}
               autoCapitalize="none"
               spellCheck={false}
             />
@@ -327,7 +329,7 @@ export function WriteQuestionView({
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="text-sm text-slate-500 dark:text-slate-400">Deine Umschreibung</p>
-              <p lang="en" className="whitespace-pre-wrap">
+              <p lang={foreign || undefined} className="whitespace-pre-wrap">
                 {para || <span className="text-slate-500 dark:text-slate-400 italic">– keine –</span>}
               </p>
             </div>
@@ -335,7 +337,7 @@ export function WriteQuestionView({
           </div>
           <div>
             <p className="text-sm text-slate-500 dark:text-slate-400">Beispiel</p>
-            <p lang="en" className="font-medium">
+            <p lang={foreign || undefined} className="font-medium">
               {card.enParaphrase}
             </p>
           </div>

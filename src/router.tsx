@@ -1,7 +1,9 @@
-import { createBrowserRouter } from 'react-router';
+import { createBrowserRouter, Navigate } from 'react-router';
 import { AppLayout } from './components/AppLayout';
 import { HomePage } from './features/home/HomePage';
-import { DeckListPage } from './features/decks/DeckListPage';
+import { DeckListPage, LanguageDeckListPage } from './features/decks/DeckListPage';
+import { LanguagesPage } from './features/languages/LanguagesPage';
+import { LanguagePage } from './features/languages/LanguagePage';
 import { DeckPage } from './features/decks/DeckPage';
 import { StatsPage } from './features/stats/StatsPage';
 import { AssistantPage } from './features/assistant/AssistantPage';
@@ -26,7 +28,12 @@ export const router = createBrowserRouter([
         errorElement: <RouteError />,
         children: [
           { index: true, element: <HomePage /> },
-          { path: 'vokabeln', element: <DeckListPage mode="vocab" /> },
+          { path: 'sprachen', element: <LanguagesPage /> },
+          { path: 'sprachen/:sprache', element: <LanguagePage /> },
+          { path: 'sprachen/:sprache/vokabeln', element: <LanguageDeckListPage mode="vocab" /> },
+          { path: 'sprachen/:sprache/grammatik', element: <LanguageDeckListPage mode="grammar" /> },
+          // frühere Adresse
+          { path: 'vokabeln', element: <Navigate to="/sprachen" replace /> },
           { path: 'begriffe', element: <DeckListPage mode="terms" /> },
           { path: 'stapel/:deckId', element: <DeckPage /> },
           { path: 'statistik', element: <StatsPage /> },

@@ -30,7 +30,7 @@ export function validateVocabForm(v: VocabFormValues, deckId: string): Result<Ex
   const en = cleanList(v.en);
   const de = cleanList(v.de);
   const errors: CardFormErrors = {};
-  if (!en.length) errors.en = 'Bitte das englische Wort eingeben.';
+  if (!en.length) errors.en = 'Bitte das Wort in der Fremdsprache eingeben.';
   if (!de.length) errors.de = 'Bitte die deutsche Übersetzung eingeben.';
   if (Object.keys(errors).length) return { ok: false, errors };
   return {
@@ -77,9 +77,9 @@ const isEmptyList = (l: string[]) => l.every((s) => !s.trim());
 export function applyVocabSuggestion(v: VocabFormValues, s: VocabSuggestionValues): { values: VocabFormValues; filled: string[] } {
   const values = { ...v };
   const filled: string[] = [];
-  if (isEmptyList(v.en) && s.en.length) (values.en = [...s.en]), filled.push('Englisch');
+  if (isEmptyList(v.en) && s.en.length) (values.en = [...s.en]), filled.push('Fremdsprache');
   if (isEmptyList(v.de) && s.de.length) (values.de = [...s.de]), filled.push('Deutsch');
-  if (!v.enParaphrase.trim() && s.enParaphrase.trim()) (values.enParaphrase = s.enParaphrase.trim()), filled.push('englische Paraphrase');
+  if (!v.enParaphrase.trim() && s.enParaphrase.trim()) (values.enParaphrase = s.enParaphrase.trim()), filled.push('Umschreibung');
   if (!v.deParaphrase.trim() && s.deParaphrase.trim()) (values.deParaphrase = s.deParaphrase.trim()), filled.push('deutsche Paraphrase');
   return { values, filled };
 }

@@ -38,6 +38,17 @@ export class AppDatabase extends Dexie {
       chatThreads: 'id, updatedAt',
       chatMessages: 'id, threadId, [threadId+createdAt]',
     });
+    // Sprachen: bestehende Vokabel-Stapel gehören zu Englisch
+    this.version(2)
+      .stores({})
+      .upgrade((tx) =>
+        tx
+          .table('decks')
+          .toCollection()
+          .modify((d: Deck) => {
+            if (d.mode === 'vocab' && !d.language) d.language = 'Englisch';
+          }),
+      );
   }
 }
 

@@ -1,0 +1,43 @@
+{
+  "format": "explain-it-grammar",
+  "version": 1,
+  "deck": {
+    "name": "Zeitformen (Beispiel)",
+    "language": "Englisch"
+  },
+  "topics": [
+    {
+      "name": "Simple Present",
+      "use": "Gewohnheiten und Routinen; allgemeine Tatsachen; Fahrpläne",
+      "form": "Grundform des Verbs; bei he/she/it + -s. Verneinung und Frage mit do/does",
+      "signalWords": ["always", "usually", "often", "every day", "never"],
+      "examples": [
+        { "sentence": "She works in London.", "translation": "Sie arbeitet in London." },
+        { "sentence": "The train leaves at 8 o'clock.", "translation": "Der Zug fährt um 8 Uhr ab." }
+      ],
+      "gaps": [
+        { "sentence": "He ___ football every Sunday.", "hint": "(play)", "answer": "plays", "options": ["is playing", "played", "play"] },
+        { "sentence": "Water ___ at 100 degrees.", "hint": "(boil)", "answer": "boils", "options": ["is boiling", "boil", "has boiled"] }
+      ],
+      "translate": [
+        { "de": "Ich trinke jeden Morgen Kaffee.", "answer": "I drink coffee every morning." },
+        { "de": "Sie geht nie ins Kino.", "answer": ["She never goes to the cinema.", "She never goes to the movies."] }
+      ]
+    },
+    {
+      "name": "Present Progressive",
+      "use": "Handlungen, die gerade jetzt passieren; vorübergehende Situationen; feste Pläne für die nahe Zukunft",
+      "form": "am/is/are + Verb mit -ing",
+      "signalWords": ["now", "at the moment", "right now", "Look!", "Listen!"],
+      "examples": [
+        { "sentence": "I am reading a book right now.", "translation": "Ich lese gerade ein Buch." }
+      ],
+      "gaps": [
+        { "sentence": "Look! It ___.", "hint": "(snow)", "answer": "is snowing", "options": ["snows", "snowed", "has snowed"] }
+      ],
+      "translate": [
+        { "de": "Wir essen gerade zu Abend.", "answer": ["We are having dinner at the moment.", "We're having dinner right now."] }
+      ]
+    }
+  ]
+}

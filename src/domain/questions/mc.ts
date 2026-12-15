@@ -1,12 +1,26 @@
 import type { Card, Direction, TermCard, VocabCard } from '../types';
 import { shuffle, type Rng } from '@/lib/random';
 
-export type McVariant = 'de→en-word' | 'de→en-paraphrase' | 'en→de-word' | 'term→expl';
+export type McVariant =
+  | 'de→en-word'
+  | 'de→en-paraphrase'
+  | 'en→de-word'
+  | 'term→expl'
+  /** Grammatik: Name gezeigt ⇒ passende Verwendung wählen */
+  | 'grammar-use'
+  /** Grammatik: Verwendung gezeigt ⇒ passende Regel wählen */
+  | 'grammar-name-for-use'
+  /** Grammatik: Beispielsatz gezeigt ⇒ passende Regel wählen */
+  | 'grammar-example'
+  /** Grammatik: Lückensatz ⇒ richtige Form wählen */
+  | 'grammar-gap';
 
 export interface McOption {
   text: string;
   /** Karte, aus der die Option stammt (für spätere „Verwechslungs“-Auswertung) */
   cardId: string;
+  /** Diese Option ist richtig (sonst: gleiche Karte wie die Frage) */
+  correct?: boolean;
 }
 
 export interface McQuestion {
@@ -14,6 +28,8 @@ export interface McQuestion {
   variant: McVariant;
   direction: Direction;
   prompt: string;
+  /** Zusatz unter der Frage, z. B. Grundform bei Lückensätzen */
+  promptHint?: string;
   promptLang: 'en' | 'de' | undefined;
   answerLang: 'en' | 'de' | undefined;
   options: McOption[];
@@ -29,6 +45,7 @@ const lc = (s: string) => s.toLocaleLowerCase('de-DE').trim();
 /** Wählt die MC-Variante. DE→EN mit Paraphrase in ca. der Hälfte der Fälle. */
 export function chooseMcVariant(card: Card, direction: Direction, pool: readonly Card[], rng: Rng): McVariant {
   if (card.kind === 'term') return 'term→expl';
+  if (card.kind === 'grammar') throw new Error('Grammatik: buildGrammarMc verwenden.');
   if (direction === 'en→de') return 'en→de-word';
   if (card.enParaphrase) {
     const others = pool.filter((c) => c.id !== card.id && c.kind === 'vocab' && c.enParaphrase).length;
@@ -39,6 +56,7 @@ export function chooseMcVariant(card: Card, direction: Direction, pool: readonly
 
 /** Antworttext(e) einer Karte für eine Variante: [Anzeige, alle als gleichwertig geltenden Formen] */
 function answerOf(card: Card, variant: McVariant): { shown: string; all: string[] } | null {
+  if (card.kind === 'grammar') return null;
   if (card.kind === 'term') {
     return variant === 'term→expl' ? { shown: card.explanation, all: [card.explanation] } : null;
   }
@@ -57,11 +75,13 @@ function answerOf(card: Card, variant: McVariant): { shown: string; all: string[
 
 /** Formen der Fragenseite: Karten, die hier überlappen, wären ebenfalls eine richtige Antwort. */
 function promptForms(card: Card, variant: McVariant): string[] {
+  if (card.kind === 'grammar') return [card.name];
   if (card.kind === 'term') return [card.term, ...(card.aliases ?? [])];
   return variant === 'en→de-word' ? card.en : card.de;
 }
 
 function promptOf(card: Card, variant: McVariant): { text: string; lang: 'en' | 'de' | undefined } {
+  if (card.kind === 'grammar') return { text: card.name, lang: undefined };
   if (card.kind === 'term') return { text: (card as TermCard).term, lang: undefined };
   const v = card as VocabCard;
   return variant === 'en→de-word' ? { text: v.en.join(', '), lang: 'en' } : { text: v.de.join(', '), lang: 'de' };

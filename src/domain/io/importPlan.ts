@@ -6,7 +6,9 @@ export type DuplicateStrategy = 'skip' | 'update';
 /** Schlüssel für Duplikaterkennung: Hauptform(en), ohne Groß/Klein und Leerraum-Unterschiede */
 export function duplicateKey(card: ParsedCard | Card): string {
   const norm = (s: string) => s.toLocaleLowerCase('de-DE').replace(/\s+/g, ' ').trim();
-  return card.kind === 'vocab' ? `v:${norm(card.en[0]!)}|${norm(card.de[0]!)}` : `t:${norm(card.term)}`;
+  if (card.kind === 'vocab') return `v:${norm(card.en[0]!)}|${norm(card.de[0]!)}`;
+  if (card.kind === 'grammar') return `g:${norm(card.name)}`;
+  return `t:${norm(card.term)}`;
 }
 
 export interface ImportPlan {

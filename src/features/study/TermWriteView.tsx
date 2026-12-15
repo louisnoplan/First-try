@@ -6,7 +6,7 @@ import { gradeTerm, useAiAvailability, type TermGradeRequest, type TermGradeResp
 import type { OutboxPayload } from '@/data/outbox';
 import { AiRequestError } from '@/lib/aiClient';
 import type { Question, SubmitResult } from './useStudySession';
-import { WRITE_PROMPT_LABEL } from './labels';
+
 import { EventNote } from './EventNote';
 import { AiFeedback, GradingSpinner, Note, ScoreBadge } from './AiNotes';
 
@@ -25,13 +25,20 @@ export function TermWriteView({
   onSubmit,
   onDefer,
   onNext,
+  card: cardOverride,
+  label,
+  badge,
 }: {
-  question: Extract<Question, { type: 'write' }>;
+  question: Question;
   onSubmit: (score: number, graded: ReviewLog['graded']) => Promise<SubmitResult>;
   onDefer: (payload: OutboxPayload) => Promise<void>;
   onNext: () => void;
+  /** Für Grammatik („Regel erklären“): Inhalt als Begriff */
+  card?: Pick<TermCard, 'term' | 'explanation' | 'aliases'>;
+  label?: string;
+  badge?: string;
 }) {
-  const card = question.card as TermCard;
+  const card = cardOverride ?? (question.card as TermCard);
   const ai = useAiAvailability();
   const [answer, setAnswer] = useState('');
   const [phase, setPhase] = useState<Phase>({ kind: 'input' });
@@ -81,9 +88,9 @@ export function TermWriteView({
   const header = (
     <div className="rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
       <div className="flex items-center justify-between text-sm text-slate-500 dark:text-slate-400">
-        <span>{WRITE_PROMPT_LABEL['term→expl']}</span>
+        <span>{label ?? 'Erkläre den Begriff'}</span>
         <span className="rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700 dark:bg-slate-800 dark:text-primary-300">
-          Begriff
+          {badge ?? 'Begriff'}
         </span>
       </div>
       <p className="mt-5 mb-2 text-3xl leading-tight font-semibold break-words">{card.term}</p>

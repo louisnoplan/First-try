@@ -31,7 +31,7 @@ Vercel veröffentlicht standardmäßig den Branch **`main`**. Die App liegt derz
 ## 2. Projekt in Vercel anlegen
 
 1. <https://vercel.com> → mit GitHub anmelden (kostenloser *Hobby*-Plan).
-2. **Add New… → Project** → Repository `First-try` → **Import**.
+2. **Add New… → Project** → Repository `First-try` → **Import**. Als *Project Name* z. B. `explain-it` eintragen – daraus wird die Adresse `https://explain-it….vercel.app`.
 3. Framework **Vite** wird erkannt. Build Command (`npm run build`) und Output (`dist`) nicht ändern.
 
 ## 3. Umgebungsvariablen

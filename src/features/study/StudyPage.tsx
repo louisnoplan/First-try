@@ -8,12 +8,18 @@ import { OfflineBanner } from '@/components/OfflineBanner';
 import { Skeleton } from '@/components/Skeleton';
 import type { StudyScope } from '@/data/study';
 import type { Mode } from '@/domain/types';
-import { useStudySession } from './useStudySession';
+import { useStudySession, type Question } from './useStudySession';
+import type { OutboxPayload } from '@/data/outbox';
+import type { ReviewLog } from '@/domain/types';
 import { McQuestionView } from './McQuestionView';
 import { WriteQuestionView } from './WriteQuestionView';
 import { TermWriteView } from './TermWriteView';
 import { useDismissToast } from '@/components/Toast';
 import { SessionSummaryView } from './SessionSummaryView';
+import { GrammarIntroView } from './GrammarIntroView';
+import { GrammarWriteView } from './GrammarWriteView';
+import { deckListPath } from './paths';
+import { grammarReference } from '@/domain/grammar/tasks';
 
 /** Zusätzliche neue Karten, wenn das Tageskontingent aufgebraucht ist */
 const EXTRA_NEW = 10;
@@ -22,7 +28,10 @@ function scopeFrom(params: URLSearchParams): StudyScope | null {
   const deckId = params.get('stapel');
   if (deckId) return { kind: 'deck', deckId };
   const mode = params.get('modus');
-  if (mode === 'vocab' || mode === 'terms') return { kind: 'mode', mode: mode as Mode };
+  if (mode === 'vocab' || mode === 'terms' || mode === 'grammar') {
+    const language = params.get('sprache') ?? undefined;
+    return { kind: 'mode', mode: mode as Mode, ...(language && mode !== 'terms' && { language }) };
+  }
   return null;
 }
 
@@ -40,7 +49,7 @@ function StudySession({ scope }: { scope: StudyScope }) {
   const dismissToast = useDismissToast();
   // Meldungen anderer Seiten (z. B. „Importiert“) würden die Antworten verdecken
   useEffect(dismissToast, [dismissToast]);
-  const backPath = scope.kind === 'deck' ? `/stapel/${scope.deckId}` : scope.mode === 'vocab' ? '/vokabeln' : '/begriffe';
+  const backPath = scope.kind === 'deck' ? `/stapel/${scope.deckId}` : deckListPath(scope.mode, scope.language);
 
   const leave = () => {
     const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0;
@@ -108,32 +117,7 @@ function StudySession({ scope }: { scope: StudyScope }) {
             }
           />
         )}
-        {phase.kind === 'question' &&
-          (phase.question.type === 'mc' ? (
-            <McQuestionView
-              key={`${phase.position}-${phase.question.card.id}`}
-              question={phase.question}
-              onSubmit={(score) => submit(phase.question, 'mc', score)}
-              onNext={next}
-            />
-          ) : phase.question.card.kind === 'term' ? (
-            <TermWriteView
-              key={`${phase.position}-${phase.question.card.id}`}
-              question={phase.question}
-              onSubmit={(score, graded) => submit(phase.question, 'write', score, graded)}
-              onDefer={(payload) => defer(phase.question, payload)}
-              onNext={next}
-            />
-          ) : (
-            <WriteQuestionView
-              key={`${phase.position}-${phase.question.card.id}`}
-              question={phase.question}
-              onSubmit={(score, graded) => submit(phase.question, 'write', score, graded)}
-              onDefer={(payload) => defer(phase.question, payload)}
-              onNext={next}
-              onAcceptAlternative={(value) => acceptAsAlternative(phase.question, value)}
-            />
-          ))}
+        {phase.kind === 'question' && <QuestionView key={`${phase.position}-${phase.question.card.id}`} q={phase.question} {...{ submit, defer, next, acceptAsAlternative }} />}
         {phase.kind === 'finished' && (
           <SessionSummaryView summary={phase.summary} moreAvailable={phase.moreAvailable} onContinue={() => void start()} onDone={leave} />
         )}
@@ -150,4 +134,44 @@ function StudySession({ scope }: { scope: StudyScope }) {
       </ConfirmDialog>
     </div>
   );
+}
+
+type Session = ReturnType<typeof useStudySession>;
+
+/** Passende Ansicht je Fragetyp */
+function QuestionView({
+  q,
+  submit,
+  defer,
+  next,
+  acceptAsAlternative,
+}: { q: Question } & Pick<Session, 'submit' | 'defer' | 'next' | 'acceptAsAlternative'>) {
+  const onSubmit = (score: number, graded: ReviewLog['graded']) => submit(q, 'write', score, graded);
+  const onDefer = (payload: OutboxPayload) => defer(q, payload);
+  switch (q.type) {
+    case 'mc':
+      return <McQuestionView question={q} onSubmit={(score) => submit(q, 'mc', score)} onNext={next} />;
+    case 'intro':
+      return <GrammarIntroView question={q} onSubmit={() => submit(q, 'intro', 10)} onNext={next} />;
+    case 'grammar-write':
+      if (q.task.kind === 'explain')
+        return (
+          <TermWriteView
+            question={q}
+            card={{ term: q.card.name, explanation: grammarReference(q.card) }}
+            label="Erkläre: Wofür und wie gebildet?"
+            badge="Grammatik"
+            onSubmit={onSubmit}
+            onDefer={onDefer}
+            onNext={next}
+          />
+        );
+      return <GrammarWriteView question={q} onSubmit={onSubmit} onDefer={onDefer} onNext={next} />;
+    case 'write':
+      return q.card.kind === 'term' ? (
+        <TermWriteView question={q} onSubmit={onSubmit} onDefer={onDefer} onNext={next} />
+      ) : (
+        <WriteQuestionView question={q} onSubmit={onSubmit} onDefer={onDefer} onNext={next} onAcceptAlternative={(value) => acceptAsAlternative(q, value)} />
+      );
+  }
 }

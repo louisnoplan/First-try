@@ -5,7 +5,14 @@ import { vocabScoreFromAi } from '@/domain/grading/aiScore';
 import type { Direction, Mode, PendingGrading, ReviewLog, Stage } from '@/domain/types';
 import { AiRequestError } from '@/lib/aiClient';
 import { newId, nowIso } from '@/lib/ids';
-import { gradeTerm as apiGradeTerm, gradeVocab as apiGradeVocab, type TermGradeRequest, type VocabGradeRequest } from './aiGrading';
+import {
+  gradeGrammar as apiGradeGrammar,
+  gradeTerm as apiGradeTerm,
+  gradeVocab as apiGradeVocab,
+  type GrammarGradeRequest,
+  type TermGradeRequest,
+  type VocabGradeRequest,
+} from './aiGrading';
 
 /**
  * Outbox: Schreibantworten, die offline gegeben wurden und noch eine KI-Bewertung
@@ -13,7 +20,8 @@ import { gradeTerm as apiGradeTerm, gradeVocab as apiGradeVocab, type TermGradeR
  */
 export type OutboxPayload =
   | { kind: 'vocab'; request: VocabGradeRequest; translationCorrect: boolean | null; hasParaphrase: boolean }
-  | { kind: 'term'; request: TermGradeRequest };
+  | { kind: 'term'; request: TermGradeRequest }
+  | { kind: 'grammar'; request: GrammarGradeRequest };
 
 export interface PendingAnswer {
   cardId: string;
@@ -53,6 +61,7 @@ export interface OutboxDeps {
   db: AppDatabase;
   gradeVocab: typeof apiGradeVocab;
   gradeTerm: typeof apiGradeTerm;
+  gradeGrammar: typeof apiGradeGrammar;
   now: () => Date;
 }
 
@@ -67,13 +76,13 @@ let running: Promise<OutboxResult> | null = null;
 
 /** Arbeitet die Outbox ab (nie parallel). Bricht beim ersten vorübergehenden Fehler ab. */
 export function processOutbox(deps: Partial<OutboxDeps> = {}): Promise<OutboxResult> {
-  running ??= run({ db: defaultDb, gradeVocab: apiGradeVocab, gradeTerm: apiGradeTerm, now: () => new Date(), ...deps }).finally(() => {
+  running ??= run({ db: defaultDb, gradeVocab: apiGradeVocab, gradeTerm: apiGradeTerm, gradeGrammar: apiGradeGrammar, now: () => new Date(), ...deps }).finally(() => {
     running = null;
   });
   return running;
 }
 
-async function run({ db, gradeVocab, gradeTerm, now }: OutboxDeps): Promise<OutboxResult> {
+async function run({ db, gradeVocab, gradeTerm, gradeGrammar, now }: OutboxDeps): Promise<OutboxResult> {
   const items = await db.pendingGradings.orderBy('createdAt').toArray();
   let graded = 0;
   for (const item of items) {
@@ -83,7 +92,9 @@ async function run({ db, gradeVocab, gradeTerm, now }: OutboxDeps): Promise<Outb
       score =
         payload.kind === 'vocab'
           ? vocabScoreFromAi(payload, await gradeVocab(payload.request)).score
-          : (await gradeTerm(payload.request)).score;
+          : payload.kind === 'grammar'
+            ? (await gradeGrammar(payload.request)).score
+            : (await gradeTerm(payload.request)).score;
     } catch (e) {
       if (!(e instanceof AiRequestError)) throw e;
       if (e.kind === 'bad_request' || e.kind === 'refused') {

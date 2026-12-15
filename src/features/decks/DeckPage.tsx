@@ -20,9 +20,9 @@ import { ImportSheet } from '../io/ImportSheet';
 import { ExportSheet } from '../io/ExportSheet';
 import { Fab } from '@/components/Fab';
 import type { Card } from '@/domain/types';
-import { browsePath, studyPath } from '../study/paths';
-
-const modePath = { vocab: '/vokabeln', terms: '/begriffe' } as const;
+import { browsePath, deckListPath, studyPath } from '../study/paths';
+import { deckLanguage, languageInfo } from '@/domain/languages';
+import { GrammarFormSheet } from '../cards/GrammarFormSheet';
 
 function Stat({ label, value, accent = false }: { label: string; value: number; accent?: boolean }) {
   return (
@@ -75,6 +75,10 @@ export function DeckPage() {
   }
 
   const { deck, stats } = summary;
+  const language = deck.mode === 'terms' ? undefined : deckLanguage(deck);
+  const listPath = deckListPath(deck.mode, language);
+  const isGrammar = deck.mode === 'grammar';
+  const noun = isGrammar ? { one: 'Thema', many: 'Themen' } : { one: 'Karte', many: 'Karten' };
   const days = deck.targetDate ? daysUntil(deck.targetDate) : null;
 
   const remove = async () => {
@@ -82,7 +86,7 @@ export function DeckPage() {
     try {
       await decks.remove(deck.id);
       setConfirmOpen(false);
-      void navigate(modePath[deck.mode], { replace: true });
+      void navigate(listPath, { replace: true });
       toast({
         message: `„${deck.name}“ gelöscht`,
         action: { label: 'Rückgängig', onClick: () => void decks.restore(deck.id) },
@@ -96,7 +100,7 @@ export function DeckPage() {
     <>
       <PageHeader
         title={deck.name}
-        back={modePath[deck.mode]}
+        back={listPath}
         actions={
           <button
             type="button"
@@ -111,6 +115,7 @@ export function DeckPage() {
       <div className="mx-auto flex max-w-xl flex-col gap-4 px-4 pb-8">
         <p className="-mt-1 text-sm text-slate-500 dark:text-slate-400">
           {MODE_LABELS[deck.mode]}
+          {language && ` · ${language}`}
           {deck.description && ` · ${deck.description}`}
         </p>
 
@@ -135,7 +140,7 @@ export function DeckPage() {
         )}
 
         <div className="grid grid-cols-3 gap-3">
-          <Stat label="Karten" value={stats.total} />
+          <Stat label={noun.many} value={stats.total} />
           <Stat label="Fällig" value={stats.due} accent />
           <Stat label="Neu" value={stats.fresh} />
         </div>
@@ -163,30 +168,50 @@ export function DeckPage() {
         </div>
 
         <section className="pb-16">
-          <h2 className="mb-2 font-semibold">Karten</h2>
+          <h2 className="mb-2 font-semibold">{noun.many}</h2>
           {deckCards === undefined ? (
             <Skeleton className="h-40" />
           ) : deckCards.cards.length === 0 ? (
             <div className="rounded-2xl bg-white ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
               <EmptyState
                 icon="layers"
-                title="Noch keine Karten"
-                text="Lege Karten direkt an oder importiere eine JSON-Datei."
+                title={isGrammar ? 'Noch keine Themen' : 'Noch keine Karten'}
+                text={
+                  isGrammar
+                    ? 'Importiere deine Grammatik-Datei oder lege Themen direkt an. Aus jedem Thema werden automatisch Übungen.'
+                    : 'Lege Karten direkt an oder importiere eine JSON-Datei.'
+                }
                 action={
                   <div className="flex flex-col gap-2">
-                    <Button onClick={() => setCardForm({ open: true })}>Erste Karte anlegen</Button>
-                    <Button variant="secondary" onClick={() => void navigate(`/assistent?stapel=${deck.id}`)}>
+                    {isGrammar ? (
+                      <>
+                        <Button onClick={() => setImportOpen(true)}>Grammatik-Datei importieren</Button>
+                        <Button variant="secondary" onClick={() => setCardForm({ open: true })}>
+                          Erstes Thema anlegen
+                        </Button>
+                      </>
+                    ) : (
+                      <Button onClick={() => setCardForm({ open: true })}>Erste Karte anlegen</Button>
+                    )}
+                    <Button variant={isGrammar ? 'ghost' : 'secondary'} onClick={() => void navigate(`/assistent?stapel=${deck.id}`)}>
                       <Icon name="sparkles" className="size-5" /> Aus PDF oder Foto erstellen
                     </Button>
-                    <Button variant="ghost" onClick={() => setImportOpen(true)}>
-                      JSON importieren
-                    </Button>
+                    {!isGrammar && (
+                      <Button variant="ghost" onClick={() => setImportOpen(true)}>
+                        JSON importieren
+                      </Button>
+                    )}
                   </div>
                 }
               />
             </div>
           ) : (
-            <CardList cards={deckCards.cards} progress={deckCards.progress} onSelect={(card) => setCardForm({ open: true, card })} />
+            <CardList
+              cards={deckCards.cards}
+              progress={deckCards.progress}
+              lang={language ? languageInfo(language).code : undefined}
+              onSelect={(card) => setCardForm({ open: true, card })}
+            />
           )}
         </section>
       </div>
@@ -211,7 +236,7 @@ export function DeckPage() {
               setImportOpen(true);
             }}
           >
-            <Icon name="upload" className="size-5" /> Karten importieren (JSON)
+            <Icon name="upload" className="size-5" /> {noun.many} importieren (JSON)
           </button>
           <button
             type="button"
@@ -221,7 +246,7 @@ export function DeckPage() {
               void navigate(`/assistent?stapel=${deck.id}`);
             }}
           >
-            <Icon name="sparkles" className="size-5" /> Karten aus Datei erstellen (KI)
+            <Icon name="sparkles" className="size-5" /> {noun.many} aus Datei erstellen (KI)
           </button>
           <button
             type="button"
@@ -246,14 +271,23 @@ export function DeckPage() {
         </div>
       </Sheet>
 
-      {(deckCards?.cards.length ?? 0) > 0 && <Fab label="Karte" onClick={() => setCardForm({ open: true })} />}
-      <CardFormSheet
-        open={cardForm.open}
-        onClose={() => setCardForm((f) => ({ ...f, open: false }))}
-        deck={deck}
-        card={cardForm.card}
-        existing={deckCards?.cards ?? []}
-      />
+      {(deckCards?.cards.length ?? 0) > 0 && <Fab label={noun.one} onClick={() => setCardForm({ open: true })} />}
+      {isGrammar ? (
+        <GrammarFormSheet
+          open={cardForm.open}
+          onClose={() => setCardForm((f) => ({ ...f, open: false }))}
+          deck={deck}
+          card={cardForm.card?.kind === 'grammar' ? cardForm.card : undefined}
+        />
+      ) : (
+        <CardFormSheet
+          open={cardForm.open}
+          onClose={() => setCardForm((f) => ({ ...f, open: false }))}
+          deck={deck}
+          card={cardForm.card}
+          existing={deckCards?.cards ?? []}
+        />
+      )}
       <ImportSheet open={importOpen} onClose={() => setImportOpen(false)} mode={deck.mode} deck={deck} />
       <ExportSheet open={exportOpen} onClose={() => setExportOpen(false)} deck={deck} cardCount={stats.total} />
       <DeckFormSheet open={editOpen} onClose={() => setEditOpen(false)} mode={deck.mode} deck={deck} />
@@ -268,7 +302,7 @@ export function DeckPage() {
         onCancel={() => setConfirmOpen(false)}
       >
         „{deck.name}“
-        {stats.total > 0 && ` mit ${stats.total} ${stats.total === 1 ? 'Karte' : 'Karten'} und dem Lernfortschritt`} wird
+        {stats.total > 0 && ` mit ${stats.total} ${stats.total === 1 ? noun.one : noun.many} und dem Lernfortschritt`} wird
         gelöscht. Du kannst das direkt danach noch rückgängig machen.
       </ConfirmDialog>
     </>

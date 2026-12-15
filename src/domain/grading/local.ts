@@ -7,7 +7,8 @@
  * - kein Treffer ⇒ „no-match“: dann entscheidet die KI (Synonym? Rechtschreibung?)
  */
 
-export type Lang = 'en' | 'de';
+/** Sprachcode (z. B. „en“, „fr“); bestimmt, welche Artikel optional sind */
+export type Lang = string;
 
 export type LocalVerdict =
   | { result: 'correct'; match: string }
@@ -17,9 +18,14 @@ export type LocalVerdict =
   | { result: 'no-match'; closest: string; distance: number }
   | { result: 'empty' };
 
-const ARTICLES: Record<Lang, RegExp> = {
+const ARTICLES: Record<string, RegExp> = {
   en: /^(?:to|a|an|the)\s+/i,
   de: /^(?:der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines)\s+/i,
+  fr: /^(?:(?:le|la|les|un|une|des)\s+|l['’]\s*)/i,
+  es: /^(?:el|la|los|las|un|una|unos|unas)\s+/i,
+  it: /^(?:(?:il|lo|la|i|gli|le|un|uno|una)\s+|(?:l|un)['’]\s*)/i,
+  pt: /^(?:o|a|os|as|um|uma)\s+/i,
+  nl: /^(?:de|het|een)\s+/i,
 };
 
 export function normalizeAnswer(s: string): string {
@@ -38,7 +44,9 @@ export function normalizeAnswer(s: string): string {
 function core(s: string, lang: Lang): string {
   let out = normalizeAnswer(s);
   for (let i = 0; i < 2; i++) {
-    const next = out.replace(ARTICLES[lang], '');
+    const articles = ARTICLES[lang];
+    if (!articles) break;
+    const next = out.replace(articles, '');
     if (next === out || !next) break;
     out = next;
   }
@@ -66,13 +74,13 @@ export function checkTranslation(input: string, accepted: readonly string[], lan
 
   for (const a of accepted) if (core(a, lang) === given) return { result: 'correct', match: a };
 
-  const lower = given.toLocaleLowerCase(lang);
-  for (const a of accepted) if (core(a, lang).toLocaleLowerCase(lang) === lower) return { result: 'case', match: a };
+  const lower = given.toLocaleLowerCase(lang || undefined);
+  for (const a of accepted) if (core(a, lang).toLocaleLowerCase(lang || undefined) === lower) return { result: 'case', match: a };
 
   let closest = accepted[0] ?? '';
   let distance = Infinity;
   for (const a of accepted) {
-    const d = levenshtein(core(a, lang).toLocaleLowerCase(lang), lower);
+    const d = levenshtein(core(a, lang).toLocaleLowerCase(lang || undefined), lower);
     if (d < distance) [closest, distance] = [a, d];
   }
   return { result: 'no-match', closest, distance };

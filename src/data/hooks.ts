@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from './db';
 import { computeDeckStats, type DeckStats } from '@/domain/deckStats';
 import type { Card, CardProgress, Deck, Mode } from '@/domain/types';
+import { deckLanguage, sameLanguage } from '@/domain/languages';
 
 export interface DeckSummary {
   deck: Deck;
@@ -31,9 +32,15 @@ const activeDecks = (list: Deck[]) =>
     .filter((d) => !d.deletedAt)
     .sort((a, b) => a.sortIndex - b.sortIndex || a.name.localeCompare(b.name, 'de'));
 
+/** Stapel eines Modus – bei Vokabeln/Grammatik optional nur einer Sprache */
+export async function decksOf(mode: Mode, language?: string): Promise<Deck[]> {
+  const list = activeDecks(await db.decks.where('mode').equals(mode).toArray());
+  return language === undefined || mode === 'terms' ? list : list.filter((d) => sameLanguage(deckLanguage(d), language));
+}
+
 /** Alle Stapel eines Modus inkl. Lernstand – aktualisiert sich automatisch. */
-export function useDeckSummaries(mode: Mode): DeckSummary[] | undefined {
-  return useLiveQuery(async () => summarize(activeDecks(await db.decks.where('mode').equals(mode).toArray())), [mode]);
+export function useDeckSummaries(mode: Mode, language?: string): DeckSummary[] | undefined {
+  return useLiveQuery(async () => summarize(await decksOf(mode, language)), [mode, language]);
 }
 
 /** Ein Stapel inkl. Lernstand. `null` = nicht (mehr) vorhanden. */
@@ -66,9 +73,6 @@ export function useDeckCards(deckId: string | undefined): DeckCards | undefined 
 }
 
 /** Alle Stapel eines Modus (ohne Statistik), z. B. für Auswahllisten. */
-export function useDecks(mode: Mode | undefined): Deck[] | undefined {
-  return useLiveQuery(
-    async () => (mode ? activeDecks(await db.decks.where('mode').equals(mode).toArray()) : []),
-    [mode],
-  );
+export function useDecks(mode: Mode | undefined, language?: string): Deck[] | undefined {
+  return useLiveQuery(async () => (mode ? decksOf(mode, language) : []), [mode, language]);
 }

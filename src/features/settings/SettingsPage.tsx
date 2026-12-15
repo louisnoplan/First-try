@@ -128,7 +128,7 @@ export function SettingsPage() {
           </div>
         </Section>
         <p className="pb-4 text-center text-xs text-slate-500 dark:text-slate-400">
-          Version {__APP_VERSION__} ·{' '}
+          Explain It · Version {__APP_VERSION__} ·{' '}
           <Link to="/datenschutz" className="underline hover:text-slate-600 dark:hover:text-slate-300">
             Datenschutz
           </Link>

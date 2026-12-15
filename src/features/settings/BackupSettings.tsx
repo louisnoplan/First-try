@@ -21,7 +21,7 @@ export function BackupSettings() {
     setError(undefined);
     try {
       const file = await exportBackupFile();
-      if (share && canShareFile(file)) await shareFile(file, 'Karteikarten-Sicherung');
+      if (share && canShareFile(file)) await shareFile(file, 'Explain-It-Sicherung');
       else downloadFile(file);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Export fehlgeschlagen.');

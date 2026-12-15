@@ -7,10 +7,10 @@ import type { Card, CardProgress, Deck, Mode } from '@/domain/types';
  */
 
 export type NewDeck = Pick<Deck, 'mode' | 'name'> &
-  Partial<Pick<Deck, 'description' | 'targetDate' | 'newPerDay' | 'color'>>;
+  Partial<Pick<Deck, 'description' | 'targetDate' | 'newPerDay' | 'color' | 'language'>>;
 
 export type DeckPatch = Partial<
-  Pick<Deck, 'name' | 'description' | 'targetDate' | 'newPerDay' | 'color' | 'sortIndex'>
+  Pick<Deck, 'name' | 'description' | 'targetDate' | 'newPerDay' | 'color' | 'sortIndex' | 'language'>
 >;
 
 export interface DeckRepository {
@@ -25,7 +25,10 @@ export interface DeckRepository {
 }
 
 type CardContent<C extends Card> = Omit<C, 'id' | 'createdAt' | 'updatedAt' | 'deletedAt' | 'ownerId'>;
-export type NewCard = CardContent<Extract<Card, { kind: 'vocab' }>> | CardContent<Extract<Card, { kind: 'term' }>>;
+export type NewCard =
+  | CardContent<Extract<Card, { kind: 'vocab' }>>
+  | CardContent<Extract<Card, { kind: 'term' }>>
+  | CardContent<Extract<Card, { kind: 'grammar' }>>;
 
 export interface CardRepository {
   listByDeck(deckId: string): Promise<Card[]>;

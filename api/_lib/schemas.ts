@@ -6,10 +6,14 @@ import { z } from 'zod';
 
 const text = (max: number) => z.string().trim().min(1).max(max);
 const words = z.array(text(200)).min(1).max(20);
+/** Englischer Name der Fremdsprache, z. B. „French“ (Standard: English) */
+const language = z.string().trim().min(1).max(40).optional();
 
 export const vocabGradeRequestSchema = z
   .object({
     direction: z.enum(['de→en', 'en→de']),
+    /** Fremdsprache des Stapels; „en“ in direction steht für sie */
+    language,
     /** Gezeigtes Wort (alle Formen der Fragenseite) */
     prompt: words,
     /** Hinterlegte richtige Übersetzungen */
@@ -48,6 +52,31 @@ export const termGradeRequestSchema = z.object({
 });
 export type TermGradeRequest = z.infer<typeof termGradeRequestSchema>;
 
+/** Grammatik: deutscher Satz → Übersetzung in der Fremdsprache mit der geübten Regel */
+export const grammarGradeRequestSchema = z.object({
+  language,
+  /** Name der Regel, z. B. „Present Perfect“ */
+  topic: text(200),
+  use: text(2000),
+  form: text(2000),
+  /** Deutscher Satz */
+  prompt: text(1000),
+  /** Hinterlegte richtige Übersetzung(en) */
+  reference: z.array(text(1000)).min(1).max(10),
+  answer: text(1000),
+});
+export type GrammarGradeRequest = z.infer<typeof grammarGradeRequestSchema>;
+
+export interface GrammarGradeResponse {
+  /** 0–10 */
+  score: number;
+  /** Wurde die geübte Regel richtig angewendet? */
+  ruleCorrect: boolean;
+  /** Verbesserte Fassung der Antwort (null, wenn sie schon stimmt) */
+  correction: string | null;
+  feedback: string;
+}
+
 export interface TermGradeResponse {
   /** 0–10 */
   score: number;
@@ -66,6 +95,7 @@ export const suggestRequestSchema = z.discriminatedUnion('mode', [
   z
     .object({
       mode: z.literal('vocab'),
+      language,
       en: optionalWords,
       de: optionalWords,
       enParaphrase: z.string().trim().max(1000).optional(),
@@ -106,7 +136,9 @@ export const FILE_MEDIA_TYPES = ['application/pdf', 'image/jpeg', 'image/png', '
 
 export const cardsFromSourceRequestSchema = z
   .object({
-    mode: z.enum(['vocab', 'term']),
+    mode: z.enum(['vocab', 'term', 'grammar']),
+    /** Fremdsprache (Vokabeln/Grammatik) */
+    language,
     /** Datei als Base64 (PDF ohne Textebene oder Bild) */
     file: z
       .object({
@@ -126,9 +158,21 @@ export const cardsFromSourceRequestSchema = z
   .refine((r) => r.file !== undefined || r.text !== undefined, { message: 'Datei oder Text angeben' });
 export type CardsFromSourceRequest = z.infer<typeof cardsFromSourceRequestSchema>;
 
+export interface GeneratedGrammar {
+  kind: 'grammar';
+  name: string;
+  use: string;
+  form: string;
+  signalWords?: string[];
+  examples?: { sentence: string; translation?: string }[];
+  gaps?: { sentence: string; answer: string[]; options?: string[]; hint?: string }[];
+  translate?: { de: string; answer: string[] }[];
+}
+
 export type GeneratedCard =
   | { kind: 'vocab'; en: string[]; de: string[]; enParaphrase?: string; deParaphrase?: string }
-  | { kind: 'term'; term: string; explanation: string; aliases?: string[] };
+  | { kind: 'term'; term: string; explanation: string; aliases?: string[] }
+  | GeneratedGrammar;
 
 export interface CardsFromSourceResponse {
   cards: GeneratedCard[];

@@ -16,7 +16,9 @@ import { cards as cardRepo, decks as deckRepo } from '@/data/repositories';
 import { db } from '@/data/db';
 import { AiRequestError } from '@/lib/aiClient';
 import type { Mode } from '@/domain/types';
-import { apiMode, draftFromGenerated, draftToNewCards, frontOf, loadDraft, saveDraft, type Draft, type DraftCard, type DraftFields } from './draft';
+import { apiMode, draftFromGenerated, draftToNewCards, frontOf, itemNoun, loadDraft, saveDraft, type Draft, type DraftCard, type DraftFields } from './draft';
+import { useLanguages } from '@/data/languages';
+import { DEFAULT_LANGUAGE, deckLanguage, languageInfo } from '@/domain/languages';
 import { SourceError, imagePayload, isImage, isPdf, loadPdf, pdfPayload, type LoadedPdf, type SourcePayload } from './source';
 
 const CARD_COUNTS = [10, 20, 40] as const;
@@ -61,8 +63,12 @@ type PdfState = { status: 'loading' } | { status: 'ready'; pdf: LoadedPdf; from:
 
 function SetupView({ offline, onDraft }: { offline: boolean; onDraft: (d: Draft) => void }) {
   const [params] = useSearchParams();
-  const [mode, setMode] = useState<Mode>(params.get('modus') === 'terms' ? 'terms' : 'vocab');
-  const decksOfMode = useDecks(mode);
+  const initialMode = params.get('modus');
+  const [mode, setMode] = useState<Mode>(initialMode === 'terms' || initialMode === 'grammar' ? initialMode : 'vocab');
+  const languages = useLanguages();
+  const [language, setLanguage] = useState(params.get('sprache') ?? DEFAULT_LANGUAGE);
+  const hasLanguage = mode !== 'terms';
+  const decksOfMode = useDecks(mode, hasLanguage ? language : undefined);
   const [targetId, setTargetId] = useState<string>(params.get('stapel') ?? '');
   const [newName, setNewName] = useState('');
   const [sourceKind, setSourceKind] = useState<'file' | 'text'>('file');
@@ -80,7 +86,11 @@ function SetupView({ offline, onDraft }: { offline: boolean; onDraft: (d: Draft)
   useEffect(() => {
     const id = params.get('stapel');
     if (!id) return;
-    void db.decks.get(id).then((d) => d && !d.deletedAt && setMode(d.mode));
+    void db.decks.get(id).then((d) => {
+      if (!d || d.deletedAt) return;
+      setMode(d.mode);
+      if (d.mode !== 'terms') setLanguage(deckLanguage(d));
+    });
   }, [params]);
   useEffect(() => {
     if (!decksOfMode) return;
@@ -142,10 +152,12 @@ function SetupView({ offline, onDraft }: { offline: boolean; onDraft: (d: Draft)
         label = file.name;
       } else return;
 
-      setBusy('Die KI liest deine Unterlagen und erstellt Karten …');
+      setBusy(`Die KI liest deine Unterlagen und erstellt ${itemNoun(mode, 2)} …`);
       const existingCards = existing?.cards ?? [];
+      const english = languageInfo(language).english;
       const res = await cardsFromSource({
         mode: apiMode(mode),
+        ...(hasLanguage && english !== 'English' && { language: english }),
         ...source,
         focus: focus.trim() || undefined,
         maxCards: count,
@@ -153,6 +165,7 @@ function SetupView({ offline, onDraft }: { offline: boolean; onDraft: (d: Draft)
       });
       onDraft({
         mode,
+        ...(hasLanguage && { language }),
         target: target ? { kind: 'existing', deckId: target.id } : { kind: 'new', name: newName.trim() },
         source: label,
         note: res.note,
@@ -183,7 +196,7 @@ function SetupView({ offline, onDraft }: { offline: boolean; onDraft: (d: Draft)
   return (
     <div className="flex flex-col gap-6 pb-8">
       <p className="text-slate-600 dark:text-slate-300">
-        Lade Vorlesungsfolien, ein Skript oder ein Foto hoch – die KI schlägt dir Karten vor, die du vor dem Speichern prüfen und bearbeiten kannst.
+        Lade Vorlesungsfolien, ein Skript, deine Grammatikregeln oder ein Foto hoch – die KI schlägt dir Karten bzw. Grammatik-Themen vor, die du vor dem Speichern prüfen und bearbeiten kannst.
       </p>
 
       <Segmented
@@ -191,6 +204,7 @@ function SetupView({ offline, onDraft }: { offline: boolean; onDraft: (d: Draft)
         value={mode}
         options={[
           { value: 'vocab', label: 'Vokabeln' },
+          { value: 'grammar', label: 'Grammatik' },
           { value: 'terms', label: 'Begriffe' },
         ]}
         onChange={(m) => {
@@ -198,6 +212,29 @@ function SetupView({ offline, onDraft }: { offline: boolean; onDraft: (d: Draft)
           setTargetId('');
         }}
       />
+
+      {hasLanguage && (languages?.length ?? 0) > 1 && (
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="assistant-language" className="text-sm font-medium text-slate-700 dark:text-slate-300">
+            Sprache
+          </label>
+          <select
+            id="assistant-language"
+            value={language}
+            onChange={(e) => {
+              setLanguage(e.target.value);
+              setTargetId('');
+            }}
+            className="min-h-12 w-full rounded-xl bg-white px-3 ring-1 ring-slate-300 dark:bg-slate-900 dark:ring-slate-700"
+          >
+            {languages!.map((l) => (
+              <option key={l.name} value={l.name}>
+                {l.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor="assistant-target" className="text-sm font-medium text-slate-700 dark:text-slate-300">
@@ -306,7 +343,13 @@ function SetupView({ offline, onDraft }: { offline: boolean; onDraft: (d: Draft)
         onChange={(e) => setFocus(e.target.value)}
         rows={2}
         maxLength={500}
-        placeholder={mode === 'vocab' ? 'z. B. nur Wirtschaftsvokabular, keine einfachen Wörter' : 'z. B. nur Kapitel 3, Fokus auf Definitionen'}
+        placeholder={
+          mode === 'vocab'
+            ? 'z. B. nur Wirtschaftsvokabular, keine einfachen Wörter'
+            : mode === 'grammar'
+              ? 'z. B. nur die Zeitformen, mit vielen Übersetzungssätzen'
+              : 'z. B. nur Kapitel 3, Fokus auf Definitionen'
+        }
       />
 
       <Segmented<CardCount>
@@ -351,7 +394,7 @@ function PageInput({ label, value, max, onChange }: { label: string; value: numb
 function ReviewView({ draft, onChange }: { draft: Draft; onChange: (d: Draft | undefined) => void }) {
   const navigate = useNavigate();
   const toast = useToast();
-  const decksOfMode = useDecks(draft.mode);
+  const decksOfMode = useDecks(draft.mode, draft.mode === 'terms' ? undefined : draft.language);
   const [invalid, setInvalid] = useState<Set<string>>(new Set());
   const [saving, setSaving] = useState(false);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
@@ -378,16 +421,16 @@ function ReviewView({ draft, onChange }: { draft: Draft; onChange: (d: Draft | u
       if (bad.length) {
         setInvalid(new Set(bad));
         document.getElementById(`entwurf-${bad[0]}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
-        toast({ message: `${bad.length} ${bad.length === 1 ? 'Karte ist' : 'Karten sind'} unvollständig – bitte ergänzen oder abwählen.` });
+        toast({ message: `${bad.length} ${itemNoun(draft.mode, bad.length)} ${bad.length === 1 ? 'ist' : 'sind'} unvollständig – bitte ergänzen oder abwählen.` });
         return;
       }
       if (!deckId) {
         const name = draft.target.kind === 'new' ? draft.target.name : 'Assistent';
-        deckId = (await deckRepo.create({ mode: draft.mode, name })).id;
+        deckId = (await deckRepo.create({ mode: draft.mode, name, language: draft.language })).id;
       }
       await cardRepo.createMany(ok.map((c) => ({ ...c, deckId })));
       onChange(undefined);
-      toast({ message: `${ok.length} ${ok.length === 1 ? 'Karte' : 'Karten'} gespeichert` });
+      toast({ message: `${ok.length} ${itemNoun(draft.mode, ok.length)} gespeichert` });
       void navigate(`/stapel/${deckId}`);
     } catch (e) {
       toast({ message: e instanceof Error ? e.message : 'Speichern fehlgeschlagen.' });
@@ -436,7 +479,7 @@ function ReviewView({ draft, onChange }: { draft: Draft; onChange: (d: Draft | u
 
       <ul className="flex flex-col gap-3">
         {draft.cards.map((c) => (
-          <DraftItem key={c.id} card={c} invalid={invalid.has(c.id)} onChange={(patch) => update(c.id, patch)} />
+          <DraftItem key={c.id} card={c} lang={draft.language ? languageInfo(draft.language) : undefined} invalid={invalid.has(c.id)} onChange={(patch) => update(c.id, patch)} />
         ))}
       </ul>
 
@@ -447,7 +490,7 @@ function ReviewView({ draft, onChange }: { draft: Draft; onChange: (d: Draft | u
             Verwerfen
           </Button>
           <Button loading={saving} disabled={selected === 0} onClick={() => void save()}>
-            {selected === 0 ? 'Nichts ausgewählt' : `${selected} ${selected === 1 ? 'Karte' : 'Karten'} speichern`}
+            {selected === 0 ? 'Nichts ausgewählt' : `${selected} ${itemNoun(draft.mode, selected)} speichern`}
           </Button>
         </div>
       </div>
@@ -469,7 +512,19 @@ function ReviewView({ draft, onChange }: { draft: Draft; onChange: (d: Draft | u
   );
 }
 
-function DraftItem({ card, invalid, onChange }: { card: DraftCard; invalid: boolean; onChange: (patch: Partial<DraftCard>) => void }) {
+function DraftItem({
+  card,
+  lang,
+  invalid,
+  onChange,
+}: {
+  card: DraftCard;
+  lang?: ReturnType<typeof languageInfo>;
+  invalid: boolean;
+  onChange: (patch: Partial<DraftCard>) => void;
+}) {
+  const code = lang?.code;
+  const langName = lang?.name ?? 'Englisch';
   const [editing, setEditing] = useState(false);
   const open = editing || invalid;
   const f = card.fields;
@@ -487,20 +542,29 @@ function DraftItem({ card, invalid, onChange }: { card: DraftCard; invalid: bool
           type="checkbox"
           checked={card.selected}
           onChange={(e) => onChange({ selected: e.target.checked })}
-          aria-label={`„${f.kind === 'vocab' ? f.en : f.term}“ übernehmen`}
+          aria-label={`„${f.kind === 'vocab' ? f.en : f.kind === 'grammar' ? f.name : f.term}“ übernehmen`}
           className="mt-1 size-5 shrink-0 accent-primary-600"
         />
         <div className="min-w-0 flex-1">
           {!open ? (
-            f.kind === 'vocab' ? (
+            f.kind === 'grammar' ? (
+              <>
+                <p className="font-medium">{f.name}</p>
+                <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">{f.use}</p>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{f.form}</p>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  {[f.examples, f.gaps, f.translate].map((x) => x.split('\n').filter((l) => l.trim()).length).reduce((a, b) => a + b, 0)} Beispiel- und Übungssätze
+                </p>
+              </>
+            ) : f.kind === 'vocab' ? (
               <>
                 <p className="font-medium">
-                  <span lang="en">{f.en}</span>
+                  <span lang={code}>{f.en}</span>
                   <span className="px-1.5 text-slate-500 dark:text-slate-400">→</span>
                   <span lang="de">{f.de}</span>
                 </p>
                 {f.enParaphrase && (
-                  <p lang="en" className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                  <p lang={code} className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                     {f.enParaphrase}
                   </p>
                 )}
@@ -514,11 +578,21 @@ function DraftItem({ card, invalid, onChange }: { card: DraftCard; invalid: bool
             )
           ) : (
             <div className="flex flex-col gap-3">
-              {f.kind === 'vocab' ? (
+              {f.kind === 'grammar' ? (
                 <>
-                  <TextField label="Englisch" lang="en" value={f.en} onChange={(e) => set({ en: e.target.value })} hint="Mehrere mit Komma trennen" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
+                  <TextField label="Name" value={f.name} onChange={(e) => set({ name: e.target.value })} />
+                  <TextArea label="Wofür?" value={f.use} onChange={(e) => set({ use: e.target.value })} rows={2} />
+                  <TextArea label="Bildung" value={f.form} onChange={(e) => set({ form: e.target.value })} rows={2} />
+                  <TextField label="Signalwörter" lang={code} value={f.signalWords} onChange={(e) => set({ signalWords: e.target.value })} hint="Mit Komma trennen" />
+                  <TextArea label="Beispielsätze" lang={code} value={f.examples} onChange={(e) => set({ examples: e.target.value })} rows={3} hint="Satz | Übersetzung – eine Zeile pro Satz" spellCheck={false} />
+                  <TextArea label="Lückensätze" lang={code} value={f.gaps} onChange={(e) => set({ gaps: e.target.value })} rows={3} hint="Satz mit ___ | Lösung | falsche Auswahl (;) | Hinweis" spellCheck={false} />
+                  <TextArea label="Übersetzungssätze" value={f.translate} onChange={(e) => set({ translate: e.target.value })} rows={3} hint="Deutscher Satz | Lösung" spellCheck={false} />
+                </>
+              ) : f.kind === 'vocab' ? (
+                <>
+                  <TextField label={langName} lang={code} value={f.en} onChange={(e) => set({ en: e.target.value })} hint="Mehrere mit Komma trennen" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
                   <TextField label="Deutsch" lang="de" value={f.de} onChange={(e) => set({ de: e.target.value })} autoCapitalize="off" autoCorrect="off" spellCheck={false} />
-                  <TextArea label="Englische Paraphrase" lang="en" value={f.enParaphrase} onChange={(e) => set({ enParaphrase: e.target.value })} rows={2} />
+                  <TextArea label={`Umschreibung (${langName})`} lang={code} value={f.enParaphrase} onChange={(e) => set({ enParaphrase: e.target.value })} rows={2} />
                   <TextArea label="Deutsche Paraphrase" lang="de" value={f.deParaphrase} onChange={(e) => set({ deParaphrase: e.target.value })} rows={2} />
                 </>
               ) : (
@@ -528,7 +602,11 @@ function DraftItem({ card, invalid, onChange }: { card: DraftCard; invalid: bool
                   <TextField label="Synonyme / Abkürzungen" value={f.aliases} onChange={(e) => set({ aliases: e.target.value })} hint="Mehrere mit Komma trennen" />
                 </>
               )}
-              {invalid && <p className="text-sm text-red-600 dark:text-red-400">Bitte alle Pflichtfelder ausfüllen oder die Karte abwählen.</p>}
+              {invalid && (
+                <p className="text-sm text-red-600 dark:text-red-400">
+                  {f.kind === 'grammar' ? 'Bitte Name, Wofür und Bildung ausfüllen und die Satzzeilen prüfen – oder das Thema abwählen.' : 'Bitte alle Pflichtfelder ausfüllen oder die Karte abwählen.'}
+                </p>
+              )}
             </div>
           )}
           <div className="mt-2 flex items-center gap-3">

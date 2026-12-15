@@ -13,6 +13,8 @@ import { MODE_LABELS, type Deck, type Mode } from '@/domain/types';
 import { downloadFile } from '@/lib/download';
 import vocabExample from '../../../docs/examples/vokabeln-beispiel.json?raw';
 import termsExample from '../../../docs/examples/begriffe-beispiel.json?raw';
+import grammarExample from '../../../docs/examples/grammatik-beispiel.json?raw';
+import { deckLanguage } from '@/domain/languages';
 
 const MAX_BYTES = 20 * 1024 * 1024;
 
@@ -23,6 +25,8 @@ interface Props {
   mode: Mode;
   /** Gesetzt ⇒ Import standardmäßig in diesen Stapel */
   deck?: Deck;
+  /** Sprache der Seite (neue Vokabel-/Grammatik-Stapel landen hier) */
+  language?: string;
 }
 
 function Radio({ checked, onChange, label, hint }: { checked: boolean; onChange: () => void; label: string; hint?: string }) {
@@ -37,7 +41,7 @@ function Radio({ checked, onChange, label, hint }: { checked: boolean; onChange:
   );
 }
 
-export function ImportSheet({ open, onClose, mode, deck }: Props) {
+export function ImportSheet({ open, onClose, mode, deck, language: pageLanguage }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const toast = useToast();
@@ -55,7 +59,10 @@ export function ImportSheet({ open, onClose, mode, deck }: Props) {
   const [importing, setImporting] = useState(false);
 
   const fileMode = parsed?.deck.mode;
-  const decksOfMode = useDecks(fileMode ?? mode);
+  // Sprache für neue Stapel: Seite > Stapel > Datei
+  const language = pageLanguage ?? (deck && deck.mode !== 'terms' ? deckLanguage(deck) : undefined) ?? parsed?.deck.language;
+  const decksOfMode = useDecks(fileMode ?? mode, (fileMode ?? mode) === 'terms' ? undefined : language);
+  const items = fileMode === 'grammar' ? (n: number) => (n === 1 ? 'Thema' : 'Themen') : (n: number) => (n === 1 ? 'Karte' : 'Karten');
 
   useEffect(() => {
     if (!open) return;
@@ -80,7 +87,7 @@ export function ImportSheet({ open, onClose, mode, deck }: Props) {
 
   const options: ImportOptions | null = parsed
     ? {
-        target: targetKind === 'new' ? { kind: 'new', name: newName } : { kind: 'existing', deckId: existingId },
+        target: targetKind === 'new' ? { kind: 'new', name: newName, language } : { kind: 'existing', deckId: existingId },
         duplicates,
         takeProgress: parsed.hasProgress && takeProgress,
       }
@@ -125,7 +132,7 @@ export function ImportSheet({ open, onClose, mode, deck }: Props) {
     setImporting(true);
     try {
       const res = await runImport(parsed, options);
-      const parts = [`${res.created} ${res.created === 1 ? 'Karte' : 'Karten'} importiert`];
+      const parts = [`${res.created} ${items(res.created)} importiert`];
       if (res.updated) parts.push(`${res.updated} aktualisiert`);
       if (res.skipped) parts.push(`${res.skipped} übersprungen`);
       toast({ message: parts.join(', ') });
@@ -145,7 +152,7 @@ export function ImportSheet({ open, onClose, mode, deck }: Props) {
     <Sheet
       open={open}
       onClose={onClose}
-      title="Karten importieren"
+      title={mode === 'grammar' ? 'Grammatik importieren' : 'Karten importieren'}
       footer={
         parsed ? (
           <Button
@@ -156,7 +163,7 @@ export function ImportSheet({ open, onClose, mode, deck }: Props) {
           >
             {importCount === 0 && targetKind === 'new'
               ? 'Leeren Stapel anlegen'
-              : `${importCount} ${importCount === 1 ? 'Karte' : 'Karten'} importieren`}
+              : `${importCount} ${items(importCount)} importieren`}
           </Button>
         ) : undefined
       }
@@ -175,8 +182,9 @@ export function ImportSheet({ open, onClose, mode, deck }: Props) {
       {!parsed && (
         <div className="flex flex-col gap-4">
           <p className="text-slate-600 dark:text-slate-300">
-            Wähle eine JSON-Datei im Karteikarten-Format – z. B. einen früheren Export oder eine Datei, die du dir von
-            Claude aus Vorlesungsfolien hast erstellen lassen.
+            {mode === 'grammar'
+              ? 'Wähle eine JSON-Datei mit deinen Grammatik-Themen – z. B. eine, die du dir von Claude aus deinen Regeln hast erstellen lassen. Aus jedem Thema werden automatisch die Übungen.'
+              : 'Wähle eine JSON-Datei mit Karten – z. B. einen früheren Export oder eine Datei, die du dir von Claude aus Vorlesungsfolien hast erstellen lassen.'}
           </p>
           <Button block onClick={() => inputRef.current?.click()}>
             Datei auswählen
@@ -191,10 +199,12 @@ export function ImportSheet({ open, onClose, mode, deck }: Props) {
             <p>Beispieldateien zum Nachbauen:</p>
             <div className="mt-1 flex flex-wrap gap-x-4">
               {(
-                [
-                  ['vokabeln-beispiel.json', vocabExample],
-                  ['begriffe-beispiel.json', termsExample],
-                ] as const
+                (mode === 'grammar'
+                  ? [['grammatik-beispiel.json', grammarExample]]
+                  : [
+                      ['vokabeln-beispiel.json', vocabExample],
+                      ['begriffe-beispiel.json', termsExample],
+                    ]) as [string, string][]
               ).map(([name, content]) => (
                 <button
                   key={name}
@@ -217,7 +227,8 @@ export function ImportSheet({ open, onClose, mode, deck }: Props) {
             <div className="min-w-0 flex-1">
               <p className="truncate font-medium">{fileName}</p>
               <p className="text-sm text-slate-500 dark:text-slate-400">
-                {MODE_LABELS[parsed.deck.mode]} · {parsed.cards.length} gültige {parsed.cards.length === 1 ? 'Karte' : 'Karten'}
+                {MODE_LABELS[parsed.deck.mode]}
+                {parsed.deck.mode !== 'terms' && language && ` · ${language}`} · {parsed.cards.length} gültige {items(parsed.cards.length)}
                 {parsed.hasProgress && ' · mit Lernfortschritt'}
               </p>
             </div>
@@ -240,7 +251,7 @@ export function ImportSheet({ open, onClose, mode, deck }: Props) {
           {parsed.errors.length > 0 && (
             <div className="rounded-xl bg-red-50 p-3 text-sm text-red-800 dark:bg-red-950 dark:text-red-300">
               <button type="button" className="flex w-full items-center justify-between text-left font-medium" onClick={() => setShowErrors((s) => !s)}>
-                {parsed.errors.length} {parsed.errors.length === 1 ? 'Karte ist fehlerhaft' : 'Karten sind fehlerhaft'} und{' '}
+                {parsed.errors.length} {parsed.errors.length === 1 ? `${items(1)} ist fehlerhaft` : `${items(2)} sind fehlerhaft`} und{' '}
                 {parsed.errors.length === 1 ? 'wird' : 'werden'} übersprungen
                 <span className="ml-2 shrink-0 underline">{showErrors ? 'Ausblenden' : 'Details'}</span>
               </button>
@@ -297,7 +308,7 @@ export function ImportSheet({ open, onClose, mode, deck }: Props) {
 
           {targetKind === 'existing' && (
             <fieldset className="flex flex-col gap-1">
-              <legend className="mb-1 text-sm font-medium text-slate-700 dark:text-slate-300">Karten, die es schon gibt</legend>
+              <legend className="mb-1 text-sm font-medium text-slate-700 dark:text-slate-300">{items(2)}, die es schon gibt</legend>
               <Radio checked={duplicates === 'skip'} onChange={() => setDuplicates('skip')} label="Überspringen" />
               <Radio
                 checked={duplicates === 'update'}

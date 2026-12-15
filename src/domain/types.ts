@@ -8,12 +8,18 @@
  * - `ownerId`: bleibt leer, bis es Login gibt
  */
 
-export type Mode = 'vocab' | 'terms';
+export type Mode = 'vocab' | 'terms' | 'grammar';
 
 export const MODE_LABELS: Record<Mode, string> = {
   vocab: 'Vokabeln',
   terms: 'Begriffe',
+  grammar: 'Grammatik',
 };
+
+/** Modi, die zu einer Sprache gehören */
+export const LANGUAGE_MODES = ['vocab', 'grammar'] as const satisfies readonly Mode[];
+export type LanguageMode = (typeof LANGUAGE_MODES)[number];
+export const isLanguageMode = (m: Mode): m is LanguageMode => m === 'vocab' || m === 'grammar';
 
 export interface SyncMeta {
   id: string;
@@ -26,6 +32,8 @@ export interface SyncMeta {
 export interface Deck extends SyncMeta {
   mode: Mode;
   name: string;
+  /** Sprache (nur Vokabeln und Grammatik), z. B. „Englisch“ */
+  language?: string;
   description?: string;
   /** Optionales Zieldatum (z. B. Klausur), Format YYYY-MM-DD */
   targetDate?: string;
@@ -38,11 +46,14 @@ export interface Deck extends SyncMeta {
 export interface VocabCard extends SyncMeta {
   kind: 'vocab';
   deckId: string;
-  /** ≥ 1 Eintrag; [0] ist die Hauptform, weitere Einträge sind akzeptierte Alternativen */
+  /**
+   * Fremdsprache (Feldname historisch „en“; bei anderen Sprachen als Englisch steht hier z. B. Französisch).
+   * ≥ 1 Eintrag; [0] ist die Hauptform, weitere Einträge sind akzeptierte Alternativen
+   */
   en: string[];
   /** ≥ 1 Eintrag; [0] ist die Hauptform, weitere Einträge sind akzeptierte Alternativen */
   de: string[];
-  /** Englische Paraphrase – wird (falls vorhanden) mit abgefragt */
+  /** Paraphrase in der Fremdsprache – wird (falls vorhanden) mit abgefragt */
   enParaphrase?: string;
   /** Deutsche Paraphrase – wird vorerst nicht abgefragt */
   deParaphrase?: string;
@@ -60,11 +71,52 @@ export interface TermCard extends SyncMeta {
   note?: string;
 }
 
-export type Card = VocabCard | TermCard;
+export interface GrammarExample {
+  sentence: string;
+  translation?: string;
+}
+
+export interface GrammarGap {
+  /** Satz mit Lücke „___“ */
+  sentence: string;
+  /** Richtige Lösung(en); [0] ist die Hauptform */
+  answer: string[];
+  /** Falsche Auswahlmöglichkeiten für Multiple Choice (optional) */
+  options?: string[];
+  /** Hinweis, z. B. Grundform „(play)“ – optional */
+  hint?: string;
+}
+
+export interface GrammarTranslation {
+  /** Deutscher Satz */
+  de: string;
+  /** Richtige Übersetzung(en) */
+  answer: string[];
+}
+
+/** Grammatik-Thema, z. B. „Simple Present“ */
+export interface GrammarCard extends SyncMeta {
+  kind: 'grammar';
+  deckId: string;
+  name: string;
+  /** Wofür benutzt man es? */
+  use: string;
+  /** Wie wird es gebildet? */
+  form: string;
+  signalWords?: string[];
+  examples?: GrammarExample[];
+  gaps?: GrammarGap[];
+  translate?: GrammarTranslation[];
+  tags?: string[];
+  note?: string;
+}
+
+export type Card = VocabCard | TermCard | GrammarCard;
 
 export type Stage = 'new' | 'mc' | 'write' | 'review';
 
-export type Direction = 'de→en' | 'en→de' | 'term→expl';
+/** Bei Vokabeln steht „en“ für die Fremdsprache des Stapels. */
+export type Direction = 'de→en' | 'en→de' | 'term→expl' | 'grammar';
 
 /** Lernstand einer Karte (1:1 zu Card, getrennt gespeichert). */
 export interface CardProgress {
@@ -92,7 +144,8 @@ export interface CardProgress {
   updatedAt: string;
 }
 
-export type QuestionType = 'flip' | 'mc' | 'write';
+/** intro = Grammatik „Kennenlernen“ (erste Begegnung, ohne Bewertung) */
+export type QuestionType = 'flip' | 'mc' | 'write' | 'intro';
 
 /** Append-only Protokoll jeder Antwort – Basis für Statistik und späteren Sync. */
 export interface ReviewLog {

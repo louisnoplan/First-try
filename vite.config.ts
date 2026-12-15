@@ -28,9 +28,9 @@ export default defineConfig({
       },
       manifest: {
         id: '/',
-        name: 'Karteikarten',
-        short_name: 'Karteikarten',
-        description: 'Vokabeln und Fachbegriffe lernen – mit Spaced Repetition und KI-Bewertung.',
+        name: 'Explain It',
+        short_name: 'Explain It',
+        description: 'Sprachen (Vokabeln und Grammatik) und Fachbegriffe lernen – mit Spaced Repetition und KI-Bewertung.',
         lang: 'de',
         start_url: '/',
         scope: '/',
@@ -41,6 +41,7 @@ export default defineConfig({
         categories: ['education', 'productivity'],
         shortcuts: [
           { name: 'Vokabeln lernen', short_name: 'Vokabeln', url: '/lernen?modus=vocab', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
+          { name: 'Grammatik üben', short_name: 'Grammatik', url: '/lernen?modus=grammar', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
           { name: 'Begriffe lernen', short_name: 'Begriffe', url: '/lernen?modus=terms', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
           { name: 'Statistik', url: '/statistik', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
         ],

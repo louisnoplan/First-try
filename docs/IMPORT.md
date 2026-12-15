@@ -3,12 +3,13 @@
 Jeder Stapel lässt sich als JSON-Datei exportieren und wieder importieren – zum Sichern, um Karten auf ein anderes Gerät zu übertragen, oder um Karten extern erstellen zu lassen (z. B. von Claude aus Vorlesungsfolien).
 
 - **Exportieren:** Stapel öffnen → `⋯` → *Exportieren (JSON)*. Optional mit Lernfortschritt.
-- **Importieren als neuer Stapel:** *Vokabeln* bzw. *Begriffe* öffnen → Import-Symbol oben rechts.
+- **Importieren als neuer Stapel:** *Sprachen → (Sprache) → Vokabeln* bzw. *Begriffe* öffnen → Import-Symbol oben rechts.
+- **Grammatik:** eigenes Format mit Themen statt Karten – siehe [`GRAMMATIK.md`](GRAMMATIK.md).
 - **Importieren in einen bestehenden Stapel:** Stapel öffnen → `⋯` → *Karten importieren (JSON)*.
 
 Vor dem Import zeigt die App eine Vorschau: wie viele Karten neu sind, welche es schon gibt (überspringen oder aktualisieren) und welche fehlerhaft sind. Fehlerhafte Karten werden übersprungen, der Rest wird importiert.
 
-Formale Beschreibung: [`deck.schema.json`](deck.schema.json) (JSON Schema, Draft 2020-12) · Beispiele: [`examples/`](examples/)
+Formale Beschreibung: [`deck.schema.json`](deck.schema.json), für Grammatik [`grammar.schema.json`](grammar.schema.json) (JSON Schema, Draft 2020-12) · Beispiele: [`examples/`](examples/)
 
 ---
 
@@ -25,10 +26,11 @@ Formale Beschreibung: [`deck.schema.json`](deck.schema.json) (JSON Schema, Draft
 
 | Feld | Pflicht | Beschreibung |
 |---|---|---|
-| `format` | ja | immer `"karteikarten-deck"` |
+| `format` | ja | `"karteikarten-deck"` (auch `"explain-it-deck"` wird akzeptiert) |
 | `version` | ja | immer `1` |
 | `deck.name` | ja | Name des Stapels (max. 100 Zeichen) |
-| `deck.mode` | ja | `"vocab"` = Vokabeln (Englisch–Deutsch), `"terms"` = Begriffe mit Erklärung |
+| `deck.mode` | ja | `"vocab"` = Vokabeln (Fremdsprache–Deutsch), `"terms"` = Begriffe mit Erklärung |
+| `deck.language` | nein | nur bei Vokabeln: Sprache, z. B. `"Französisch"`. Fehlt sie, gilt die Sprache, in die du importierst (sonst Englisch). |
 | `deck.description` | nein | Beschreibung |
 | `deck.targetDate` | nein | Zieldatum, z. B. Klausurtermin, Format `JJJJ-MM-TT` |
 | `deck.newPerDay` | nein | neue Karten pro Tag (1–200, Standard 15) |
@@ -38,9 +40,9 @@ Formale Beschreibung: [`deck.schema.json`](deck.schema.json) (JSON Schema, Draft
 
 | Feld | Pflicht | Beschreibung |
 |---|---|---|
-| `en` | ja | Englisches Wort |
+| `en` | ja | Wort in der Fremdsprache (heißt aus Kompatibilitätsgründen immer `en`, auch bei Französisch usw.) |
 | `de` | ja | Deutsche Übersetzung |
-| `enParaphrase` | nein | Englische Paraphrase / Erklärung – wird mit abgefragt |
+| `enParaphrase` | nein | Umschreibung in der Fremdsprache – wird mit abgefragt |
 | `deParaphrase` | nein | Deutsche Paraphrase – wird vorerst nicht abgefragt |
 
 **Mehrere richtige Antworten:** `en` und `de` dürfen ein String oder eine Liste sein. Der erste Eintrag ist die Hauptform (wird angezeigt), alle weiteren werden beim Abfragen ebenfalls als richtig akzeptiert:
@@ -82,13 +84,14 @@ Lade die PDF / Folien in Claude hoch und verwende diesen Prompt. Die erzeugte Da
 ### Vokabeln
 
 ```text
-Erstelle aus dem angehängten Dokument Vokabel-Karteikarten (Englisch–Deutsch)
+Erstelle aus dem angehängten Dokument Vokabel-Karteikarten (Englisch–Deutsch;
+bei einer anderen Sprache "language" anpassen und "en" ist dann das Wort in dieser Sprache)
 als JSON-Datei in genau diesem Format:
 
 {
   "format": "karteikarten-deck",
   "version": 1,
-  "deck": { "name": "<passender Name>", "mode": "vocab" },
+  "deck": { "name": "<passender Name>", "mode": "vocab", "language": "Englisch" },
   "cards": [
     { "en": "contract", "de": ["Vertrag", "Kontrakt"], "enParaphrase": "a legally binding agreement between two or more parties" }
   ]

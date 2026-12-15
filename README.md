@@ -1,11 +1,13 @@
-# Karteikarten
+# Explain It
 
-Persönliche Lern-App (PWA, mobile first) für **Vokabeln** (Englisch–Deutsch) und **Begriffe** (Fachbegriffe mit Erklärung) – mit Spaced Repetition, Zieldatum pro Stapel und KI-Bewertung über die Claude API.
+Persönliche Lern-App (PWA, mobile first) für **Sprachen** (Vokabeln und Grammatik, z. B. Englisch, Französisch, …) und **Begriffe** (Fachbegriffe mit Erklärung) – mit Spaced Repetition, Zieldatum pro Stapel und KI-Bewertung über die Claude API.
 
 ## Funktionen
 
-- **Stapel** für Vokabeln (Englisch/Deutsch, optional englische Umschreibung) und Begriffe (Begriff/Erklärung), beliebig viele, mit optionalem Zieldatum
-- **Lernen:** Multiple Choice → Schreiben → Spaced Repetition; Deutsch → Englisch doppelt so oft (einstellbar), Groß-/Kleinschreibung zählt, Synonyme zählen
+- **Start:** *Sprachen* oder *Begriffe*. Sprachen beliebig anlegen; pro Sprache *Vokabeln* und *Grammatik*
+- **Stapel** für Vokabeln (Fremdsprache/Deutsch, optional Umschreibung), Grammatikthemen und Begriffe (Begriff/Erklärung), beliebig viele, mit optionalem Zieldatum
+- **Lernen:** Multiple Choice → Schreiben → Spaced Repetition; Deutsch → Fremdsprache doppelt so oft (einstellbar), Groß-/Kleinschreibung zählt, Synonyme zählen
+- **Grammatik:** Kennenlernen → Zuordnen → Übersetzen (KI prüft Satz und Zeitform) → Wiederholen; Regeln als Datei hochladen ([`docs/GRAMMATIK.md`](docs/GRAMMATIK.md))
 - **KI-Bewertung** (Claude) für Umschreibungen und Begriffserklärungen mit 0–10 Punkten und Feedback; offline Selbsteinschätzung oder Bewertung später
 - **KI-Assistent:** Karten aus PDF/Fotos vorschlagen lassen, Felder per „Vorschlag“ ergänzen
 - **Durchblättern** ohne Einfluss auf den Fortschritt
@@ -21,7 +23,8 @@ Persönliche Lern-App (PWA, mobile first) für **Vokabeln** (Englisch–Deutsch)
 | [`docs/KI-EINRICHTUNG.md`](docs/KI-EINRICHTUNG.md) | API-Schlüssel, Zugangscode, Vercel, Kosten |
 | [`docs/ERINNERUNGEN.md`](docs/ERINNERUNGEN.md) | Push-Erinnerungen (VAPID, Zeitdienst) |
 | [`docs/PLAY-STORE.md`](docs/PLAY-STORE.md) | Optional: Veröffentlichung im Google Play Store (TWA) |
-| [`docs/IMPORT.md`](docs/IMPORT.md) | Import/Export-Format |
+| [`docs/IMPORT.md`](docs/IMPORT.md) | Import/Export-Format (Vokabeln, Begriffe) |
+| [`docs/GRAMMATIK.md`](docs/GRAMMATIK.md) | Grammatik: Lernablauf, Dateiformat, Prompt zum Erstellen mit Claude |
 | [`docs/PLAN.md`](docs/PLAN.md) | Plan, Entscheidungen, Umsetzungsnotizen |
 
 Die Datenschutzerklärung der App liegt unter `/datenschutz` (Kontaktdaten über `VITE_CONTACT_NAME`/`VITE_CONTACT_EMAIL`).
@@ -42,7 +45,7 @@ npm run preview    # Produktions-Build lokal ansehen (auch offline testbar)
 |---|---|
 | `src/domain/` | Datentypen und Lernlogik (reines TypeScript, ohne UI) |
 | `src/data/` | Lokale Datenbank (IndexedDB/Dexie) und Repositories |
-| `src/features/` | Seiten: Start, Statistik, Assistent, Einstellungen |
+| `src/features/` | Seiten: Start, Sprachen, Stapel, Lernen, Statistik, Assistent, Einstellungen |
 | `src/components/` | Wiederverwendbare UI-Bausteine |
 | `src/sw.ts` | Service Worker (Offline-Cache, Push-Benachrichtigungen) |
 | `api/` | Serverless-Funktionen (Vercel): Zugangscode, Rate-Limit, KI-Bewertung über die Claude API |

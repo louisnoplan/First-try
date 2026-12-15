@@ -5,10 +5,11 @@ import { planImport, type DuplicateStrategy, type ImportPlan } from '@/domain/io
 import { initialProgress } from '@/domain/progress';
 import type { Card, CardProgress, Deck } from '@/domain/types';
 import { newId, nowIso } from '@/lib/ids';
+import { DEFAULT_LANGUAGE } from '@/domain/languages';
 
 export interface ImportOptions {
   /** Ziel: neuer Stapel (mit diesem Namen) oder bestehender Stapel */
-  target: { kind: 'new'; name: string } | { kind: 'existing'; deckId: string };
+  target: { kind: 'new'; name: string; language?: string } | { kind: 'existing'; deckId: string };
   duplicates: DuplicateStrategy;
   /** Lernfortschritt aus der Datei übernehmen (falls vorhanden) */
   takeProgress: boolean;
@@ -37,9 +38,10 @@ export async function previewImport(
 
 function contentOf(c: ParsedCard) {
   const shared = { tags: c.tags, note: c.note };
-  return c.kind === 'vocab'
-    ? { ...shared, en: c.en, de: c.de, enParaphrase: c.enParaphrase, deParaphrase: c.deParaphrase }
-    : { ...shared, term: c.term, explanation: c.explanation, aliases: c.aliases };
+  if (c.kind === 'vocab') return { ...shared, en: c.en, de: c.de, enParaphrase: c.enParaphrase, deParaphrase: c.deParaphrase };
+  if (c.kind === 'grammar')
+    return { ...shared, name: c.name, use: c.use, form: c.form, signalWords: c.signalWords, examples: c.examples, gaps: c.gaps, translate: c.translate };
+  return { ...shared, term: c.term, explanation: c.explanation, aliases: c.aliases };
 }
 
 function progressFor(card: ParsedCard, cardId: string, deckId: string, take: boolean, now: string): CardProgress {
@@ -64,6 +66,7 @@ export async function runImport(
         id: newId(),
         mode: file.deck.mode,
         name,
+        ...(file.deck.mode !== 'terms' && { language: options.target.language || file.deck.language || DEFAULT_LANGUAGE }),
         description: file.deck.description,
         targetDate: file.deck.targetDate,
         newPerDay: file.deck.newPerDay ?? DEFAULT_NEW_PER_DAY,

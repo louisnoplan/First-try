@@ -2,8 +2,8 @@ import Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import { z } from 'zod';
 import { ApiError } from './http.js';
-import { TERM_SYSTEM, VOCAB_SYSTEM, termUserMessage, vocabUserMessage } from './prompts.js';
-import type { TermGradeRequest, TermGradeResponse, VocabGradeRequest, VocabGradeResponse } from './schemas.js';
+import { TERM_SYSTEM, grammarSystem, grammarUserMessage, termUserMessage, vocabSystem, vocabUserMessage } from './prompts.js';
+import type { GrammarGradeRequest, GrammarGradeResponse, TermGradeRequest, TermGradeResponse, VocabGradeRequest, VocabGradeResponse } from './schemas.js';
 
 /** Günstiges, schnelles Modell; per Umgebungsvariable umstellbar. */
 export const DEFAULT_MODEL = 'claude-haiku-5-5';
@@ -11,6 +11,7 @@ export const DEFAULT_MODEL = 'claude-haiku-5-5';
 export interface Grader {
   gradeVocab(r: VocabGradeRequest): Promise<VocabGradeResponse>;
   gradeTerm(r: TermGradeRequest): Promise<TermGradeResponse>;
+  gradeGrammar(r: GrammarGradeRequest): Promise<GrammarGradeResponse>;
 }
 
 const vocabOutput = z.object({
@@ -26,6 +27,13 @@ const termOutput = z.object({
   feedback: z.string(),
   missing: z.array(z.string()),
   wrong: z.array(z.string()),
+});
+
+const grammarOutput = z.object({
+  score: z.number(),
+  ruleCorrect: z.boolean(),
+  correction: z.string().nullable(),
+  feedback: z.string(),
 });
 
 const clampScore = (n: number) => Math.round(Math.min(10, Math.max(0, n)) * 10) / 10;
@@ -82,7 +90,7 @@ export function claudeGrader(client: Anthropic, model: string): Grader {
 
   return {
     async gradeVocab(r) {
-      const out = await ask(VOCAB_SYSTEM, vocabUserMessage(r), vocabOutput);
+      const out = await ask(vocabSystem(r.language), vocabUserMessage(r), vocabOutput);
       const checkTranslation = r.answer !== undefined;
       const checkParaphrase = r.paraphrase !== undefined && r.referenceParaphrase !== undefined;
       const correct = checkTranslation && out.translationCorrect && out.meaningCorrect;
@@ -106,6 +114,13 @@ export function claudeGrader(client: Anthropic, model: string): Grader {
         missing: out.missing.map((s) => s.trim()).filter(Boolean).slice(0, 4),
         wrong: out.wrong.map((s) => s.trim()).filter(Boolean).slice(0, 4),
       };
+    },
+    async gradeGrammar(r) {
+      const out = await ask(grammarSystem(r.language), grammarUserMessage(r), grammarOutput);
+      // Falsch angewendete Regel ⇒ höchstens 4 Punkte (auch wenn die KI großzügiger war)
+      const score = out.ruleCorrect ? clampScore(out.score) : Math.min(4, clampScore(out.score));
+      const correction = out.correction?.trim() || null;
+      return { score, ruleCorrect: out.ruleCorrect, correction: score >= 10 ? null : correction, feedback: out.feedback.trim() };
     },
   };
 }

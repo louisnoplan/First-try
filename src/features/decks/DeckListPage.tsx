@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useDeckSummaries, type DeckSummary } from '@/data/hooks';
 import { settings } from '@/data/repositories';
@@ -17,6 +17,8 @@ import { TargetDateBadge } from './TargetDateBadge';
 import { DeckFormSheet } from './DeckFormSheet';
 import { ImportSheet } from '../io/ImportSheet';
 import { studyPath } from '../study/paths';
+import { languagePath, normalizeLanguageName } from '@/domain/languages';
+import { useLanguages } from '@/data/languages';
 
 type SortKey = 'created' | 'name' | 'target' | 'due';
 
@@ -69,8 +71,23 @@ function DeckRow({ deck, stats }: DeckSummary) {
   );
 }
 
-export function DeckListPage({ mode }: { mode: Mode }) {
-  const summaries = useDeckSummaries(mode);
+/** Stapel einer Sprache (Route /sprachen/:sprache/vokabeln bzw. /grammatik) */
+export function LanguageDeckListPage({ mode }: { mode: 'vocab' | 'grammar' }) {
+  const { sprache = '' } = useParams();
+  const languages = useLanguages();
+  // Schreibweise der gespeicherten Sprache übernehmen (z. B. „englisch“ in der Adresse)
+  const name = languages?.find((l) => l.name.toLowerCase() === normalizeLanguageName(sprache).toLowerCase())?.name ?? normalizeLanguageName(sprache);
+  return <DeckListPage key={`${mode}-${name}`} mode={mode} language={name} />;
+}
+
+const EMPTY_TEXT: Record<Mode, string> = {
+  vocab: 'Lege einen Stapel an, z. B. „Business-Vokabeln“.',
+  grammar: 'Lege einen Stapel an, z. B. „Zeitformen“ – oder importiere deine Grammatik-Datei.',
+  terms: 'Lege einen Stapel an, z. B. „Modul Finance“ – optional mit Klausurtermin.',
+};
+
+export function DeckListPage({ mode, language }: { mode: Mode; language?: string }) {
+  const summaries = useDeckSummaries(mode, language);
   const sortKey = useLiveQuery(() => settings.get<SortKey>(`deckSort.${mode}`, 'created'), [mode]) ?? 'created';
   const [query, setQuery] = useState('');
   const [formOpen, setFormOpen] = useState(false);
@@ -90,8 +107,8 @@ export function DeckListPage({ mode }: { mode: Mode }) {
   return (
     <>
       <PageHeader
-        title={MODE_LABELS[mode]}
-        back="/"
+        title={language ? `${language} · ${MODE_LABELS[mode]}` : MODE_LABELS[mode]}
+        back={language ? languagePath(language) : '/'}
         actions={
           <button
             type="button"
@@ -113,13 +130,9 @@ export function DeckListPage({ mode }: { mode: Mode }) {
           </div>
         ) : !hasDecks ? (
           <EmptyState
-            icon={mode === 'vocab' ? 'language' : 'book'}
+            icon={mode === 'vocab' ? 'language' : mode === 'grammar' ? 'grammar' : 'book'}
             title="Noch keine Stapel"
-            text={
-              mode === 'vocab'
-                ? 'Lege einen Stapel an, z. B. „Englisch Business-Vokabeln“.'
-                : 'Lege einen Stapel an, z. B. „Modul Finance“ – optional mit Klausurtermin.'
-            }
+            text={EMPTY_TEXT[mode]}
             action={
               <div className="flex flex-col gap-2">
                 <Button onClick={() => setFormOpen(true)}>Ersten Stapel anlegen</Button>
@@ -133,7 +146,7 @@ export function DeckListPage({ mode }: { mode: Mode }) {
           <>
             <div className="flex flex-col gap-2 pt-2">
               {canStudyAll && (
-                <Button block className="mb-2" onClick={() => navigate(studyPath({ kind: 'mode', mode }))}>
+                <Button block className="mb-2" onClick={() => navigate(studyPath({ kind: 'mode', mode, language }))}>
                   <Icon name="play" className="size-5" />
                   Alle Stapel lernen
                 </Button>
@@ -176,8 +189,8 @@ export function DeckListPage({ mode }: { mode: Mode }) {
         )}
       </div>
       {hasDecks && <Fab label="Neuer Stapel" onClick={() => setFormOpen(true)} />}
-      <ImportSheet open={importOpen} onClose={() => setImportOpen(false)} mode={mode} />
-      <DeckFormSheet open={formOpen} onClose={() => setFormOpen(false)} mode={mode} />
+      <ImportSheet open={importOpen} onClose={() => setImportOpen(false)} mode={mode} language={language} />
+      <DeckFormSheet open={formOpen} onClose={() => setFormOpen(false)} mode={mode} language={language} />
     </>
   );
 }

@@ -8,6 +8,8 @@ import { DEFAULT_NEW_PER_DAY } from '@/data/repositories/dexie';
 import { NEW_PER_DAY_MAX, NEW_PER_DAY_MIN, validateDeckForm, type DeckFormErrors } from '@/domain/deckForm';
 import { daysUntil, formatCountdown, toLocalDateString } from '@/domain/dates';
 import type { Deck, Mode } from '@/domain/types';
+import { DEFAULT_LANGUAGE, deckLanguage, sameLanguage } from '@/domain/languages';
+import { useLanguages } from '@/data/languages';
 
 interface Props {
   open: boolean;
@@ -15,15 +17,21 @@ interface Props {
   mode: Mode;
   /** Gesetzt ⇒ Bearbeiten, sonst Anlegen */
   deck?: Deck;
+  /** Sprache für neue Vokabel-/Grammatik-Stapel */
+  language?: string;
   onSaved?: (deck: Deck) => void;
 }
 
 const placeholders: Record<Mode, string> = {
-  vocab: 'z. B. Englisch Business-Vokabeln',
+  vocab: 'z. B. Business-Vokabeln',
   terms: 'z. B. Modul Finance',
+  grammar: 'z. B. Zeitformen',
 };
 
-export function DeckFormSheet({ open, onClose, mode, deck, onSaved }: Props) {
+export function DeckFormSheet({ open, onClose, mode, deck, language, onSaved }: Props) {
+  const languages = useLanguages();
+  const [lang, setLang] = useState(DEFAULT_LANGUAGE);
+  const hasLanguage = mode !== 'terms';
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [targetDate, setTargetDate] = useState('');
@@ -39,9 +47,10 @@ export function DeckFormSheet({ open, onClose, mode, deck, onSaved }: Props) {
     setDescription(deck?.description ?? '');
     setTargetDate(deck?.targetDate ?? '');
     setNewPerDay(String(deck?.newPerDay ?? DEFAULT_NEW_PER_DAY));
+    setLang(deck ? deckLanguage(deck) : (language ?? DEFAULT_LANGUAGE));
     setErrors({});
     setSaveError('');
-  }, [open, deck]);
+  }, [open, deck, language]);
 
   const submit = async (e?: FormEvent) => {
     e?.preventDefault();
@@ -59,6 +68,7 @@ export function DeckFormSheet({ open, onClose, mode, deck, onSaved }: Props) {
         description: result.data.description || undefined,
         targetDate: result.data.targetDate || undefined,
         newPerDay: result.data.newPerDay,
+        ...(hasLanguage && { language: lang }),
       };
       const saved = deck ? await decks.update(deck.id, values) : await decks.create({ mode, ...values });
       onSaved?.(saved);
@@ -103,6 +113,23 @@ export function DeckFormSheet({ open, onClose, mode, deck, onSaved }: Props) {
           autoFocus={!deck}
           enterKeyHint="done"
         />
+        {hasLanguage && (languages?.length ?? 0) > 1 && (
+          <label className="flex flex-col gap-1.5">
+            <span className="text-sm font-medium text-slate-700 dark:text-slate-300">Sprache</span>
+            <select
+              value={lang}
+              onChange={(e) => setLang(e.target.value)}
+              className="min-h-12 w-full rounded-xl bg-white px-3 ring-1 ring-slate-300 dark:bg-slate-950 dark:ring-slate-700"
+            >
+              {languages!.some((l) => sameLanguage(l.name, lang)) ? null : <option value={lang}>{lang}</option>}
+              {languages!.map((l) => (
+                <option key={l.name} value={l.name}>
+                  {l.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         <TextArea
           label="Beschreibung (optional)"
           value={description}

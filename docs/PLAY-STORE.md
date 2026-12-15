@@ -30,8 +30,8 @@ Voraussetzung: Die App läuft auf Vercel (siehe [`DEPLOY.md`](DEPLOY.md)), und `
 1. <https://www.pwabuilder.com> → deine Vercel-Adresse eingeben → **Start**.
 2. PWABuilder prüft das Manifest. Die App bringt alles mit: Icons inkl. „maskable“, Screenshots, Service Worker, Offline-Funktion, Shortcuts.
 3. **Package For Stores → Android → Generate Package**. Einstellungen:
-   - **Package ID:** z. B. `de.deinname.karteikarten`. Wähle sie mit Bedacht: Sie lässt sich später **nicht** ändern.
-   - **App name:** `Karteikarten`, **Short name:** `Karteikarten`
+   - **Package ID:** z. B. `de.deinname.explainit`. Wähle sie mit Bedacht: Sie lässt sich später **nicht** ändern.
+   - **App name:** `Explain It`, **Short name:** `Explain It`
    - **Display mode:** Standalone, **Notification delegation:** an. Benachrichtigungen erscheinen dann als App-Benachrichtigungen.
    - **Signing key:** *Create new*. PWABuilder erzeugt einen Signaturschlüssel.
 4. Du bekommst eine ZIP-Datei mit der `.aab`-Datei, einer `.apk` zum Ausprobieren, dem Schlüssel (`signing.keystore`), den Passwörtern (`signing-key-info.txt`) und einer `assetlinks.json`.
@@ -44,7 +44,7 @@ Bubblewrap braucht Node.js. Beim ersten Start bietet es an, Java und das Android
 
 ```bash
 npm i -g @bubblewrap/cli
-mkdir karteikarten-twa && cd karteikarten-twa
+mkdir explain-it-twa && cd explain-it-twa
 bubblewrap init --manifest https://deine-app.vercel.app/manifest.webmanifest
 #   Fragen beantworten (Package ID, App-Name, Farben übernehmen, neuen Schlüssel erzeugen)
 bubblewrap build
@@ -55,13 +55,13 @@ Diesen Ordner **nicht** in dieses Repository legen: Er enthält den Schlüssel.
 
 ## 3. App in der Play Console anlegen
 
-**Alle Apps → App erstellen:** Name `Karteikarten`, Standardsprache Deutsch, *App*, *Kostenlos*.
+**Alle Apps → App erstellen:** Name `Explain It`, Standardsprache Deutsch, *App*, *Kostenlos*.
 
 ### Store-Eintrag (Hauptinhalt)
 
 | Feld | Vorschlag |
 |---|---|
-| Kurzbeschreibung (max. 80 Zeichen) | `Vokabeln & Fachbegriffe lernen – mit Spaced Repetition, Lernzielen und KI` |
+| Kurzbeschreibung (max. 80 Zeichen) | `Vokabeln, Grammatik & Fachbegriffe lernen – mit Spaced Repetition und KI` |
 | App-Symbol (512×512) | `public/icons/icon-512.png` |
 | Vorstellungsgrafik (1024×500) | `docs/store/feature-graphic.png` |
 | Telefon-Screenshots (9:16, 1080×1920) | `public/screenshots/1-start.png` … `4-assistent.png` |
@@ -72,16 +72,21 @@ Diesen Ordner **nicht** in dieses Repository legen: Er enthält den Schlüssel.
 **Vollständige Beschreibung** (anpassen nach Geschmack):
 
 ```text
-Karteikarten hilft dir, Englisch-Vokabeln und Fachbegriffe wirklich zu behalten.
+Explain It hilft dir, Sprachen und Fachbegriffe wirklich zu behalten.
 
-VOKABELN (Englisch – Deutsch)
+VOKABELN (Englisch, Französisch, Spanisch … – du legst die Sprachen selbst an)
 • Erst Multiple Choice, dann selbst schreiben – die Karte steigt auf, wenn du sie sicher kannst
-• Häufiger Deutsch → Englisch, weil das schwerer ist (einstellbar)
+• Häufiger Deutsch → Fremdsprache, weil das schwerer ist (einstellbar)
 • Synonyme zählen, Rechtschreibung auch
-• Optional englische Umschreibungen, die die KI sinngemäß bewertet
+• Optional Umschreibungen, die die KI sinngemäß bewertet
+
+GRAMMATIK
+• Deine eigenen Regeln als Datei hochladen
+• Kennenlernen → Zuordnen → Übersetzen → Wiederholen
+• Die KI prüft deine Übersetzung – inklusive der richtigen Zeitform
 
 FACHBEGRIFFE
-• Karteikarten umdrehen, Multiple Choice oder die Erklärung selbst schreiben
+• Karten umdrehen, Multiple Choice oder die Erklärung selbst schreiben
 • Die KI vergibt 0–10 Punkte und sagt dir, was fehlt
 
 LERNEN MIT SYSTEM
@@ -140,7 +145,7 @@ Damit Android der App vertraut und **keine Browser-Adressleiste** anzeigt, muss 
 
 1. Play Console → **Testen und veröffentlichen → App-Integrität → App-Signatur**. Dort stehen zwei **SHA-256**-Fingerabdrücke: *App-Signaturschlüssel* (von Google) und *Upload-Schlüssel* (deiner).
 2. Vercel → *Settings → Environment Variables*:
-   - `TWA_PACKAGE_NAME` = deine Package ID, z. B. `de.deinname.karteikarten`
+   - `TWA_PACKAGE_NAME` = deine Package ID, z. B. `de.deinname.explainit`
    - `TWA_SHA256_FINGERPRINTS` = **beide** Fingerabdrücke, mit Komma getrennt, im Format `AB:CD:…` (32 Paare)
 3. **Redeploy**, dann `https://deine-app.vercel.app/.well-known/assetlinks.json` öffnen. Dort muss jetzt deine Package ID mit den Fingerabdrücken stehen, nicht `[]`.
 4. App auf dem Testhandy neu öffnen (eventuell vorher den Chrome-Cache löschen). Die Adressleiste ist dann weg.
@@ -162,7 +167,7 @@ Nach den 14 Tagen in der Play Console **Produktionszugriff beantragen**. Google 
 |---|---|
 | Adressleiste oben sichtbar | `assetlinks.json` prüfen (Schritt 5): beide Fingerabdrücke, exakter Paketname, Redeploy. |
 | „Paketname bereits vergeben“ | Andere Package ID wählen, z. B. mit deinem Namen. |
-| Benachrichtigungen kommen nicht | Android-Einstellungen → Apps → Karteikarten → Benachrichtigungen erlauben; in der App unter *Einstellungen → Erinnerungen* einmal aus- und einschalten. |
+| Benachrichtigungen kommen nicht | Android-Einstellungen → Apps → Explain It → Benachrichtigungen erlauben; in der App unter *Einstellungen → Erinnerungen* einmal aus- und einschalten. |
 | Upload-Schlüssel verloren | In der Play Console unter *App-Signatur* einen neuen Upload-Schlüssel beantragen. Das geht nur mit Play App Signing. |
 | Daten aus der Browser-PWA fehlen in der Play-App | Die TWA nutzt Chrome. Meist sind die Daten dieselben (gleiche Adresse). Falls nicht: in der Browser-Version *Einstellungen → Speicher → Sichern*, in der Play-App *Wiederherstellen*. |
 
