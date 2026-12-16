@@ -7,6 +7,69 @@ import { pingAi } from '@/data/aiGrading';
 import { processOutbox, useOutboxCount } from '@/data/outbox';
 import { AiRequestError } from '@/lib/aiClient';
 import { useOnline } from '@/lib/useOnline';
+import { useToast } from '@/components/Toast';
+import { createGuestCode, GUEST_DAYS, isGuestCode, lastValidDay, parseGuestCode } from '../../../api/_lib/guestCode';
+
+const longDate = (d: Date) => d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+/** Hinweis zu einem gespeicherten Gast-Code: gültig bis … / abgelaufen */
+function guestNote(code: string): string | null {
+  const g = parseGuestCode(code);
+  if (!g) return null;
+  return Date.now() >= g.expiresAt.getTime() ? `Gast-Code – abgelaufen am ${longDate(lastValidDay(g))}.` : `Gast-Code – gültig bis ${longDate(lastValidDay(g))}.`;
+}
+
+/** Gast-Code erstellen: zweiter Zugangscode, der nach 30 Tagen nicht mehr funktioniert. */
+function GuestCode({ accessCode }: { accessCode: string }) {
+  const toast = useToast();
+  const [guest, setGuest] = useState<{ code: string; validUntil: Date }>();
+  const [error, setError] = useState<string>();
+
+  const create = async () => {
+    setError(undefined);
+    try {
+      setGuest(await createGuestCode(accessCode));
+    } catch {
+      setError('Der Gast-Code konnte nicht erstellt werden (sichere Verbindung nötig).');
+    }
+  };
+
+  const copy = async () => {
+    if (!guest) return;
+    try {
+      await navigator.clipboard.writeText(guest.code);
+      toast({ message: 'Gast-Code kopiert' });
+    } catch {
+      toast({ message: 'Kopieren ging nicht – bitte markieren und selbst kopieren.' });
+    }
+  };
+
+  return (
+    <div className="flex flex-col gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
+      <div>
+        <p className="font-medium">Gast-Code</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">
+          Ein zweiter Zugangscode für andere, der nach {GUEST_DAYS} Tagen von selbst nicht mehr funktioniert. Deinen eigenen Code verrätst du dabei nicht. Alle Gast-Codes
+          sperrst du, indem du deinen Zugangscode in Vercel änderst.
+        </p>
+      </div>
+      {guest ? (
+        <div className="flex flex-col gap-2 rounded-xl bg-slate-50 p-3 dark:bg-slate-950">
+          <p className="font-mono text-lg font-semibold tracking-wide break-all select-all">{guest.code}</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400">Gültig bis einschließlich {longDate(guest.validUntil)}.</p>
+          <Button variant="secondary" onClick={() => void copy()}>
+            Kopieren
+          </Button>
+        </div>
+      ) : (
+        <Button variant="secondary" onClick={() => void create()}>
+          Gast-Code erstellen ({GUEST_DAYS} Tage)
+        </Button>
+      )}
+      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+    </div>
+  );
+}
 
 type Status = { kind: 'idle' } | { kind: 'checking' } | { kind: 'ok' } | { kind: 'error'; message: string };
 
@@ -97,12 +160,13 @@ export function AiSettings() {
           {status.kind === 'error' && <span className="text-red-600 dark:text-red-400">{status.message}</span>}
           {status.kind === 'idle' && (
             <span className="text-slate-500 dark:text-slate-400">
-              {saved ? 'Code gespeichert (nur auf diesem Gerät).' : 'Den Code legst du beim Einrichten des Servers selbst fest.'}
+              {saved ? (guestNote(saved) ?? 'Code gespeichert (nur auf diesem Gerät).') : 'Den Code legst du beim Einrichten des Servers selbst fest.'}
               {!online && ' Zum Prüfen brauchst du Internet.'}
             </span>
           )}
         </p>
       </form>
+      {saved && !isGuestCode(saved) && <GuestCode accessCode={saved} />}
       {pending > 0 && (
         <div className="flex items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
           <p className="text-sm">

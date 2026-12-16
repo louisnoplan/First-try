@@ -93,6 +93,20 @@ vercel env pull .env.local   # Variablen holen (Datei ist in .gitignore)
 vercel dev             # App + API unter http://localhost:3000
 ```
 
+## Gast-Code (30 Tage)
+
+Du willst die App jemandem leihen, ohne deinen Zugangscode zu verraten? Dann gibst du einen **Gast-Code**:
+
+1. **Einstellungen → KI → Gast-Code erstellen (30 Tage).** Das geht nur, wenn dein eigener Zugangscode gespeichert ist.
+2. Den Code (z. B. `G-20270115-K7Q2M4XWPA3B`) kopieren und weitergeben. Die andere Person trägt ihn bei sich als Zugangscode ein.
+3. Nach dem angezeigten Datum lehnt der Server den Code ab („Der Gast-Code ist abgelaufen“).
+
+So funktioniert es:
+- Die App berechnet den Code aus deinem Zugangscode und dem Ablaufdatum (HMAC-SHA256). Der Server prüft ihn mit `APP_ACCESS_CODE`. In Vercel musst du nichts ändern.
+- Ohne deinen Zugangscode lässt sich kein Gast-Code fälschen oder verlängern. Gast-Codes können keine weiteren Gast-Codes erstellen.
+- Du kannst beliebig viele Gast-Codes erstellen. Ein einzelner lässt sich nicht vorzeitig sperren. Änderst du `APP_ACCESS_CODE` in Vercel, werden alle Gast-Codes sofort ungültig.
+- Gäste nutzen dasselbe Rate-Limit und dasselbe Ausgabenlimit wie du.
+
 ## Sicherheit
 
 - Der API-Schlüssel liegt nur in Vercel. Die App und das Repository enthalten ihn nicht.
@@ -107,6 +121,7 @@ vercel dev             # App + API unter http://localhost:3000
 | Meldung in der App | Ursache | Lösung |
 |---|---|---|
 | „Der Zugangscode stimmt nicht.“ | Tippfehler oder Code in Vercel geändert | Code prüfen; nach Änderungen in Vercel Redeploy nicht vergessen |
+| „Der Gast-Code ist abgelaufen.“ | Die 30 Tage sind um | Neuen Gast-Code erstellen lassen |
 | „Der Server ist noch nicht eingerichtet …“ | Variable fehlt oder App läuft ohne `/api` (z. B. `npm run dev`) | Variablen in Vercel prüfen, Redeploy |
 | „Der API-Schlüssel auf dem Server ist ungültig.“ | Schlüssel falsch, gelöscht oder kein Guthaben | Neuen Schlüssel erstellen / Guthaben aufladen |
 | „Zu viele Anfragen …“ / „Tageslimit erreicht“ | Rate-Limit | Kurz warten bzw. `RATE_LIMIT_PER_DAY` erhöhen |

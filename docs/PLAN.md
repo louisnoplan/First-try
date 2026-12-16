@@ -427,6 +427,7 @@ Jeder Schritt endet mit lauffähigem, getestetem Stand und einem Commit.
 | **16** | Lernrunde: Zähler zeigt geschaffte Karten von der festen Kartenzahl (Wiederholungen verlängern die Runde, nicht die Zahl). Umschreibungen: Richtung `en→para` (MC + Schreiben, KI bewertet nur die Umschreibung), MC „Wort und Umschreibung“ (zwei Listen, beides muss stimmen); Karten ohne Deutsch, wenn eine Umschreibung da ist | Mehr Übung mit Umschreibungen |
 | **17** | Grammatik: `fixes` (Fehler korrigieren / umformen mit `why`, `task`) im Kennenlernen, als MC „Welcher Satz ist richtig?“ und als Schreibaufgabe; `strict` (Groß/Klein und Satzzeichen zählen, automatisch bei Fehlern, die sich nur darin unterscheiden); „kein Artikel“ (Ø, 0, -) | Ganzes Grammatikbuch übbar |
 | **18** | Zentraler Import (mehrere Dateien, Ziel automatisch nach Format/Modus/Sprache, gleichnamige Stapel ergänzen, Sicherung nur nach Bestätigung, Vorschau mit Ziel ändern, Zusammenfassung mit Links); „Prompt kopieren“ (eine Quelle `claudePrompt.ts`, `docs/PROMPT.md` generiert, Beispiele per Test importierbar) | Material → App in wenigen Schritten |
+| **19** | Gast-Code: zweiter Zugangscode mit 30 Tagen Laufzeit, in der App aus dem Hauptcode erzeugt (HMAC), Server prüft mit `APP_ACCESS_CODE`; sperren durch Ändern des Hauptcodes | Zugang leihen |
 
 ---
 
