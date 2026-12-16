@@ -7,6 +7,7 @@ const MESSAGES: Record<AiErrorKind, string> = {
   timeout: 'Die KI hat zu lange gebraucht.',
   'no-code': 'Kein Zugangscode eingerichtet.',
   unauthorized: 'Der Zugangscode stimmt nicht.',
+  forbidden: 'Der Assistent ist nur mit dem Hauptzugang verfügbar.',
   rate_limited: 'Zu viele KI-Anfragen – bitte kurz warten.',
   bad_request: 'Die Anfrage war ungültig.',
   refused: 'Die KI hat die Bewertung abgelehnt.',

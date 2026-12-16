@@ -101,6 +101,17 @@ Du willst die App jemandem leihen, ohne deinen Zugangscode zu verraten? Dann gib
 2. Den Code (z. B. `G-20270115-K7Q2M4XWPA3B`) kopieren und weitergeben. Die andere Person trägt ihn bei sich als Zugangscode ein.
 3. Nach dem angezeigten Datum lehnt der Server den Code ab („Der Gast-Code ist abgelaufen“).
 
+Was Gäste dürfen:
+
+| Funktion | Hauptcode | Gast-Code |
+| --- | --- | --- |
+| Lernen mit KI-Bewertung (`/api/grade/*`), Code prüfen (`/api/ping`), Erinnerungen | ✓ | ✓ |
+| Dateien importieren (JSON/CSV), „Prompt kopieren“ | ✓ | ✓ |
+| Assistent: Karten/Themen aus PDF, Fotos oder Text (`/api/assistant/cards`) | ✓ | ✗ |
+| KI-Vorschläge im Kartenformular, „Leere Felder vorschlagen“ (`/api/assistant/suggest`) | ✓ | ✗ |
+
+Die Sperre gilt **auf dem Server** (Fehler 403 „Der Assistent ist nur mit dem Hauptzugang verfügbar …“), nicht nur in der App. Die KI-Erstellung kann viel kosten; Gäste üben deshalb mit Dateien, die du vorbereitest. In der App sehen Gäste auf der Assistent-Seite einen Hinweis und können den Prompt kopieren, in Claude selbst Dateien erstellen lassen und sie importieren.
+
 So funktioniert es:
 - Die App berechnet den Code aus deinem Zugangscode und dem Ablaufdatum (HMAC-SHA256). Der Server prüft ihn mit `APP_ACCESS_CODE`. In Vercel musst du nichts ändern.
 - Ohne deinen Zugangscode lässt sich kein Gast-Code fälschen oder verlängern. Gast-Codes können keine weiteren Gast-Codes erstellen.
@@ -122,6 +133,7 @@ So funktioniert es:
 |---|---|---|
 | „Der Zugangscode stimmt nicht.“ | Tippfehler oder Code in Vercel geändert | Code prüfen; nach Änderungen in Vercel Redeploy nicht vergessen |
 | „Der Gast-Code ist abgelaufen.“ | Die 30 Tage sind um | Neuen Gast-Code erstellen lassen |
+| „Der Assistent ist nur mit dem Hauptzugang verfügbar.“ | Gast-Code eingetragen | Gewollt: Gäste importieren Dateien statt KI-Erstellung |
 | „Der Server ist noch nicht eingerichtet …“ | Variable fehlt oder App läuft ohne `/api` (z. B. `npm run dev`) | Variablen in Vercel prüfen, Redeploy |
 | „Der API-Schlüssel auf dem Server ist ungültig.“ | Schlüssel falsch, gelöscht oder kein Guthaben | Neuen Schlüssel erstellen / Guthaben aufladen |
 | „Zu viele Anfragen …“ / „Tageslimit erreicht“ | Rate-Limit | Kurz warten bzw. `RATE_LIMIT_PER_DAY` erhöhen |

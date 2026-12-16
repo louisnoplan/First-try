@@ -2,6 +2,7 @@ import type { ApiErrorBody, ApiErrorCode } from './schemas.js';
 
 const STATUS: Record<ApiErrorCode, number> = {
   unauthorized: 401,
+  forbidden: 403,
   rate_limited: 429,
   bad_request: 400,
   refused: 422,

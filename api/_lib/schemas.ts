@@ -230,7 +230,7 @@ export type ReminderUpdateRequest = z.infer<typeof reminderUpdateSchema>;
 
 export const reminderEndpointSchema = z.object({ endpoint: pushEndpoint });
 
-export type ApiErrorCode = 'unauthorized' | 'rate_limited' | 'bad_request' | 'refused' | 'upstream' | 'not_configured';
+export type ApiErrorCode = 'unauthorized' | 'forbidden' | 'rate_limited' | 'bad_request' | 'refused' | 'upstream' | 'not_configured';
 
 export interface ApiErrorBody {
   error: ApiErrorCode;

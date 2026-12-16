@@ -10,7 +10,8 @@ import { Segmented } from '@/components/Segmented';
 import { TextArea, TextField } from '@/components/Field';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { useToast } from '@/components/Toast';
-import { useAiAvailability } from '@/data/aiGrading';
+import { useAiAvailability, useGuestAccess } from '@/data/aiGrading';
+import { BulkImportSheet } from '@/features/io/BulkImportSheet';
 import { cardsFromSource } from '@/data/assistant';
 import { useDeckCards, useDecks } from '@/data/hooks';
 import { cards as cardRepo, decks as deckRepo } from '@/data/repositories';
@@ -27,6 +28,8 @@ type CardCount = (typeof CARD_COUNTS)[number];
 
 export function AssistantPage() {
   const ai = useAiAvailability();
+  const guest = useGuestAccess();
+  const [importOpen, setImportOpen] = useState(false);
   const [draft, setDraftState] = useState<Draft | undefined>(loadDraft);
   const setDraft = (d: Draft | undefined) => {
     setDraftState(d);
@@ -39,6 +42,18 @@ export function AssistantPage() {
       <div className="mx-auto max-w-xl px-4">
         {draft ? (
           <ReviewView draft={draft} onChange={setDraft} />
+        ) : guest ? (
+          <EmptyState
+            icon="sparkles"
+            title="KI-Erstellung gesperrt"
+            text="Mit einem Gast-Code ist die KI-Erstellung gesperrt. Du kannst aber den Prompt kopieren, in Claude Dateien erstellen lassen und sie hier importieren."
+            action={
+              <Button variant="secondary" onClick={() => setImportOpen(true)}>
+                <Icon name="upload" className="size-5" />
+                Dateien importieren
+              </Button>
+            }
+          />
         ) : ai === 'off' ? (
           <EmptyState
             icon="sparkles"
@@ -60,6 +75,7 @@ export function AssistantPage() {
           </div>
         )}
       </div>
+      {guest && <BulkImportSheet open={importOpen} onClose={() => setImportOpen(false)} />}
     </>
   );
 }

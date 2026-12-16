@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Icon } from '@/components/Icon';
-import { useAiAvailability } from '@/data/aiGrading';
+import { useAiAvailability, useGuestAccess } from '@/data/aiGrading';
 import { AiRequestError } from '@/lib/aiClient';
 
 /**
@@ -10,10 +10,13 @@ import { AiRequestError } from '@/lib/aiClient';
  */
 export function SuggestBar({ enabled, run }: { enabled: boolean; run: () => Promise<string[] | null> }) {
   const ai = useAiAvailability();
+  const guest = useGuestAccess();
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<{ tone: 'ok' | 'error'; text: string }>();
 
   if (ai === 'off') return null;
+  if (guest)
+    return <p className="-mt-2 text-xs text-slate-500 dark:text-slate-400">KI-Vorschläge gibt es nur mit dem Hauptzugang, nicht mit einem Gast-Code.</p>;
 
   const click = async () => {
     setBusy(true);

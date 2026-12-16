@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import { checkAccessCode } from './auth.js';
+import { OWNER_ONLY_MESSAGE, checkAccessCode } from './auth.js';
 import { ApiError, errorResponse, json } from './http.js';
 import type { RateLimiter } from './rateLimit.js';
 
@@ -13,6 +13,8 @@ const MAX_BODY_BYTES = 20_000;
 export interface EndpointOptions {
   /** Größere Anfragen erlauben (Datei-Uploads) */
   maxBytes?: number;
+  /** Nur mit dem Hauptcode, nicht mit Gast-Codes (KI-Erstellung kostet unbegrenzt) */
+  ownerOnly?: boolean;
 }
 
 /** Gemeinsamer Ablauf: Zugangscode → Größe/Format prüfen → Rate-Limit → Aufgabe. */
@@ -26,7 +28,8 @@ export function jsonEndpoint<S extends z.ZodType, R>(
   return async (request: Request): Promise<Response> => {
     try {
       const d = deps();
-      checkAccessCode(request, d.accessCode);
+      const role = checkAccessCode(request, d.accessCode);
+      if (options.ownerOnly && role !== 'owner') throw new ApiError('forbidden', OWNER_ONLY_MESSAGE);
       const raw = await request.text();
       if (raw.length > maxBytes) throw new ApiError('bad_request', 'Die Anfrage ist zu groß.');
       let body: unknown;

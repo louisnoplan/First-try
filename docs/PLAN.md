@@ -428,6 +428,7 @@ Jeder Schritt endet mit lauffähigem, getestetem Stand und einem Commit.
 | **17** | Grammatik: `fixes` (Fehler korrigieren / umformen mit `why`, `task`) im Kennenlernen, als MC „Welcher Satz ist richtig?“ und als Schreibaufgabe; `strict` (Groß/Klein und Satzzeichen zählen, automatisch bei Fehlern, die sich nur darin unterscheiden); „kein Artikel“ (Ø, 0, -) | Ganzes Grammatikbuch übbar |
 | **18** | Zentraler Import (mehrere Dateien, Ziel automatisch nach Format/Modus/Sprache, gleichnamige Stapel ergänzen, Sicherung nur nach Bestätigung, Vorschau mit Ziel ändern, Zusammenfassung mit Links); „Prompt kopieren“ (eine Quelle `claudePrompt.ts`, `docs/PROMPT.md` generiert, Beispiele per Test importierbar) | Material → App in wenigen Schritten |
 | **19** | Gast-Code: zweiter Zugangscode mit 30 Tagen Laufzeit, in der App aus dem Hauptcode erzeugt (HMAC), Server prüft mit `APP_ACCESS_CODE`; sperren durch Ändern des Hauptcodes | Zugang leihen |
+| **20** | Gast-Code ohne KI-Erstellung: Assistent und Kartenvorschläge (`/api/assistant/*`) nur mit dem Hauptcode (403 für Gäste); Bewertung, Ping, Erinnerungen und Import bleiben erlaubt | Kosten begrenzen |
 
 ---
 

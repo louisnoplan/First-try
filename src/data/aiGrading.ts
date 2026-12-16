@@ -9,6 +9,7 @@ import type {
 import { callAi } from '@/lib/aiClient';
 import { getAppSetting, useAppSetting } from './appSettings';
 import { useOnline } from '@/lib/useOnline';
+import { isGuestCode } from '../../api/_lib/guestCode';
 
 export type { GrammarGradeRequest, GrammarGradeResponse, TermGradeRequest, TermGradeResponse, VocabGradeRequest, VocabGradeResponse };
 
@@ -21,6 +22,12 @@ export function useAiAvailability(): AiAvailability {
   const online = useOnline();
   if (!enabled || !code) return 'off';
   return online ? 'ready' : 'offline';
+}
+
+/** Gast-Code gespeichert? Dann ist die KI-Erstellung (Assistent, Vorschläge) gesperrt – der Server lehnt sie ohnehin ab. */
+export function useGuestAccess(): boolean {
+  const code = useAppSetting('accessCode');
+  return !!code && isGuestCode(code);
 }
 
 export const gradeVocab = async (r: VocabGradeRequest) => callAi<VocabGradeResponse>('/api/grade/vocab', await getAppSetting('accessCode'), r);
