@@ -41,7 +41,7 @@ function contentOf(c: ParsedCard) {
   if (c.kind === 'vocab') return { ...shared, en: c.en, de: c.de, enParaphrase: c.enParaphrase, deParaphrase: c.deParaphrase };
   if (c.kind === 'grammar')
     return { ...shared, name: c.name, use: c.use, form: c.form, signalWords: c.signalWords, examples: c.examples, gaps: c.gaps, translate: c.translate, fixes: c.fixes, strict: c.strict };
-  return { ...shared, term: c.term, explanation: c.explanation, aliases: c.aliases };
+  return { ...shared, term: c.term, explanation: c.explanation, aliases: c.aliases, distractors: c.distractors };
 }
 
 function progressFor(card: ParsedCard, cardId: string, deckId: string, take: boolean, now: string): CardProgress {

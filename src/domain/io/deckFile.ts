@@ -102,6 +102,8 @@ export const termCardSchema = z.object({
   term: requiredText,
   explanation: requiredText,
   aliases: optionalTextList,
+  /** Falsche, aber plausible Erklärungen für Multiple Choice */
+  distractors: optionalTextList,
 });
 
 /** „Satz | Übersetzung“ als String oder Objekt */
@@ -375,7 +377,9 @@ export function buildDeckFile(
         ...(c.strict && { strict: true }),
       };
     } else {
-      base = { term: c.term, explanation: c.explanation, ...(c.aliases?.length && { aliases: c.aliases }) };
+      base = { term: c.term, explanation: c.explanation, ...(c.aliases?.length && { aliases: c.aliases }),
+        ...(c.distractors?.length && { distractors: c.distractors }),
+      };
     }
     return {
       id: c.id,

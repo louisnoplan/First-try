@@ -11,6 +11,8 @@ export interface TermFormValues {
   term: string;
   explanation: string;
   aliases: string[];
+  /** Falsche Antworten für Multiple Choice, eine pro Zeile */
+  distractors?: string;
 }
 export type CardFormErrors = Partial<Record<'en' | 'de' | 'term' | 'explanation', string>>;
 
@@ -21,7 +23,7 @@ export function vocabFormFromCard(c?: Extract<Card, { kind: 'vocab' }>): VocabFo
 }
 
 export function termFormFromCard(c?: Extract<Card, { kind: 'term' }>): TermFormValues {
-  return { term: c?.term ?? '', explanation: c?.explanation ?? '', aliases: c?.aliases?.length ? [...c.aliases] : [] };
+  return { term: c?.term ?? '', explanation: c?.explanation ?? '', aliases: c?.aliases?.length ? [...c.aliases] : [], distractors: (c?.distractors ?? []).join('\n') };
 }
 
 type Result<T> = { ok: true; card: T } | { ok: false; errors: CardFormErrors };
@@ -53,9 +55,18 @@ export function validateTermForm(v: TermFormValues, deckId: string): Result<Extr
   if (!v.explanation.trim()) errors.explanation = 'Bitte eine Erklärung eingeben.';
   if (Object.keys(errors).length) return { ok: false, errors };
   const aliases = cleanList(v.aliases);
+  const explanation = v.explanation.trim();
+  const distractors = cleanList((v.distractors ?? '').split('\n')).filter((d) => d.toLocaleLowerCase('de-DE') !== explanation.toLocaleLowerCase('de-DE'));
   return {
     ok: true,
-    card: { kind: 'term', deckId, term: v.term.trim(), explanation: v.explanation.trim(), aliases: aliases.length ? aliases : undefined },
+    card: {
+      kind: 'term',
+      deckId,
+      term: v.term.trim(),
+      explanation,
+      aliases: aliases.length ? aliases : undefined,
+      distractors: distractors.length ? distractors : undefined,
+    },
   };
 }
 

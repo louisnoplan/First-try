@@ -70,6 +70,8 @@ export interface TermCard extends SyncMeta {
   term: string;
   explanation: string;
   aliases?: string[];
+  /** Falsche, aber plausible Erklärungen für Multiple Choice (typische Verwechslungen) */
+  distractors?: string[];
   tags?: string[];
   note?: string;
 }

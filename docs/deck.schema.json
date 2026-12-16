@@ -237,6 +237,10 @@
         "aliases": {
           "$ref": "#/$defs/optionalTextList",
           "description": "Synonyme oder Abkürzungen (optional)."
+        },
+        "distractors": {
+          "$ref": "#/$defs/optionalTextList",
+          "description": "2–4 falsche, aber plausible Erklärungen für Multiple Choice (optional). Fehlen sie, nimmt die App Erklärungen anderer Karten."
         }
       }
     },

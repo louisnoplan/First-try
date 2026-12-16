@@ -6,15 +6,30 @@
     {
       "term": "Kapitalwert (Net Present Value, NPV)",
       "explanation": "Summe aller auf den heutigen Zeitpunkt abgezinsten Ein- und Auszahlungen einer Investition. Ist der Kapitalwert positiv, ist die Investition bei gegebenem Kalkulationszins vorteilhaft.",
-      "aliases": ["NPV", "Net Present Value"]
+      "aliases": ["NPV", "Net Present Value"],
+      "distractors": [
+        "Summe aller nicht abgezinsten Ein- und Auszahlungen einer Investition. Ist diese Summe positiv, ist die Investition bei gegebenem Kalkulationszins vorteilhaft.",
+        "Zinssatz, bei dem die Summe der abgezinsten Ein- und Auszahlungen einer Investition null ergibt. Liegt er über dem Kalkulationszins, ist die Investition vorteilhaft.",
+        "Zeitraum, bis die Auszahlungen einer Investition durch die Einzahlungen wieder zurückgeflossen sind. Ist er kürzer als geplant, ist die Investition vorteilhaft."
+      ]
     },
     {
       "term": "Liquidität",
-      "explanation": "Fähigkeit eines Unternehmens, seinen Zahlungsverpflichtungen fristgerecht und in voller Höhe nachzukommen."
+      "explanation": "Fähigkeit eines Unternehmens, seinen Zahlungsverpflichtungen fristgerecht und in voller Höhe nachzukommen.",
+      "distractors": [
+        "Fähigkeit eines Unternehmens, mit dem eingesetzten Kapital in einer Periode einen möglichst hohen Gewinn zu erwirtschaften.",
+        "Verhältnis von Eigenkapital zu Gesamtkapital; zeigt, wie unabhängig ein Unternehmen von fremden Geldgebern ist.",
+        "Fähigkeit eines Unternehmens, seine Schulden langfristig vollständig aus dem Vermögen zu decken, auch wenn Zahlungen verspätet erfolgen."
+      ]
     },
     {
       "term": "Eigenkapitalrentabilität",
-      "explanation": "Verhältnis von Jahresüberschuss zu Eigenkapital; zeigt, wie stark sich das eingesetzte Eigenkapital in einer Periode verzinst hat."
+      "explanation": "Verhältnis von Jahresüberschuss zu Eigenkapital; zeigt, wie stark sich das eingesetzte Eigenkapital in einer Periode verzinst hat.",
+      "distractors": [
+        "Verhältnis von Jahresüberschuss zu Gesamtkapital; zeigt, wie stark sich das gesamte eingesetzte Kapital in einer Periode verzinst hat.",
+        "Verhältnis von Eigenkapital zu Jahresüberschuss; zeigt, wie viele Jahre der Gewinn bräuchte, um das Eigenkapital aufzubauen.",
+        "Verhältnis von Jahresüberschuss zu Umsatz; zeigt, wie viel Gewinn ein Unternehmen pro Euro Umsatz in einer Periode erzielt hat."
+      ]
     }
   ]
 }

@@ -26,6 +26,32 @@ describe('Beispieldateien', () => {
   }
 });
 
+describe('Begriffe: distractors', () => {
+  it('werden gelesen (Liste oder „;“), exportiert und wieder gelesen', () => {
+    const r = parseDeckFile(
+      file({ name: 'F', mode: 'terms' }, [
+        { term: 'NPV', explanation: 'abgezinst', distractors: ['nicht abgezinst', ' aufgezinst '] },
+        { term: 'IRR', explanation: 'Zinssatz', distractors: 'Kalkulationszins; Marktzins' },
+        { term: 'ROI', explanation: 'Rendite' },
+      ]),
+    );
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.file.cards.map((c) => (c.kind === 'term' ? c.distractors : null))).toEqual([
+      ['nicht abgezinst', 'aufgezinst'],
+      ['Kalkulationszins', 'Marktzins'],
+      undefined,
+    ]);
+    const now = '2026-12-16T00:00:00.000Z';
+    const cards = r.file.cards.map((c, i) => ({ ...c, id: `t${i}`, deckId: 'd', createdAt: now, updatedAt: now }) as Card);
+    const out = buildDeckFile({ id: 'd', name: 'F', mode: 'terms', createdAt: now, updatedAt: now } as Deck, cards, null, '0.1.0', new Date(now));
+    expect(validateSchema(out), JSON.stringify(validateSchema.errors)).toBe(true);
+    const back = parseDeckFile(JSON.stringify(out));
+    expect(back.ok && back.file.cards[0]).toMatchObject({ distractors: ['nicht abgezinst', 'aufgezinst'] });
+    expect(back.ok && 'distractors' in back.file.cards[2]!).toBe(false);
+  });
+});
+
 describe('parseDeckFile – Vokabeln', () => {
   it('normalisiert Strings, Listen, „;“-Alternativen und leere optionale Felder', () => {
     const r = parseDeckFile(

@@ -109,8 +109,22 @@ function promptOf(card: Card, variant: McVariant): { text: string; lang: 'en' | 
   return variant === 'en→de-word' || variant === 'en→para' ? { text: v.en.join(', '), lang: 'en' } : { text: v.de.join(', '), lang: 'de' };
 }
 
+/** Eigene Falschantworten einer Begriffskarte (zufällige Auswahl, ohne Dubletten). Ihre cardId ist eindeutig, aber nie die der Karte. */
+function ownDistractors(card: Card, variant: McVariant, need: number, used: Set<string>, rng: Rng): McOption[] {
+  if (card.kind !== 'term' || variant !== 'term→expl' || !card.distractors?.length) return [];
+  const out: McOption[] = [];
+  for (const [i, text] of shuffle(card.distractors.map((d, j) => [j, d.trim()] as const), rng)) {
+    if (out.length >= need) break;
+    if (!text || used.has(lc(text))) continue;
+    used.add(lc(text));
+    out.push({ text, cardId: `${card.id}#distractor-${i}` });
+  }
+  return out;
+}
+
 /**
- * Baut eine Multiple-Choice-Frage. Falsche Optionen kommen bevorzugt aus
+ * Baut eine Multiple-Choice-Frage. Begriffskarten mit eigenen „distractors“
+ * nutzen diese zuerst. Falsche Optionen kommen bevorzugt aus
  * `primary` (gleicher Stapel), nur bei Bedarf aus `fallback` (andere Stapel
  * desselben Modus). Keine Option darf ebenfalls korrekt sein. Bevorzugt
  * werden Antworten ähnlicher Länge (weniger leicht zu erraten).
@@ -164,7 +178,9 @@ export function buildMcQuestion(args: {
   };
 
   const used = new Set([lc(correct.shown)]);
-  const distractors = pick(primary, count - 1, used);
+  // Zuerst die eigenen, gezielt plausiblen Falschantworten der Karte („distractors“)
+  const distractors = ownDistractors(card, variant, count - 1, used, rng);
+  if (distractors.length < count - 1) distractors.push(...pick(primary, count - 1 - distractors.length, used));
   if (distractors.length < count - 1) distractors.push(...pick(fallback, count - 1 - distractors.length, used));
 
   const options = shuffle([{ text: correct.shown, cardId: card.id }, ...distractors], rng);

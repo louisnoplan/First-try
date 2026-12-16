@@ -115,3 +115,44 @@ describe('Multiple Choice', () => {
     expect(q.options).toHaveLength(4);
   });
 });
+
+describe('Begriffe: eigene Falschantworten (distractors)', () => {
+  const others: Card[] = [
+    term('Liquidität', 'Fähigkeit, Zahlungen fristgerecht zu leisten'),
+    term('Rentabilität', 'Verhältnis von Gewinn zu eingesetztem Kapital'),
+    term('Bilanz', 'Gegenüberstellung von Vermögen und Kapital zum Stichtag'),
+    term('Inventur', 'kurz'),
+  ];
+  const npv = (distractors?: string[]): TermCard => ({
+    ...term('Kapitalwert', 'Summe aller auf heute abgezinsten Zahlungen einer Investition'),
+    distractors,
+  });
+
+  it('nutzt zuerst die eigenen Distraktoren', () => {
+    const card = npv([
+      'Summe aller nicht abgezinsten Zahlungen einer Investition',
+      'Zinssatz, bei dem die Summe der Zahlungen null ergibt',
+      'Summe aller auf heute aufgezinsten Zahlungen einer Investition',
+      'Zeitraum, bis die Investition zurückgeflossen ist',
+    ]);
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const q = buildMcQuestion({ card, direction: 'term→expl', variant: 'term→expl', primary: [card, ...others], rng: seededRng(seed) });
+      expect(q.options).toHaveLength(4);
+      expect(q.options[q.correctIndex]!.text).toBe(card.explanation);
+      const wrong = q.options.filter((_, i) => i !== q.correctIndex).map((o) => o.text);
+      expect(wrong.every((w) => card.distractors!.includes(w))).toBe(true);
+      expect(new Set(q.options.map((o) => o.cardId)).size).toBe(4);
+    }
+  });
+
+  it('füllt fehlende mit anderen Karten auf, bevorzugt ähnlich lange', () => {
+    const card = npv(['Summe aller nicht abgezinsten Zahlungen einer Investition', 'Summe aller auf heute abgezinsten Zahlungen einer Investition']);
+    const q = buildMcQuestion({ card, direction: 'term→expl', variant: 'term→expl', primary: [card, ...others], rng: seededRng(7) });
+    const texts = q.options.map((o) => o.text);
+    expect(texts).toContain('Summe aller nicht abgezinsten Zahlungen einer Investition');
+    expect(texts).toHaveLength(4);
+    // Dublette der richtigen Antwort wird ignoriert, die sehr kurze Erklärung nicht gewählt
+    expect(texts.filter((x) => x === card.explanation)).toHaveLength(1);
+    expect(texts).not.toContain('kurz');
+  });
+});

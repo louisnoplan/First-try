@@ -266,6 +266,13 @@ export function CardFormSheet({ open, onClose, deck, card, existing }: Props) {
                 placeholder="z. B. NPV"
                 addLabel="Weiteres Synonym"
               />
+              <TextArea
+                label="Falsche Antworten für Multiple Choice (optional)"
+                value={term.distractors ?? ''}
+                onChange={(e) => setTerm((t) => ({ ...t, distractors: e.target.value }))}
+                hint="Eine pro Zeile, 2–4 Stück: plausible Verwechslungen, ähnlich lang wie die Erklärung. Fehlen sie, nimmt die App Erklärungen anderer Karten."
+                rows={4}
+              />
             </>
           )}
           {duplicate && (

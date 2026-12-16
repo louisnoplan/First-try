@@ -214,6 +214,11 @@ Regeln:
       "aliases": [
         "NPV",
         "Net Present Value"
+      ],
+      "distractors": [
+        "Summe aller nicht abgezinsten Ein- und Auszahlungen einer Investition. Ist sie positiv, lohnt sich die Investition.",
+        "Zinssatz, bei dem die Summe der abgezinsten Ein- und Auszahlungen null ergibt. Liegt er über dem Marktzins, lohnt sich die Investition.",
+        "Zeitraum, bis die Auszahlungen einer Investition durch Einzahlungen zurückgeflossen sind. Ist er kurz, lohnt sich die Investition."
       ]
     }
   ]
@@ -224,6 +229,7 @@ Felder pro Karte:
 - "term" (Pflicht): der Begriff so, wie er im Material verwendet wird.
 - "explanation" (Pflicht): präzise Erklärung in 1–3 Sätzen, die in einer Prüfung volle Punkte bringen würde; Formeln in Textform. Sprache: Deutsch, außer das Material ist durchgehend in einer anderen Sprache.
 - "aliases": Abkürzungen oder Synonyme (optional).
+- "distractors": 2–4 falsche, aber plausible Erklärungen für Multiple Choice (dringend empfohlen). Typische Verwechslungen, die Erklärung eines ähnlichen Begriffs, oder die richtige Erklärung mit einem vertauschten Detail (abgezinst ↔ aufgezinst, Eigen- ↔ Fremdkapital, Zähler ↔ Nenner). Ähnlich lang, gleicher Stil und Satzbau wie "explanation", damit die richtige Antwort nicht an Länge oder Form erkennbar ist. Eindeutig falsch – keine Antwort, die auch stimmen könnte.
 - "deck.targetDate": Prüfungsdatum als "JJJJ-MM-TT", falls bekannt (optional). Begriffe-Dateien haben kein "language".
 
 Fang jetzt mit Schritt 1 und 2 an: Liste die geplanten Dateien auf und warte auf „weiter“.

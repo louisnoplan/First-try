@@ -102,6 +102,7 @@ interface TermCard {
   term: string;                   // Deutsch oder Englisch
   explanation: string;            // Referenzerklärung (meist Deutsch)
   aliases?: string[];             // optionale Synonyme / Abkürzungen (z. B. „EBIT“)
+  distractors?: string[];         // optionale falsche, plausible Erklärungen für Multiple Choice
   tags?: string[]; note?: string;
   createdAt; updatedAt; deletedAt?; ownerId?;
 }
@@ -200,7 +201,7 @@ Datei-Endung `.json`, ein Stapel pro Datei. Das vollständige JSON-Schema (Draft
 | `cards[].en`, `cards[].de` (vocab) | ja | String **oder** Array von Strings; erster Eintrag = Hauptform |
 | `cards[].enParaphrase`, `deParaphrase` | nein | fehlend, `null` oder `""` = nicht vorhanden |
 | `cards[].term`, `cards[].explanation` (terms) | ja | |
-| `cards[].aliases`, `tags`, `note` | nein | |
+| `cards[].aliases`, `distractors`, `tags`, `note` | nein | |
 | `cards[].id` | nein | nur beim Export gesetzt; beim Re-Import werden Karten mit gleicher ID aktualisiert statt dupliziert |
 | `cards[].progress` | nein | nur wenn „Lernfortschritt mit exportieren“ gewählt; Objekt wie `CardProgress` (ohne IDs) |
 
@@ -429,6 +430,7 @@ Jeder Schritt endet mit lauffähigem, getestetem Stand und einem Commit.
 | **18** | Zentraler Import (mehrere Dateien, Ziel automatisch nach Format/Modus/Sprache, gleichnamige Stapel ergänzen, Sicherung nur nach Bestätigung, Vorschau mit Ziel ändern, Zusammenfassung mit Links); „Prompt kopieren“ (eine Quelle `claudePrompt.ts`, `docs/PROMPT.md` generiert, Beispiele per Test importierbar) | Material → App in wenigen Schritten |
 | **19** | Gast-Code: zweiter Zugangscode mit 30 Tagen Laufzeit, in der App aus dem Hauptcode erzeugt (HMAC), Server prüft mit `APP_ACCESS_CODE`; sperren durch Ändern des Hauptcodes | Zugang leihen |
 | **20** | Gast-Code ohne KI-Erstellung: Assistent und Kartenvorschläge (`/api/assistant/*`) nur mit dem Hauptcode (403 für Gäste); Bewertung, Ping, Erinnerungen und Import bleiben erlaubt | Kosten begrenzen |
+| **21** | Begriffe: eigene Falschantworten `distractors` (2–4 plausible Verwechslungen) für Multiple Choice; aufgefüllt mit ähnlich langen Erklärungen anderer Karten; Datei, Formular, Prompt | MC nicht mehr am Stil erratbar |
 
 ---
 

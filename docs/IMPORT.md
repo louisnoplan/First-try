@@ -87,6 +87,7 @@ Innerhalb eines Strings trennt `;` Alternativen. **Groß-/Kleinschreibung zählt
 | `term` | ja | Begriff (Deutsch oder Englisch) |
 | `explanation` | ja | Erklärung (meist Deutsch) |
 | `aliases` | nein | Synonyme oder Abkürzungen, String oder Liste |
+| `distractors` | nein | 2–4 falsche, aber plausible Erklärungen für Multiple Choice (typische Verwechslungen, ähnlich lang wie `explanation`). Liste oder String mit „;“. Fehlen sie, nimmt die App Erklärungen anderer Karten – bevorzugt ähnlich lange. |
 
 ### Für alle Karten optional
 

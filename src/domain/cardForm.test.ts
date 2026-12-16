@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyTermSuggestion, applyVocabSuggestion, termSuggestable, validateTermForm, validateVocabForm, vocabSuggestable } from './cardForm';
+import { applyTermSuggestion, applyVocabSuggestion, termFormFromCard, termSuggestable, validateTermForm, validateVocabForm, vocabSuggestable } from './cardForm';
 
 describe('Kartenformular', () => {
   it('bereinigt Vokabeln: trimmt, entfernt Leere und Doppelte, behält Groß/Klein', () => {
@@ -15,6 +15,14 @@ describe('Kartenformular', () => {
     expect(r.ok === false && Object.keys(r.errors)).toEqual(['en', 'de']);
     const t = validateTermForm({ term: 'NPV', explanation: ' ', aliases: [] }, 'd');
     expect(t.ok === false && t.errors.explanation).toBe('Bitte eine Erklärung eingeben.');
+  });
+
+  it('Begriff: Falschantworten zeilenweise, ohne Leerzeilen, Dubletten und die richtige Erklärung', () => {
+    const r = validateTermForm({ term: 'NPV', explanation: 'abgezinst', aliases: [], distractors: ' nicht abgezinst \n\naufgezinst\nAbgezinst\naufgezinst' }, 'd');
+    expect(r.ok && r.card.distractors).toEqual(['nicht abgezinst', 'aufgezinst']);
+    const leer = validateTermForm({ term: 'NPV', explanation: 'abgezinst', aliases: [], distractors: '  ' }, 'd');
+    expect(leer.ok && leer.card.distractors).toBeUndefined();
+    expect(termFormFromCard({ ...(r.ok ? r.card : ({} as never)), id: 'x', createdAt: '', updatedAt: '' }).distractors).toBe('nicht abgezinst\naufgezinst');
   });
 });
 
