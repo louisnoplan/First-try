@@ -97,6 +97,13 @@
       "order": 14,
       "section": "course",
       "mode": "grammar"
+    },
+    {
+      "id": "capitalization",
+      "title": "Capitalization",
+      "order": 15,
+      "section": "course",
+      "mode": "grammar"
     }
   ]
 }
