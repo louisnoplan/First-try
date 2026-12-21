@@ -1,0 +1,849 @@
+{
+  "format": "explain-it-grammar-library",
+  "id": "modal-verbs",
+  "version": 1,
+  "title": "Modal Verbs",
+  "language": "Englisch",
+  "topics": [
+    {
+      "id": "can-could-be-able-to",
+      "learnType": "compare",
+      "name": "can, could or be able to?",
+      "use": "can = ability or possibility now; could = general ability in the past. For one specific success in the past, and for tenses that can has not got (future, present perfect, infinitive), use be able to / managed to.",
+      "form": "can / can't + infinitive (present). could / couldn't + infinitive (general past ability). was / were able to, managed to (one success in the past). will be able to, have been able to, to be able to.",
+      "note": "couldn't is fine for a single failure: I couldn't open the file. Modal verbs have no -s, no do, and are followed by the infinitive without to.",
+      "compare": {
+        "a": {
+          "label": "General ability in the past",
+          "sentence": "When I was young, I could run very fast.",
+          "translation": "Als ich jung war, konnte ich sehr schnell laufen."
+        },
+        "b": {
+          "label": "One specific success",
+          "sentence": "The fire spread quickly, but everyone was able to escape.",
+          "translation": "Das Feuer breitete sich schnell aus, aber alle konnten sich retten."
+        },
+        "difference": "A general ability over a period -> could. One situation where someone succeeded -> was / were able to, managed to."
+      },
+      "examples": [
+        {
+          "sentence": "She can speak four languages.",
+          "translation": "Sie kann vier Sprachen sprechen."
+        },
+        {
+          "sentence": "I couldn't open the attachment.",
+          "translation": "Ich konnte den Anhang nicht öffnen."
+        },
+        {
+          "sentence": "After hours of talks, we managed to agree on a price.",
+          "translation": "Nach stundenlangen Gesprächen konnten wir uns auf einen Preis einigen."
+        },
+        {
+          "sentence": "You will be able to log in tomorrow.",
+          "translation": "Du wirst dich morgen einloggen können."
+        },
+        {
+          "sentence": "I haven't been able to reach him.",
+          "translation": "Ich konnte ihn bisher nicht erreichen."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Sorry, I ___ come to the meeting tomorrow.",
+          "answer": [
+            "can't",
+            "cannot",
+            "won't be able to"
+          ],
+          "options": [
+            "don't can",
+            "can't to"
+          ],
+          "hint": "(nicht können)"
+        },
+        {
+          "sentence": "Next year you ___ work from home twice a week.",
+          "answer": [
+            "will be able to"
+          ],
+          "options": [
+            "will can",
+            "can will"
+          ],
+          "hint": "(können, future)"
+        },
+        {
+          "sentence": "I'd love ___ play the piano.",
+          "answer": [
+            "to be able to"
+          ],
+          "options": [
+            "to can",
+            "can"
+          ],
+          "hint": "(können, infinitive)"
+        },
+        {
+          "sentence": "We ___ find a solution in the end.",
+          "answer": [
+            "were able to",
+            "managed to"
+          ],
+          "options": [
+            "could",
+            "can"
+          ],
+          "hint": "(one success in the past)"
+        },
+        {
+          "sentence": "When she was five, she ___ already read.",
+          "answer": [
+            "could"
+          ],
+          "options": [
+            "can",
+            "was able"
+          ],
+          "hint": "(general past ability)"
+        },
+        {
+          "sentence": "I ___ find my keys anywhere.",
+          "answer": [
+            "couldn't"
+          ],
+          "options": [
+            "can't to",
+            "wasn't able"
+          ],
+          "hint": "(past, failure)"
+        },
+        {
+          "sentence": "He ___ sleep since the accident.",
+          "answer": [
+            "hasn't been able to"
+          ],
+          "options": [
+            "can't",
+            "couldn't have"
+          ],
+          "hint": "(present perfect)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich kann morgen nicht kommen.",
+          "answer": [
+            "I can't come tomorrow.",
+            "I cannot come tomorrow.",
+            "I won't be able to come tomorrow.",
+            "I will not be able to come tomorrow."
+          ]
+        },
+        {
+          "de": "Sie konnte schon mit vier lesen.",
+          "answer": [
+            "She could read at four.",
+            "She could already read at four.",
+            "She could read when she was four.",
+            "She could already read when she was four.",
+            "She was able to read at four."
+          ]
+        },
+        {
+          "de": "Wir konnten den Kunden überzeugen.",
+          "answer": [
+            "We were able to convince the client.",
+            "We managed to convince the client.",
+            "We were able to persuade the client.",
+            "We managed to persuade the client.",
+            "We were able to convince the customer."
+          ]
+        },
+        {
+          "de": "Wirst du mir helfen können?",
+          "answer": [
+            "Will you be able to help me?"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "I will can finish it tomorrow.",
+          "correct": [
+            "I will be able to finish it tomorrow."
+          ],
+          "why": "future: will be able to"
+        },
+        {
+          "wrong": "She cans speak Chinese.",
+          "correct": [
+            "She can speak Chinese."
+          ],
+          "why": "modal: no -s"
+        },
+        {
+          "wrong": "Do you can send me the file?",
+          "correct": [
+            "Can you send me the file?"
+          ],
+          "why": "modal: no do"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "Despite the strike, we ___ deliver on time.",
+          "options": [
+            "were able to",
+            "could"
+          ],
+          "answer": "were able to",
+          "why": "one specific success -> was / were able to",
+          "reasons": [
+            "general ability -> could"
+          ]
+        },
+        {
+          "sentence": "My grandfather ___ speak Russian.",
+          "options": [
+            "could",
+            "was able to"
+          ],
+          "answer": "could",
+          "why": "general ability in the past -> could",
+          "reasons": [
+            "one specific success -> was able to"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "must-have-to-needn-t",
+      "learnType": "compare",
+      "name": "must, have to, mustn't, don't have to, needn't",
+      "use": "must and have to both express obligation; must is often the speaker's own view, have to an external rule. In the negative they mean very different things: mustn't = verboten; don't have to / needn't = nicht nötig.",
+      "form": "must + infinitive / have to + infinitive (all tenses: had to, will have to). mustn't + infinitive = it is forbidden. don't have to / needn't + infinitive = it is not necessary. Past of must: had to.",
+      "note": "German muss nicht = don't have to / needn't, never mustn't.",
+      "compare": {
+        "a": {
+          "label": "mustn't = verboten",
+          "sentence": "You mustn't park here.",
+          "translation": "Du darfst hier nicht parken."
+        },
+        "b": {
+          "label": "don't have to = nicht nötig",
+          "sentence": "You don't have to come - it's optional.",
+          "translation": "Du musst nicht kommen - es ist freiwillig."
+        },
+        "difference": "Is it forbidden? -> mustn't. Is it simply not necessary? -> don't have to / needn't."
+      },
+      "examples": [
+        {
+          "sentence": "I must call my mother tonight.",
+          "translation": "Ich muss heute Abend meine Mutter anrufen."
+        },
+        {
+          "sentence": "All visitors have to sign in at reception.",
+          "translation": "Alle Besucher müssen sich am Empfang anmelden."
+        },
+        {
+          "sentence": "We had to cancel the trip.",
+          "translation": "Wir mussten die Reise absagen."
+        },
+        {
+          "sentence": "You needn't print the slides.",
+          "translation": "Du musst die Folien nicht ausdrucken."
+        },
+        {
+          "sentence": "Employees mustn't share their passwords.",
+          "translation": "Mitarbeiter dürfen ihre Passwörter nicht weitergeben."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "You ___ smoke in the building - it's against the law.",
+          "answer": [
+            "mustn't"
+          ],
+          "options": [
+            "don't have to",
+            "needn't"
+          ],
+          "hint": "(verboten)"
+        },
+        {
+          "sentence": "You ___ wear a suit - the event is casual.",
+          "answer": [
+            "don't have to",
+            "needn't"
+          ],
+          "options": [
+            "mustn't",
+            "must"
+          ],
+          "hint": "(nicht nötig)"
+        },
+        {
+          "sentence": "Yesterday I ___ work until ten.",
+          "answer": [
+            "had to"
+          ],
+          "options": [
+            "must",
+            "musted"
+          ],
+          "hint": "(müssen, past)"
+        },
+        {
+          "sentence": "Next year we ___ pay more tax.",
+          "answer": [
+            "will have to"
+          ],
+          "options": [
+            "will must",
+            "must to"
+          ],
+          "hint": "(müssen, future)"
+        },
+        {
+          "sentence": "___ you have to work on Saturdays?",
+          "answer": [
+            "Do"
+          ],
+          "options": [
+            "Must",
+            "Have"
+          ],
+          "hint": "(Hilfsverb für have to)"
+        },
+        {
+          "sentence": "You ___ tell anyone about this - it's confidential.",
+          "answer": [
+            "mustn't"
+          ],
+          "options": [
+            "don't have to",
+            "needn't"
+          ],
+          "hint": "(verboten)"
+        },
+        {
+          "sentence": "She ___ get up early - she works from home.",
+          "answer": [
+            "doesn't have to",
+            "needn't"
+          ],
+          "options": [
+            "mustn't",
+            "hasn't to"
+          ],
+          "hint": "(nicht nötig)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Du musst nicht kommen.",
+          "answer": [
+            "You don't have to come.",
+            "You do not have to come.",
+            "You needn't come.",
+            "You need not come.",
+            "You don't need to come."
+          ]
+        },
+        {
+          "de": "Du darfst das niemandem sagen.",
+          "answer": [
+            "You mustn't tell anyone.",
+            "You must not tell anyone.",
+            "You mustn't tell anybody.",
+            "You must not tell anybody."
+          ]
+        },
+        {
+          "de": "Wir mussten lange warten.",
+          "answer": [
+            "We had to wait a long time.",
+            "We had to wait for a long time.",
+            "We had to wait long."
+          ]
+        },
+        {
+          "de": "Muss ich das unterschreiben?",
+          "answer": [
+            "Do I have to sign this?",
+            "Do I have to sign that?",
+            "Do I need to sign this?",
+            "Must I sign this?",
+            "Do I have to sign it?"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "You mustn't come tomorrow if you're busy - it's optional.",
+          "correct": [
+            "You don't have to come tomorrow if you're busy - it's optional.",
+            "You needn't come tomorrow if you're busy - it's optional."
+          ],
+          "why": "nicht nötig -> don't have to / needn't"
+        },
+        {
+          "wrong": "Yesterday we must leave early.",
+          "correct": [
+            "Yesterday we had to leave early."
+          ],
+          "why": "past of must -> had to"
+        },
+        {
+          "wrong": "Do we must wear a helmet?",
+          "correct": [
+            "Do we have to wear a helmet?",
+            "Must we wear a helmet?"
+          ],
+          "why": "must: no do; or have to"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "You ___ pay now - you can pay next week.",
+          "options": [
+            "don't have to",
+            "mustn't"
+          ],
+          "answer": "don't have to",
+          "why": "not necessary -> don't have to",
+          "reasons": [
+            "forbidden -> mustn't"
+          ]
+        },
+        {
+          "sentence": "Passengers ___ use their phones during take-off.",
+          "options": [
+            "mustn't",
+            "don't have to"
+          ],
+          "answer": "mustn't",
+          "why": "forbidden -> mustn't",
+          "reasons": [
+            "not necessary -> don't have to"
+          ]
+        },
+        {
+          "sentence": "Last week we ___ work overtime.",
+          "options": [
+            "had to",
+            "must"
+          ],
+          "answer": "had to",
+          "why": "past of must -> had to",
+          "reasons": [
+            "must has no past form"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "should-may-might",
+      "learnType": "compare",
+      "name": "should, ought to, may, might",
+      "use": "should / ought to give advice or say what is right. may, might and could express possibility (vielleicht); might is less certain. may also asks for or gives permission (formal).",
+      "form": "should / shouldn't + infinitive; ought to + infinitive (formal, rarely negative). may / might / could + infinitive = perhaps. May I ...? = formal Can I ...?",
+      "compare": {
+        "a": {
+          "label": "Advice",
+          "sentence": "You should update your CV.",
+          "translation": "Du solltest deinen Lebenslauf aktualisieren."
+        },
+        "b": {
+          "label": "Possibility",
+          "sentence": "The train might be late because of the snow.",
+          "translation": "Der Zug könnte wegen des Schnees Verspätung haben."
+        },
+        "difference": "Is it a recommendation? -> should / ought to. Is it only possible, not certain? -> may / might / could."
+      },
+      "examples": [
+        {
+          "sentence": "You ought to back up your files.",
+          "translation": "Du solltest deine Dateien sichern."
+        },
+        {
+          "sentence": "We may open a second office next year.",
+          "translation": "Vielleicht eröffnen wir nächstes Jahr ein zweites Büro."
+        },
+        {
+          "sentence": "She might not have time today.",
+          "translation": "Sie hat heute vielleicht keine Zeit."
+        },
+        {
+          "sentence": "May I ask you a question?",
+          "translation": "Darf ich Ihnen eine Frage stellen?"
+        },
+        {
+          "sentence": "You shouldn't reply when you're angry.",
+          "translation": "Du solltest nicht antworten, wenn du wütend bist."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "You look tired - you ___ take a break.",
+          "answer": [
+            "should",
+            "ought to"
+          ],
+          "options": [
+            "must not",
+            "may"
+          ],
+          "hint": "(Rat)"
+        },
+        {
+          "sentence": "Take an umbrella - it ___ rain later.",
+          "answer": [
+            "might",
+            "may",
+            "could"
+          ],
+          "options": [
+            "should",
+            "must"
+          ],
+          "hint": "(vielleicht)"
+        },
+        {
+          "sentence": "___ I use your phone, please?",
+          "answer": [
+            "May",
+            "Can",
+            "Could"
+          ],
+          "options": [
+            "Should",
+            "Must"
+          ],
+          "hint": "(Erlaubnis)"
+        },
+        {
+          "sentence": "You ___ sign a contract without reading it.",
+          "answer": [
+            "shouldn't"
+          ],
+          "options": [
+            "mightn't",
+            "don't may"
+          ],
+          "hint": "(Rat, negativ)"
+        },
+        {
+          "sentence": "I'm not sure, but the client ___ cancel the order.",
+          "answer": [
+            "might",
+            "may",
+            "could"
+          ],
+          "options": [
+            "should",
+            "ought"
+          ],
+          "hint": "(vielleicht)"
+        },
+        {
+          "sentence": "Employees ought ___ report accidents immediately.",
+          "answer": [
+            "to"
+          ],
+          "options": [
+            "for",
+            "at"
+          ],
+          "hint": "(ought ...)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Du solltest mehr schlafen.",
+          "answer": [
+            "You should sleep more.",
+            "You ought to sleep more.",
+            "You should get more sleep.",
+            "You ought to get more sleep."
+          ]
+        },
+        {
+          "de": "Es könnte morgen regnen.",
+          "answer": [
+            "It might rain tomorrow.",
+            "It may rain tomorrow.",
+            "It could rain tomorrow."
+          ]
+        },
+        {
+          "de": "Darf ich hereinkommen?",
+          "answer": [
+            "May I come in?",
+            "Can I come in?",
+            "Could I come in?"
+          ]
+        },
+        {
+          "de": "Vielleicht hat er recht.",
+          "answer": [
+            "He might be right.",
+            "He may be right.",
+            "He could be right.",
+            "Maybe he is right.",
+            "Maybe he's right.",
+            "Perhaps he is right.",
+            "Perhaps he's right."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "You should to call the client.",
+          "correct": [
+            "You should call the client."
+          ],
+          "why": "modal + infinitive without to"
+        },
+        {
+          "wrong": "It mights rain tomorrow.",
+          "correct": [
+            "It might rain tomorrow."
+          ],
+          "why": "modal: no -s"
+        },
+        {
+          "wrong": "You ought call her.",
+          "correct": [
+            "You ought to call her."
+          ],
+          "why": "ought + to"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "I'm not sure yet - I ___ come to the party.",
+          "options": [
+            "might",
+            "should"
+          ],
+          "answer": "might",
+          "why": "uncertain possibility -> might",
+          "reasons": [
+            "advice -> should"
+          ]
+        },
+        {
+          "sentence": "Your back hurts? You ___ see a doctor.",
+          "options": [
+            "should",
+            "might"
+          ],
+          "answer": "should",
+          "why": "advice -> should",
+          "reasons": [
+            "possibility -> might"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modal-perfect",
+      "learnType": "compare",
+      "name": "should have, must have, could have",
+      "use": "Modal + have + past participle talks about the past: criticism or regret (should have), a logical conclusion (must have, can't have) or a possibility that did not happen or might have happened (could have, might have).",
+      "form": "should have / shouldn't have + past participle = it was (not) a good idea, but ... must have = I'm sure it happened. can't / couldn't have = I'm sure it didn't happen. could have = it was possible, but it didn't happen. might / may have = perhaps it happened.",
+      "note": "Pronunciation: should've, could've - never write should of.",
+      "compare": {
+        "a": {
+          "label": "Criticism of the past",
+          "sentence": "You should have told me earlier.",
+          "translation": "Du hättest es mir früher sagen sollen."
+        },
+        "b": {
+          "label": "Logical conclusion",
+          "sentence": "She must have missed the train.",
+          "translation": "Sie muss den Zug verpasst haben."
+        },
+        "difference": "Was it a mistake / a better option? -> should have. Are you sure it happened? -> must have. Sure it didn't? -> can't have."
+      },
+      "examples": [
+        {
+          "sentence": "We shouldn't have spent so much money.",
+          "translation": "Wir hätten nicht so viel Geld ausgeben sollen."
+        },
+        {
+          "sentence": "He can't have read the e-mail - he didn't reply.",
+          "translation": "Er kann die E-Mail nicht gelesen haben - er hat nicht geantwortet."
+        },
+        {
+          "sentence": "You could have hurt yourself!",
+          "translation": "Du hättest dich verletzen können!"
+        },
+        {
+          "sentence": "They might have taken the wrong exit.",
+          "translation": "Sie haben vielleicht die falsche Ausfahrt genommen."
+        },
+        {
+          "sentence": "The lights are off - they must have gone home.",
+          "translation": "Das Licht ist aus - sie müssen nach Hause gegangen sein."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "I failed the test. I ___ studied more.",
+          "answer": [
+            "should have"
+          ],
+          "options": [
+            "should",
+            "must have"
+          ],
+          "hint": "(Kritik)"
+        },
+        {
+          "sentence": "The door is open - someone ___ forgotten to lock it.",
+          "answer": [
+            "must have"
+          ],
+          "options": [
+            "should have",
+            "can't have"
+          ],
+          "hint": "(sicher)"
+        },
+        {
+          "sentence": "She ___ seen me - she was looking the other way.",
+          "answer": [
+            "can't have",
+            "couldn't have"
+          ],
+          "options": [
+            "mustn't have",
+            "shouldn't have"
+          ],
+          "hint": "(sicher nicht)"
+        },
+        {
+          "sentence": "Why did you walk? I ___ driven you.",
+          "answer": [
+            "could have"
+          ],
+          "options": [
+            "must have",
+            "should"
+          ],
+          "hint": "(war möglich)"
+        },
+        {
+          "sentence": "I'm not sure where he is - he ___ gone to lunch.",
+          "answer": [
+            "might have",
+            "may have",
+            "could have"
+          ],
+          "options": [
+            "must",
+            "should have"
+          ],
+          "hint": "(vielleicht)"
+        },
+        {
+          "sentence": "You ___ said that to the client - it was rude.",
+          "answer": [
+            "shouldn't have"
+          ],
+          "options": [
+            "mustn't have",
+            "can't have"
+          ],
+          "hint": "(Kritik, negativ)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Du hättest anrufen sollen.",
+          "answer": [
+            "You should have called.",
+            "You should've called.",
+            "You should have phoned."
+          ]
+        },
+        {
+          "de": "Er muss es vergessen haben.",
+          "answer": [
+            "He must have forgotten it.",
+            "He must have forgotten.",
+            "He must've forgotten it."
+          ]
+        },
+        {
+          "de": "Das hätte schlimmer sein können.",
+          "answer": [
+            "It could have been worse.",
+            "That could have been worse.",
+            "It could've been worse."
+          ]
+        },
+        {
+          "de": "Sie kann das nicht gesagt haben.",
+          "answer": [
+            "She can't have said that.",
+            "She cannot have said that.",
+            "She couldn't have said that."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "You should of asked me first.",
+          "correct": [
+            "You should have asked me first."
+          ],
+          "why": "should have, not should of"
+        },
+        {
+          "wrong": "She must have forget the meeting.",
+          "correct": [
+            "She must have forgotten the meeting."
+          ],
+          "why": "have + past participle"
+        },
+        {
+          "wrong": "He mustn't have seen us - he didn't say hello.",
+          "correct": [
+            "He can't have seen us - he didn't say hello.",
+            "He couldn't have seen us - he didn't say hello."
+          ],
+          "why": "sure it didn't happen -> can't have"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "He looks exhausted. He ___ worked all night.",
+          "options": [
+            "must have",
+            "should have"
+          ],
+          "answer": "must have",
+          "why": "logical conclusion -> must have",
+          "reasons": [
+            "criticism -> should have"
+          ]
+        },
+        {
+          "sentence": "We lost the deal. We ___ offered a better price.",
+          "options": [
+            "should have",
+            "must have"
+          ],
+          "answer": "should have",
+          "why": "criticism / better option -> should have",
+          "reasons": [
+            "logical conclusion -> must have"
+          ]
+        }
+      ]
+    }
+  ]
+}

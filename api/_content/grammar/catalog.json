@@ -139,6 +139,13 @@
       "order": 2,
       "section": "extra",
       "mode": "grammar"
+    },
+    {
+      "id": "modal-verbs",
+      "title": "Modal Verbs",
+      "order": 3,
+      "section": "extra",
+      "mode": "grammar"
     }
   ]
 }
