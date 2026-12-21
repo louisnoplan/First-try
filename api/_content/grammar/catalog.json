@@ -57,6 +57,13 @@
       "mode": "grammar"
     },
     {
+      "id": "future",
+      "title": "Future",
+      "order": 9,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
       "id": "commas",
       "title": "Commas",
       "order": 14,
