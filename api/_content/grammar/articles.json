@@ -1,0 +1,2185 @@
+{
+  "format": "explain-it-grammar-library",
+  "id": "articles",
+  "version": 1,
+  "title": "Articles",
+  "language": "Englisch",
+  "topics": [
+    {
+      "id": "a-or-an",
+      "learnType": "form",
+      "name": "A or an? The sound decides",
+      "use": "a comes before a consonant sound, an before a vowel sound. The sound decides, not the letter. If an adjective comes first, the adjective decides.",
+      "form": "a + consonant sound: a company, a university, a European, a user, a one-off event, a hotel, a historic event, a CEO, a KPI, a UN resolution, a C Corporation. an + vowel sound: an idea, an employee, an hour, an honest answer, an heir, an MBA, an HR manager, an X-ray, an SME, an FAQ, an EBIT, an RoA, an S Corporation, an Uber.",
+      "signalWords": [
+        "university, European, unit, user (/j/ sound)",
+        "one-off, one-way (/w/ sound)",
+        "hour, honest, heir (silent h)",
+        "MBA, HR, FAQ, EBIT, RoA, SME, X-ray",
+        "CEO, KPI, GDP, UN"
+      ],
+      "note": "Abbreviations: say the letters. M = em, H = aitch, F = ef, R = ar, S = es, X = ex -> an. C = see, K = kay, U = you -> a. an hotel / an historic is old-fashioned.",
+      "examples": [
+        {
+          "sentence": "She studied at a university in Spain.",
+          "translation": "Sie hat an einer Universität in Spanien studiert."
+        },
+        {
+          "sentence": "The meeting took an hour.",
+          "translation": "Das Meeting dauerte eine Stunde."
+        },
+        {
+          "sentence": "He has an MBA from a business school in Paris.",
+          "translation": "Er hat einen MBA von einer Business School in Paris."
+        },
+        {
+          "sentence": "We are looking for an HR manager.",
+          "translation": "Wir suchen eine Personalleiterin."
+        },
+        {
+          "sentence": "It was a one-off payment.",
+          "translation": "Es war eine einmalige Zahlung."
+        },
+        {
+          "sentence": "That is an unusual situation.",
+          "translation": "Das ist eine ungewöhnliche Situation."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "The company reported ___ EBIT of €2 million.",
+          "answer": [
+            "an"
+          ],
+          "options": [
+            "a",
+            "the"
+          ]
+        },
+        {
+          "sentence": "She works for ___ European bank.",
+          "answer": [
+            "a"
+          ],
+          "options": [
+            "an",
+            "the"
+          ],
+          "hint": "(a / an)"
+        },
+        {
+          "sentence": "I waited for ___ hour.",
+          "answer": [
+            "an"
+          ],
+          "options": [
+            "a",
+            "the"
+          ],
+          "hint": "(a / an)"
+        },
+        {
+          "sentence": "He is ___ CEO with twenty years of experience.",
+          "answer": [
+            "a"
+          ],
+          "options": [
+            "an",
+            "the"
+          ],
+          "hint": "(a / an)"
+        },
+        {
+          "sentence": "She is applying for ___ MSc in finance.",
+          "answer": [
+            "an"
+          ],
+          "options": [
+            "a",
+            "the"
+          ],
+          "hint": "(a / an)"
+        },
+        {
+          "sentence": "We stayed at ___ hotel near the station.",
+          "answer": [
+            "a"
+          ],
+          "options": [
+            "an",
+            "the"
+          ],
+          "hint": "(a / an)"
+        },
+        {
+          "sentence": "Our firm is ___ SME with 80 employees.",
+          "answer": [
+            "an"
+          ],
+          "options": [
+            "a",
+            "the"
+          ],
+          "hint": "(a / an)"
+        },
+        {
+          "sentence": "That was ___ honest answer.",
+          "answer": [
+            "an"
+          ],
+          "options": [
+            "a",
+            "the"
+          ],
+          "hint": "(a / an)"
+        },
+        {
+          "sentence": "She sent ___ useful summary.",
+          "answer": [
+            "a"
+          ],
+          "options": [
+            "an",
+            "the"
+          ],
+          "hint": "(a / an)"
+        },
+        {
+          "sentence": "We booked ___ Uber to the airport.",
+          "answer": [
+            "an"
+          ],
+          "options": [
+            "a",
+            "the"
+          ],
+          "hint": "(a / an)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Sie hat einen MBA.",
+          "answer": [
+            "She has an MBA.",
+            "She's got an MBA."
+          ]
+        },
+        {
+          "de": "Ich brauche eine Stunde.",
+          "answer": [
+            "I need an hour.",
+            "I need one hour."
+          ]
+        },
+        {
+          "de": "Er studiert an einer Universität in Berlin.",
+          "answer": [
+            "He studies at a university in Berlin.",
+            "He is studying at a university in Berlin.",
+            "He's studying at a university in Berlin."
+          ]
+        },
+        {
+          "de": "Das ist eine interessante Firma.",
+          "answer": [
+            "That is an interesting company.",
+            "That's an interesting company.",
+            "This is an interesting company."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "She studies at an university in Vienna.",
+          "correct": [
+            "She studies at a university in Vienna."
+          ],
+          "why": "sound, not spelling, decides"
+        },
+        {
+          "wrong": "The workshop takes a hour.",
+          "correct": [
+            "The workshop takes an hour."
+          ],
+          "why": "silent h -> an"
+        },
+        {
+          "wrong": "He has a MBA from London.",
+          "correct": [
+            "He has an MBA from London."
+          ],
+          "why": "M is pronounced em"
+        },
+        {
+          "wrong": "We met a HR manager.",
+          "correct": [
+            "We met an HR manager."
+          ],
+          "why": "H is pronounced aitch"
+        },
+        {
+          "wrong": "It was a interesting talk.",
+          "correct": [
+            "It was an interesting talk."
+          ],
+          "why": "the adjective decides"
+        }
+      ]
+    },
+    {
+      "id": "uses-of-a-an",
+      "learnType": "form",
+      "name": "Using a / an",
+      "use": "a / an: one non-specific singular countable thing - first mention, jobs and roles, classifying, a typical member of a group, rates and prices (= per), numbers, exclamations and fixed phrases. A singular countable noun can never stand alone.",
+      "form": "a / an + singular countable noun. Rates: once a week, 60 km an hour, €10 a kilo. Numbers: a hundred, a dozen, a couple of. Word order: quite a ..., such a ..., what a ..., half a / an ...",
+      "note": "half a day / half an hour (BrE) = 50%; a half-day = a short working day; AmE often says a half hour. a kilogram, but two kilograms. half the price, half the time.",
+      "examples": [
+        {
+          "sentence": "She is an accountant.",
+          "translation": "Sie ist Buchhalterin."
+        },
+        {
+          "sentence": "We received a complaint. The complaint concerned the delivery.",
+          "translation": "Wir haben eine Beschwerde erhalten. Die Beschwerde betraf die Lieferung."
+        },
+        {
+          "sentence": "A good manager listens to the team.",
+          "translation": "Eine gute Führungskraft hört dem Team zu."
+        },
+        {
+          "sentence": "We meet once a week.",
+          "translation": "Wir treffen uns einmal pro Woche."
+        },
+        {
+          "sentence": "What a surprise!",
+          "translation": "Was für eine Überraschung!"
+        },
+        {
+          "sentence": "It was quite a historic achievement.",
+          "translation": "Es war eine ziemlich historische Leistung."
+        },
+        {
+          "sentence": "We have a half-day on Friday.",
+          "translation": "Am Freitag haben wir nur einen halben Arbeitstag."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "She works as ___ accountant for a big company in Frankfurt.",
+          "answer": [
+            "an"
+          ],
+          "options": [
+            "a",
+            "the"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "She works as an accountant for ___ big company in Frankfurt.",
+          "answer": [
+            "a"
+          ],
+          "options": [
+            "the",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "Prices rose twice ___ year.",
+          "answer": [
+            "a"
+          ],
+          "options": [
+            "the",
+            "per the"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "We had ___ meeting yesterday. The meeting lasted an hour.",
+          "answer": [
+            "a"
+          ],
+          "options": [
+            "the",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "We had a meeting yesterday. The meeting lasted ___ hour.",
+          "answer": [
+            "an"
+          ],
+          "options": [
+            "a",
+            "the"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "Inflation is ___ problem in many countries.",
+          "answer": [
+            "a"
+          ],
+          "options": [
+            "the",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "The train was travelling at 300 km ___ hour.",
+          "answer": [
+            "an",
+            "per"
+          ],
+          "options": [
+            "a",
+            "the"
+          ]
+        },
+        {
+          "sentence": "It was such ___ difficult task.",
+          "answer": [
+            "a"
+          ],
+          "options": [
+            "an",
+            "the"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "We only need half ___ day for the workshop.",
+          "answer": [
+            "a"
+          ],
+          "options": [
+            "an",
+            "the"
+          ],
+          "hint": "(BrE)"
+        },
+        {
+          "sentence": "I bought ___ dozen eggs.",
+          "answer": [
+            "a"
+          ],
+          "options": [
+            "an",
+            "the"
+          ],
+          "hint": "(a / an / the / Ø)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Er ist Berater.",
+          "answer": [
+            "He is a consultant.",
+            "He's a consultant."
+          ]
+        },
+        {
+          "de": "Was für eine gute Idee!",
+          "answer": [
+            "What a good idea!",
+            "What a great idea!"
+          ]
+        },
+        {
+          "de": "Wir treffen uns zweimal im Monat.",
+          "answer": [
+            "We meet twice a month."
+          ]
+        },
+        {
+          "de": "Ich habe eine halbe Stunde gewartet.",
+          "answer": [
+            "I waited half an hour.",
+            "I waited for half an hour.",
+            "I have waited half an hour.",
+            "I've waited half an hour.",
+            "I waited a half hour.",
+            "I waited for a half hour."
+          ]
+        },
+        {
+          "de": "Das ist eine ziemlich schwierige Frage.",
+          "answer": [
+            "That is quite a difficult question.",
+            "That's quite a difficult question.",
+            "This is quite a difficult question."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "She is manager.",
+          "correct": [
+            "She is a manager."
+          ],
+          "why": "jobs need a / an"
+        },
+        {
+          "wrong": "I bought laptop.",
+          "correct": [
+            "I bought a laptop."
+          ],
+          "why": "singular countable noun needs a determiner"
+        },
+        {
+          "wrong": "It was a quite good result.",
+          "correct": [
+            "It was quite a good result."
+          ],
+          "why": "word order: quite a"
+        },
+        {
+          "wrong": "We had a such good time.",
+          "correct": [
+            "We had such a good time."
+          ],
+          "why": "word order: such a"
+        },
+        {
+          "wrong": "I waited a half hour in the rain.",
+          "correct": [
+            "I waited half an hour in the rain."
+          ],
+          "why": "BrE: half an hour",
+          "task": "Rewrite in British English."
+        }
+      ]
+    },
+    {
+      "id": "few-or-a-few",
+      "learnType": "compare",
+      "name": "A few or few? A little or little?",
+      "use": "a few / a little are positive (= some). few / little are negative (= hardly any). few / a few go with plural countable nouns, little / a little with uncountable nouns.",
+      "form": "a few + plural (some) / few + plural (hardly any) / a little + uncountable (some) / little + uncountable (hardly any)",
+      "compare": {
+        "a": {
+          "label": "Positive: some",
+          "sentence": "We still have a few days, so don't panic.",
+          "translation": "Wir haben noch ein paar Tage, also keine Panik."
+        },
+        "b": {
+          "label": "Negative: hardly any",
+          "sentence": "Few people understood the proposal.",
+          "translation": "Kaum jemand hat den Vorschlag verstanden."
+        },
+        "difference": "With a it is good news (some). Without a it is bad news (hardly any)."
+      },
+      "examples": [
+        {
+          "sentence": "There is little hope of a deal this week.",
+          "translation": "Es gibt kaum Hoffnung auf eine Einigung diese Woche."
+        },
+        {
+          "sentence": "I have a little time after lunch.",
+          "translation": "Ich habe nach dem Mittagessen etwas Zeit."
+        },
+        {
+          "sentence": "A few colleagues joined us for dinner.",
+          "translation": "Ein paar Kollegen kamen mit zum Abendessen."
+        },
+        {
+          "sentence": "Few applicants had the right skills.",
+          "translation": "Kaum ein Bewerber hatte die richtigen Fähigkeiten."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Don't worry, we still have ___ weeks before the deadline.",
+          "answer": [
+            "a few"
+          ],
+          "options": [
+            "few",
+            "a little"
+          ],
+          "hint": "(a few / few / a little / little - positive)"
+        },
+        {
+          "sentence": "Sadly, ___ customers came to the opening.",
+          "answer": [
+            "few"
+          ],
+          "options": [
+            "a few",
+            "little"
+          ],
+          "hint": "(a few / few / a little / little - negative)"
+        },
+        {
+          "sentence": "Could you give me ___ help with the slides?",
+          "answer": [
+            "a little"
+          ],
+          "options": [
+            "little",
+            "a few"
+          ],
+          "hint": "(positive)"
+        },
+        {
+          "sentence": "There is ___ demand for this product, so we will stop selling it.",
+          "answer": [
+            "little"
+          ],
+          "options": [
+            "a little",
+            "few"
+          ],
+          "hint": "(negative)"
+        },
+        {
+          "sentence": "I have ___ questions about the contract.",
+          "answer": [
+            "a few"
+          ],
+          "options": [
+            "a little",
+            "little"
+          ],
+          "hint": "(positive)"
+        },
+        {
+          "sentence": "We had ___ time to prepare, so the result was poor.",
+          "answer": [
+            "little"
+          ],
+          "options": [
+            "a little",
+            "few"
+          ],
+          "hint": "(negative)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich habe ein paar Fragen.",
+          "answer": [
+            "I have a few questions.",
+            "I've got a few questions."
+          ]
+        },
+        {
+          "de": "Wir haben kaum Zeit.",
+          "answer": [
+            "We have little time.",
+            "We have hardly any time.",
+            "We've got hardly any time.",
+            "We have very little time."
+          ]
+        },
+        {
+          "de": "Nur wenige Leute kamen.",
+          "answer": [
+            "Few people came.",
+            "Only a few people came.",
+            "Very few people came."
+          ]
+        },
+        {
+          "de": "Hast du ein bisschen Zeit?",
+          "answer": [
+            "Do you have a little time?",
+            "Have you got a little time?",
+            "Do you have a bit of time?"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "We still have few days, so we can relax.",
+          "correct": [
+            "We still have a few days, so we can relax."
+          ],
+          "why": "positive meaning -> a few"
+        },
+        {
+          "wrong": "There is a few information on the website.",
+          "correct": [
+            "There is little information on the website.",
+            "There is a little information on the website."
+          ],
+          "why": "uncountable -> little / a little"
+        },
+        {
+          "wrong": "I have a little questions.",
+          "correct": [
+            "I have a few questions."
+          ],
+          "why": "plural countable -> a few"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "We have ___ ideas - let's discuss them.",
+          "options": [
+            "a few",
+            "few"
+          ],
+          "answer": "a few",
+          "why": "positive (some ideas) -> a few",
+          "reasons": [
+            "negative: hardly any"
+          ]
+        },
+        {
+          "sentence": "There is ___ chance that prices will fall; they will probably rise.",
+          "options": [
+            "little",
+            "a little"
+          ],
+          "answer": "little",
+          "why": "negative (hardly any chance) -> little",
+          "reasons": [
+            "positive: some"
+          ]
+        },
+        {
+          "sentence": "___ people know the answer, so it is a hard question.",
+          "options": [
+            "Few",
+            "A few"
+          ],
+          "answer": "Few",
+          "why": "negative (hardly anyone) -> few",
+          "reasons": [
+            "positive: some"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uses-of-the",
+      "learnType": "form",
+      "name": "Using the",
+      "use": "Use the when the listener can tell exactly which person or thing you mean: already mentioned, clear from the situation, unique, superlatives, ordinals, only / same / main / following, a noun made specific by a phrase or clause, paired comparatives, instruments, media.",
+      "form": "the + already mentioned / unique (the sun, the internet, the economy, the government) / the best, the most important / the first, the next, the last / the only, the same, the main / the effects of inflation, the report you sent / The more ..., the better ... / play the piano / listen to the radio, go to the cinema (but watch TV)",
+      "note": "An of-phrase does not automatically need the: the list of terms in Unit 3 (specific), but knowledge of economics, a lack of information, a number of reasons (general). play piano is possible in AmE and jazz - the is the safe exam form.",
+      "examples": [
+        {
+          "sentence": "I read a report. The report was very useful.",
+          "translation": "Ich habe einen Bericht gelesen. Der Bericht war sehr nützlich."
+        },
+        {
+          "sentence": "Please close the door.",
+          "translation": "Bitte mach die Tür zu."
+        },
+        {
+          "sentence": "This is the most important issue.",
+          "translation": "Das ist das wichtigste Thema."
+        },
+        {
+          "sentence": "The higher the price, the lower the demand.",
+          "translation": "Je höher der Preis, desto niedriger die Nachfrage."
+        },
+        {
+          "sentence": "She plays the piano.",
+          "translation": "Sie spielt Klavier."
+        },
+        {
+          "sentence": "We all depend on the internet.",
+          "translation": "Wir alle sind vom Internet abhängig."
+        },
+        {
+          "sentence": "There is a lack of information.",
+          "translation": "Es fehlt an Informationen."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "___ information in the report was very helpful.",
+          "answer": [
+            "The"
+          ],
+          "options": [
+            "A",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "The information in ___ report was very helpful.",
+          "answer": [
+            "the"
+          ],
+          "options": [
+            "a",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "We had a meeting yesterday. ___ meeting lasted an hour.",
+          "answer": [
+            "The"
+          ],
+          "options": [
+            "A",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "___ more you invest, the higher the risk.",
+          "answer": [
+            "The"
+          ],
+          "options": [
+            "A",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "The more you invest, ___ higher the risk.",
+          "answer": [
+            "the"
+          ],
+          "options": [
+            "a",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "The more you invest, the higher ___ risk.",
+          "answer": [
+            "the"
+          ],
+          "options": [
+            "a",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "She plays ___ guitar and tennis.",
+          "answer": [
+            "the"
+          ],
+          "options": [
+            "a",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "This is ___ best offer we have had in the last ten years.",
+          "answer": [
+            "the"
+          ],
+          "options": [
+            "a",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "This is the best offer we have had in ___ last ten years.",
+          "answer": [
+            "the"
+          ],
+          "options": [
+            "a",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "He was ___ only candidate with an MBA.",
+          "answer": [
+            "the"
+          ],
+          "options": [
+            "an",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "We discussed ___ effects of inflation on wages.",
+          "answer": [
+            "the"
+          ],
+          "options": [
+            "an",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Das ist die beste Lösung.",
+          "answer": [
+            "That is the best solution.",
+            "That's the best solution.",
+            "This is the best solution."
+          ]
+        },
+        {
+          "de": "Je mehr du übst, desto besser wirst du.",
+          "answer": [
+            "The more you practise, the better you get.",
+            "The more you practise, the better you become.",
+            "The more you practice, the better you get.",
+            "The more you practice, the better you become."
+          ]
+        },
+        {
+          "de": "Sie spielt Gitarre.",
+          "answer": [
+            "She plays the guitar."
+          ]
+        },
+        {
+          "de": "Das ist das erste Kapitel.",
+          "answer": [
+            "That is the first chapter.",
+            "That's the first chapter.",
+            "This is the first chapter."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "This is best option we have.",
+          "correct": [
+            "This is the best option we have."
+          ],
+          "why": "superlatives need the"
+        },
+        {
+          "wrong": "She plays piano in a band.",
+          "correct": [
+            "She plays the piano in a band."
+          ],
+          "why": "play the + instrument (safe exam form)",
+          "task": "Use the safe exam form."
+        },
+        {
+          "wrong": "We watched the TV all evening.",
+          "correct": [
+            "We watched TV all evening."
+          ],
+          "why": "watch TV: no article"
+        },
+        {
+          "wrong": "Effects of inflation are serious.",
+          "correct": [
+            "The effects of inflation are serious."
+          ],
+          "why": "made specific by an of-phrase"
+        }
+      ]
+    },
+    {
+      "id": "general-or-specific",
+      "learnType": "compare",
+      "name": "General (Ø) or specific (the)?",
+      "use": "Plural and uncountable nouns used in general take no article. When a phrase, clause or the situation makes them specific, use the. the + adjective = a group of people (plural verb). Generic statements: plural + Ø is the safest form.",
+      "form": "General: Ø companies, Ø information, Ø life. Specific: the companies in this survey, the information in this report. the rich / the poor / the elderly / the unemployed + plural verb. Generic: Tigers are ... (safest) / A tiger is ... / The tiger is ... (formal).",
+      "note": "Business English: the market, the economy, the euro (currency) - but inflation, growth, demand used in general = Ø.",
+      "compare": {
+        "a": {
+          "label": "General",
+          "sentence": "Companies need customers.",
+          "translation": "Unternehmen brauchen Kunden."
+        },
+        "b": {
+          "label": "Specific",
+          "sentence": "The companies in this survey performed well.",
+          "translation": "Die Unternehmen in dieser Umfrage haben gut abgeschnitten."
+        },
+        "difference": "All of them in general? -> no article. These particular ones (in this survey, that you mentioned)? -> the."
+      },
+      "examples": [
+        {
+          "sentence": "Information is valuable.",
+          "translation": "Informationen sind wertvoll."
+        },
+        {
+          "sentence": "The advice you gave me was useful.",
+          "translation": "Der Rat, den du mir gegeben hast, war nützlich."
+        },
+        {
+          "sentence": "The unemployed need support.",
+          "translation": "Arbeitslose brauchen Unterstützung."
+        },
+        {
+          "sentence": "Managers need leadership skills.",
+          "translation": "Führungskräfte brauchen Führungskompetenz."
+        },
+        {
+          "sentence": "The telephone changed communication.",
+          "translation": "Das Telefon hat die Kommunikation verändert."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "___ elderly need support.",
+          "answer": [
+            "The"
+          ],
+          "options": [
+            "An",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "The elderly need ___ support.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "a",
+            "the"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "___ inflation is a problem in many countries.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "The",
+            "An"
+          ],
+          "hint": "(a / an / the / Ø - in general)"
+        },
+        {
+          "sentence": "___ life is short.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "The",
+            "A"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "___ money in my account is for the rent.",
+          "answer": [
+            "The"
+          ],
+          "options": [
+            "A",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "___ banks provide loans to companies.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "The",
+            "A"
+          ],
+          "hint": "(a / an / the / Ø - in general)"
+        },
+        {
+          "sentence": "The rich ___ getting richer.",
+          "answer": [
+            "are"
+          ],
+          "options": [
+            "is",
+            "was"
+          ],
+          "hint": "(is / are)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Das Leben ist kurz.",
+          "answer": [
+            "Life is short."
+          ]
+        },
+        {
+          "de": "Geld ist nicht alles.",
+          "answer": [
+            "Money isn't everything.",
+            "Money is not everything."
+          ]
+        },
+        {
+          "de": "Die Armen brauchen Hilfe.",
+          "answer": [
+            "The poor need help.",
+            "Poor people need help."
+          ]
+        },
+        {
+          "de": "Die Informationen in diesem Bericht sind falsch.",
+          "answer": [
+            "The information in this report is wrong.",
+            "The information in this report is incorrect."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "The life is short.",
+          "correct": [
+            "Life is short."
+          ],
+          "why": "abstract noun used generally"
+        },
+        {
+          "wrong": "The unemployed needs support.",
+          "correct": [
+            "The unemployed need support."
+          ],
+          "why": "the + adjective = plural"
+        },
+        {
+          "wrong": "The knowledge is power.",
+          "correct": [
+            "Knowledge is power."
+          ],
+          "why": "abstract noun used generally"
+        },
+        {
+          "wrong": "Companies in this survey performed well.",
+          "correct": [
+            "The companies in this survey performed well."
+          ],
+          "why": "made specific by a phrase -> the"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "___ is rising in the eurozone.",
+          "options": [
+            "Inflation",
+            "The inflation"
+          ],
+          "answer": "Inflation",
+          "why": "general uncountable noun -> Ø",
+          "reasons": [
+            "specific -> the"
+          ]
+        },
+        {
+          "sentence": "___ you sent me was very useful.",
+          "options": [
+            "The information",
+            "Information"
+          ],
+          "answer": "The information",
+          "why": "made specific by a clause -> the",
+          "reasons": [
+            "general -> Ø"
+          ]
+        },
+        {
+          "sentence": "The unemployed ___ more support.",
+          "options": [
+            "need",
+            "needs"
+          ],
+          "answer": "need",
+          "why": "the + adjective = people -> plural verb",
+          "reasons": [
+            "singular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-article",
+      "learnType": "form",
+      "name": "No article (Ø)",
+      "use": "No article with languages and academic subjects, meals, sports and games, by + transport, seasons used generally, days / months / years, next / last, many time words and most illnesses. Possessives and other determiners replace the article.",
+      "form": "Ø English, Ø economics / Ø breakfast, Ø lunch / Ø football, Ø chess / by car, by train / in summer / on Monday, in 2026, next year / at noon, at night / have Ø flu (but a cold, a headache). my / this / every / each / no + noun: no extra article.",
+      "note": "Some quantifiers combine with an article: all the students, both the offers, half the price, such a problem, quite a few. Body parts: normally a possessive (I broke my arm) - but after a preposition the (He hit me on the head).",
+      "exceptions": [
+        "specific meal: The dinner we had yesterday was excellent. / We had a wonderful dinner.",
+        "a particular vehicle: on the bus, in the car, I take the bus.",
+        "the economics of the project (financial side)",
+        "in the summer of 2026; in the summer is also correct",
+        "a cold, a headache, a fever, a cough, a sore throat"
+      ],
+      "examples": [
+        {
+          "sentence": "She speaks English and Japanese.",
+          "translation": "Sie spricht Englisch und Japanisch."
+        },
+        {
+          "sentence": "We usually have lunch at one.",
+          "translation": "Wir essen normalerweise um eins zu Mittag."
+        },
+        {
+          "sentence": "I go to the office by bike.",
+          "translation": "Ich fahre mit dem Rad ins Büro."
+        },
+        {
+          "sentence": "The conference is in November.",
+          "translation": "Die Konferenz ist im November."
+        },
+        {
+          "sentence": "He hit me on the head.",
+          "translation": "Er hat mich auf den Kopf geschlagen."
+        },
+        {
+          "sentence": "All the students passed.",
+          "translation": "Alle Studierenden haben bestanden."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "He goes to work by ___ train.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "the",
+            "a"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "She plays the guitar and ___ tennis.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "the",
+            "a"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "He studies ___ economics in Mannheim.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "the",
+            "an"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "We had ___ breakfast at the hotel.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "the",
+            "a"
+          ],
+          "hint": "(a / an / the / Ø - routine meal)"
+        },
+        {
+          "sentence": "I have ___ headache.",
+          "answer": [
+            "a"
+          ],
+          "options": [
+            "the",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "She broke ___ arm skiing.",
+          "answer": [
+            "her"
+          ],
+          "options": [
+            "the",
+            "an"
+          ],
+          "hint": "(possessive / the / an)"
+        },
+        {
+          "sentence": "We'll meet again ___ next week.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "the",
+            "in the"
+          ],
+          "hint": "(a / an / the / Ø)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Er studiert Wirtschaft.",
+          "answer": [
+            "He studies economics.",
+            "He is studying economics.",
+            "He's studying economics."
+          ]
+        },
+        {
+          "de": "Wir fahren mit dem Zug.",
+          "answer": [
+            "We are going by train.",
+            "We're going by train.",
+            "We go by train.",
+            "We are travelling by train.",
+            "We're travelling by train.",
+            "We are traveling by train.",
+            "We take the train."
+          ]
+        },
+        {
+          "de": "Ich habe mir das Bein gebrochen.",
+          "answer": [
+            "I broke my leg.",
+            "I have broken my leg.",
+            "I've broken my leg."
+          ]
+        },
+        {
+          "de": "Sie hat eine Erkältung.",
+          "answer": [
+            "She has a cold.",
+            "She's got a cold.",
+            "She has got a cold."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "He studies the economics.",
+          "correct": [
+            "He studies economics."
+          ],
+          "why": "academic subject"
+        },
+        {
+          "wrong": "I came by the car.",
+          "correct": [
+            "I came by car."
+          ],
+          "why": "by + transport: no article"
+        },
+        {
+          "wrong": "The my company is growing.",
+          "correct": [
+            "My company is growing."
+          ],
+          "why": "possessive replaces the article"
+        },
+        {
+          "wrong": "I washed the hands.",
+          "correct": [
+            "I washed my hands."
+          ],
+          "why": "body parts: possessive"
+        }
+      ]
+    },
+    {
+      "id": "places-with-a-purpose",
+      "learnType": "compare",
+      "name": "School, work, hospital: Ø or the?",
+      "use": "With school, university, work, bed, prison, hospital and church, no article means the usual purpose (as a student, as a patient, to sleep). the means a particular building or object.",
+      "form": "go to Ø school / university / work / church / bed; be in Ø hospital (BrE) / prison; at Ø home, at Ø work, in Ø class, go Ø home. the school / the hospital = the building.",
+      "note": "in hospital is BrE; AmE says in the hospital. For the course test use BrE and say so in the hint.",
+      "compare": {
+        "a": {
+          "label": "Usual purpose",
+          "sentence": "He goes to school every day.",
+          "translation": "Er geht jeden Tag zur Schule."
+        },
+        "b": {
+          "label": "Particular building",
+          "sentence": "He goes to the school to meet the head teacher.",
+          "translation": "Er geht zur Schule, um die Schulleiterin zu treffen."
+        },
+        "difference": "Going there for its normal purpose (learning, treatment, sleep)? -> no article. Visiting the building for another reason? -> the."
+      },
+      "examples": [
+        {
+          "sentence": "She is in hospital after an operation.",
+          "translation": "Sie liegt nach einer Operation im Krankenhaus."
+        },
+        {
+          "sentence": "I went to bed early.",
+          "translation": "Ich bin früh ins Bett gegangen."
+        },
+        {
+          "sentence": "We visited the church in the old town.",
+          "translation": "Wir haben die Kirche in der Altstadt besichtigt."
+        },
+        {
+          "sentence": "He was in prison for two years.",
+          "translation": "Er saß zwei Jahre im Gefängnis."
+        },
+        {
+          "sentence": "I'm at work until six.",
+          "translation": "Ich bin bis sechs bei der Arbeit."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "He goes to ___ work by train.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "the",
+            "a"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "She is in ___ hospital after an accident.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "the",
+            "a"
+          ],
+          "hint": "(a / an / the / Ø - BrE)"
+        },
+        {
+          "sentence": "She is in hospital after ___ accident.",
+          "answer": [
+            "an"
+          ],
+          "options": [
+            "a",
+            "the"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "My parents drove to ___ university to see the new library.",
+          "answer": [
+            "the"
+          ],
+          "options": [
+            "a",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "I usually go to ___ bed at eleven.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "the",
+            "a"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "Let's go ___ home.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "to",
+            "to the"
+          ],
+          "hint": "(to / Ø)"
+        },
+        {
+          "sentence": "The lawyer went to ___ prison to visit her client.",
+          "answer": [
+            "the"
+          ],
+          "options": [
+            "a",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich gehe ins Bett.",
+          "answer": [
+            "I'm going to bed.",
+            "I am going to bed.",
+            "I go to bed."
+          ]
+        },
+        {
+          "de": "Sie ist noch bei der Arbeit.",
+          "answer": [
+            "She is still at work.",
+            "She's still at work."
+          ]
+        },
+        {
+          "de": "Er liegt im Krankenhaus.",
+          "answer": [
+            "He is in hospital.",
+            "He's in hospital.",
+            "He is in the hospital.",
+            "He's in the hospital."
+          ]
+        },
+        {
+          "de": "Wir gehen nach Hause.",
+          "answer": [
+            "We are going home.",
+            "We're going home.",
+            "We go home."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "I go to the work by bus.",
+          "correct": [
+            "I go to work by bus."
+          ],
+          "why": "go to work: no article"
+        },
+        {
+          "wrong": "Let's go to home.",
+          "correct": [
+            "Let's go home."
+          ],
+          "why": "go home: no preposition, no article"
+        },
+        {
+          "wrong": "She went to the bed at ten.",
+          "correct": [
+            "She went to bed at ten."
+          ],
+          "why": "go to bed (to sleep): no article"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "My son starts ___ next year.",
+          "options": [
+            "school",
+            "the school"
+          ],
+          "answer": "school",
+          "why": "as a pupil (usual purpose) -> Ø",
+          "reasons": [
+            "the building -> the"
+          ]
+        },
+        {
+          "sentence": "The workers are repairing the roof of ___.",
+          "options": [
+            "the church",
+            "church"
+          ],
+          "answer": "the church",
+          "why": "the building -> the",
+          "reasons": [
+            "to worship -> Ø"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "names-and-places",
+      "learnType": "memo",
+      "name": "Names: the or no article?",
+      "use": "Most names take no article: continents, most countries, cities, single mountains, lakes and islands, streets, parks, many companies. the comes with rivers, seas, mountain ranges, deserts, island groups, plural or Republic / Kingdom / States countries, regions, many organisations, institutions and newspapers, families, decades.",
+      "form": "the Rhine, the Alps, the Netherlands, the United States, the EU, the 1990s, the Smiths / Ø Europe, Ø Germany, Ø Frankfurt, Ø Mount Everest, Ø Lake Geneva, Ø Malta, Ø Oxford Street, Ø Microsoft",
+      "note": "Names follow their established official form: Oxford University but the University of Oxford. Titles + names take no article: Dr Vaughn, Professor Smith. the Germans = a specific group; Germans = in general.",
+      "groups": [
+        {
+          "title": "the",
+          "items": [
+            "rivers: the Rhine, the Thames",
+            "seas and oceans: the Mediterranean, the Atlantic",
+            "mountain ranges: the Alps, the Rockies",
+            "some peaks: the Matterhorn",
+            "deserts: the Sahara",
+            "island groups: the Bahamas, the Canary Islands",
+            "the Netherlands, the Philippines, the United Kingdom, the Czech Republic",
+            "regions: the Middle East, the Arctic",
+            "organisations: the EU, the United Nations, the World Bank, the IMF",
+            "institutions and papers: the White House, the British Museum, the Financial Times",
+            "the University of Oxford, the London School of Economics",
+            "families and nationalities: the Smiths, the British",
+            "decades and periods: the 1990s, the Renaissance",
+            "currencies and markets: the euro, the Eurozone"
+          ]
+        },
+        {
+          "title": "Ø",
+          "items": [
+            "continents: Europe, Asia",
+            "most countries: Germany, Japan, Czechia",
+            "cities: London, Frankfurt",
+            "Mount Everest, Mount Fuji",
+            "Lake Victoria, Lake Geneva",
+            "single islands: Malta, Sicily",
+            "streets, squares, airports: Oxford Street, Heathrow Airport",
+            "palaces, parks: Buckingham Palace, Hyde Park",
+            "Oxford University, Harvard University",
+            "companies, magazines: Microsoft, Forbes",
+            "single years: in 2026",
+            "titles + names: Dr Vaughn, Professor Smith"
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "front": "Netherlands",
+          "back": "the Netherlands"
+        },
+        {
+          "front": "Germany",
+          "back": "Germany (Ø)"
+        },
+        {
+          "front": "Rhine",
+          "back": "the Rhine"
+        },
+        {
+          "front": "Lake Geneva",
+          "back": "Lake Geneva (Ø)"
+        },
+        {
+          "front": "Alps",
+          "back": "the Alps"
+        },
+        {
+          "front": "Mount Everest",
+          "back": "Mount Everest (Ø)"
+        },
+        {
+          "front": "United States",
+          "back": "the United States"
+        },
+        {
+          "front": "Hyde Park",
+          "back": "Hyde Park (Ø)"
+        },
+        {
+          "front": "European Union",
+          "back": "the European Union"
+        },
+        {
+          "front": "Oxford University",
+          "back": "Oxford University (Ø)"
+        },
+        {
+          "front": "University of Oxford",
+          "back": "the University of Oxford"
+        },
+        {
+          "front": "Sahara",
+          "back": "the Sahara"
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The Rhine flows into the North Sea.",
+          "translation": "Der Rhein fließt in die Nordsee."
+        },
+        {
+          "sentence": "She grew up in the Philippines.",
+          "translation": "Sie ist auf den Philippinen aufgewachsen."
+        },
+        {
+          "sentence": "We went hiking in the Alps.",
+          "translation": "Wir waren in den Alpen wandern."
+        },
+        {
+          "sentence": "He studied at Harvard University.",
+          "translation": "Er hat in Harvard studiert."
+        },
+        {
+          "sentence": "Prices rose sharply in the 1970s.",
+          "translation": "In den 1970er-Jahren stiegen die Preise stark."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "___ Netherlands is a country in Europe.",
+          "answer": [
+            "The"
+          ],
+          "options": [
+            "A",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "The Netherlands is ___ country in Europe.",
+          "answer": [
+            "a"
+          ],
+          "options": [
+            "the",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "The Netherlands is a country in ___ Europe.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "the",
+            "a"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "___ Smiths live near Lake Geneva.",
+          "answer": [
+            "The"
+          ],
+          "options": [
+            "A",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "The Smiths live near ___ Lake Geneva.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "the",
+            "a"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "She works for a big company in ___ Frankfurt.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "the",
+            "a"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "Our office is near ___ Thames.",
+          "answer": [
+            "the"
+          ],
+          "options": [
+            "a",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "He works for ___ World Bank.",
+          "answer": [
+            "the"
+          ],
+          "options": [
+            "a",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Sie wohnt in den USA.",
+          "answer": [
+            "She lives in the USA.",
+            "She lives in the US.",
+            "She lives in the United States."
+          ]
+        },
+        {
+          "de": "Wir fliegen in die Schweiz.",
+          "answer": [
+            "We are flying to Switzerland.",
+            "We're flying to Switzerland.",
+            "We fly to Switzerland."
+          ]
+        },
+        {
+          "de": "Er arbeitet für die Europäische Zentralbank.",
+          "answer": [
+            "He works for the European Central Bank.",
+            "He works for the ECB."
+          ]
+        },
+        {
+          "de": "Der Nil ist sehr lang.",
+          "answer": [
+            "The Nile is very long."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "We moved to the Germany last year.",
+          "correct": [
+            "We moved to Germany last year."
+          ],
+          "why": "most countries: no article"
+        },
+        {
+          "wrong": "She lives in Netherlands.",
+          "correct": [
+            "She lives in the Netherlands."
+          ],
+          "why": "plural-form names take the"
+        },
+        {
+          "wrong": "He climbed the Mount Everest.",
+          "correct": [
+            "He climbed Mount Everest."
+          ],
+          "why": "Mount + name: no article"
+        }
+      ]
+    },
+    {
+      "id": "fixed-expressions",
+      "learnType": "memo",
+      "name": "Fixed expressions with and without the",
+      "use": "Many expressions have a fixed article (or none) and must be learned as a whole.",
+      "form": "with the: in the end, at the end of, on the other hand, at the moment, in the past, in the future, in the middle, by the way, all the time, tell the truth, make the most of. Ø: at first, in fact, in general, by mistake, by chance, on foot, on purpose, in future (BrE), face to face, from time to time, take place, lose control.",
+      "note": "in the end = finally; at the end of = at the last part of something. in future (BrE) = from now on; in the future = at some later time. at the weekend (BrE) / on the weekend (AmE).",
+      "groups": [
+        {
+          "title": "with the",
+          "items": [
+            "in the end",
+            "at the end (of)",
+            "on the other hand",
+            "at the moment",
+            "in the past",
+            "in the future",
+            "in the middle",
+            "by the way",
+            "all the time",
+            "tell the truth",
+            "make the most of",
+            "in the morning / afternoon / evening",
+            "during the day",
+            "at the weekend (BrE)"
+          ]
+        },
+        {
+          "title": "without article",
+          "items": [
+            "at first",
+            "in fact",
+            "in general",
+            "by mistake",
+            "by chance",
+            "on foot",
+            "on purpose",
+            "in future (BrE: from now on)",
+            "face to face",
+            "day after day",
+            "from time to time",
+            "take place",
+            "lose control",
+            "at night, at noon, at midnight",
+            "by day"
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "front": "am Ende (schließlich)",
+          "back": "in the end"
+        },
+        {
+          "front": "am Ende des Monats",
+          "back": "at the end of the month"
+        },
+        {
+          "front": "zufällig",
+          "back": "by chance"
+        },
+        {
+          "front": "absichtlich",
+          "back": "on purpose"
+        },
+        {
+          "front": "versehentlich",
+          "back": "by mistake"
+        },
+        {
+          "front": "zu Fuß",
+          "back": "on foot"
+        },
+        {
+          "front": "im Moment",
+          "back": "at the moment"
+        },
+        {
+          "front": "andererseits",
+          "back": "on the other hand"
+        },
+        {
+          "front": "übrigens",
+          "back": "by the way"
+        },
+        {
+          "front": "stattfinden",
+          "back": "take place"
+        },
+        {
+          "front": "in Zukunft (ab jetzt)",
+          "back": "in future"
+        },
+        {
+          "front": "nachts",
+          "back": "at night"
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "In the end, we signed the contract.",
+          "translation": "Am Ende haben wir den Vertrag unterschrieben."
+        },
+        {
+          "sentence": "I deleted the file by mistake.",
+          "translation": "Ich habe die Datei versehentlich gelöscht."
+        },
+        {
+          "sentence": "The meeting will take place on Monday.",
+          "translation": "Das Meeting findet am Montag statt."
+        },
+        {
+          "sentence": "By the way, the printer is broken.",
+          "translation": "Übrigens ist der Drucker kaputt."
+        },
+        {
+          "sentence": "At first, nobody liked the idea.",
+          "translation": "Anfangs mochte niemand die Idee."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "We met ___ chance at the airport.",
+          "answer": [
+            "by"
+          ],
+          "options": [
+            "by the",
+            "with"
+          ],
+          "hint": "(by / by the)"
+        },
+        {
+          "sentence": "I'm busy at ___ moment.",
+          "answer": [
+            "the"
+          ],
+          "options": [
+            "a",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "The invoice is due at ___ end of the month.",
+          "answer": [
+            "the"
+          ],
+          "options": [
+            "an",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "In ___ fact, sales went up.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "the",
+            "a"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "We went to the office on ___ foot.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "the",
+            "a"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "Please be more careful in ___ future.",
+          "answer": [
+            "Ø",
+            "the"
+          ],
+          "options": [
+            "a",
+            "an"
+          ],
+          "hint": "(a / an / the / Ø - two forms possible)"
+        },
+        {
+          "sentence": "I work late at ___ night.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "the",
+            "a"
+          ],
+          "hint": "(a / an / the / Ø)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Am Ende hat es geklappt.",
+          "answer": [
+            "In the end, it worked.",
+            "In the end it worked.",
+            "It worked in the end."
+          ]
+        },
+        {
+          "de": "Das war keine Absicht.",
+          "answer": [
+            "It wasn't on purpose.",
+            "It was not on purpose.",
+            "That wasn't on purpose.",
+            "I didn't do it on purpose."
+          ]
+        },
+        {
+          "de": "Wir gehen zu Fuß.",
+          "answer": [
+            "We are going on foot.",
+            "We're going on foot.",
+            "We walk.",
+            "We are walking.",
+            "We're walking.",
+            "We go on foot."
+          ]
+        },
+        {
+          "de": "Übrigens, ich habe morgen frei.",
+          "answer": [
+            "By the way, I have tomorrow off.",
+            "By the way, I'm off tomorrow.",
+            "By the way, I am off tomorrow.",
+            "By the way, I have the day off tomorrow."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "I sent the email by the mistake.",
+          "correct": [
+            "I sent the email by mistake."
+          ],
+          "why": "fixed expression: by mistake"
+        },
+        {
+          "wrong": "At the first, I didn't understand it.",
+          "correct": [
+            "At first, I didn't understand it."
+          ],
+          "why": "fixed expression: at first"
+        },
+        {
+          "wrong": "The workshop will take the place in Berlin.",
+          "correct": [
+            "The workshop will take place in Berlin."
+          ],
+          "why": "fixed expression: take place"
+        }
+      ]
+    },
+    {
+      "id": "article-decision",
+      "learnType": "rule",
+      "name": "The decision method",
+      "use": "Use five steps for every gap: 1. Is there already a determiner? 2. Is it a name or a fixed expression? 3. Can the reader tell exactly which one? 4. Is it a general plural or uncountable noun? 5. Is it a singular countable noun, not specific?",
+      "form": "1. my, this, some, every, no ... -> no extra article. 2. name / fixed expression -> learned form. 3. mentioned, unique, superlative, ordinal, extra information -> the. 4. general plural / uncountable -> Ø. 5. singular countable, new -> a / an (by sound).",
+      "note": "Exam priorities: a / an by sound (incl. abbreviations), countable vs uncountable, first vs second mention, general = Ø, superlatives and ordinals = the, names and fixed expressions.",
+      "examples": [
+        {
+          "sentence": "I need some advice about an MBA.",
+          "translation": "Ich brauche einen Rat zu einem MBA."
+        },
+        {
+          "sentence": "Every student needs a laptop.",
+          "translation": "Jeder Studierende braucht einen Laptop."
+        },
+        {
+          "sentence": "The euro rose against the dollar.",
+          "translation": "Der Euro stieg gegenüber dem Dollar."
+        },
+        {
+          "sentence": "Demand is growing.",
+          "translation": "Die Nachfrage wächst."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "I need ___ advice about an MBA.",
+          "answer": [
+            "some",
+            "Ø"
+          ],
+          "options": [
+            "an",
+            "a"
+          ],
+          "hint": "(a / an / some / Ø)"
+        },
+        {
+          "sentence": "I need some advice about ___ MBA.",
+          "answer": [
+            "an"
+          ],
+          "options": [
+            "a",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "Each ___ employee gets a laptop.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "the",
+            "an"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "We sent the files to ___ our partners in Lyon.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "the",
+            "a"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "___ euro is the currency of many EU countries.",
+          "answer": [
+            "The"
+          ],
+          "options": [
+            "A",
+            "Ø"
+          ],
+          "hint": "(a / an / the / Ø)"
+        },
+        {
+          "sentence": "___ demand for electric cars is growing.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "A",
+            "An"
+          ],
+          "hint": "(a / an / the / Ø - in general)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich brauche einen Rat.",
+          "answer": [
+            "I need some advice.",
+            "I need a piece of advice.",
+            "I need advice."
+          ]
+        },
+        {
+          "de": "Jeder Mitarbeiter hat einen Laptop.",
+          "answer": [
+            "Every employee has a laptop.",
+            "Each employee has a laptop.",
+            "Every member of staff has a laptop."
+          ]
+        },
+        {
+          "de": "Die Nachfrage steigt.",
+          "answer": [
+            "Demand is rising.",
+            "Demand is increasing.",
+            "Demand is growing.",
+            "The demand is rising."
+          ]
+        },
+        {
+          "de": "Der Euro ist stark.",
+          "answer": [
+            "The euro is strong."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Can I give you an advice?",
+          "correct": [
+            "Can I give you some advice?",
+            "Can I give you a piece of advice?",
+            "Can I give you advice?"
+          ],
+          "why": "uncountable: no a / an"
+        },
+        {
+          "wrong": "We need an information about the price.",
+          "correct": [
+            "We need some information about the price.",
+            "We need a piece of information about the price.",
+            "We need information about the price."
+          ],
+          "why": "uncountable: no a / an"
+        },
+        {
+          "wrong": "I visited the Germany and Netherlands.",
+          "correct": [
+            "I visited Germany and the Netherlands."
+          ],
+          "why": "most countries Ø; plural-form names the"
+        },
+        {
+          "wrong": "Every the employee was invited.",
+          "correct": [
+            "Every employee was invited."
+          ],
+          "why": "a determiner replaces the article"
+        }
+      ]
+    }
+  ]
+}
