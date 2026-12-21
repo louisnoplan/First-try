@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "conditionals",
-  "version": 2,
+  "version": 3,
   "title": "Conditionals",
   "language": "Englisch",
   "topics": [
@@ -9,6 +9,78 @@
       "id": "first-conditional",
       "learnType": "form",
       "name": "First conditional: realistic future",
+      "intro": {
+        "en": "The first conditional talks about the future when you think something can really happen: If it rains tomorrow, we'll stay inside.",
+        "de": "Das first conditional spricht über die Zukunft, wenn etwas wirklich passieren kann: If it rains tomorrow, we'll stay inside."
+      },
+      "build": {
+        "text": {
+          "en": "If + present simple, ... will + base form. No will in the if-clause.",
+          "de": "If + present simple, ... will + Grundform. Kein will im if-Satz."
+        },
+        "example": "If they lower the price, we'll sign."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "if-clause: present",
+            "de": "if-Satz: Präsens"
+          },
+          "text": {
+            "en": "The condition uses the present simple – even though it is about the future.",
+            "de": "Die Bedingung steht im present simple – obwohl es um die Zukunft geht."
+          },
+          "example": "If you have questions, call me."
+        },
+        {
+          "title": {
+            "en": "Main clause: will",
+            "de": "Hauptsatz: will"
+          },
+          "text": {
+            "en": "The result: will + base form. Also possible: can, may, should, or an order.",
+            "de": "Das Ergebnis: will + Grundform. Auch möglich: can, may, should oder eine Aufforderung."
+          },
+          "example": "She'll miss the train if she doesn't leave."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "If it rains, we'll stay inside.",
+          "mark": [
+            "rains",
+            "'ll stay"
+          ],
+          "why": {
+            "en": "Present in the if-clause, will in the main clause.",
+            "de": "Präsens im if-Satz, will im Hauptsatz."
+          }
+        },
+        "wrong": {
+          "sentence": "If it will rain, we'll stay inside.",
+          "mark": [
+            "will rain"
+          ],
+          "why": {
+            "en": "will never goes in the if-clause.",
+            "de": "will kommt nie in den if-Satz."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "If + present, ... will + base form",
+          "de": "If + Präsens, ... will + Grundform"
+        },
+        {
+          "en": "Real possibility in the future",
+          "de": "Echte Möglichkeit in der Zukunft"
+        },
+        {
+          "en": "No will after if",
+          "de": "Kein will nach if"
+        }
+      ],
       "use": "Use the first conditional for what you can realistically imagine for the future - what you think is possible or likely.",
       "form": "If + present simple, ... will + infinitive. No will in the if-clause. The main clause can also have a modal (can, may, should) or an imperative.",
       "note": "German often uses the same form in both parts. English never uses will or would in the if-clause. Memory aid: 1st - If I swim, I will be trim. 2nd - If I swam just like an ace, I would come first in every race. 3rd - If I had swum a little more, I would have made it back to shore.",
@@ -44,7 +116,12 @@
             "will rain",
             "would rain"
           ],
-          "hint": "(rain)"
+          "hint": "(rain)",
+          "tip": {
+            "en": "if-clause: no will. it.",
+            "de": "if-Satz: kein will. it."
+          },
+          "step": 0
         },
         {
           "sentence": "If they lower the price, we ___ the contract.",
@@ -56,7 +133,12 @@
             "sign",
             "would sign"
           ],
-          "hint": "(sign)"
+          "hint": "(sign)",
+          "tip": {
+            "en": "Main clause: the result.",
+            "de": "Hauptsatz: das Ergebnis."
+          },
+          "step": 1
         },
         {
           "sentence": "If you ___ any questions, call me.",
@@ -67,7 +149,12 @@
             "will have",
             "had"
           ],
-          "hint": "(have)"
+          "hint": "(have)",
+          "tip": {
+            "en": "if-clause: no will.",
+            "de": "if-Satz: kein will."
+          },
+          "step": 0
         },
         {
           "sentence": "She ___ the train if she doesn't leave now.",
@@ -79,7 +166,12 @@
             "misses",
             "would miss"
           ],
-          "hint": "(miss)"
+          "hint": "(miss)",
+          "tip": {
+            "en": "Main clause: the result.",
+            "de": "Hauptsatz: das Ergebnis."
+          },
+          "step": 1
         },
         {
           "sentence": "If we ___ more staff, we won't finish on time.",
@@ -91,7 +183,12 @@
             "won't get",
             "didn't get"
           ],
-          "hint": "(not get)"
+          "hint": "(not get)",
+          "tip": {
+            "en": "if-clause, negative.",
+            "de": "if-Satz, verneint."
+          },
+          "step": 0
         },
         {
           "sentence": "What will you do if they ___ your offer?",
@@ -102,7 +199,12 @@
             "will reject",
             "would reject"
           ],
-          "hint": "(reject)"
+          "hint": "(reject)",
+          "tip": {
+            "en": "if-clause: no will.",
+            "de": "if-Satz: kein will."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -113,7 +215,12 @@
             "If it rains, we will stay inside.",
             "If it rains, we'll stay indoors.",
             "If it rains, we will stay indoors."
-          ]
+          ],
+          "tip": {
+            "en": "Wenn es regnet: present. Then will.",
+            "de": "Wenn es regnet: Präsens. Dann will."
+          },
+          "step": 0
         },
         {
           "de": "Wenn du Zeit hast, ruf mich an.",
@@ -121,14 +228,24 @@
             "If you have time, call me.",
             "If you have time, give me a call.",
             "If you have time, phone me."
-          ]
+          ],
+          "tip": {
+            "en": "Wenn du ...: present. Then an order.",
+            "de": "Wenn du ...: Präsens. Dann eine Aufforderung."
+          },
+          "step": 1
         },
         {
           "de": "Wenn wir uns beeilen, schaffen wir es.",
           "answer": [
             "If we hurry, we'll make it.",
             "If we hurry, we will make it."
-          ]
+          ],
+          "tip": {
+            "en": "Wenn wir uns beeilen: present. Then will.",
+            "de": "Wenn wir uns beeilen: Präsens. Dann will."
+          },
+          "step": 1
         },
         {
           "de": "Wenn sie nicht zahlen, liefern wir nicht.",
@@ -136,7 +253,12 @@
             "If they don't pay, we won't deliver.",
             "If they do not pay, we will not deliver.",
             "If they don't pay, we will not deliver."
-          ]
+          ],
+          "tip": {
+            "en": "Both parts negative.",
+            "de": "Beide Teile verneint."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -145,21 +267,39 @@
           "correct": [
             "If it rains, we'll stay inside."
           ],
-          "why": "no will in the if-clause"
+          "why": "no will in the if-clause",
+          "tip": {
+            "en": "Look at the if-clause.",
+            "de": "Schau auf den if-Satz."
+          },
+          "step": 0,
+          "whyDe": "kein will im if-Satz"
         },
         {
           "wrong": "If you will need help, call me.",
           "correct": [
             "If you need help, call me."
           ],
-          "why": "no will in the if-clause"
+          "why": "no will in the if-clause",
+          "tip": {
+            "en": "Look at the if-clause.",
+            "de": "Schau auf den if-Satz."
+          },
+          "step": 0,
+          "whyDe": "kein will im if-Satz"
         },
         {
           "wrong": "If she calls, I tell her the news.",
           "correct": [
             "If she calls, I'll tell her the news."
           ],
-          "why": "main clause: will + infinitive"
+          "why": "main clause: will + infinitive",
+          "tip": {
+            "en": "Look at the main clause.",
+            "de": "Schau auf den Hauptsatz."
+          },
+          "step": 1,
+          "whyDe": "Hauptsatz: will + Grundform"
         }
       ]
     },
@@ -167,6 +307,88 @@
       "id": "second-conditional",
       "learnType": "form",
       "name": "Second conditional: imagined present or future",
+      "intro": {
+        "en": "The second conditional imagines a different present or future – unlikely or impossible: If I had more time, I would learn Chinese.",
+        "de": "Das second conditional stellt sich eine andere Gegenwart oder Zukunft vor – unwahrscheinlich oder unmöglich: If I had more time, I would learn Chinese."
+      },
+      "build": {
+        "text": {
+          "en": "If + past simple, ... would + base form (also could, might). be: If I were you.",
+          "de": "If + past simple, ... would + Grundform (auch could, might). be: If I were you."
+        },
+        "example": "If I had the time, I would go."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "if-clause: past",
+            "de": "if-Satz: Vergangenheit"
+          },
+          "text": {
+            "en": "The past form here does not mean past time – it shows: imagined.",
+            "de": "Die Vergangenheitsform heißt hier nicht Vergangenheit – sie zeigt: nur vorgestellt."
+          },
+          "example": "If he worked harder, he would get results."
+        },
+        {
+          "title": {
+            "en": "would only once",
+            "de": "would nur einmal"
+          },
+          "text": {
+            "en": "German says würde twice. English: would only in the main clause.",
+            "de": "Deutsch sagt zweimal würde. Englisch: would nur im Hauptsatz."
+          },
+          "example": "We would manage if we tried harder."
+        },
+        {
+          "title": {
+            "en": "If I were you",
+            "de": "If I were you"
+          },
+          "text": {
+            "en": "With be: were for all persons is the correct, formal form.",
+            "de": "Bei be: were für alle Personen ist die korrekte, förmliche Form."
+          },
+          "example": "If I were you, I would wait."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "We would achieve it if we tried harder.",
+          "mark": [
+            "tried"
+          ],
+          "why": {
+            "en": "Past simple in the if-clause.",
+            "de": "Past simple im if-Satz."
+          }
+        },
+        "wrong": {
+          "sentence": "We would achieve it if we would try harder.",
+          "mark": [
+            "would try"
+          ],
+          "why": {
+            "en": "German würde twice – English only once.",
+            "de": "Deutsch zweimal würde – Englisch nur einmal."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "If + past simple, ... would + base form",
+          "de": "If + past simple, ... would + Grundform"
+        },
+        {
+          "en": "Imagined, unlikely or impossible",
+          "de": "Vorgestellt, unwahrscheinlich oder unmöglich"
+        },
+        {
+          "en": "If I were you ...",
+          "de": "If I were you ..."
+        }
+      ],
       "use": "Use the second conditional to imagine a different present or future, even if you think it is unlikely or impossible.",
       "form": "If + past simple, ... would + infinitive (also could, might). With be: were for all persons is more formal and correct (If I were you ...); was is common in informal speech.",
       "note": "German: Wir würden es schaffen, wenn wir uns mehr Mühe geben würden. English: We would achieve it if we tried harder. No would in the if-clause.",
@@ -202,7 +424,12 @@
             "would have",
             "have"
           ],
-          "hint": "(have)"
+          "hint": "(have)",
+          "tip": {
+            "en": "if-clause: past form.",
+            "de": "if-Satz: Vergangenheitsform."
+          },
+          "step": 0
         },
         {
           "sentence": "If I ___ you, I would talk to HR.",
@@ -213,7 +440,12 @@
             "would be",
             "am"
           ],
-          "hint": "(be - formal)"
+          "hint": "(be - formal)",
+          "tip": {
+            "en": "If I ... you: the formal be form.",
+            "de": "If I ... you: die förmliche be-Form."
+          },
+          "step": 2
         },
         {
           "sentence": "We ___ more if we had a bigger shop.",
@@ -225,7 +457,12 @@
             "will sell",
             "sold"
           ],
-          "hint": "(sell)"
+          "hint": "(sell)",
+          "tip": {
+            "en": "Main clause: imagined result.",
+            "de": "Hauptsatz: vorgestelltes Ergebnis."
+          },
+          "step": 1
         },
         {
           "sentence": "If he ___ harder, he would get better results.",
@@ -236,7 +473,12 @@
             "would work",
             "works"
           ],
-          "hint": "(work)"
+          "hint": "(work)",
+          "tip": {
+            "en": "if-clause: past form.",
+            "de": "if-Satz: Vergangenheitsform."
+          },
+          "step": 0
         },
         {
           "sentence": "What would you do if you ___ the lottery?",
@@ -247,7 +489,12 @@
             "would win",
             "win"
           ],
-          "hint": "(win)"
+          "hint": "(win)",
+          "tip": {
+            "en": "if-clause: past form. win is irregular.",
+            "de": "if-Satz: Vergangenheitsform. win ist unregelmäßig."
+          },
+          "step": 0
         },
         {
           "sentence": "If she spoke Japanese, she ___ apply for the job in Tokyo.",
@@ -260,7 +507,12 @@
             "can",
             "will"
           ],
-          "hint": "(could / would / might)"
+          "hint": "(could / would / might)",
+          "tip": {
+            "en": "Main clause: imagined possibility. Several fit.",
+            "de": "Hauptsatz: vorgestellte Möglichkeit. Mehrere passen."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -271,7 +523,12 @@
             "If I had time, I'd come.",
             "If I had the time, I would come.",
             "If I had the time, I'd come."
-          ]
+          ],
+          "tip": {
+            "en": "hätte -> past form, würde -> would.",
+            "de": "hätte -> Vergangenheitsform, würde -> would."
+          },
+          "step": 0
         },
         {
           "de": "An deiner Stelle würde ich warten.",
@@ -279,7 +536,12 @@
             "If I were you, I would wait.",
             "If I were you, I'd wait.",
             "If I was you, I would wait."
-          ]
+          ],
+          "tip": {
+            "en": "An deiner Stelle = If I were you.",
+            "de": "An deiner Stelle = If I were you."
+          },
+          "step": 2
         },
         {
           "de": "Wir würden es schaffen, wenn wir uns mehr anstrengen würden.",
@@ -289,7 +551,12 @@
             "We would achieve it if we tried harder.",
             "We'd manage it if we tried harder.",
             "We'd make it if we tried harder."
-          ]
+          ],
+          "tip": {
+            "en": "Only one würde in English.",
+            "de": "Nur ein würde im Englischen."
+          },
+          "step": 1
         },
         {
           "de": "Was würdest du tun, wenn du Chefin wärst?",
@@ -297,7 +564,12 @@
             "What would you do if you were the boss?",
             "What would you do if you were boss?",
             "What would you do if you were the manager?"
-          ]
+          ],
+          "tip": {
+            "en": "wärst -> were.",
+            "de": "wärst -> were."
+          },
+          "step": 2
         }
       ],
       "fixes": [
@@ -306,28 +578,52 @@
           "correct": [
             "We would achieve it if we tried harder."
           ],
-          "why": "no would in the if-clause"
+          "why": "no would in the if-clause",
+          "tip": {
+            "en": "Count the woulds.",
+            "de": "Zähl die woulds."
+          },
+          "step": 1,
+          "whyDe": "kein would im if-Satz"
         },
         {
           "wrong": "If I would be you, I would wait.",
           "correct": [
             "If I were you, I would wait."
           ],
-          "why": "were for all persons (formal)"
+          "why": "were for all persons (formal)",
+          "tip": {
+            "en": "Look at the if-clause.",
+            "de": "Schau auf den if-Satz."
+          },
+          "step": 2,
+          "whyDe": "were für alle Personen (förmlich)"
         },
         {
           "wrong": "If I had more time, I will learn Chinese.",
           "correct": [
             "If I had more time, I would learn Chinese."
           ],
-          "why": "2nd: would + infinitive"
+          "why": "2nd: would + infinitive",
+          "tip": {
+            "en": "Imagined – which helper in the main clause?",
+            "de": "Vorgestellt – welches Hilfsverb im Hauptsatz?"
+          },
+          "step": 1,
+          "whyDe": "2nd: would + Grundform"
         },
         {
           "wrong": "If she knows the answer, she would tell us.",
           "correct": [
             "If she knew the answer, she would tell us."
           ],
-          "why": "2nd: if + past simple"
+          "why": "2nd: if + past simple",
+          "tip": {
+            "en": "Look at the if-clause.",
+            "de": "Schau auf den if-Satz."
+          },
+          "step": 0,
+          "whyDe": "2nd: if + past simple"
         }
       ]
     },
@@ -335,6 +631,78 @@
       "id": "first-or-second-conditional",
       "learnType": "compare",
       "name": "Realistic or imagined? First or second conditional",
+      "intro": {
+        "en": "Your choice of conditional shows what you think: real chance or just imagined? If we win vs. If we won.",
+        "de": "Deine Wahl zeigt, was du denkst: echte Chance oder nur vorgestellt? If we win vs. If we won."
+      },
+      "build": {
+        "text": {
+          "en": "Realistic: If + present, ... will. Imagined or unlikely: If + past, ... would.",
+          "de": "Realistisch: If + Präsens, ... will. Vorgestellt oder unwahrscheinlich: If + Vergangenheit, ... would."
+        },
+        "example": "If I pass, I'll celebrate. / If I were taller, I would play."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Can it really happen?",
+            "de": "Kann es wirklich passieren?"
+          },
+          "text": {
+            "en": "Yes, it is possible or likely -> first conditional: will.",
+            "de": "Ja, es ist möglich oder wahrscheinlich -> first conditional: will."
+          },
+          "example": "If the train is on time, we'll arrive at six."
+        },
+        {
+          "title": {
+            "en": "Unlikely or impossible",
+            "de": "Unwahrscheinlich oder unmöglich"
+          },
+          "text": {
+            "en": "A dream, against the facts -> second conditional: would.",
+            "de": "Ein Traum, gegen die Fakten -> second conditional: would."
+          },
+          "example": "If I had a million, I would travel."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "If I won the lottery, I would buy a house.",
+          "mark": [
+            "won",
+            "would buy"
+          ],
+          "why": {
+            "en": "Unlikely -> past + would.",
+            "de": "Unwahrscheinlich -> Vergangenheit + would."
+          }
+        },
+        "wrong": {
+          "sentence": "If I won the lottery, I will buy a house.",
+          "mark": [
+            "will buy"
+          ],
+          "why": {
+            "en": "The two parts don't match: won needs would.",
+            "de": "Die beiden Teile passen nicht: won braucht would."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Realistic: present + will",
+          "de": "Realistisch: Präsens + will"
+        },
+        {
+          "en": "Imagined: past + would",
+          "de": "Vorgestellt: Vergangenheit + would"
+        },
+        {
+          "en": "The two parts must match.",
+          "de": "Die beiden Teile müssen zusammenpassen."
+        }
+      ],
       "use": "The choice shows what you think: first conditional = realistic, possible or likely. Second conditional = unlikely or impossible, imagined.",
       "form": "1st: If + present, will ... / 2nd: If + past, would ...",
       "compare": {
@@ -378,7 +746,12 @@
             "have",
             "would have"
           ],
-          "hint": "(have - imagined)"
+          "hint": "(have - imagined)",
+          "tip": {
+            "en": "A million euros – a dream.",
+            "de": "Eine Million Euro – ein Traum."
+          },
+          "step": 1
         },
         {
           "sentence": "If the train is on time, we ___ at six.",
@@ -390,7 +763,12 @@
             "would arrive",
             "arrive"
           ],
-          "hint": "(arrive - realistic)"
+          "hint": "(arrive - realistic)",
+          "tip": {
+            "en": "The train being on time is realistic.",
+            "de": "Dass der Zug pünktlich ist, ist realistisch."
+          },
+          "step": 0
         },
         {
           "sentence": "If I ___ the boss, I would change the rules.",
@@ -401,7 +779,12 @@
             "am",
             "will be"
           ],
-          "hint": "(be - imagined, formal)"
+          "hint": "(be - imagined, formal)",
+          "tip": {
+            "en": "I am not the boss – imagined.",
+            "de": "Ich bin nicht der Chef – vorgestellt."
+          },
+          "step": 1
         },
         {
           "sentence": "If you ___ the report today, I can check it tomorrow.",
@@ -412,7 +795,12 @@
             "finished",
             "would finish"
           ],
-          "hint": "(finish - realistic)"
+          "hint": "(finish - realistic)",
+          "tip": {
+            "en": "Realistic: I can check it tomorrow.",
+            "de": "Realistisch: I can check it tomorrow."
+          },
+          "step": 0
         },
         {
           "sentence": "If people ___ on Mars, they would need oxygen.",
@@ -423,7 +811,12 @@
             "live",
             "would live"
           ],
-          "hint": "(live - imagined)"
+          "hint": "(live - imagined)",
+          "tip": {
+            "en": "People on Mars – imagined.",
+            "de": "Menschen auf dem Mars – vorgestellt."
+          },
+          "step": 1
         },
         {
           "sentence": "If she calls back, I ___ you.",
@@ -435,7 +828,12 @@
             "would tell",
             "tell"
           ],
-          "hint": "(tell - realistic)"
+          "hint": "(tell - realistic)",
+          "tip": {
+            "en": "Realistic: she may call back.",
+            "de": "Realistisch: sie ruft vielleicht zurück."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -445,7 +843,12 @@
             "If I were rich, I wouldn't work.",
             "If I were rich, I would not work.",
             "If I was rich, I wouldn't work."
-          ]
+          ],
+          "tip": {
+            "en": "wäre = imagined.",
+            "de": "wäre = vorgestellt."
+          },
+          "step": 1
         },
         {
           "de": "Wenn ich reich werde, kaufe ich ein Boot.",
@@ -454,7 +857,12 @@
             "If I become rich, I will buy a boat.",
             "If I get rich, I will buy a boat.",
             "If I become rich, I'll buy a boat."
-          ]
+          ],
+          "tip": {
+            "en": "werde = realistic.",
+            "de": "werde = realistisch."
+          },
+          "step": 0
         },
         {
           "de": "Wenn er anruft, sage ich es dir.",
@@ -462,7 +870,12 @@
             "If he calls, I'll tell you.",
             "If he calls, I will tell you.",
             "If he phones, I'll tell you."
-          ]
+          ],
+          "tip": {
+            "en": "Realistic.",
+            "de": "Realistisch."
+          },
+          "step": 0
         },
         {
           "de": "Wenn ich du wäre, würde ich gehen.",
@@ -471,7 +884,12 @@
             "If I were you, I'd go.",
             "If I were you, I would leave.",
             "If I were you, I'd leave."
-          ]
+          ],
+          "tip": {
+            "en": "wäre = imagined.",
+            "de": "wäre = vorgestellt."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -480,21 +898,39 @@
           "correct": [
             "If I had a car, I would drive to work."
           ],
-          "why": "no would in the if-clause"
+          "why": "no would in the if-clause",
+          "tip": {
+            "en": "Look at the if-clause.",
+            "de": "Schau auf den if-Satz."
+          },
+          "step": 1,
+          "whyDe": "kein would im if-Satz"
         },
         {
           "wrong": "If we will finish early, we'll go home.",
           "correct": [
             "If we finish early, we'll go home."
           ],
-          "why": "no will in the if-clause"
+          "why": "no will in the if-clause",
+          "tip": {
+            "en": "Look at the if-clause.",
+            "de": "Schau auf den if-Satz."
+          },
+          "step": 0,
+          "whyDe": "kein will im if-Satz"
         },
         {
           "wrong": "If I won the lottery, I will buy a house.",
           "correct": [
             "If I won the lottery, I would buy a house."
           ],
-          "why": "2nd: would in the main clause"
+          "why": "2nd: would in the main clause",
+          "tip": {
+            "en": "won and will don't match.",
+            "de": "won und will passen nicht zusammen."
+          },
+          "step": 1,
+          "whyDe": "2nd: would im Hauptsatz"
         }
       ],
       "choices": [
@@ -508,6 +944,15 @@
           "why": "impossible -> 2nd conditional",
           "reasons": [
             "realistic -> 1st conditional"
+          ],
+          "tip": {
+            "en": "Can you become a bird?",
+            "de": "Kannst du ein Vogel werden?"
+          },
+          "step": 1,
+          "whyDe": "unmöglich -> 2nd conditional",
+          "reasonsDe": [
+            "realistisch -> 1st conditional"
           ]
         },
         {
@@ -520,6 +965,15 @@
           "why": "realistic -> 1st conditional: will",
           "reasons": [
             "imagined -> 2nd conditional: would"
+          ],
+          "tip": {
+            "en": "Realistic or imagined?",
+            "de": "Realistisch oder vorgestellt?"
+          },
+          "step": 0,
+          "whyDe": "realistisch -> 1st conditional: will",
+          "reasonsDe": [
+            "vorgestellt -> 2nd conditional: would"
           ]
         }
       ]
@@ -528,6 +982,78 @@
       "id": "third-conditional",
       "learnType": "form",
       "name": "Third conditional: imagined past",
+      "intro": {
+        "en": "The third conditional imagines a different past – something that did not happen and cannot be changed now. Often regret or relief.",
+        "de": "Das third conditional stellt sich eine andere Vergangenheit vor – etwas, das nicht passiert ist und sich nicht mehr ändern lässt. Oft Bedauern oder Erleichterung."
+      },
+      "build": {
+        "text": {
+          "en": "If + had + 3rd form, ... would have + 3rd form (also could have, might have).",
+          "de": "If + had + 3. Form, ... would have + 3. Form (auch could have, might have)."
+        },
+        "example": "If I had known, I would have told you."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "if-clause: had + 3rd form",
+            "de": "if-Satz: had + 3. Form"
+          },
+          "text": {
+            "en": "The condition is in the past perfect: If we had left earlier ...",
+            "de": "Die Bedingung steht im past perfect: If we had left earlier ..."
+          },
+          "example": "If she had read the email ..."
+        },
+        {
+          "title": {
+            "en": "Main clause: would have",
+            "de": "Hauptsatz: would have"
+          },
+          "text": {
+            "en": "would have + 3rd form, never would have in the if-clause.",
+            "de": "would have + 3. Form, nie would have im if-Satz."
+          },
+          "example": "... we would have caught the train."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "If I had known, I would have told you.",
+          "mark": [
+            "had known",
+            "would have told"
+          ],
+          "why": {
+            "en": "had in the if-clause, would have in the main clause.",
+            "de": "had im if-Satz, would have im Hauptsatz."
+          }
+        },
+        "wrong": {
+          "sentence": "If I would have known, I would have told you.",
+          "mark": [
+            "would have known"
+          ],
+          "why": {
+            "en": "would have belongs only in the main clause.",
+            "de": "would have gehört nur in den Hauptsatz."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "If + had + 3rd form",
+          "de": "If + had + 3. Form"
+        },
+        {
+          "en": "... would have + 3rd form",
+          "de": "... would have + 3. Form"
+        },
+        {
+          "en": "Imagined past – cannot be changed",
+          "de": "Vorgestellte Vergangenheit – nicht mehr änderbar"
+        }
+      ],
       "use": "Use the third conditional to imagine a different past: something that did not happen and cannot be changed now (regret, criticism, relief).",
       "form": "If + had + past participle, ... would have + past participle (also could have, might have).",
       "examples": [
@@ -558,7 +1084,12 @@
             "would have left",
             "left"
           ],
-          "hint": "(leave)"
+          "hint": "(leave)",
+          "tip": {
+            "en": "if-clause: had + 3rd form.",
+            "de": "if-Satz: had + 3. Form."
+          },
+          "step": 0
         },
         {
           "sentence": "If you had asked me, I ___ you.",
@@ -570,7 +1101,12 @@
             "would help",
             "had helped"
           ],
-          "hint": "(help)"
+          "hint": "(help)",
+          "tip": {
+            "en": "Main clause: would have + 3rd form.",
+            "de": "Hauptsatz: would have + 3. Form."
+          },
+          "step": 1
         },
         {
           "sentence": "If she ___ the email, she would have known about the meeting.",
@@ -581,7 +1117,12 @@
             "would have read",
             "read"
           ],
-          "hint": "(read)"
+          "hint": "(read)",
+          "tip": {
+            "en": "if-clause: had + 3rd form.",
+            "de": "if-Satz: had + 3. Form."
+          },
+          "step": 0
         },
         {
           "sentence": "We ___ the deal if we hadn't lowered the price.",
@@ -595,7 +1136,12 @@
             "didn't get",
             "wouldn't get"
           ],
-          "hint": "(not get)"
+          "hint": "(not get)",
+          "tip": {
+            "en": "Main clause, negative. get.",
+            "de": "Hauptsatz, verneint. get."
+          },
+          "step": 1
         },
         {
           "sentence": "If I ___ about the strike, I would have taken the car.",
@@ -606,7 +1152,12 @@
             "would have known",
             "knew"
           ],
-          "hint": "(know)"
+          "hint": "(know)",
+          "tip": {
+            "en": "if-clause: had + 3rd form.",
+            "de": "if-Satz: had + 3. Form."
+          },
+          "step": 0
         },
         {
           "sentence": "If it hadn't rained, the event ___ a success.",
@@ -619,7 +1170,12 @@
             "would be",
             "had been"
           ],
-          "hint": "(be)"
+          "hint": "(be)",
+          "tip": {
+            "en": "Main clause: would / might / could have.",
+            "de": "Hauptsatz: would / might / could have."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -630,7 +1186,12 @@
             "If I'd known that, I would have come.",
             "If I had known that, I'd have come.",
             "If I had known, I would have come."
-          ]
+          ],
+          "tip": {
+            "en": "gewusst hätte -> had + 3rd form.",
+            "de": "gewusst hätte -> had + 3. Form."
+          },
+          "step": 0
         },
         {
           "de": "Wenn du gefragt hättest, hätte ich dir geholfen.",
@@ -639,7 +1200,12 @@
             "If you'd asked, I would have helped you.",
             "If you had asked, I'd have helped you.",
             "If you had asked me, I would have helped you."
-          ]
+          ],
+          "tip": {
+            "en": "hätte geholfen -> would have + 3rd form.",
+            "de": "hätte geholfen -> would have + 3. Form."
+          },
+          "step": 1
         },
         {
           "de": "Wir hätten gewonnen, wenn wir besser gespielt hätten.",
@@ -647,7 +1213,12 @@
             "We would have won if we had played better.",
             "We'd have won if we'd played better.",
             "We would have won if we'd played better."
-          ]
+          ],
+          "tip": {
+            "en": "Main clause first, then if.",
+            "de": "Erst Hauptsatz, dann if."
+          },
+          "step": 1
         },
         {
           "de": "Wenn sie nicht krank gewesen wäre, wäre sie gekommen.",
@@ -655,7 +1226,12 @@
             "If she hadn't been ill, she would have come.",
             "If she had not been ill, she would have come.",
             "If she hadn't been sick, she would have come."
-          ]
+          ],
+          "tip": {
+            "en": "nicht krank gewesen wäre -> hadn't been.",
+            "de": "nicht krank gewesen wäre -> hadn't been."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -664,21 +1240,39 @@
           "correct": [
             "If I had known, I would have told you."
           ],
-          "why": "3rd: had + past participle"
+          "why": "3rd: had + past participle",
+          "tip": {
+            "en": "Look at the if-clause.",
+            "de": "Schau auf den if-Satz."
+          },
+          "step": 0,
+          "whyDe": "3rd: had + Partizip"
         },
         {
           "wrong": "If we had left earlier, we would catch the train.",
           "correct": [
             "If we had left earlier, we would have caught the train."
           ],
-          "why": "3rd: would have + past participle"
+          "why": "3rd: would have + past participle",
+          "tip": {
+            "en": "The past – which form in the main clause?",
+            "de": "Die Vergangenheit – welche Form im Hauptsatz?"
+          },
+          "step": 1,
+          "whyDe": "3rd: would have + Partizip"
         },
         {
           "wrong": "If she had studied, she would have pass.",
           "correct": [
             "If she had studied, she would have passed."
           ],
-          "why": "would have + past participle"
+          "why": "would have + past participle",
+          "tip": {
+            "en": "After would have: 3rd form.",
+            "de": "Nach would have: 3. Form."
+          },
+          "step": 1,
+          "whyDe": "would have + Partizip"
         }
       ]
     },
@@ -686,6 +1280,89 @@
       "id": "zero-and-mixed-conditionals",
       "learnType": "form",
       "name": "Zero and mixed conditionals",
+      "intro": {
+        "en": "Two more types: the zero conditional for facts that are always true, and mixed conditionals when past and present are linked.",
+        "de": "Zwei weitere Typen: das zero conditional für Fakten, die immer gelten, und mixed conditionals, wenn Vergangenheit und Gegenwart verbunden sind."
+      },
+      "build": {
+        "text": {
+          "en": "Zero: If / When + present, ... present. Mixed: If + had + 3rd form, ... would + base form now.",
+          "de": "Zero: If / When + Präsens, ... Präsens. Gemischt: If + had + 3. Form, ... would + Grundform jetzt."
+        },
+        "example": "If demand rises, prices go up."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Zero: always true",
+            "de": "Zero: gilt immer"
+          },
+          "text": {
+            "en": "Facts and rules: present simple in both parts. if = when.",
+            "de": "Fakten und Regeln: present simple in beiden Teilen. if = when."
+          },
+          "example": "When you heat ice, it melts."
+        },
+        {
+          "title": {
+            "en": "Past -> now",
+            "de": "Vergangenheit -> jetzt"
+          },
+          "text": {
+            "en": "A past condition with a result now: If I had studied finance, I would work in a bank now.",
+            "de": "Eine Bedingung in der Vergangenheit mit Folge jetzt: If I had studied finance, I would work in a bank now."
+          },
+          "example": "She would be here now."
+        },
+        {
+          "title": {
+            "en": "Now -> past",
+            "de": "Jetzt -> Vergangenheit"
+          },
+          "text": {
+            "en": "A present fact with a past result: If he spoke English, he would have got the job.",
+            "de": "Ein Fakt jetzt mit Folge in der Vergangenheit: If he spoke English, he would have got the job."
+          },
+          "example": "... he would have got the job last year."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "When you heat ice, it melts.",
+          "mark": [
+            "heat",
+            "melts"
+          ],
+          "why": {
+            "en": "A fact: present in both parts.",
+            "de": "Ein Fakt: Präsens in beiden Teilen."
+          }
+        },
+        "wrong": {
+          "sentence": "When you heat ice, it would melt.",
+          "mark": [
+            "would melt"
+          ],
+          "why": {
+            "en": "A fact is not imagined – no would.",
+            "de": "Ein Fakt ist nicht vorgestellt – kein would."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Facts: present + present",
+          "de": "Fakten: Präsens + Präsens"
+        },
+        {
+          "en": "Past condition, result now: had + 3rd form, would + base form",
+          "de": "Bedingung früher, Folge jetzt: had + 3. Form, would + Grundform"
+        },
+        {
+          "en": "Look at the time of each part.",
+          "de": "Achte auf die Zeit jedes Teils."
+        }
+      ],
       "use": "Zero conditional: facts and rules that are always true (same tense in both parts). Mixed conditional: a past condition with a present result, or a present condition with a past result.",
       "form": "zero: If / When + present simple, ... present simple / mixed (past -> present): If + had + past participle, ... would + infinitive / mixed (present -> past): If + past simple, ... would have + past participle",
       "examples": [
@@ -720,7 +1397,12 @@
             "got",
             "would get"
           ],
-          "hint": "(get - always true)"
+          "hint": "(get - always true)",
+          "tip": {
+            "en": "Always true.",
+            "de": "Gilt immer."
+          },
+          "step": 0
         },
         {
           "sentence": "When interest rates fall, people ___ more money.",
@@ -731,7 +1413,12 @@
             "would borrow",
             "borrowed"
           ],
-          "hint": "(borrow - general rule)"
+          "hint": "(borrow - general rule)",
+          "tip": {
+            "en": "A general rule.",
+            "de": "Eine allgemeine Regel."
+          },
+          "step": 0
         },
         {
           "sentence": "If I had taken the job in Zurich, I ___ in Switzerland now.",
@@ -744,7 +1431,12 @@
             "would have lived",
             "will live"
           ],
-          "hint": "(live - present result)"
+          "hint": "(live - present result)",
+          "tip": {
+            "en": "now = result in the present.",
+            "de": "now = Folge in der Gegenwart."
+          },
+          "step": 1
         },
         {
           "sentence": "If she ___ the train, she would be here now.",
@@ -755,7 +1447,12 @@
             "didn't miss",
             "wouldn't miss"
           ],
-          "hint": "(not miss - past condition)"
+          "hint": "(not miss - past condition)",
+          "tip": {
+            "en": "The condition is in the past.",
+            "de": "Die Bedingung liegt in der Vergangenheit."
+          },
+          "step": 1
         },
         {
           "sentence": "If he spoke English better, he ___ the job last year.",
@@ -767,7 +1464,12 @@
             "would get",
             "had got"
           ],
-          "hint": "(get - past result)"
+          "hint": "(get - past result)",
+          "tip": {
+            "en": "last year = result in the past.",
+            "de": "last year = Folge in der Vergangenheit."
+          },
+          "step": 2
         },
         {
           "sentence": "If you don't water plants, they ___.",
@@ -778,7 +1480,12 @@
             "died",
             "would die"
           ],
-          "hint": "(die - always true)"
+          "hint": "(die - always true)",
+          "tip": {
+            "en": "Always true.",
+            "de": "Gilt immer."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -787,7 +1494,12 @@
           "answer": [
             "If you heat water, it boils.",
             "When you heat water, it boils."
-          ]
+          ],
+          "tip": {
+            "en": "A fact: present in both parts.",
+            "de": "Ein Fakt: Präsens in beiden Teilen."
+          },
+          "step": 0
         },
         {
           "de": "Wenn ich gestern nicht so lange gearbeitet hätte, wäre ich jetzt nicht so müde.",
@@ -795,7 +1507,12 @@
             "If I hadn't worked so long yesterday, I wouldn't be so tired now.",
             "If I had not worked so long yesterday, I would not be so tired now.",
             "If I hadn't worked so late yesterday, I wouldn't be so tired now."
-          ]
+          ],
+          "tip": {
+            "en": "gestern -> had; jetzt -> would + base form.",
+            "de": "gestern -> had; jetzt -> would + Grundform."
+          },
+          "step": 1
         },
         {
           "de": "Wenn die Preise steigen, kaufen die Leute weniger.",
@@ -804,7 +1521,12 @@
             "When prices rise, people buy less.",
             "If prices go up, people buy less.",
             "When prices go up, people buy less."
-          ]
+          ],
+          "tip": {
+            "en": "A general rule.",
+            "de": "Eine allgemeine Regel."
+          },
+          "step": 0
         },
         {
           "de": "Wenn wir damals gespart hätten, hätten wir jetzt mehr Geld.",
@@ -812,7 +1534,12 @@
             "If we had saved back then, we would have more money now.",
             "If we had saved then, we would have more money now.",
             "If we'd saved then, we'd have more money now."
-          ]
+          ],
+          "tip": {
+            "en": "damals -> had; jetzt -> would + base form.",
+            "de": "damals -> had; jetzt -> would + Grundform."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -821,21 +1548,39 @@
           "correct": [
             "If I had studied law, I would be a lawyer now."
           ],
-          "why": "past condition -> present result: would + infinitive"
+          "why": "past condition -> present result: would + infinitive",
+          "tip": {
+            "en": "now – result in the present.",
+            "de": "now – Folge in der Gegenwart."
+          },
+          "step": 1,
+          "whyDe": "Bedingung früher -> Folge jetzt: would + Grundform"
         },
         {
           "wrong": "When you heat ice, it would melt.",
           "correct": [
             "When you heat ice, it melts."
           ],
-          "why": "zero conditional: present simple in both parts"
+          "why": "zero conditional: present simple in both parts",
+          "tip": {
+            "en": "A fact – always true.",
+            "de": "Ein Fakt – gilt immer."
+          },
+          "step": 0,
+          "whyDe": "zero conditional: Präsens in beiden Teilen"
         },
         {
           "wrong": "If we invested in 2020, we would be rich now.",
           "correct": [
             "If we had invested in 2020, we would be rich now."
           ],
-          "why": "past condition: had + past participle"
+          "why": "past condition: had + past participle",
+          "tip": {
+            "en": "in 2020 – the condition is in the past.",
+            "de": "2020 – die Bedingung liegt in der Vergangenheit."
+          },
+          "step": 1,
+          "whyDe": "Bedingung früher: had + Partizip"
         }
       ]
     },
@@ -843,6 +1588,99 @@
       "id": "alternatives-to-if",
       "learnType": "form",
       "name": "unless, as long as, in case, I wish",
+      "intro": {
+        "en": "Not every condition starts with if. unless, as long as, in case and I wish each have their own meaning – and their own traps.",
+        "de": "Nicht jede Bedingung beginnt mit if. unless, as long as, in case und I wish haben eigene Bedeutungen – und eigene Fallen."
+      },
+      "build": {
+        "text": {
+          "en": "unless = if ... not. as long as / provided = only if. in case = as a precaution. I wish + past = regret now.",
+          "de": "unless = if ... not. as long as / provided = nur wenn. in case = zur Vorsicht. I wish + Vergangenheit = Bedauern jetzt."
+        },
+        "example": "We won't sign unless they lower the price."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "unless",
+            "de": "unless"
+          },
+          "text": {
+            "en": "unless already means if not – no extra not: unless they pay.",
+            "de": "unless heißt schon if not – kein zusätzliches not: unless they pay."
+          },
+          "example": "We'll stop unless they pay."
+        },
+        {
+          "title": {
+            "en": "as long as / in case",
+            "de": "as long as / in case"
+          },
+          "text": {
+            "en": "as long as = only if. in case = falls (as a precaution), not the same as if.",
+            "de": "as long as = nur wenn. in case = falls (zur Vorsicht), nicht dasselbe wie if."
+          },
+          "example": "Take cash in case the card fails."
+        },
+        {
+          "title": {
+            "en": "I wish / If only",
+            "de": "I wish / If only"
+          },
+          "text": {
+            "en": "Regret now: + past simple (I wish I spoke ...). Regret about the past: + had + 3rd form.",
+            "de": "Bedauern jetzt: + past simple (I wish I spoke ...). Bedauern über die Vergangenheit: + had + 3. Form."
+          },
+          "example": "I wish I were on holiday."
+        },
+        {
+          "title": {
+            "en": "Should you ...",
+            "de": "Should you ..."
+          },
+          "text": {
+            "en": "Formal: Should you need help = If you need help.",
+            "de": "Förmlich: Should you need help = If you need help."
+          },
+          "example": "Should you need more information, ..."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Unless they pay, we'll stop delivery.",
+          "mark": [
+            "Unless they pay"
+          ],
+          "why": {
+            "en": "unless already contains not.",
+            "de": "unless enthält schon not."
+          }
+        },
+        "wrong": {
+          "sentence": "Unless they don't pay, we'll stop delivery.",
+          "mark": [
+            "don't pay"
+          ],
+          "why": {
+            "en": "unless + not = double negative.",
+            "de": "unless + not = doppelte Verneinung."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "unless = if ... not (no extra not)",
+          "de": "unless = if ... not (kein zusätzliches not)"
+        },
+        {
+          "en": "as long as = only if; in case = as a precaution",
+          "de": "as long as = nur wenn; in case = zur Vorsicht"
+        },
+        {
+          "en": "I wish + past (now), + had + 3rd form (past)",
+          "de": "I wish + Vergangenheit (jetzt), + had + 3. Form (früher)"
+        }
+      ],
       "use": "Other words can introduce a condition: unless (= if ... not), as long as / provided (that) (= only if), in case (= as a precaution, not = if), I wish / If only (regret), should / were to (formal, less likely).",
       "form": "unless + present (no extra not) / as long as / provided (that) + present / in case + present / I wish / If only + past simple (present regret) / I wish / If only + past perfect (past regret) / Should you ... (formal)",
       "examples": [
@@ -881,7 +1719,12 @@
             "if",
             "in case"
           ],
-          "hint": "(= if they don't pay)"
+          "hint": "(= if they don't pay)",
+          "tip": {
+            "en": "= if they don't pay.",
+            "de": "= if they don't pay."
+          },
+          "step": 0
         },
         {
           "sentence": "You can borrow my car ___ you bring it back tonight.",
@@ -894,7 +1737,12 @@
             "unless",
             "in case"
           ],
-          "hint": "(= only if)"
+          "hint": "(= only if)",
+          "tip": {
+            "en": "= only if. Several fit.",
+            "de": "= nur wenn. Mehrere passen."
+          },
+          "step": 1
         },
         {
           "sentence": "Save the file twice ___ the computer crashes.",
@@ -905,7 +1753,12 @@
             "unless",
             "if only"
           ],
-          "hint": "(as a precaution)"
+          "hint": "(as a precaution)",
+          "tip": {
+            "en": "As a precaution.",
+            "de": "Zur Vorsicht."
+          },
+          "step": 1
         },
         {
           "sentence": "I wish I ___ more languages.",
@@ -916,7 +1769,12 @@
             "speak",
             "would speak"
           ],
-          "hint": "(speak - regret now)"
+          "hint": "(speak - regret now)",
+          "tip": {
+            "en": "Regret now: past form.",
+            "de": "Bedauern jetzt: Vergangenheitsform."
+          },
+          "step": 2
         },
         {
           "sentence": "If only I ___ that email!",
@@ -927,7 +1785,12 @@
             "didn't send",
             "wouldn't send"
           ],
-          "hint": "(not send - regret about the past)"
+          "hint": "(not send - regret about the past)",
+          "tip": {
+            "en": "Regret about the past, negative.",
+            "de": "Bedauern über die Vergangenheit, verneint."
+          },
+          "step": 2
         },
         {
           "sentence": "___ you need further information, please let us know.",
@@ -938,7 +1801,12 @@
             "Would",
             "Unless"
           ],
-          "hint": "(formal)"
+          "hint": "(formal)",
+          "tip": {
+            "en": "A formal if.",
+            "de": "Ein förmliches if."
+          },
+          "step": 3
         }
       ],
       "translate": [
@@ -948,7 +1816,12 @@
             "We won't come unless you invite us.",
             "We will not come unless you invite us.",
             "We won't come if you don't invite us."
-          ]
+          ],
+          "tip": {
+            "en": "wenn ... nicht = one word.",
+            "de": "wenn ... nicht = ein Wort."
+          },
+          "step": 0
         },
         {
           "de": "Ich wünschte, ich wäre im Urlaub.",
@@ -957,7 +1830,12 @@
             "I wish I was on holiday.",
             "I wish I were on vacation.",
             "I wish I was on vacation."
-          ]
+          ],
+          "tip": {
+            "en": "Ich wünschte, ich wäre: wish + were.",
+            "de": "Ich wünschte, ich wäre: wish + were."
+          },
+          "step": 2
         },
         {
           "de": "Nimm deinen Laptop mit, falls du ihn brauchst.",
@@ -965,7 +1843,12 @@
             "Take your laptop in case you need it.",
             "Take your laptop with you in case you need it.",
             "Bring your laptop in case you need it."
-          ]
+          ],
+          "tip": {
+            "en": "falls = as a precaution.",
+            "de": "falls = zur Vorsicht."
+          },
+          "step": 1
         },
         {
           "de": "Du kannst bleiben, solange du ruhig bist.",
@@ -973,7 +1856,12 @@
             "You can stay as long as you're quiet.",
             "You can stay as long as you are quiet.",
             "You can stay provided you're quiet."
-          ]
+          ],
+          "tip": {
+            "en": "solange = only if.",
+            "de": "solange = nur wenn."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -982,21 +1870,39 @@
           "correct": [
             "Unless they pay, we'll stop delivery."
           ],
-          "why": "unless already means if not"
+          "why": "unless already means if not",
+          "tip": {
+            "en": "unless and don't together?",
+            "de": "unless und don't zusammen?"
+          },
+          "step": 0,
+          "whyDe": "unless heißt schon if not"
         },
         {
           "wrong": "I wish I have a bigger office.",
           "correct": [
             "I wish I had a bigger office."
           ],
-          "why": "I wish + past simple"
+          "why": "I wish + past simple",
+          "tip": {
+            "en": "Regret now: which form after wish?",
+            "de": "Bedauern jetzt: welche Form nach wish?"
+          },
+          "step": 2,
+          "whyDe": "I wish + past simple"
         },
         {
           "wrong": "Take a jacket if it gets cold later, just as a precaution.",
           "correct": [
             "Take a jacket in case it gets cold later, just as a precaution."
           ],
-          "why": "precaution -> in case"
+          "why": "precaution -> in case",
+          "tip": {
+            "en": "just as a precaution.",
+            "de": "nur zur Vorsicht."
+          },
+          "step": 1,
+          "whyDe": "Vorsicht -> in case"
         }
       ]
     },
@@ -1004,6 +1910,77 @@
       "id": "conditional-word-order-and-commas",
       "learnType": "rule",
       "name": "If-clause first or second: commas and tenses",
+      "intro": {
+        "en": "The if-clause can come first or second. Only the comma changes – and the tenses stay the same.",
+        "de": "Der if-Satz kann vorne oder hinten stehen. Nur das Komma ändert sich – die Zeiten bleiben gleich."
+      },
+      "build": {
+        "text": {
+          "en": "If ..., main clause. (comma) Main clause if ... (no comma). No will / would in the if-clause.",
+          "de": "If ..., Hauptsatz. (Komma) Hauptsatz if ... (kein Komma). Kein will / would im if-Satz."
+        },
+        "example": "If they agree, we'll sign. / We'll sign if they agree."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "The comma",
+            "de": "Das Komma"
+          },
+          "text": {
+            "en": "if-clause first -> comma. if-clause second -> no comma. Different from German!",
+            "de": "if-Satz zuerst -> Komma. if-Satz danach -> kein Komma. Anders als im Deutschen!"
+          },
+          "example": "Call me if you need anything."
+        },
+        {
+          "title": {
+            "en": "Tenses stay",
+            "de": "Zeiten bleiben"
+          },
+          "text": {
+            "en": "Moving the clause does not change the tenses. Still no will / would after if.",
+            "de": "Das Umstellen ändert die Zeiten nicht. Weiter kein will / would nach if."
+          },
+          "example": "I would help you if I had time."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I'll send you the slides if I have time.",
+          "mark": [
+            "slides if"
+          ],
+          "why": {
+            "en": "if-clause second -> no comma.",
+            "de": "if-Satz hinten -> kein Komma."
+          }
+        },
+        "wrong": {
+          "sentence": "I'll send you the slides, if I have time.",
+          "mark": [
+            ", if"
+          ],
+          "why": {
+            "en": "German puts a comma here – English does not.",
+            "de": "Deutsch setzt hier ein Komma – Englisch nicht."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "If-clause first: comma",
+          "de": "If-Satz vorne: Komma"
+        },
+        {
+          "en": "If-clause second: no comma",
+          "de": "If-Satz hinten: kein Komma"
+        },
+        {
+          "en": "No will / would after if",
+          "de": "Kein will / would nach if"
+        }
+      ],
       "use": "Use a comma when the if-clause comes first, no comma when it follows the main clause. Never use the same tense in both parts (except zero conditional) and never will / would in the if-clause.",
       "form": "If ..., main clause. / Main clause if ... (no comma)",
       "examples": [
@@ -1034,7 +2011,12 @@
             ", if",
             "if,"
           ],
-          "hint": "(comma or no comma?)"
+          "hint": "(comma or no comma?)",
+          "tip": {
+            "en": "The if-clause comes second.",
+            "de": "Der if-Satz steht hinten."
+          },
+          "step": 0
         },
         {
           "sentence": "If they ___, we'll close the deal.",
@@ -1045,7 +2027,12 @@
             "will agree",
             "would agree"
           ],
-          "hint": "(agree)"
+          "hint": "(agree)",
+          "tip": {
+            "en": "if-clause: no will.",
+            "de": "if-Satz: kein will."
+          },
+          "step": 1
         },
         {
           "sentence": "I would help you if I ___ time.",
@@ -1056,7 +2043,12 @@
             "would have",
             "have"
           ],
-          "hint": "(have)"
+          "hint": "(have)",
+          "tip": {
+            "en": "if-clause, imagined: past form.",
+            "de": "if-Satz, vorgestellt: Vergangenheitsform."
+          },
+          "step": 1
         },
         {
           "sentence": "Call me ___ you need anything.",
@@ -1067,7 +2059,12 @@
             ", if",
             "if,"
           ],
-          "hint": "(comma or no comma?)"
+          "hint": "(comma or no comma?)",
+          "tip": {
+            "en": "The if-clause comes second.",
+            "de": "Der if-Satz steht hinten."
+          },
+          "step": 0
         },
         {
           "sentence": "I ___ you a lift if my car weren't in the garage.",
@@ -1080,7 +2077,12 @@
             "will give",
             "gave"
           ],
-          "hint": "(give)"
+          "hint": "(give)",
+          "tip": {
+            "en": "Main clause, imagined.",
+            "de": "Hauptsatz, vorgestellt."
+          },
+          "step": 1
         },
         {
           "sentence": "If he ___ harder, he would pass.",
@@ -1091,7 +2093,12 @@
             "would study",
             "studies"
           ],
-          "hint": "(study)"
+          "hint": "(study)",
+          "tip": {
+            "en": "if-clause, imagined: past form.",
+            "de": "if-Satz, vorgestellt: Vergangenheitsform."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -1102,7 +2109,12 @@
             "We will close the deal if they agree.",
             "We'll sign if they agree.",
             "We will sign if they agree."
-          ]
+          ],
+          "tip": {
+            "en": "if-clause second – comma or not?",
+            "de": "if-Satz hinten – Komma oder nicht?"
+          },
+          "step": 0
         },
         {
           "de": "Wenn sie zustimmen, schließen wir ab.",
@@ -1111,21 +2123,36 @@
             "If they agree, we will close the deal.",
             "If they agree, we'll sign.",
             "If they agree, we will sign."
-          ]
+          ],
+          "tip": {
+            "en": "if-clause first – comma or not?",
+            "de": "if-Satz vorne – Komma oder nicht?"
+          },
+          "step": 0
         },
         {
           "de": "Ich würde kommen, wenn ich könnte.",
           "answer": [
             "I would come if I could.",
             "I'd come if I could."
-          ]
+          ],
+          "tip": {
+            "en": "if-clause second – comma or not?",
+            "de": "if-Satz hinten – Komma oder nicht?"
+          },
+          "step": 0
         },
         {
           "de": "Wenn ich könnte, würde ich kommen.",
           "answer": [
             "If I could, I would come.",
             "If I could, I'd come."
-          ]
+          ],
+          "tip": {
+            "en": "if-clause first – comma or not?",
+            "de": "if-Satz vorne – Komma oder nicht?"
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -1134,42 +2161,81 @@
           "correct": [
             "I'll send you the slides if I have time."
           ],
-          "why": "no comma when the if-clause comes second"
+          "why": "no comma when the if-clause comes second",
+          "tip": {
+            "en": "Look at the comma.",
+            "de": "Schau auf das Komma."
+          },
+          "step": 0,
+          "whyDe": "kein Komma, wenn der if-Satz hinten steht"
         },
         {
           "wrong": "If you need help call me.",
           "correct": [
             "If you need help, call me."
           ],
-          "why": "comma when the if-clause comes first"
+          "why": "comma when the if-clause comes first",
+          "tip": {
+            "en": "Something is missing after help.",
+            "de": "Nach help fehlt etwas."
+          },
+          "step": 0,
+          "whyDe": "Komma, wenn der if-Satz vorne steht"
         },
         {
           "wrong": "I would buy it, if it were cheaper.",
           "correct": [
             "I would buy it if it were cheaper."
           ],
-          "why": "no comma when the if-clause comes second"
+          "why": "no comma when the if-clause comes second",
+          "tip": {
+            "en": "Look at the comma.",
+            "de": "Schau auf das Komma."
+          },
+          "step": 0,
+          "whyDe": "kein Komma, wenn der if-Satz hinten steht"
         },
         {
           "wrong": "If I would know the answer, I would tell you.",
           "correct": [
             "If I knew the answer, I would tell you."
           ],
-          "why": "never would in the if-clause"
+          "why": "never would in the if-clause",
+          "tip": {
+            "en": "Look at the if-clause.",
+            "de": "Schau auf den if-Satz."
+          },
+          "step": 1,
+          "whyDe": "nie would im if-Satz"
         }
       ],
       "order": [
         {
           "sentence": "If the price is right, we will order more.",
-          "de": "Wenn der Preis stimmt, bestellen wir mehr."
+          "de": "Wenn der Preis stimmt, bestellen wir mehr.",
+          "tip": {
+            "en": "if-clause first – with comma.",
+            "de": "if-Satz vorne – mit Komma."
+          },
+          "step": 0
         },
         {
           "sentence": "We will order more if the price is right.",
-          "de": "Wir bestellen mehr, wenn der Preis stimmt."
+          "de": "Wir bestellen mehr, wenn der Preis stimmt.",
+          "tip": {
+            "en": "if-clause second.",
+            "de": "if-Satz hinten."
+          },
+          "step": 0
         },
         {
           "sentence": "I would call her if I had her number.",
-          "de": "Ich würde sie anrufen, wenn ich ihre Nummer hätte."
+          "de": "Ich würde sie anrufen, wenn ich ihre Nummer hätte.",
+          "tip": {
+            "en": "Main clause first, then if.",
+            "de": "Erst Hauptsatz, dann if."
+          },
+          "step": 0
         }
       ]
     }
