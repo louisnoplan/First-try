@@ -50,6 +50,13 @@
       "mode": "grammar"
     },
     {
+      "id": "present-perfect",
+      "title": "Present Perfect",
+      "order": 8,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
       "id": "commas",
       "title": "Commas",
       "order": 14,
