@@ -1,6 +1,13 @@
 {
   "chapters": [
     {
+      "id": "nouns",
+      "title": "Nouns",
+      "order": 1,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
       "id": "present-tenses",
       "title": "Present Tenses",
       "order": 6,
