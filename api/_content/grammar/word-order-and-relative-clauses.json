@@ -1,0 +1,611 @@
+{
+  "format": "explain-it-grammar-library",
+  "id": "word-order-and-relative-clauses",
+  "version": 1,
+  "title": "Word Order and Relative Clauses",
+  "language": "Englisch",
+  "topics": [
+    {
+      "id": "basic-word-order",
+      "learnType": "rule",
+      "name": "Basic word order: S-V-O-M-P-T",
+      "use": "English statements have a fixed order: Subject - Verb - Object - Manner - Place - Time. Unlike German, the verb does not move to second position after an introductory element and does not go to the end of a subordinate clause.",
+      "form": "Subject + verb + object + manner + place + time: We presented the results confidently in Frankfurt last week. Time can also go to the front: Last year, we met in London. Never put an adverb between verb and object.",
+      "signalWords": [
+        "S-V-O-M-P-T",
+        "place before time",
+        "no inversion after time words",
+        "no verb at the end"
+      ],
+      "note": "Place before time: in London last year. Frequency adverbs: see Adjectives and Adverbs.",
+      "examples": [
+        {
+          "sentence": "Yesterday we signed the contract.",
+          "translation": "Gestern haben wir den Vertrag unterschrieben."
+        },
+        {
+          "sentence": "I know that he works in Berlin.",
+          "translation": "Ich weiß, dass er in Berlin arbeitet."
+        },
+        {
+          "sentence": "We met in London last year.",
+          "translation": "Wir haben uns letztes Jahr in London getroffen."
+        },
+        {
+          "sentence": "Our CEO will open the conference personally in Berlin next Monday.",
+          "translation": "Unsere CEO wird die Konferenz nächsten Montag in Berlin persönlich eröffnen."
+        },
+        {
+          "sentence": "I like this idea very much.",
+          "translation": "Diese Idee gefällt mir sehr."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Tomorrow ___ the new prices.",
+          "answer": [
+            "we will announce"
+          ],
+          "options": [
+            "will we announce",
+            "we announce will"
+          ],
+          "hint": "(we / will announce)"
+        },
+        {
+          "sentence": "She told me that ___ the job.",
+          "answer": [
+            "she had accepted"
+          ],
+          "options": [
+            "she the job had accepted",
+            "had she accepted"
+          ],
+          "hint": "(she / had accepted)"
+        },
+        {
+          "sentence": "We sold ___.",
+          "answer": [
+            "many cars in Spain last year"
+          ],
+          "options": [
+            "last year in Spain many cars",
+            "in Spain many cars last year"
+          ],
+          "hint": "(many cars / in Spain / last year)"
+        },
+        {
+          "sentence": "He speaks ___.",
+          "answer": [
+            "Japanese very well"
+          ],
+          "options": [
+            "very well Japanese",
+            "well very Japanese"
+          ],
+          "hint": "(Japanese / very well)"
+        },
+        {
+          "sentence": "I think ___ a good offer.",
+          "answer": [
+            "it is"
+          ],
+          "options": [
+            "is it",
+            "it a good offer is"
+          ],
+          "hint": "(it / is)"
+        },
+        {
+          "sentence": "Last month, ___ two new employees.",
+          "answer": [
+            "we hired"
+          ],
+          "options": [
+            "hired we",
+            "have we hired"
+          ],
+          "hint": "(we / hired)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Morgen fliege ich nach Paris.",
+          "answer": [
+            "Tomorrow I'm flying to Paris.",
+            "Tomorrow I am flying to Paris.",
+            "Tomorrow, I'm flying to Paris.",
+            "I'm flying to Paris tomorrow.",
+            "I am flying to Paris tomorrow.",
+            "Tomorrow I fly to Paris.",
+            "Tomorrow I will fly to Paris.",
+            "I will fly to Paris tomorrow."
+          ]
+        },
+        {
+          "de": "Ich glaube, dass er recht hat.",
+          "answer": [
+            "I think that he is right.",
+            "I think he is right.",
+            "I think he's right.",
+            "I believe that he is right.",
+            "I believe he is right.",
+            "I believe he's right."
+          ]
+        },
+        {
+          "de": "Wir haben uns 2019 in Wien kennengelernt.",
+          "answer": [
+            "We met in Vienna in 2019.",
+            "In 2019 we met in Vienna.",
+            "In 2019, we met in Vienna."
+          ]
+        },
+        {
+          "de": "Letzte Woche hat sie den Bericht geschrieben.",
+          "answer": [
+            "Last week she wrote the report.",
+            "Last week, she wrote the report.",
+            "She wrote the report last week."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Yesterday have we signed the contract.",
+          "correct": [
+            "Yesterday we signed the contract."
+          ],
+          "why": "subject before verb"
+        },
+        {
+          "wrong": "I like very much this idea.",
+          "correct": [
+            "I like this idea very much."
+          ],
+          "why": "no adverb between verb and object"
+        },
+        {
+          "wrong": "I know that he in Berlin works.",
+          "correct": [
+            "I know that he works in Berlin."
+          ],
+          "why": "the verb does not go to the end"
+        },
+        {
+          "wrong": "We met last year in London.",
+          "correct": [
+            "We met in London last year.",
+            "Last year we met in London.",
+            "Last year, we met in London."
+          ],
+          "why": "place before time"
+        }
+      ],
+      "order": [
+        {
+          "sentence": "We presented the new strategy in Munich last week.",
+          "de": "Wir haben letzte Woche in München die neue Strategie vorgestellt."
+        },
+        {
+          "sentence": "Yesterday our team signed the contract.",
+          "de": "Gestern hat unser Team den Vertrag unterschrieben."
+        },
+        {
+          "sentence": "I know that she works in Hamburg.",
+          "de": "Ich weiß, dass sie in Hamburg arbeitet."
+        },
+        {
+          "sentence": "He explained the figures clearly at the meeting yesterday.",
+          "de": "Er hat die Zahlen gestern beim Meeting klar erklärt."
+        },
+        {
+          "sentence": "I like your proposal very much.",
+          "de": "Dein Vorschlag gefällt mir sehr gut."
+        }
+      ]
+    },
+    {
+      "id": "relative-pronouns",
+      "learnType": "form",
+      "name": "Relative pronouns: who, which, that, whose ...",
+      "use": "A relative clause gives more information about a noun. The relative pronoun depends on what it refers to.",
+      "form": "who = people (subject or object). whom = people as object (formal) and after prepositions. which = things, animals. that = people or things, only in defining clauses. whose = possession (people and things). where = place, when = time.",
+      "note": "who's = who is / who has; whose = possession. In formal writing use whom after a preposition: the investor to whom we spoke.",
+      "examples": [
+        {
+          "sentence": "The consultant who advised us was excellent.",
+          "translation": "Der Berater, der uns beraten hat, war ausgezeichnet."
+        },
+        {
+          "sentence": "The investor to whom we spoke was impressed.",
+          "translation": "Der Investor, mit dem wir gesprochen haben, war beeindruckt."
+        },
+        {
+          "sentence": "The client whose contract expires in May wants a discount.",
+          "translation": "Der Kunde, dessen Vertrag im Mai ausläuft, möchte einen Rabatt."
+        },
+        {
+          "sentence": "This is the office where I work.",
+          "translation": "Das ist das Büro, in dem ich arbeite."
+        },
+        {
+          "sentence": "I still remember the day when we met.",
+          "translation": "Ich erinnere mich noch an den Tag, an dem wir uns kennengelernt haben."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "The engineer ___ designed the app is leaving.",
+          "answer": [
+            "who",
+            "that"
+          ],
+          "options": [
+            "which",
+            "whose"
+          ],
+          "hint": "(who / which / whose)"
+        },
+        {
+          "sentence": "The software ___ we use is outdated.",
+          "answer": [
+            "which",
+            "that",
+            "Ø"
+          ],
+          "options": [
+            "who",
+            "whose"
+          ],
+          "hint": "(who / which / whose / Ø)"
+        },
+        {
+          "sentence": "She's the colleague ___ husband works at the bank.",
+          "answer": [
+            "whose"
+          ],
+          "options": [
+            "who's",
+            "which"
+          ],
+          "hint": "(who / whose / which)"
+        },
+        {
+          "sentence": "That's the hotel ___ we stayed last year.",
+          "answer": [
+            "where"
+          ],
+          "options": [
+            "which",
+            "when"
+          ],
+          "hint": "(where / when / which)"
+        },
+        {
+          "sentence": "2020 was the year ___ everything changed.",
+          "answer": [
+            "when"
+          ],
+          "options": [
+            "where",
+            "which"
+          ],
+          "hint": "(where / when / which)"
+        },
+        {
+          "sentence": "The supplier with ___ we negotiated was very fair.",
+          "answer": [
+            "whom"
+          ],
+          "options": [
+            "who",
+            "which"
+          ],
+          "hint": "(who / whom / which)"
+        },
+        {
+          "sentence": "A company ___ products are cheap can grow fast.",
+          "answer": [
+            "whose"
+          ],
+          "options": [
+            "which",
+            "who's"
+          ],
+          "hint": "(whose / which / who's)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Der Mann, der angerufen hat, war mein Chef.",
+          "answer": [
+            "The man who called was my boss.",
+            "The man that called was my boss.",
+            "The man who phoned was my boss.",
+            "The man that phoned was my boss.",
+            "The man who rang was my boss."
+          ]
+        },
+        {
+          "de": "Das ist das Produkt, das wir verkaufen.",
+          "answer": [
+            "This is the product which we sell.",
+            "This is the product that we sell.",
+            "This is the product we sell.",
+            "That is the product which we sell.",
+            "That is the product that we sell.",
+            "That is the product we sell.",
+            "That's the product we sell."
+          ]
+        },
+        {
+          "de": "Die Frau, deren Auto kaputt ist, kommt später.",
+          "answer": [
+            "The woman whose car is broken will come later.",
+            "The woman whose car is broken is coming later.",
+            "The woman whose car has broken down is coming later.",
+            "The woman whose car has broken down will come later."
+          ]
+        },
+        {
+          "de": "Das ist die Stadt, in der ich geboren wurde.",
+          "answer": [
+            "This is the city where I was born.",
+            "That is the city where I was born.",
+            "This is the town where I was born.",
+            "This is the city in which I was born.",
+            "That's the city where I was born."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "I spoke to the man which called yesterday.",
+          "correct": [
+            "I spoke to the man who called yesterday.",
+            "I spoke to the man that called yesterday."
+          ],
+          "why": "who for people"
+        },
+        {
+          "wrong": "We visited the client who's contract expires soon.",
+          "correct": [
+            "We visited the client whose contract expires soon."
+          ],
+          "why": "whose = possession"
+        },
+        {
+          "wrong": "This is the room which we have our meetings.",
+          "correct": [
+            "This is the room where we have our meetings.",
+            "This is the room in which we have our meetings."
+          ],
+          "why": "place -> where"
+        },
+        {
+          "wrong": "The investor to who we spoke was interested.",
+          "correct": [
+            "The investor to whom we spoke was interested."
+          ],
+          "why": "after a preposition: whom"
+        }
+      ]
+    },
+    {
+      "id": "defining-or-non-defining",
+      "learnType": "compare",
+      "name": "Defining or non-defining relative clause?",
+      "use": "A defining clause tells you which one is meant and is necessary for the meaning: no commas, that is possible, and the pronoun can be left out when it is the object. A non-defining clause adds extra information that can be removed: commas around it, no that, the pronoun cannot be left out.",
+      "form": "defining: The employees who work in sales get a bonus. (only those) The report (that) I wrote is ready. non-defining: Our CFO, who joined in May, left. (we have one CFO) Our new office, which is in Leipzig, opens in June.",
+      "strict": true,
+      "note": "Test: can you remove the clause and still know who or what is meant? Yes -> non-defining (commas, who / which). No -> defining (no commas, that possible). See also Commas: relative clauses.",
+      "compare": {
+        "a": {
+          "label": "Defining: which ones?",
+          "sentence": "The employees who work in sales get a bonus.",
+          "translation": "Die Mitarbeiter, die im Vertrieb arbeiten, bekommen einen Bonus."
+        },
+        "b": {
+          "label": "Non-defining: extra information",
+          "sentence": "Our CFO, who joined in May, has left.",
+          "translation": "Unsere Finanzchefin, die im Mai angefangen hat, ist gegangen."
+        },
+        "difference": "Necessary to know which one -> no commas, that possible. Extra information about a known person or thing -> commas, who / which, never that."
+      },
+      "examples": [
+        {
+          "sentence": "The report that I wrote is ready.",
+          "translation": "Der Bericht, den ich geschrieben habe, ist fertig."
+        },
+        {
+          "sentence": "The report I wrote is ready.",
+          "translation": "Der Bericht, den ich geschrieben habe, ist fertig."
+        },
+        {
+          "sentence": "My sister, who lives in Spain, is visiting us.",
+          "translation": "Meine Schwester, die in Spanien lebt, besucht uns."
+        },
+        {
+          "sentence": "Berlin, which is the capital, attracts many start-ups.",
+          "translation": "Berlin, die Hauptstadt, zieht viele Start-ups an."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Our CEO, ___ studied in Boston, speaks five languages.",
+          "answer": [
+            "who"
+          ],
+          "options": [
+            "that",
+            "which"
+          ],
+          "hint": "(who / that / which)"
+        },
+        {
+          "sentence": "The laptop ___ I bought last week is already broken.",
+          "answer": [
+            "that",
+            "which",
+            "Ø"
+          ],
+          "options": [
+            "who",
+            "whose"
+          ],
+          "hint": "(who / that / which / Ø)"
+        },
+        {
+          "sentence": "The Rhine, ___ flows through Cologne, is very long.",
+          "answer": [
+            "which"
+          ],
+          "options": [
+            "that",
+            "who"
+          ],
+          "hint": "(who / that / which)"
+        },
+        {
+          "sentence": "Customers ___ pay early get a discount.",
+          "answer": [
+            "who",
+            "that"
+          ],
+          "options": [
+            "which",
+            "whose"
+          ],
+          "hint": "(who / that / which)"
+        },
+        {
+          "sentence": "Our main supplier, ___ is based in Poland, has raised its prices.",
+          "answer": [
+            "which"
+          ],
+          "options": [
+            "that",
+            "who"
+          ],
+          "hint": "(who / that / which)"
+        },
+        {
+          "sentence": "Mr Lang, ___ you met yesterday, is our new head of sales.",
+          "answer": [
+            "who",
+            "whom"
+          ],
+          "options": [
+            "that",
+            "which"
+          ],
+          "hint": "(who / whom / that - non-defining)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Mein Bruder, der in Rom lebt, ist Arzt.",
+          "answer": [
+            "My brother, who lives in Rome, is a doctor."
+          ]
+        },
+        {
+          "de": "Der Vertrag, den wir unterschrieben haben, ist gültig.",
+          "answer": [
+            "The contract that we signed is valid.",
+            "The contract which we signed is valid.",
+            "The contract we signed is valid.",
+            "The contract that we have signed is valid.",
+            "The contract we have signed is valid."
+          ]
+        },
+        {
+          "de": "Unser Büro, das in der Stadtmitte liegt, ist klein.",
+          "answer": [
+            "Our office, which is in the city centre, is small.",
+            "Our office, which is in the city center, is small.",
+            "Our office, which is located in the city centre, is small.",
+            "Our office, which is located in the city center, is small.",
+            "Our office, which is in the town centre, is small."
+          ]
+        },
+        {
+          "de": "Kunden, die online bestellen, sparen Geld.",
+          "answer": [
+            "Customers who order online save money.",
+            "Customers that order online save money."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "The report, that I wrote, is ready.",
+          "correct": [
+            "The report that I wrote is ready."
+          ],
+          "why": "defining clause: no commas"
+        },
+        {
+          "wrong": "Our CFO, that joined in May, left.",
+          "correct": [
+            "Our CFO, who joined in May, left."
+          ],
+          "why": "no that in non-defining clauses"
+        },
+        {
+          "wrong": "My mother who lives in Kiel is a teacher.",
+          "correct": [
+            "My mother, who lives in Kiel, is a teacher."
+          ],
+          "why": "only one mother: non-defining -> commas"
+        },
+        {
+          "wrong": "The new app, that we launched in May, is a success.",
+          "correct": [
+            "The new app, which we launched in May, is a success."
+          ],
+          "why": "no that in non-defining clauses"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "My father, ___ is 70, still works.",
+          "options": [
+            "who",
+            "that"
+          ],
+          "answer": "who",
+          "why": "non-defining (I have one father) -> who, never that",
+          "reasons": [
+            "defining clause -> that possible"
+          ]
+        },
+        {
+          "sentence": "The figures ___ you sent me are wrong.",
+          "options": [
+            "that",
+            "who"
+          ],
+          "answer": "that",
+          "why": "defining clause about things -> that / which",
+          "reasons": [
+            "people -> who"
+          ]
+        },
+        {
+          "sentence": "Which sentence is correct?",
+          "options": [
+            "The car that I drive is old.",
+            "The car, that I drive, is old."
+          ],
+          "answer": "The car that I drive is old.",
+          "why": "defining clause: no commas",
+          "reasons": [
+            "commas only around non-defining clauses"
+          ]
+        }
+      ]
+    }
+  ]
+}

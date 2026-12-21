@@ -85,6 +85,13 @@
       "mode": "grammar"
     },
     {
+      "id": "word-order-and-relative-clauses",
+      "title": "Word Order and Relative Clauses",
+      "order": 13,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
       "id": "commas",
       "title": "Commas",
       "order": 14,
