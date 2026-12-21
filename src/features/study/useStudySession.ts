@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { addAlternative, loadStudyData, recordAnswer, type StudyData, type StudyScope } from '@/data/study';
+import { addAlternative, loadStudyData, logAnswer, recordAnswer, saveProgress, type StudyData, type StudyScope } from '@/data/study';
 import { enqueueGrading, type OutboxPayload } from '@/data/outbox';
 import { getAppSetting } from '@/data/appSettings';
 import { applyAnswer, questionTypeFor, type ProgressEvent } from '@/domain/srs/answer';
@@ -9,6 +9,7 @@ import { buildMcQuestion, chooseMcVariant, type McQuestion } from '@/domain/ques
 import { buildGrammarMc, grammarMcVariants } from '@/domain/questions/grammarMc';
 import { taskKey, type GrammarTask } from '@/domain/grammar/tasks';
 import { entryQuestions, recognizeVariant, shortIntervals, writeTask } from '@/domain/grammar/flow';
+import { applyLesson, fullLesson, isLessonTopic, lessonKind, lessonMcQuestions, lessonWriteTasks, type LessonKind, type TaskResult } from '@/domain/grammar/lesson';
 import { deckLanguage, languageInfo, type LanguageInfo } from '@/domain/languages';
 import type { Card, CardProgress, Direction, GrammarCard, QuestionType, ReviewLog } from '@/domain/types';
 
@@ -27,7 +28,9 @@ export type Question =
   /** Grammatik: Thema kennenlernen (mit Einstiegsfragen, die nicht zählen) */
   | (QuestionBase & { type: 'intro'; card: GrammarCard; entry: McQuestion[] })
   /** Grammatik: übersetzen, Lücke schreiben oder Regel erklären */
-  | (QuestionBase & { type: 'grammar-write'; card: GrammarCard; task: GrammarTask });
+  | (QuestionBase & { type: 'grammar-write'; card: GrammarCard; task: GrammarTask })
+  /** Grammatik-Bibliothek: Lektion (Erklärung, Multiple Choice, eigene Sätze) oder Auffrischen (nur eigene Sätze) */
+  | (QuestionBase & { type: 'lesson'; card: GrammarCard; kind: LessonKind; full: boolean; mc: McQuestion[]; tasks: GrammarTask[]; de: boolean });
 
 export interface SessionSummary {
   answered: number;
@@ -53,6 +56,11 @@ export interface SubmitResult {
   events: ProgressEvent[];
 }
 
+export interface LessonResult extends SubmitResult {
+  passed: boolean;
+  progress: CardProgress;
+}
+
 /**
  * Steuert eine Lernrunde: lädt Karten, baut Fragen, wendet Antworten an
  * (Lernlogik aus src/domain) und speichert jede Antwort sofort.
@@ -64,6 +72,8 @@ export function useStudySession(scope: StudyScope) {
   const cards = useRef(new Map<string, Card>());
   const session = useRef<SessionState>(startSession([]));
   const ratio = useRef(2);
+  /** Grammatik: Erklärungen auf Deutsch */
+  const explainDe = useRef(false);
   /** In dieser Runde zur späteren KI-Bewertung zurückgestellte Karten */
   const deferred = useRef(new Set<string>());
   /** Zuletzt gestellte Grammatik-Aufgabe je Karte (nicht zweimal dieselbe hintereinander) */
@@ -79,6 +89,25 @@ export function useStudySession(scope: StudyScope) {
     const deck = d.decks.get(card.deckId);
     const lang = languageInfo(deck ? deckLanguage(deck) : undefined);
     const shownAt = performance.now();
+
+    if (isLessonTopic(card)) {
+      const primary = d.modeCards.filter((c) => c.deckId === card.deckId);
+      const kind = lessonKind(p);
+      const de = explainDe.current;
+      return {
+        card,
+        progress: p,
+        direction: 'grammar',
+        lang,
+        shownAt,
+        type: 'lesson',
+        kind,
+        full: fullLesson(p),
+        mc: kind === 'lesson' ? lessonMcQuestions(card, primary, Math.random, { de }) : [],
+        tasks: lessonWriteTasks(card, kind, Math.random),
+        de,
+      };
+    }
 
     if (card.kind === 'grammar') {
       const base = { card, progress: p, direction: 'grammar' as const, lang, shownAt };
@@ -132,13 +161,19 @@ export function useStudySession(scope: StudyScope) {
     async (extraNew = 0) => {
       setPhase({ kind: 'loading' });
       const now = new Date();
-      const [d, size, r] = await Promise.all([loadStudyData(scope, now), getAppSetting('sessionSize'), getAppSetting('deToEnPerCycle')]);
+      const [d, size, r, de] = await Promise.all([
+        loadStudyData(scope, now),
+        getAppSetting('sessionSize'),
+        getAppSetting('deToEnPerCycle'),
+        getAppSetting('grammarExplainDe'),
+      ]);
       if (!d) {
         setPhase({ kind: 'not-found' });
         return;
       }
       data.current = d;
       ratio.current = r;
+      explainDe.current = de;
       progress.current = new Map(d.candidates.map((c) => [c.card.id, c.progress]));
       cards.current = new Map(d.candidates.map((c) => [c.card.id, c.card]));
       summary.current = { answered: 0, correct: 0, cards: 0, toWrite: 0, toReview: 0, backwards: 0, pending: 0 };
@@ -150,7 +185,7 @@ export function useStudySession(scope: StudyScope) {
       const queue =
         scope.kind === 'topic'
           ? d.candidates.map((c) => c.card.id)
-          : buildSession({ candidates: d.candidates, decks: d.decks, introducedToday: introduced, now, size });
+          : oneLesson(buildSession({ candidates: d.candidates, decks: d.decks, introducedToday: introduced, now, size }), cards.current, progress.current);
       if (queue.length === 0) {
         setPhase({ kind: 'empty', hasNewLeft: d.candidates.some((c) => c.progress.stage === 'new') });
         return;
@@ -201,6 +236,42 @@ export function useStudySession(scope: StudyScope) {
     return { correct: outcome.correct, events: outcome.events };
   }, []);
 
+  /** Grammatik-Lektion: einzelne Aufgabe protokollieren (Lernstand ändert sich erst am Ende) */
+  const logTask = useCallback(async (q: Question, result: TaskResult, graded: ReviewLog['graded'] = 'local') => {
+    const d = data.current!;
+    const p = progress.current.get(q.card.id)!;
+    const s = summary.current;
+    s.answered += 1;
+    if (result.correct && result.help < 2) s.correct += 1;
+    await logAnswer({
+      cardId: q.card.id,
+      deckId: q.card.deckId,
+      mode: d.mode,
+      stage: p.stage,
+      questionType: result.type,
+      direction: q.direction,
+      score: result.score,
+      correct: result.correct && (result.type === 'mc' || result.help < 2),
+      durationMs: Math.round(performance.now() - q.shownAt),
+      graded,
+    });
+  }, []);
+
+  /** Grammatik-Lektion bzw. Auffrischen abschließen: Lernstand anwenden und speichern. */
+  const finishLesson = useCallback(async (q: Extract<Question, { type: 'lesson' }>, results: TaskResult[]): Promise<LessonResult> => {
+    const d = data.current!;
+    const deck = d.decks.get(q.card.deckId);
+    const before = progress.current.get(q.card.id)!;
+    const outcome = applyLesson(before, q.kind, results, { now: new Date(), targetDate: deck?.targetDate, shortIntervals: shortIntervals(q.card) });
+    progress.current.set(q.card.id, outcome.progress);
+    const s = summary.current;
+    if (outcome.events.includes('to-review')) s.toReview += 1;
+    if (outcome.events.includes('back-to-mc')) s.backwards += 1;
+    session.current = afterAnswer(session.current, { correct: outcome.passed, requeue: false, stillLearning: false });
+    await saveProgress(outcome.progress);
+    return { correct: outcome.passed, passed: outcome.passed, events: outcome.events, progress: outcome.progress };
+  }, []);
+
   /** Antwort für die spätere KI-Bewertung zurückstellen (offline). Karte bleibt auf ihrer Stufe. */
   const defer = useCallback(async (q: Question, payload: OutboxPayload) => {
     const d = data.current!;
@@ -232,5 +303,20 @@ export function useStudySession(scope: StudyScope) {
     }
   }, []);
 
-  return { phase, start, submit, defer, next, acceptAsAlternative };
+  return { phase, start, submit, defer, next, acceptAsAlternative, logTask, finishLesson };
+}
+
+/**
+ * Pro Runde höchstens eine Grammatik-Lektion (neues oder wieder zu lernendes Thema) – sie kommt
+ * nach den fälligen Auffrischungen. So verteilt sich ein Kapitel über mehrere Tage.
+ */
+function oneLesson(queue: string[], cards: ReadonlyMap<string, Card>, progress: ReadonlyMap<string, CardProgress>): string[] {
+  const isLesson = (id: string) => {
+    const c = cards.get(id);
+    const p = progress.get(id);
+    return !!c && !!p && isLessonTopic(c) && lessonKind(p) === 'lesson';
+  };
+  const lesson = queue.find(isLesson);
+  const rest = queue.filter((id) => !isLesson(id));
+  return lesson ? [...rest, lesson] : rest;
 }

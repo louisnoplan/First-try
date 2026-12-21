@@ -1,4 +1,5 @@
-import { catalogFileSchema, libraryChapterSchema, libraryVocabChapterSchema } from './chapter';
+import { catalogFileSchema, libraryChapterSchema, libraryVocabChapterSchema, type LibraryTopic } from './chapter';
+import type { Bi, TaskHelp } from '../types';
 import { strictSentence } from '../grammar/tasks';
 
 /**
@@ -20,6 +21,72 @@ function allStrings(v: unknown, out: string[] = []): string[] {
   else if (Array.isArray(v)) v.forEach((x) => allStrings(x, out));
   else if (v && typeof v === 'object') Object.values(v).forEach((x) => allStrings(x, out));
   return out;
+}
+
+/** Lektion in kleinen Schritten: höchstens so viele Zeichen je Text (wenig Text pro Bildschirm) */
+export const LESSON_LIMITS = { intro: 240, build: 220, stepTitle: 60, stepText: 220, why: 200, summary: 140, tip: 140 } as const;
+
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** Kommt `word` als eigenes Wort/eigene Wortgruppe in `text` vor (ohne Groß/Klein)? */
+const mentions = (text: string, word: string) => {
+  const w = word.trim();
+  return w.length > 0 && new RegExp(`(^|[^\\p{L}'])${escape(w)}($|[^\\p{L}'])`, 'iu').test(text);
+};
+
+/** Neue Felder der Lektion: vorhanden, kurz, Markierungen im Satz, Tipps ohne Lösung */
+function lessonErrors(topic: LibraryTopic, where: string): string[] {
+  const errors: string[] = [];
+  const bi = (b: Bi | undefined, label: string, max: number) => {
+    if (!b) return errors.push(`${where}: „${label}“ fehlt`);
+    for (const lang of ['en', 'de'] as const) if (b[lang].length > max) errors.push(`${where}: „${label}“ (${lang}) ist zu lang (${b[lang].length} > ${max} Zeichen)`);
+  };
+  bi(topic.intro, 'intro', LESSON_LIMITS.intro);
+  bi(topic.build?.text, 'build.text', LESSON_LIMITS.build);
+  const steps = topic.steps ?? [];
+  if (steps.length < 2 || steps.length > 4) errors.push(`${where}: „steps“ braucht 2–4 Karten (${steps.length})`);
+  steps.forEach((s, i) => {
+    bi(s.title, `steps[${i}].title`, LESSON_LIMITS.stepTitle);
+    bi(s.text, `steps[${i}].text`, LESSON_LIMITS.stepText);
+  });
+  if (!topic.contrast) errors.push(`${where}: „contrast“ fehlt (richtiger und falscher Satz)`);
+  else {
+    const { right, wrong } = topic.contrast;
+    if (strictSentence(right.sentence) === strictSentence(wrong.sentence)) errors.push(`${where}: contrast – richtiger und falscher Satz sind gleich`);
+    for (const [side, label] of [[right, 'right'], [wrong, 'wrong']] as const) {
+      for (const m of side.mark) if (!side.sentence.includes(m)) errors.push(`${where}: contrast.${label} – Markierung „${m}“ steht nicht im Satz`);
+      bi(side.why, `contrast.${label}.why`, LESSON_LIMITS.why);
+    }
+  }
+  if ((topic.summary?.length ?? 0) !== 3) errors.push(`${where}: „summary“ braucht genau 3 Stichpunkte (${topic.summary?.length ?? 0})`);
+  topic.summary?.forEach((s, i) => bi(s, `summary[${i}]`, LESSON_LIMITS.summary));
+
+  // Jede Aufgabe: Tipp (verrät die Lösung nicht) und gültiger Verweis auf eine Regel-Karte
+  const task = (kind: string, label: string, h: TaskHelp, reveals: (tip: string) => boolean) => {
+    const at = `${where}: ${kind} „${label}“`;
+    if (!h.tip) return errors.push(`${at} – Tipp fehlt`);
+    bi(h.tip, `${kind}.tip`, LESSON_LIMITS.tip);
+    for (const lang of ['en', 'de'] as const) if (reveals(h.tip[lang])) errors.push(`${at} – Tipp (${lang}) verrät die Lösung`);
+    if (h.step !== undefined && h.step >= steps.length) errors.push(`${at} – Regel-Karte ${h.step} gibt es nicht`);
+  };
+  /** Antwort genannt, aber keine falsche Möglichkeit daneben ⇒ verrät die Lösung */
+  const revealsAmong = (answers: string[], wrong: string[]) => (tip: string) =>
+    answers.some((a) => mentions(tip, a)) && !wrong.some((w) => mentions(tip, w));
+  const contains = (solutions: string[]) => (tip: string) => solutions.some((s) => s.length > 12 && tip.toLocaleLowerCase().includes(strictSentence(s).toLocaleLowerCase()));
+
+  for (const g of topic.gaps ?? []) task('Lücke', g.sentence, g, revealsAmong(g.answer.filter((a) => a.length > 2), g.options ?? []));
+  for (const t of topic.translate ?? []) task('Übersetzung', t.de, t, contains(t.answer));
+  for (const f of topic.fixes ?? []) {
+    task('Fehlersatz', f.wrong, f, contains(f.correct));
+    if (f.why && !f.whyDe) errors.push(`${where}: Fehlersatz „${f.wrong}“ – „whyDe“ fehlt`);
+  }
+  for (const c of topic.choices ?? []) {
+    task('A oder B', c.sentence, c, revealsAmong([c.answer], c.options.filter((o) => o !== c.answer)));
+    if (!c.whyDe) errors.push(`${where}: A oder B „${c.sentence}“ – „whyDe“ fehlt`);
+    if ((c.reasons?.length ?? 0) !== (c.reasonsDe?.length ?? 0)) errors.push(`${where}: A oder B „${c.sentence}“ – „reasonsDe“ passt nicht zu „reasons“`);
+  }
+  for (const o of topic.order ?? []) task('Satz ordnen', o.sentence, o, contains([o.sentence]));
+  for (const p of topic.pairs ?? []) task('Karteikarte', p.front, p, revealsAmong(p.back.length > 2 ? [p.back] : [], []));
+  return errors;
 }
 
 /** Prüft eine Kapitel-Datei; `fileId` ist der Dateiname ohne .json. */
@@ -94,6 +161,7 @@ export function checkChapter(raw: unknown, fileId: string): string[] {
       if (!topic.groups?.length) errors.push(`${where}: memo braucht „groups“`);
     }
     if (topic.learnType === 'rule' && (topic.fixes?.filter((f) => !f.task).length ?? 0) < 3) errors.push(`${where}: rule braucht mindestens 3 Fehlersätze`);
+    errors.push(...lessonErrors(topic, where));
   });
   return errors;
 }

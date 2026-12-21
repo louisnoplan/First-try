@@ -110,6 +110,16 @@ export const termCardSchema = z.object({
   distractors: optionalTextList,
 });
 
+/** Erklärtext in beiden Sprachen */
+const biSchema = z.object({ en: requiredText, de: requiredText });
+/** Hilfe zu einer Aufgabe: Tipp (ohne Lösung) und Verweis auf eine Regel-Karte */
+const help = {
+  tip: biSchema.optional(),
+  step: z.number().int().min(0).optional(),
+};
+const stepSchema = z.object({ title: biSchema, text: biSchema, example: optionalText });
+const contrastSide = z.object({ sentence: requiredText, mark: textList, why: biSchema });
+
 /** „Satz | Übersetzung“ als String oder Objekt */
 const exampleSchema = z.preprocess(
   (v) => {
@@ -126,6 +136,7 @@ const gapSchema = z
     answer: textList,
     options: optionalTextList,
     hint: optionalText,
+    ...help,
   })
   .transform((g) => {
     // Nur exakt gleiche Optionen entfernen: „monday“ bleibt als falsche Option zu „Monday“ erhalten
@@ -139,7 +150,9 @@ const fixSchema = z
     wrong: requiredText,
     correct: textList,
     why: optionalText,
+    whyDe: optionalText,
     task: optionalText,
+    ...help,
   })
   .transform((f) => {
     const correct = f.correct.filter((c) => strictSentence(c) !== strictSentence(f.wrong));
@@ -150,6 +163,7 @@ const fixSchema = z
 const translateSchema = z.object({
   de: requiredText,
   answer: textList,
+  ...help,
 });
 
 /** „A oder B?“: genau zwei verschiedene Möglichkeiten, die Lösung ist eine davon */
@@ -160,19 +174,26 @@ const choiceSchema = z
     answer: requiredText,
     why: requiredText,
     reasons: optionalTextList,
+    whyDe: optionalText,
+    reasonsDe: optionalTextList,
+    ...help,
   })
   .refine((c) => strictSentence(c.options[0]) !== strictSentence(c.options[1]), 'die beiden Möglichkeiten sind gleich')
   .refine((c) => c.options.some((o) => strictSentence(o) === strictSentence(c.answer)), 'die Lösung ist keine der beiden Möglichkeiten')
-  .transform((c) => ({ ...c, reasons: c.reasons?.filter((r) => r !== c.why) }));
+  .transform((c) => {
+    // Deutsche Gründe bleiben parallel zu den englischen
+    const keep = (c.reasons ?? []).map((r) => r !== c.why);
+    return { ...c, reasons: c.reasons?.filter((_, i) => keep[i]), reasonsDe: c.reasonsDe?.filter((_, i) => keep[i] ?? true) };
+  });
 
 /** Satz ordnen: mindestens drei Wörter; Alternativen müssen dieselben Wörter haben */
 const orderWords = (s: string) => s.trim().split(/\s+/).sort().join(' ');
 const orderSchema = z
-  .object({ sentence: requiredText, alternatives: optionalTextList, de: optionalText })
+  .object({ sentence: requiredText, alternatives: optionalTextList, de: optionalText, ...help })
   .refine((o) => o.sentence.trim().split(/\s+/).length >= 3, 'braucht mindestens drei Wörter')
   .transform((o) => ({ ...o, alternatives: o.alternatives?.filter((a) => orderWords(a) === orderWords(o.sentence) && a.trim() !== o.sentence.trim()) }));
 
-const pairSchema = z.object({ front: requiredText, back: requiredText });
+const pairSchema = z.object({ front: requiredText, back: requiredText, ...help });
 const compareSide = z.object({ label: requiredText, sentence: requiredText, translation: optionalText });
 const compareSchema = z.object({ a: compareSide, b: compareSide, difference: requiredText });
 const groupSchema = z.object({ title: requiredText, items: textList });
@@ -208,6 +229,12 @@ export const grammarCardSchema = z.object({
   compare: compareSchema.nullish().transform((v) => v ?? undefined),
   exceptions: optionalTextList,
   groups: lenientList(groupSchema),
+  // Lektion in kleinen Schritten (Bibliothek)
+  intro: biSchema.optional(),
+  build: z.object({ text: biSchema, example: requiredText }).optional(),
+  steps: lenientList(stepSchema),
+  contrast: z.object({ right: contrastSide, wrong: contrastSide }).optional(),
+  summary: lenientList(biSchema),
   strict: z
     .union([z.boolean(), z.literal('true'), z.literal('false')])
     .nullish()

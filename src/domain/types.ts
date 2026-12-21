@@ -89,12 +89,42 @@ export interface TermCard extends SyncMeta {
   note?: string;
 }
 
+/** Text in beiden Sprachen (Erklärungen: Englisch, umschaltbar auf Deutsch) */
+export interface Bi {
+  en: string;
+  de: string;
+}
+
+/** Hilfe zu einer Aufgabe (Bibliothek): Tipp ohne Lösung, dann die passende Regel-Karte */
+export interface TaskHelp {
+  /** Tipp, verrät die Lösung nicht */
+  tip?: Bi;
+  /** Index der Regel-Karte in `steps` (fehlt ⇒ die Bildungs-Karte) */
+  step?: number;
+}
+
+/** Eine kleine Regel-Karte („Erklärung“ in der Lektion) */
+export interface GrammarStep {
+  title: Bi;
+  text: Bi;
+  /** Mini-Beispiel (Englisch) */
+  example?: string;
+}
+
+/** Richtiger und typisch falscher Satz mit markierter Stelle */
+export interface GrammarContrastSide {
+  sentence: string;
+  /** Stellen im Satz, die hervorgehoben werden */
+  mark: string[];
+  why: Bi;
+}
+
 export interface GrammarExample {
   sentence: string;
   translation?: string;
 }
 
-export interface GrammarGap {
+export interface GrammarGap extends TaskHelp {
   /** Satz mit Lücke „___“ */
   sentence: string;
   /** Richtige Lösung(en); [0] ist die Hauptform */
@@ -106,7 +136,7 @@ export interface GrammarGap {
 }
 
 /** Fehler korrigieren bzw. Satz umformen */
-export interface GrammarFix {
+export interface GrammarFix extends TaskHelp {
   /** Falscher Satz (bzw. Ausgangssatz bei einer Umform-Aufgabe) */
   wrong: string;
   /** Richtige Fassung(en); [0] ist die Hauptform */
@@ -115,9 +145,11 @@ export interface GrammarFix {
   why?: string;
   /** Anweisung zum Umformen, z. B. „Rewrite with a possessive“ – ohne: Fehler korrigieren */
   task?: string;
+  /** Begründung auf Deutsch */
+  whyDe?: string;
 }
 
-export interface GrammarTranslation {
+export interface GrammarTranslation extends TaskHelp {
   /** Deutscher Satz */
   de: string;
   /** Richtige Übersetzung(en) */
@@ -125,7 +157,7 @@ export interface GrammarTranslation {
 }
 
 /** „A oder B?“ mit Begründung (vor allem bei learnType „compare“) */
-export interface GrammarChoice {
+export interface GrammarChoice extends TaskHelp {
   /** Satz, meist mit Lücke „___“ */
   sentence: string;
   /** Genau zwei Möglichkeiten */
@@ -136,10 +168,13 @@ export interface GrammarChoice {
   why: string;
   /** Falsche Begründungen für die zweite Auswahl „Warum?“ (optional) */
   reasons?: string[];
+  /** Begründungen auf Deutsch (gleiche Reihenfolge) */
+  whyDe?: string;
+  reasonsDe?: string[];
 }
 
 /** Satz ordnen: Wörter werden gemischt, man tippt sie in die richtige Reihenfolge */
-export interface GrammarOrder {
+export interface GrammarOrder extends TaskHelp {
   /** Richtiger Satz; die Wörter entstehen durch Trennen an Leerzeichen */
   sentence: string;
   /** Weitere richtige Reihenfolgen (gleiche Wörter) */
@@ -149,7 +184,7 @@ export interface GrammarOrder {
 }
 
 /** Karteikarte bei learnType „memo“ (z. B. Verb → Präposition) */
-export interface GrammarPair {
+export interface GrammarPair extends TaskHelp {
   front: string;
   back: string;
 }
@@ -201,6 +236,17 @@ export interface GrammarCard extends SyncMeta {
   obsolete?: boolean;
   /** Art des Lernablaufs (fehlt bei alten Themen ⇒ „form“) */
   learnType?: LearnType;
+  // Lektion in kleinen Schritten (Bibliothek)
+  /** Worum geht's: 1–2 Sätze */
+  intro?: Bi;
+  /** Bildung (bzw. die Regel / das Muster) in 2–3 Zeilen mit Mini-Beispiel */
+  build?: { text: Bi; example: string };
+  /** Erklärung: 2–4 kleine Karten, je ein Gedanke */
+  steps?: GrammarStep[];
+  /** Beispiel richtig/falsch */
+  contrast?: { right: GrammarContrastSide; wrong: GrammarContrastSide };
+  /** Abschluss: genau 3 Stichpunkte */
+  summary?: Bi[];
 }
 
 /** Geführter Lernablauf je Thema: Zeitform bilden, zwei Formen vergleichen, Regel anwenden, auswendig lernen */

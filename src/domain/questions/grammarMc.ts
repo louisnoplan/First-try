@@ -1,4 +1,4 @@
-import type { Card, GrammarCard } from '../types';
+import type { Card, GrammarCard, TaskHelp } from '../types';
 import { MC_OPTIONS, type McOption, type McQuestion, type McVariant } from './mc';
 import { pickOne, shuffle, type Rng } from '@/lib/random';
 import { strictSentence } from '../grammar/tasks';
@@ -77,8 +77,12 @@ export function buildGrammarMc(args: {
   rng: Rng;
   /** Abschlusstest: keinen Hinweis auf die Regel zeigen */
   hideRule?: boolean;
+  /** Begründungen auf Deutsch zeigen (Einstellung „Erklärungen auf Deutsch“) */
+  de?: boolean;
 }): McQuestion {
-  const { card, variant, primary, fallback = [], rng, hideRule = false } = args;
+  const { card, variant, primary, fallback = [], rng, hideRule = false, de = false } = args;
+  const why = (item: { why?: string; whyDe?: string }) => (de && item.whyDe ? item.whyDe : item.why);
+  const help = (item: TaskHelp): Pick<McQuestion, 'help'> => (item.tip || item.step !== undefined ? { help: { tip: item.tip, step: item.step } } : {});
   const base = { cardId: card.id, variant, direction: 'grammar' as const };
   const finish = (q: Omit<McQuestion, 'options' | 'correctIndex' | 'cardId' | 'variant' | 'direction'>, correct: McOption, wrong: McOption[]): McQuestion => {
     const options = shuffle([{ ...correct, correct: true }, ...wrong], rng);
@@ -119,7 +123,7 @@ export function buildGrammarMc(args: {
         wrong.push({ text: o, cardId: card.id });
       }
       return finish(
-        { prompt: gap.sentence, promptHint: gap.hint, promptLang: 'en', answerLang: 'en' },
+        { prompt: gap.sentence, promptHint: gap.hint, promptLang: 'en', answerLang: 'en', ...help(gap) },
         { text: gap.answer[0]!, cardId: card.id },
         wrong,
       );
@@ -138,7 +142,7 @@ export function buildGrammarMc(args: {
         wrong.push({ text: w, cardId: card.id });
       }
       return finish(
-        { prompt: '', promptHint: hideRule ? undefined : card.name, promptLang: undefined, answerLang: 'en', explain: fix.why },
+        { prompt: '', promptHint: hideRule ? undefined : card.name, promptLang: undefined, answerLang: 'en', explain: why(fix), ...help(fix) },
         { text: right, cardId: card.id },
         wrong,
       );
@@ -149,10 +153,12 @@ export function buildGrammarMc(args: {
       const correctIndex = choice.options.findIndex((o) => strictSentence(o) === strictSentence(choice.answer));
       const options: McOption[] = choice.options.map((o, i) => ({ text: o, cardId: card.id, ...(i === correctIndex && { correct: true }) }));
       // Begründung: eigene falsche Gründe, sonst die Gründe anderer A-oder-B-Aufgaben des Themas
-      const wrongReasons = [...(choice.reasons ?? []), ...shuffle((card.choices ?? []).map((c) => c.why), rng)].filter(
-        (r, i, all) => lc(r) !== lc(choice.why) && all.findIndex((x) => lc(x) === lc(r)) === i,
+      const own = de && choice.whyDe ? (choice.reasonsDe ?? []) : (choice.reasons ?? []);
+      const right = why(choice)!;
+      const wrongReasons = [...own, ...shuffle((card.choices ?? []).map((c) => why(c)!), rng)].filter(
+        (r, i, all) => lc(r) !== lc(right) && all.findIndex((x) => lc(x) === lc(r)) === i,
       );
-      const reasons = shuffle<McOption>([{ text: choice.why, cardId: card.id, correct: true }, ...wrongReasons.slice(0, 2).map((text) => ({ text, cardId: card.id }))], rng);
+      const reasons = shuffle<McOption>([{ text: right, cardId: card.id, correct: true }, ...wrongReasons.slice(0, 2).map((text) => ({ text, cardId: card.id }))], rng);
       const withReason = reasons.length >= 2;
       return {
         ...base,
@@ -164,7 +170,8 @@ export function buildGrammarMc(args: {
         ...(withReason
           ? { second: { options: reasons, correctIndex: reasons.findIndex((r) => r.correct) }, secondLabels: ['1. Was passt?', '2. Warum?'] as [string, string] }
           : {}),
-        explain: choice.why,
+        explain: right,
+        ...help(choice),
       };
     }
     case 'grammar-find-error': {
@@ -173,7 +180,14 @@ export function buildGrammarMc(args: {
       const right = shuffle(rightSentences(card), rng).slice(0, MC_OPTIONS - 1);
       if (!right.length) throw new Error('Keine richtigen Sätze zum Vergleich.');
       return finish(
-        { prompt: '', promptHint: hideRule ? undefined : card.name, promptLang: undefined, answerLang: 'en', explain: [`Richtig: ${fix.correct[0]}`, fix.why].filter(Boolean).join(' – ') },
+        {
+          prompt: '',
+          promptHint: hideRule ? undefined : card.name,
+          promptLang: undefined,
+          answerLang: 'en',
+          explain: [`Richtig: ${fix.correct[0]}`, why(fix)].filter(Boolean).join(' – '),
+          ...help(fix),
+        },
         { text: fix.wrong, cardId: card.id },
         right.map((text) => ({ text, cardId: card.id })),
       );
@@ -188,7 +202,7 @@ export function buildGrammarMc(args: {
         used.add(lc(p.back));
         wrong.push({ text: p.back, cardId: card.id });
       }
-      return finish({ prompt: pair.front, promptLang: 'en', answerLang: 'en' }, { text: pair.back, cardId: card.id }, wrong);
+      return finish({ prompt: pair.front, promptLang: 'en', answerLang: 'en', ...help(pair) }, { text: pair.back, cardId: card.id }, wrong);
     }
     default:
       throw new Error(`Variante ${variant} ist keine Grammatik-Variante.`);

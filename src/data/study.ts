@@ -99,6 +99,16 @@ export async function recordAnswer(
   return entry;
 }
 
+/** Nur protokollieren (z. B. einzelne Aufgaben einer Grammatik-Lektion); der Lernstand ändert sich am Ende der Lektion. */
+export async function logAnswer(log: Omit<ReviewLog, 'id' | 'at'>, db: AppDatabase = defaultDb): Promise<void> {
+  await db.reviewLog.add({ ...log, id: newId(), at: nowIso() });
+}
+
+/** Lernstand speichern (Ende einer Grammatik-Lektion) */
+export async function saveProgress(progress: CardProgress, db: AppDatabase = defaultDb): Promise<void> {
+  await db.progress.put(progress);
+}
+
 /** Ergänzt eine Übersetzung als akzeptierte Alternative („Meine Antwort stimmt auch“). */
 export async function addAlternative(
   cardId: string,
