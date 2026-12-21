@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "present-tenses",
-  "version": 1,
+  "version": 2,
   "title": "Present Tenses",
   "language": "Englisch",
   "topics": [
@@ -9,6 +9,88 @@
       "id": "present-simple",
       "learnType": "form",
       "name": "Present simple",
+      "intro": {
+        "en": "The present simple is the normal case: facts, habits, jobs, timetables. Most German Präsens sentences become present simple in English.",
+        "de": "Das present simple ist der Normalfall: Fakten, Gewohnheiten, Berufe, Fahrpläne. Die meisten deutschen Präsens-Sätze werden im Englischen zum present simple."
+      },
+      "build": {
+        "text": {
+          "en": "Base form; he / she / it + -s. Negative and question with do / does + base form.",
+          "de": "Grundform; he / she / it + -s. Verneinung und Frage mit do / does + Grundform."
+        },
+        "example": "She works. / Does she work?"
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "he, she, it + -s",
+            "de": "he, she, it + -s"
+          },
+          "text": {
+            "en": "-es after s, sh, ch, x, o (fixes, goes). Consonant + y -> -ies (studies). have -> has.",
+            "de": "-es nach s, sh, ch, x, o (fixes, goes). Konsonant + y -> -ies (studies). have -> has."
+          },
+          "example": "He fixes the printer."
+        },
+        {
+          "title": {
+            "en": "When?",
+            "de": "Wann?"
+          },
+          "text": {
+            "en": "Facts, habits (usually, every day), long-term states, timetables, charts.",
+            "de": "Fakten, Gewohnheiten (usually, every day), dauerhafte Zustände, Fahrpläne, Grafiken."
+          },
+          "example": "The train leaves at 8.15."
+        },
+        {
+          "title": {
+            "en": "Negative and question",
+            "de": "Verneinung und Frage"
+          },
+          "text": {
+            "en": "doesn't / don't + base form. Does / Do + subject + base form?",
+            "de": "doesn't / don't + Grundform. Does / Do + Subjekt + Grundform?"
+          },
+          "example": "She doesn't speak French."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "She works here.",
+          "mark": [
+            "works"
+          ],
+          "why": {
+            "en": "she -> -s on the verb.",
+            "de": "she -> -s am Verb."
+          }
+        },
+        "wrong": {
+          "sentence": "She work here.",
+          "mark": [
+            "work"
+          ],
+          "why": {
+            "en": "With he, she, it the verb needs an -s.",
+            "de": "Bei he, she, it braucht das Verb ein -s."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Facts, habits, jobs, timetables -> present simple",
+          "de": "Fakten, Gewohnheiten, Beruf, Fahrplan -> present simple"
+        },
+        {
+          "en": "he / she / it + -s (fixes, studies, has)",
+          "de": "he / she / it + -s (fixes, studies, has)"
+        },
+        {
+          "en": "do / does + base form in questions and negatives",
+          "de": "do / does + Grundform in Frage und Verneinung"
+        }
+      ],
       "use": "The rule: general truths and facts, habits and repeated events, long-term states, jobs and skills, charts and results, timetables.",
       "form": "Base form; he / she / it + -s (works, costs). Spelling: -es after -s, -sh, -ch, -x, -o (misses, fixes, goes, does); consonant + y -> -ies (studies, but pays); have -> has. Negative and question with do / does + base form.",
       "signalWords": [
@@ -58,7 +140,12 @@
             "is opening",
             "open"
           ],
-          "hint": "(open)"
+          "hint": "(open)",
+          "tip": {
+            "en": "every day = habit. The canteen = it.",
+            "de": "every day = Gewohnheit. The canteen = it."
+          },
+          "step": 1
         },
         {
           "sentence": "Our team hardly ever ___ a deadline.",
@@ -69,7 +156,12 @@
             "miss",
             "is missing"
           ],
-          "hint": "(miss)"
+          "hint": "(miss)",
+          "tip": {
+            "en": "miss ends in -ss.",
+            "de": "miss endet auf -ss."
+          },
+          "step": 0
         },
         {
           "sentence": "This laptop ___ more than 2,000 euros.",
@@ -80,7 +172,12 @@
             "is costing",
             "cost"
           ],
-          "hint": "(cost)"
+          "hint": "(cost)",
+          "tip": {
+            "en": "A fact. This laptop = it.",
+            "de": "Ein Fakt. This laptop = it."
+          },
+          "step": 1
         },
         {
           "sentence": "He ___ Spanish, but he understands it.",
@@ -92,7 +189,12 @@
             "isn't speaking",
             "don't speak"
           ],
-          "hint": "(not / speak)"
+          "hint": "(not / speak)",
+          "tip": {
+            "en": "He – negative in the present.",
+            "de": "He – Verneinung im Präsens."
+          },
+          "step": 2
         },
         {
           "sentence": "___ from home on Fridays?",
@@ -103,7 +205,12 @@
             "Is your boss working",
             "Do your boss work"
           ],
-          "hint": "(your boss / work)"
+          "hint": "(your boss / work)",
+          "tip": {
+            "en": "Question: your boss = he / she.",
+            "de": "Frage: your boss = he / she."
+          },
+          "step": 2
         },
         {
           "sentence": "Most of our customers ___ by card.",
@@ -114,7 +221,12 @@
             "pays",
             "are paying"
           ],
-          "hint": "(pay)"
+          "hint": "(pay)",
+          "tip": {
+            "en": "customers = they – no -s.",
+            "de": "customers = they – kein -s."
+          },
+          "step": 0
         },
         {
           "sentence": "The chart ___ that costs went up last year.",
@@ -125,7 +237,12 @@
             "is showing",
             "show"
           ],
-          "hint": "(show)"
+          "hint": "(show)",
+          "tip": {
+            "en": "A chart presents a result – the rule, not right now.",
+            "de": "Eine Grafik stellt ein Ergebnis dar – die Regel, nicht gerade jetzt."
+          },
+          "step": 1
         },
         {
           "sentence": "Water ___ at 100 degrees Celsius.",
@@ -136,7 +253,12 @@
             "is boiling",
             "boil"
           ],
-          "hint": "(boil)"
+          "hint": "(boil)",
+          "tip": {
+            "en": "A scientific fact.",
+            "de": "Ein wissenschaftlicher Fakt."
+          },
+          "step": 1
         },
         {
           "sentence": "Our IT guy ___ the printer whenever it breaks down.",
@@ -147,7 +269,12 @@
             "fixs",
             "is fixing"
           ],
-          "hint": "(fix)"
+          "hint": "(fix)",
+          "tip": {
+            "en": "fix ends in -x.",
+            "de": "fix endet auf -x."
+          },
+          "step": 0
         },
         {
           "sentence": "My manager ___ a lot of time with new clients.",
@@ -158,7 +285,12 @@
             "spend",
             "is spending"
           ],
-          "hint": "(spend)"
+          "hint": "(spend)",
+          "tip": {
+            "en": "Habit. My manager = he / she.",
+            "de": "Gewohnheit. My manager = he / she."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -171,7 +303,12 @@
             "I work for a large auditing firm.",
             "I work for a big accounting firm.",
             "I work for a large accounting firm."
-          ]
+          ],
+          "tip": {
+            "en": "A job: present simple.",
+            "de": "Ein Job: present simple."
+          },
+          "step": 1
         },
         {
           "de": "Der Zug fährt um 8.15 Uhr ab.",
@@ -180,7 +317,12 @@
             "The train departs at 8.15.",
             "The train leaves at 8:15.",
             "The train departs at 8:15."
-          ]
+          ],
+          "tip": {
+            "en": "A timetable: present simple.",
+            "de": "Ein Fahrplan: present simple."
+          },
+          "step": 1
         },
         {
           "de": "Wir treffen uns normalerweise am Montagmorgen.",
@@ -189,14 +331,24 @@
             "We normally meet on Monday mornings.",
             "We usually meet on Monday morning.",
             "We normally meet on Monday morning."
-          ]
+          ],
+          "tip": {
+            "en": "normalerweise = habit.",
+            "de": "normalerweise = Gewohnheit."
+          },
+          "step": 1
         },
         {
           "de": "Sie spricht kein Französisch.",
           "answer": [
             "She doesn't speak French.",
             "She does not speak French."
-          ]
+          ],
+          "tip": {
+            "en": "sie + negative: doesn't.",
+            "de": "sie + Verneinung: doesn't."
+          },
+          "step": 2
         },
         {
           "de": "Unsere Kunden erwarten schnelle Antworten.",
@@ -207,7 +359,12 @@
             "Our clients expect fast answers.",
             "Our customers expect quick replies.",
             "Our clients expect quick replies."
-          ]
+          ],
+          "tip": {
+            "en": "customers = they.",
+            "de": "customers = they."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -216,21 +373,39 @@
           "correct": [
             "She works here."
           ],
-          "why": "he / she / it + -s"
+          "why": "he / she / it + -s",
+          "tip": {
+            "en": "she needs an -s.",
+            "de": "she braucht ein -s."
+          },
+          "step": 0,
+          "whyDe": "he / she / it + -s"
         },
         {
           "wrong": "Usually these disputes are taking a few days.",
           "correct": [
             "Usually these disputes take a few days."
           ],
-          "why": "usually = routine -> present simple"
+          "why": "usually = routine -> present simple",
+          "tip": {
+            "en": "usually = routine.",
+            "de": "usually = Routine."
+          },
+          "step": 1,
+          "whyDe": "usually = Routine -> present simple"
         },
         {
           "wrong": "My boss haves a meeting every Friday.",
           "correct": [
             "My boss has a meeting every Friday."
           ],
-          "why": "have -> has"
+          "why": "have -> has",
+          "tip": {
+            "en": "have with he / she / it.",
+            "de": "have bei he / she / it."
+          },
+          "step": 0,
+          "whyDe": "have -> has"
         },
         {
           "wrong": "She works on Saturdays.",
@@ -239,7 +414,13 @@
             "She does not work on Saturdays."
           ],
           "why": "doesn't + base form",
-          "task": "Make it negative"
+          "task": "Make it negative",
+          "tip": {
+            "en": "Negative: helper verb + base form.",
+            "de": "Verneinung: Hilfsverb + Grundform."
+          },
+          "step": 2,
+          "whyDe": "doesn't + Grundform"
         },
         {
           "wrong": "Your team uses this software.",
@@ -247,7 +428,13 @@
             "Does your team use this software?"
           ],
           "why": "does + base form",
-          "task": "Make it a question"
+          "task": "Make it a question",
+          "tip": {
+            "en": "Question with a helper verb.",
+            "de": "Frage mit Hilfsverb."
+          },
+          "step": 2,
+          "whyDe": "does + Grundform"
         }
       ]
     },
@@ -255,6 +442,99 @@
       "id": "present-progressive",
       "learnType": "form",
       "name": "Present progressive",
+      "intro": {
+        "en": "The present progressive is the exception: something happening right now, only for a while, changing, or already arranged.",
+        "de": "Das present progressive ist die Ausnahme: etwas passiert gerade, nur für eine Weile, verändert sich oder ist schon fest verabredet."
+      },
+      "build": {
+        "text": {
+          "en": "am / is / are + -ing. Negative: isn't / aren't + -ing. Question: Are you working?",
+          "de": "am / is / are + -ing. Verneinung: isn't / aren't + -ing. Frage: Are you working?"
+        },
+        "example": "We're losing customers."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Right now",
+            "de": "Genau jetzt"
+          },
+          "text": {
+            "en": "now, at the moment, currently, Look!, Listen! -> something is in progress.",
+            "de": "now, at the moment, currently, Look!, Listen! -> etwas ist im Gange."
+          },
+          "example": "Look! The printer is working again."
+        },
+        {
+          "title": {
+            "en": "Temporary and changing",
+            "de": "Vorübergehend und im Wandel"
+          },
+          "text": {
+            "en": "this week, these days, studies, trends: prices are rising.",
+            "de": "this week, these days, Studium, Trends: prices are rising."
+          },
+          "example": "Jonas is working in Madrid this month."
+        },
+        {
+          "title": {
+            "en": "Plans",
+            "de": "Pläne"
+          },
+          "text": {
+            "en": "Fixed arrangements for the near future: We're meeting the client on Friday.",
+            "de": "Feste Verabredungen für bald: We're meeting the client on Friday."
+          },
+          "example": "Tom is planning a trip."
+        },
+        {
+          "title": {
+            "en": "Spelling of -ing",
+            "de": "Schreibung von -ing"
+          },
+          "text": {
+            "en": "make -> making (drop e), stop -> stopping (double), lie -> lying.",
+            "de": "make -> making (e fällt weg), stop -> stopping (verdoppeln), lie -> lying."
+          },
+          "example": "She is making coffee."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Look! It's raining.",
+          "mark": [
+            "'s raining"
+          ],
+          "why": {
+            "en": "Look! = happening now.",
+            "de": "Look! = passiert gerade."
+          }
+        },
+        "wrong": {
+          "sentence": "Look! It rains.",
+          "mark": [
+            "rains"
+          ],
+          "why": {
+            "en": "The present simple is for facts, not for what you see right now.",
+            "de": "Das present simple ist für Fakten, nicht für das, was man gerade sieht."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "am / is / are + -ing",
+          "de": "am / is / are + -ing"
+        },
+        {
+          "en": "Now, temporary, changing, arranged",
+          "de": "Jetzt, vorübergehend, im Wandel, verabredet"
+        },
+        {
+          "en": "making, stopping, lying",
+          "de": "making, stopping, lying"
+        }
+      ],
       "use": "The exception: actions in progress now, exceptions to a rule, temporary situations (also studies and training), changing situations, fixed arrangements for the near future, annoying habits with always.",
       "form": "am / is / are + -ing. Spelling: make -> making, stop -> stopping, plan -> planning, lie -> lying. Negative: am not / isn't / aren't + -ing. Question: Are you working?",
       "signalWords": [
@@ -304,7 +584,12 @@
             "talks",
             "talk"
           ],
-          "hint": "(talk)"
+          "hint": "(talk)",
+          "tip": {
+            "en": "Please be quiet – it is happening now.",
+            "de": "Bitte leise – es passiert gerade."
+          },
+          "step": 0
         },
         {
           "sentence": "We ___ anyone this quarter.",
@@ -316,7 +601,12 @@
             "don't hire",
             "do not hire"
           ],
-          "hint": "(not / hire)"
+          "hint": "(not / hire)",
+          "tip": {
+            "en": "this quarter = temporary. Negative.",
+            "de": "this quarter = vorübergehend. Verneint."
+          },
+          "step": 1
         },
         {
           "sentence": "The number of online orders ___ fast this year.",
@@ -327,7 +617,12 @@
             "grows",
             "is grow"
           ],
-          "hint": "(grow)"
+          "hint": "(grow)",
+          "tip": {
+            "en": "A trend this year.",
+            "de": "Ein Trend dieses Jahr."
+          },
+          "step": 1
         },
         {
           "sentence": "Sorry, I can't talk now. I ___.",
@@ -339,7 +634,12 @@
             "drive",
             "driving"
           ],
-          "hint": "(drive)"
+          "hint": "(drive)",
+          "tip": {
+            "en": "I can't talk now.",
+            "de": "I can't talk now."
+          },
+          "step": 0
         },
         {
           "sentence": "Tom ___ a trip to Canada for next summer.",
@@ -350,7 +650,12 @@
             "is planing",
             "plans"
           ],
-          "hint": "(plan)"
+          "hint": "(plan)",
+          "tip": {
+            "en": "A plan. Watch the spelling of plan + -ing.",
+            "de": "Ein Plan. Achte auf die Schreibung von plan + -ing."
+          },
+          "step": 3
         },
         {
           "sentence": "Look! The printer ___ again.",
@@ -361,7 +666,12 @@
             "works",
             "work"
           ],
-          "hint": "(work)"
+          "hint": "(work)",
+          "tip": {
+            "en": "Look! = right now.",
+            "de": "Look! = genau jetzt."
+          },
+          "step": 0
         },
         {
           "sentence": "Our neighbours ___ their kitchen at the moment, so it's very noisy.",
@@ -372,7 +682,12 @@
             "renovate",
             "is renovating"
           ],
-          "hint": "(renovate)"
+          "hint": "(renovate)",
+          "tip": {
+            "en": "at the moment = temporary. They.",
+            "de": "at the moment = vorübergehend. They."
+          },
+          "step": 1
         },
         {
           "sentence": "Why ___ at me like that?",
@@ -383,7 +698,12 @@
             "do you look",
             "you are looking"
           ],
-          "hint": "(you / look)"
+          "hint": "(you / look)",
+          "tip": {
+            "en": "Like that = right now. Question.",
+            "de": "Like that = genau jetzt. Frage."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -396,7 +716,12 @@
             "I am currently studying business.",
             "I'm studying business administration at the moment.",
             "I am currently studying business administration."
-          ]
+          ],
+          "tip": {
+            "en": "zurzeit studieren = temporary.",
+            "de": "zurzeit studieren = vorübergehend."
+          },
+          "step": 1
         },
         {
           "de": "Was machst du gerade?",
@@ -405,7 +730,12 @@
             "What are you doing at the moment?",
             "What are you doing now?",
             "What are you doing?"
-          ]
+          ],
+          "tip": {
+            "en": "gerade = right now. Question.",
+            "de": "gerade = genau jetzt. Frage."
+          },
+          "step": 0
         },
         {
           "de": "Wir treffen den Kunden am Freitag.",
@@ -414,7 +744,12 @@
             "We are meeting the client on Friday.",
             "We're meeting the customer on Friday.",
             "We are meeting the customer on Friday."
-          ]
+          ],
+          "tip": {
+            "en": "A fixed appointment.",
+            "de": "Ein fester Termin."
+          },
+          "step": 2
         },
         {
           "de": "Die Preise steigen im Moment.",
@@ -423,7 +758,12 @@
             "Prices are going up at the moment.",
             "Prices are currently rising.",
             "Prices are increasing at the moment."
-          ]
+          ],
+          "tip": {
+            "en": "im Moment = changing.",
+            "de": "im Moment = im Wandel."
+          },
+          "step": 1
         },
         {
           "de": "Sie wohnt diesen Monat bei ihrer Schwester.",
@@ -432,7 +772,12 @@
             "She is staying with her sister this month.",
             "She's living with her sister this month.",
             "She is living with her sister this month."
-          ]
+          ],
+          "tip": {
+            "en": "diesen Monat = temporary.",
+            "de": "diesen Monat = vorübergehend."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -444,14 +789,26 @@
             "Our team is finalising it currently.",
             "Our team is finalizing it currently."
           ],
-          "why": "currently = in progress -> progressive"
+          "why": "currently = in progress -> progressive",
+          "tip": {
+            "en": "currently = in progress.",
+            "de": "currently = im Gange."
+          },
+          "step": 0,
+          "whyDe": "currently = im Gange -> progressive"
         },
         {
           "wrong": "Why do you invest so much right now?",
           "correct": [
             "Why are you investing so much right now?"
           ],
-          "why": "right now -> progressive"
+          "why": "right now -> progressive",
+          "tip": {
+            "en": "right now = in progress.",
+            "de": "right now = im Gange."
+          },
+          "step": 0,
+          "whyDe": "right now -> progressive"
         },
         {
           "wrong": "Look! It rains.",
@@ -459,14 +816,26 @@
             "Look! It's raining.",
             "Look! It is raining."
           ],
-          "why": "Look! = happening now"
+          "why": "Look! = happening now",
+          "tip": {
+            "en": "Look! = happening now.",
+            "de": "Look! = passiert gerade."
+          },
+          "step": 0,
+          "whyDe": "Look! = passiert gerade"
         },
         {
           "wrong": "She is makeing coffee.",
           "correct": [
             "She is making coffee."
           ],
-          "why": "drop the silent -e before -ing"
+          "why": "drop the silent -e before -ing",
+          "tip": {
+            "en": "Check the spelling of make + -ing.",
+            "de": "Prüf die Schreibung von make + -ing."
+          },
+          "step": 3,
+          "whyDe": "stummes -e vor -ing weglassen"
         },
         {
           "wrong": "They are working today.",
@@ -474,7 +843,13 @@
             "Are they working today?"
           ],
           "why": "am / is / are before the subject",
-          "task": "Make it a question"
+          "task": "Make it a question",
+          "tip": {
+            "en": "Question: helper verb first.",
+            "de": "Frage: Hilfsverb zuerst."
+          },
+          "step": 0,
+          "whyDe": "am / is / are vor das Subjekt"
         }
       ]
     },
@@ -482,6 +857,88 @@
       "id": "simple-or-progressive",
       "learnType": "compare",
       "name": "Present simple or present progressive?",
+      "intro": {
+        "en": "English must choose every time: simple for the rule, progressive for the exception. German has one form – so the time words are your clue.",
+        "de": "Englisch muss jedes Mal wählen: simple für die Regel, progressive für die Ausnahme. Deutsch hat eine Form – darum sind die Zeitwörter dein Hinweis."
+      },
+      "build": {
+        "text": {
+          "en": "Rule (normal, permanent) -> present simple. Exception (now, temporary, new) -> am / is / are + -ing.",
+          "de": "Regel (normal, dauerhaft) -> present simple. Ausnahme (jetzt, vorübergehend, neu) -> am / is / are + -ing."
+        },
+        "example": "I work in Munich, but this week I'm working from home."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "The rule: simple",
+            "de": "Die Regel: simple"
+          },
+          "text": {
+            "en": "usually, every day, always, permanent jobs and facts.",
+            "de": "usually, every day, always, dauerhafte Jobs und Fakten."
+          },
+          "example": "The store opens at 9 every day."
+        },
+        {
+          "title": {
+            "en": "The exception: progressive",
+            "de": "Die Ausnahme: progressive"
+          },
+          "text": {
+            "en": "now, at the moment, this week, currently – something special that may not last.",
+            "de": "now, at the moment, this week, currently – etwas Besonderes, das nicht bleibt."
+          },
+          "example": "We're losing money at the moment."
+        },
+        {
+          "title": {
+            "en": "German Präsens",
+            "de": "Deutsches Präsens"
+          },
+          "text": {
+            "en": "Only with gerade, im Moment, zurzeit -> progressive. Otherwise simple.",
+            "de": "Nur mit gerade, im Moment, zurzeit -> progressive. Sonst simple."
+          },
+          "example": "In my job, I meet new people."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "We usually meet on Mondays.",
+          "mark": [
+            "usually meet"
+          ],
+          "why": {
+            "en": "usually = the rule -> simple.",
+            "de": "usually = die Regel -> simple."
+          }
+        },
+        "wrong": {
+          "sentence": "We usually are meeting on Mondays.",
+          "mark": [
+            "usually are meeting"
+          ],
+          "why": {
+            "en": "A routine is not an exception.",
+            "de": "Eine Routine ist keine Ausnahme."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Rule, routine, permanent -> simple",
+          "de": "Regel, Routine, dauerhaft -> simple"
+        },
+        {
+          "en": "Now, temporary, new -> progressive",
+          "de": "Jetzt, vorübergehend, neu -> progressive"
+        },
+        {
+          "en": "Look at the time words.",
+          "de": "Achte auf die Zeitwörter."
+        }
+      ],
       "use": "English must choose every time: the present simple for what is the rule (normal, neutral, permanent), the present progressive for the exception (now, temporary, new, remarkable).",
       "form": "Rule -> present simple (I work, she works). Exception -> am / is / are + -ing (I'm working). German Präsens + gerade / im Moment / zurzeit -> progressive.",
       "signalWords": [
@@ -535,7 +992,12 @@
             "prepares",
             "prepare"
           ],
-          "hint": "(prepare)"
+          "hint": "(prepare)",
+          "tip": {
+            "en": "at the moment.",
+            "de": "at the moment."
+          },
+          "step": 1
         },
         {
           "sentence": "Our CFO usually ___ to Frankfurt on Mondays.",
@@ -546,7 +1008,12 @@
             "is travelling",
             "is traveling"
           ],
-          "hint": "(travel)"
+          "hint": "(travel)",
+          "tip": {
+            "en": "usually.",
+            "de": "usually."
+          },
+          "step": 0
         },
         {
           "sentence": "___ the conference room right now?",
@@ -557,7 +1024,12 @@
             "Do you use",
             "Are you use"
           ],
-          "hint": "(you / use)"
+          "hint": "(you / use)",
+          "tip": {
+            "en": "right now. Question.",
+            "de": "right now. Frage."
+          },
+          "step": 1
         },
         {
           "sentence": "The store ___ at 9 a.m. every day.",
@@ -568,7 +1040,12 @@
             "is opening",
             "open"
           ],
-          "hint": "(open)"
+          "hint": "(open)",
+          "tip": {
+            "en": "every day.",
+            "de": "every day."
+          },
+          "step": 0
         },
         {
           "sentence": "Mr Klein ___ the contract.",
@@ -579,7 +1056,12 @@
             "currently negotiates",
             "negotiates currently"
           ],
-          "hint": "(currently / negotiate)"
+          "hint": "(currently / negotiate)",
+          "tip": {
+            "en": "currently – the adverb goes after is.",
+            "de": "currently – das Adverb kommt nach is."
+          },
+          "step": 1
         },
         {
           "sentence": "Every Friday our team ___ a short review meeting.",
@@ -590,7 +1072,12 @@
             "is having",
             "have"
           ],
-          "hint": "(have)"
+          "hint": "(have)",
+          "tip": {
+            "en": "Every Friday.",
+            "de": "Every Friday."
+          },
+          "step": 0
         },
         {
           "sentence": "This week our team ___ late because of the audit.",
@@ -601,7 +1088,12 @@
             "works",
             "work"
           ],
-          "hint": "(work)"
+          "hint": "(work)",
+          "tip": {
+            "en": "This week – because of the audit.",
+            "de": "This week – wegen der Prüfung."
+          },
+          "step": 1
         },
         {
           "sentence": "I ___ coffee, but today I really need one.",
@@ -613,7 +1105,12 @@
             "am not usually drinking",
             "don't usually drinking"
           ],
-          "hint": "(not / usually / drink)"
+          "hint": "(not / usually / drink)",
+          "tip": {
+            "en": "usually – but today is the exception. Negative.",
+            "de": "usually – aber heute ist die Ausnahme. Verneint."
+          },
+          "step": 0
         }
       ],
       "choices": [
@@ -628,6 +1125,16 @@
           "reasons": [
             "a general fact -> present simple",
             "a habit -> present simple"
+          ],
+          "tip": {
+            "en": "Look! = rule or exception?",
+            "de": "Look! = Regel oder Ausnahme?"
+          },
+          "step": 1,
+          "whyDe": "passiert gerade (Look!) -> progressive",
+          "reasonsDe": [
+            "ein allgemeiner Fakt -> present simple",
+            "eine Gewohnheit -> present simple"
           ]
         },
         {
@@ -641,6 +1148,16 @@
           "reasons": [
             "happening now -> progressive",
             "temporary situation -> progressive"
+          ],
+          "tip": {
+            "en": "A fact about the weather in Scotland.",
+            "de": "Ein Fakt über das Wetter in Schottland."
+          },
+          "step": 0,
+          "whyDe": "ein allgemeiner Fakt -> present simple",
+          "reasonsDe": [
+            "passiert gerade -> progressive",
+            "vorübergehende Situation -> progressive"
           ]
         },
         {
@@ -654,6 +1171,16 @@
           "reasons": [
             "a habit -> present simple",
             "a permanent state -> present simple"
+          ],
+          "tip": {
+            "en": "this week, office closed.",
+            "de": "diese Woche, Büro geschlossen."
+          },
+          "step": 1,
+          "whyDe": "vorübergehende Situation (this week) -> progressive",
+          "reasonsDe": [
+            "eine Gewohnheit -> present simple",
+            "ein dauerhafter Zustand -> present simple"
           ]
         },
         {
@@ -667,6 +1194,16 @@
           "reasons": [
             "temporary situation -> progressive",
             "happening now -> progressive"
+          ],
+          "tip": {
+            "en": "It's her job.",
+            "de": "Das ist ihr Job."
+          },
+          "step": 0,
+          "whyDe": "fester Job -> present simple",
+          "reasonsDe": [
+            "vorübergehende Situation -> progressive",
+            "passiert gerade -> progressive"
           ]
         },
         {
@@ -679,6 +1216,15 @@
           "why": "usually = habit -> present simple",
           "reasons": [
             "happening now -> progressive"
+          ],
+          "tip": {
+            "en": "Usually.",
+            "de": "Usually."
+          },
+          "step": 0,
+          "whyDe": "usually = Gewohnheit -> present simple",
+          "reasonsDe": [
+            "passiert gerade -> progressive"
           ]
         }
       ],
@@ -692,7 +1238,12 @@
             "I usually cycle, but today I am taking the bus.",
             "I usually go by bike, but today I'm taking the bus.",
             "I usually ride my bike, but today I'm taking the bus."
-          ]
+          ],
+          "tip": {
+            "en": "Normalerweise vs. heute.",
+            "de": "Normalerweise vs. heute."
+          },
+          "step": 2
         },
         {
           "de": "In meinem Job lerne ich ständig neue Leute kennen.",
@@ -701,7 +1252,12 @@
             "In my job I meet new people all the time.",
             "In my job, I get to know new people all the time.",
             "In my job I get to know new people all the time."
-          ]
+          ],
+          "tip": {
+            "en": "ständig in my job = the rule.",
+            "de": "ständig in meinem Job = die Regel."
+          },
+          "step": 0
         },
         {
           "de": "Wir verlieren gerade Geld.",
@@ -712,7 +1268,12 @@
             "We are losing money right now.",
             "We're currently losing money.",
             "We are currently losing money."
-          ]
+          ],
+          "tip": {
+            "en": "gerade.",
+            "de": "gerade."
+          },
+          "step": 2
         },
         {
           "de": "Der Laden öffnet jeden Tag um 9 Uhr.",
@@ -723,14 +1284,24 @@
             "The store opens at 9 every day.",
             "The shop opens at 9 o'clock every day.",
             "The store opens at 9 o'clock every day."
-          ]
+          ],
+          "tip": {
+            "en": "jeden Tag.",
+            "de": "jeden Tag."
+          },
+          "step": 0
         },
         {
           "de": "Sie arbeitet diese Woche im Homeoffice.",
           "answer": [
             "She's working from home this week.",
             "She is working from home this week."
-          ]
+          ],
+          "tip": {
+            "en": "diese Woche.",
+            "de": "diese Woche."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -739,14 +1310,26 @@
           "correct": [
             "In my job, I meet new people all the time."
           ],
-          "why": "the rule -> present simple"
+          "why": "the rule -> present simple",
+          "tip": {
+            "en": "all the time in my job = rule or exception?",
+            "de": "all the time in meinem Job = Regel oder Ausnahme?"
+          },
+          "step": 0,
+          "whyDe": "die Regel -> present simple"
         },
         {
           "wrong": "I'm working for a big auditing company. It's my permanent job.",
           "correct": [
             "I work for a big auditing company. It's my permanent job."
           ],
-          "why": "long-term state -> present simple"
+          "why": "long-term state -> present simple",
+          "tip": {
+            "en": "A permanent job.",
+            "de": "Ein fester Job."
+          },
+          "step": 0,
+          "whyDe": "dauerhafter Zustand -> present simple"
         },
         {
           "wrong": "Listen! Somebody knocks at the door.",
@@ -756,14 +1339,26 @@
             "Listen! Someone is knocking at the door.",
             "Listen! Someone's knocking at the door."
           ],
-          "why": "Listen! = happening now -> progressive"
+          "why": "Listen! = happening now -> progressive",
+          "tip": {
+            "en": "Listen! = happening now.",
+            "de": "Listen! = passiert gerade."
+          },
+          "step": 1,
+          "whyDe": "Listen! = passiert gerade -> progressive"
         },
         {
           "wrong": "We usually are meeting on Mondays.",
           "correct": [
             "We usually meet on Mondays."
           ],
-          "why": "usually = routine -> present simple"
+          "why": "usually = routine -> present simple",
+          "tip": {
+            "en": "usually = routine.",
+            "de": "usually = Routine."
+          },
+          "step": 0,
+          "whyDe": "usually = Routine -> present simple"
         },
         {
           "wrong": "I am studying business since 2025.",
@@ -771,7 +1366,13 @@
             "I have been studying business since 2025.",
             "I've been studying business since 2025."
           ],
-          "why": "since -> present perfect (see Present Perfect)"
+          "why": "since -> present perfect (see Present Perfect)",
+          "tip": {
+            "en": "since + a point in time.",
+            "de": "since + Zeitpunkt."
+          },
+          "step": 2,
+          "whyDe": "since -> present perfect (siehe Present Perfect)"
         }
       ]
     },
@@ -779,6 +1380,77 @@
       "id": "state-verbs",
       "learnType": "memo",
       "name": "State verbs",
+      "intro": {
+        "en": "Some verbs describe a state, not an action: know, own, need, belong, cost. They stay in the simple form – even when you mean right now.",
+        "de": "Manche Verben beschreiben einen Zustand, keine Handlung: know, own, need, belong, cost. Sie bleiben im simple – auch wenn du genau jetzt meinst."
+      },
+      "build": {
+        "text": {
+          "en": "State verb -> simple: I know, we own, it costs. Not: I am knowing.",
+          "de": "Zustandsverb -> simple: I know, we own, it costs. Nicht: I am knowing."
+        },
+        "example": "We own 40% of the company."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Four groups",
+            "de": "Vier Gruppen"
+          },
+          "text": {
+            "en": "Owning and being (own, belong, cost), wanting (need, want, prefer), senses (hear, see), thinking (know, understand, seem).",
+            "de": "Besitz und Sein (own, belong, cost), Wollen (need, want, prefer), Sinne (hear, see), Denken (know, understand, seem)."
+          },
+          "example": "The package contains three samples."
+        },
+        {
+          "title": {
+            "en": "Even with now",
+            "de": "Auch mit now"
+          },
+          "text": {
+            "en": "Right now I need your help. At the moment we don't know. – still simple.",
+            "de": "Right now I need your help. At the moment we don't know. – trotzdem simple."
+          },
+          "example": "We need more staff at the moment."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "We know the market very well.",
+          "mark": [
+            "know"
+          ],
+          "why": {
+            "en": "know is a state verb.",
+            "de": "know ist ein Zustandsverb."
+          }
+        },
+        "wrong": {
+          "sentence": "We are knowing the market very well.",
+          "mark": [
+            "are knowing"
+          ],
+          "why": {
+            "en": "A state verb does not take -ing.",
+            "de": "Ein Zustandsverb nimmt kein -ing."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "know, own, need, belong, cost -> simple",
+          "de": "know, own, need, belong, cost -> simple"
+        },
+        {
+          "en": "Even with now or at the moment",
+          "de": "Auch mit now oder at the moment"
+        },
+        {
+          "en": "Questions with do: Do you want ...?",
+          "de": "Fragen mit do: Do you want ...?"
+        }
+      ],
       "use": "State verbs describe states, not actions, so they normally stay in the simple form - even when you mean right now or only temporarily.",
       "form": "State verb -> simple: I know, we own, it costs, she needs. Not: I am knowing.",
       "note": "Know, own, believe, need ... stay simple - unless they have an action meaning (see the next topic).",
@@ -844,35 +1516,75 @@
       "pairs": [
         {
           "front": "belong",
-          "back": "identity, ownership, being"
+          "back": "identity, ownership, being",
+          "tip": {
+            "en": "Who owns it?",
+            "de": "Wem gehört es?"
+          },
+          "step": 0
         },
         {
           "front": "consist",
-          "back": "identity, ownership, being"
+          "back": "identity, ownership, being",
+          "tip": {
+            "en": "What is it made of?",
+            "de": "Woraus besteht es?"
+          },
+          "step": 0
         },
         {
           "front": "prefer",
-          "back": "preferences and needs"
+          "back": "preferences and needs",
+          "tip": {
+            "en": "Liking one thing more.",
+            "de": "Eins lieber mögen."
+          },
+          "step": 0
         },
         {
           "front": "need",
-          "back": "preferences and needs"
+          "back": "preferences and needs",
+          "tip": {
+            "en": "Something you must have.",
+            "de": "Etwas, das man haben muss."
+          },
+          "step": 0
         },
         {
           "front": "hear",
-          "back": "senses"
+          "back": "senses",
+          "tip": {
+            "en": "Through the ears.",
+            "de": "Mit den Ohren."
+          },
+          "step": 0
         },
         {
           "front": "smell",
-          "back": "senses"
+          "back": "senses",
+          "tip": {
+            "en": "Through the nose.",
+            "de": "Mit der Nase."
+          },
+          "step": 0
         },
         {
           "front": "understand",
-          "back": "thinking, beliefs, appearance"
+          "back": "thinking, beliefs, appearance",
+          "tip": {
+            "en": "In your head.",
+            "de": "Im Kopf."
+          },
+          "step": 0
         },
         {
           "front": "seem",
-          "back": "thinking, beliefs, appearance"
+          "back": "thinking, beliefs, appearance",
+          "tip": {
+            "en": "How it appears.",
+            "de": "Wie es wirkt."
+          },
+          "step": 0
         }
       ],
       "examples": [
@@ -908,7 +1620,12 @@
             "am not understanding",
             "not understand"
           ],
-          "hint": "(not understand)"
+          "hint": "(not understand)",
+          "tip": {
+            "en": "understand is a state verb. Negative.",
+            "de": "understand ist ein Zustandsverb. Verneint."
+          },
+          "step": 0
         },
         {
           "sentence": "The new office ___ to our parent company.",
@@ -919,7 +1636,12 @@
             "is belonging",
             "belong"
           ],
-          "hint": "(belong)"
+          "hint": "(belong)",
+          "tip": {
+            "en": "belong is a state verb.",
+            "de": "belong ist ein Zustandsverb."
+          },
+          "step": 0
         },
         {
           "sentence": "Right now I ___ your signature.",
@@ -930,7 +1652,12 @@
             "am needing",
             "needs"
           ],
-          "hint": "(need)"
+          "hint": "(need)",
+          "tip": {
+            "en": "Right now – but this verb is a state verb.",
+            "de": "Right now – aber dieses Verb ist ein Zustandsverb."
+          },
+          "step": 1
         },
         {
           "sentence": "This software ___ a fortune.",
@@ -941,7 +1668,12 @@
             "is costing",
             "cost"
           ],
-          "hint": "(cost)"
+          "hint": "(cost)",
+          "tip": {
+            "en": "cost is a state verb.",
+            "de": "cost ist ein Zustandsverb."
+          },
+          "step": 0
         },
         {
           "sentence": "At the moment we ___ the final numbers.",
@@ -953,7 +1685,12 @@
             "aren't knowing",
             "are not knowing"
           ],
-          "hint": "(not know)"
+          "hint": "(not know)",
+          "tip": {
+            "en": "At the moment – but know is a state verb. Negative.",
+            "de": "At the moment – aber know ist ein Zustandsverb. Verneint."
+          },
+          "step": 1
         },
         {
           "sentence": "___ her name?",
@@ -964,7 +1701,12 @@
             "Are you remembering",
             "Does you remember"
           ],
-          "hint": "(you / remember)"
+          "hint": "(you / remember)",
+          "tip": {
+            "en": "remember is a state verb. Question.",
+            "de": "remember ist ein Zustandsverb. Frage."
+          },
+          "step": 0
         },
         {
           "sentence": "The report ___ of three parts.",
@@ -975,7 +1717,12 @@
             "is consisting",
             "consist"
           ],
-          "hint": "(consist)"
+          "hint": "(consist)",
+          "tip": {
+            "en": "consist is a state verb.",
+            "de": "consist ist ein Zustandsverb."
+          },
+          "step": 0
         },
         {
           "sentence": "I ___ tea to coffee.",
@@ -986,7 +1733,12 @@
             "am preferring",
             "prefers"
           ],
-          "hint": "(prefer)"
+          "hint": "(prefer)",
+          "tip": {
+            "en": "Liking one thing more is a state.",
+            "de": "Etwas lieber mögen ist ein Zustand."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -995,7 +1747,12 @@
           "answer": [
             "I understand the problem.",
             "I understand the issue."
-          ]
+          ],
+          "tip": {
+            "en": "verstehen = state verb.",
+            "de": "verstehen = Zustandsverb."
+          },
+          "step": 0
         },
         {
           "de": "Wem gehört dieser Laptop?",
@@ -1004,7 +1761,12 @@
             "Whose laptop is this?",
             "To whom does this laptop belong?",
             "Who owns this laptop?"
-          ]
+          ],
+          "tip": {
+            "en": "gehören = belong, state verb. Preposition at the end.",
+            "de": "gehören = belong, Zustandsverb. Präposition am Ende."
+          },
+          "step": 0
         },
         {
           "de": "Wir brauchen im Moment mehr Personal.",
@@ -1014,7 +1776,12 @@
             "At the moment, we need more staff.",
             "We need more staff right now.",
             "We need more employees at the moment."
-          ]
+          ],
+          "tip": {
+            "en": "im Moment – but need stays simple.",
+            "de": "im Moment – aber need bleibt simple."
+          },
+          "step": 1
         },
         {
           "de": "Das klingt gut.",
@@ -1022,14 +1789,24 @@
             "That sounds good.",
             "It sounds good.",
             "That sounds great."
-          ]
+          ],
+          "tip": {
+            "en": "klingen = sound, a state.",
+            "de": "klingen = sound, ein Zustand."
+          },
+          "step": 0
         },
         {
           "de": "Sie weiß die Antwort nicht.",
           "answer": [
             "She doesn't know the answer.",
             "She does not know the answer."
-          ]
+          ],
+          "tip": {
+            "en": "wissen = state verb. Negative.",
+            "de": "wissen = Zustandsverb. Verneint."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -1038,35 +1815,65 @@
           "correct": [
             "We own 40%."
           ],
-          "why": "state verb"
+          "why": "state verb",
+          "tip": {
+            "en": "own is a state verb.",
+            "de": "own ist ein Zustandsverb."
+          },
+          "step": 0,
+          "whyDe": "Zustandsverb"
         },
         {
           "wrong": "I am understanding the issue.",
           "correct": [
             "I understand the issue."
           ],
-          "why": "state verb"
+          "why": "state verb",
+          "tip": {
+            "en": "understand is a state verb.",
+            "de": "understand ist ein Zustandsverb."
+          },
+          "step": 0,
+          "whyDe": "Zustandsverb"
         },
         {
           "wrong": "We are knowing the market very well.",
           "correct": [
             "We know the market very well."
           ],
-          "why": "state verb"
+          "why": "state verb",
+          "tip": {
+            "en": "know is a state verb.",
+            "de": "know ist ein Zustandsverb."
+          },
+          "step": 0,
+          "whyDe": "Zustandsverb"
         },
         {
           "wrong": "This coat is belonging to my boss.",
           "correct": [
             "This coat belongs to my boss."
           ],
-          "why": "state verb"
+          "why": "state verb",
+          "tip": {
+            "en": "belong is a state verb.",
+            "de": "belong ist ein Zustandsverb."
+          },
+          "step": 0,
+          "whyDe": "Zustandsverb"
         },
         {
           "wrong": "Are you wanting a coffee?",
           "correct": [
             "Do you want a coffee?"
           ],
-          "why": "state verb: question with do"
+          "why": "state verb: question with do",
+          "tip": {
+            "en": "want is a state verb.",
+            "de": "want ist ein Zustandsverb."
+          },
+          "step": 0,
+          "whyDe": "Zustandsverb: Frage mit do"
         }
       ]
     },
@@ -1074,6 +1881,88 @@
       "id": "state-or-action",
       "learnType": "compare",
       "name": "State or action meaning?",
+      "intro": {
+        "en": "Some verbs can be a state or an action. I think = I believe (state). I'm thinking about it = I'm considering (action).",
+        "de": "Manche Verben können Zustand oder Handlung sein. I think = ich glaube (Zustand). I'm thinking about it = ich überlege (Handlung)."
+      },
+      "build": {
+        "text": {
+          "en": "State meaning -> simple only. Action meaning -> progressive possible. Ask: is somebody doing something?",
+          "de": "Zustand -> nur simple. Handlung -> progressive möglich. Frag: Tut jemand etwas?"
+        },
+        "example": "I think he's right. / I'm thinking about it."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "have",
+            "de": "have"
+          },
+          "text": {
+            "en": "have = besitzen -> simple. have lunch, have a good time = action -> progressive.",
+            "de": "have = besitzen -> simple. have lunch, have a good time = Handlung -> progressive."
+          },
+          "example": "We're having lunch at one."
+        },
+        {
+          "title": {
+            "en": "think and see",
+            "de": "think und see"
+          },
+          "text": {
+            "en": "think = believe (simple), think about = consider. see = understand (simple), see someone = meet.",
+            "de": "think = glauben (simple), think about = überlegen. see = verstehen (simple), see someone = treffen."
+          },
+          "example": "I'm seeing my lawyer tomorrow."
+        },
+        {
+          "title": {
+            "en": "taste and smell",
+            "de": "taste und smell"
+          },
+          "text": {
+            "en": "A quality: The soup tastes salty. Somebody doing it: The chef is tasting the soup.",
+            "de": "Eine Eigenschaft: The soup tastes salty. Jemand tut es: The chef is tasting the soup."
+          },
+          "example": "This milk smells strange."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "We have a new product.",
+          "mark": [
+            "have"
+          ],
+          "why": {
+            "en": "have = besitzen -> state -> simple.",
+            "de": "have = besitzen -> Zustand -> simple."
+          }
+        },
+        "wrong": {
+          "sentence": "We are having a new product.",
+          "mark": [
+            "are having"
+          ],
+          "why": {
+            "en": "Owning is not an action.",
+            "de": "Besitzen ist keine Handlung."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "State meaning -> simple only",
+          "de": "Zustand -> nur simple"
+        },
+        {
+          "en": "Action meaning -> progressive possible",
+          "de": "Handlung -> progressive möglich"
+        },
+        {
+          "en": "have lunch, think about, see someone = actions",
+          "de": "have lunch, think about, see someone = Handlungen"
+        }
+      ],
       "use": "Some state verbs also have an action meaning. State meaning -> simple only. Action meaning -> progressive possible.",
       "form": "have (= possess) -> simple; have lunch / a good time / a hard time -> progressive possible. The same with see (understand / meet), think (believe / consider), feel (seem / be doing), taste and smell (quality / action).",
       "note": "Ask yourself: is somebody doing something? Then the progressive is possible. Is it a state or a quality? Then simple.",
@@ -1127,7 +2016,12 @@
             "have",
             "has"
           ],
-          "hint": "(have)"
+          "hint": "(have)",
+          "tip": {
+            "en": "have lunch is an action. Today.",
+            "de": "have lunch ist eine Handlung. Heute."
+          },
+          "step": 0
         },
         {
           "sentence": "They ___ a budget for the project.",
@@ -1139,7 +2033,12 @@
             "aren't having",
             "are not having"
           ],
-          "hint": "(not / have)"
+          "hint": "(not / have)",
+          "tip": {
+            "en": "have = besitzen. Negative.",
+            "de": "have = besitzen. Verneint."
+          },
+          "step": 0
         },
         {
           "sentence": "I ___ what you mean.",
@@ -1150,7 +2049,12 @@
             "am seeing",
             "sees"
           ],
-          "hint": "(see)"
+          "hint": "(see)",
+          "tip": {
+            "en": "Here the verb means understand.",
+            "de": "Hier heißt das Verb verstehen."
+          },
+          "step": 1
         },
         {
           "sentence": "I ___ Jade tomorrow - we're discussing the contract.",
@@ -1162,7 +2066,12 @@
             "see",
             "sees"
           ],
-          "hint": "(see)"
+          "hint": "(see)",
+          "tip": {
+            "en": "see = meet. Tomorrow.",
+            "de": "see = treffen. Morgen."
+          },
+          "step": 1
         },
         {
           "sentence": "I ___ about changing jobs.",
@@ -1174,7 +2083,12 @@
             "think",
             "thinks"
           ],
-          "hint": "(think)"
+          "hint": "(think)",
+          "tip": {
+            "en": "think about = consider.",
+            "de": "think about = überlegen."
+          },
+          "step": 1
         },
         {
           "sentence": "I ___ your idea is excellent.",
@@ -1185,7 +2099,12 @@
             "am thinking",
             "thinks"
           ],
-          "hint": "(think)"
+          "hint": "(think)",
+          "tip": {
+            "en": "Here the verb means: my opinion.",
+            "de": "Hier heißt das Verb: meine Meinung."
+          },
+          "step": 1
         },
         {
           "sentence": "The cake ___ wonderful.",
@@ -1196,7 +2115,12 @@
             "is tasting",
             "taste"
           ],
-          "hint": "(taste)"
+          "hint": "(taste)",
+          "tip": {
+            "en": "A quality of the cake.",
+            "de": "Eine Eigenschaft des Kuchens."
+          },
+          "step": 2
         },
         {
           "sentence": "The chef ___ the soup right now.",
@@ -1207,7 +2131,12 @@
             "tastes",
             "taste"
           ],
-          "hint": "(taste)"
+          "hint": "(taste)",
+          "tip": {
+            "en": "The chef is doing it right now.",
+            "de": "Der Koch tut es gerade."
+          },
+          "step": 2
         },
         {
           "sentence": "Competitors ___ a hard time at the moment.",
@@ -1218,7 +2147,12 @@
             "have",
             "has"
           ],
-          "hint": "(have)"
+          "hint": "(have)",
+          "tip": {
+            "en": "have a hard time = experience.",
+            "de": "have a hard time = Erlebnis."
+          },
+          "step": 0
         }
       ],
       "choices": [
@@ -1232,6 +2166,15 @@
           "why": "think = believe (opinion) -> state -> simple",
           "reasons": [
             "think about = consider -> action -> progressive possible"
+          ],
+          "tip": {
+            "en": "An opinion or considering something?",
+            "de": "Eine Meinung oder etwas überlegen?"
+          },
+          "step": 1,
+          "whyDe": "think = glauben (Meinung) -> Zustand -> simple",
+          "reasonsDe": [
+            "think about = überlegen -> Handlung -> progressive möglich"
           ]
         },
         {
@@ -1244,6 +2187,15 @@
           "why": "have a good time = experience -> action -> progressive possible",
           "reasons": [
             "have = possess -> state -> simple"
+          ],
+          "tip": {
+            "en": "have a great time = experience.",
+            "de": "have a great time = Erlebnis."
+          },
+          "step": 0,
+          "whyDe": "have a good time = Erlebnis -> Handlung -> progressive möglich",
+          "reasonsDe": [
+            "have = besitzen -> Zustand -> simple"
           ]
         },
         {
@@ -1256,6 +2208,15 @@
           "why": "quality of the milk -> state -> simple",
           "reasons": [
             "somebody is doing the action -> progressive possible"
+          ],
+          "tip": {
+            "en": "A quality or somebody doing it?",
+            "de": "Eine Eigenschaft oder tut es jemand?"
+          },
+          "step": 2,
+          "whyDe": "Eigenschaft der Milch -> Zustand -> simple",
+          "reasonsDe": [
+            "jemand tut es -> progressive möglich"
           ]
         },
         {
@@ -1268,6 +2229,15 @@
           "why": "somebody is doing the action right now -> progressive",
           "reasons": [
             "a quality -> state -> simple"
+          ],
+          "tip": {
+            "en": "Somebody is doing it right now.",
+            "de": "Jemand tut es gerade."
+          },
+          "step": 2,
+          "whyDe": "jemand tut es gerade -> progressive",
+          "reasonsDe": [
+            "eine Eigenschaft -> Zustand -> simple"
           ]
         }
       ],
@@ -1281,7 +2251,12 @@
             "We are having lunch right now.",
             "We're having lunch.",
             "We are having lunch."
-          ]
+          ],
+          "tip": {
+            "en": "zu Mittag essen = action.",
+            "de": "zu Mittag essen = Handlung."
+          },
+          "step": 0
         },
         {
           "de": "Ich denke, das ist eine gute Idee.",
@@ -1291,7 +2266,12 @@
             "I think it is a good idea.",
             "I think it's a good idea.",
             "I think this is a good idea."
-          ]
+          ],
+          "tip": {
+            "en": "Ich denke = my opinion.",
+            "de": "Ich denke = meine Meinung."
+          },
+          "step": 1
         },
         {
           "de": "Ich überlege, ein Auto zu kaufen.",
@@ -1302,14 +2282,24 @@
             "I am thinking of buying a car.",
             "I'm considering buying a car.",
             "I am considering buying a car."
-          ]
+          ],
+          "tip": {
+            "en": "überlegen = think about, action.",
+            "de": "überlegen = think about, Handlung."
+          },
+          "step": 1
         },
         {
           "de": "Hast du ein Auto?",
           "answer": [
             "Do you have a car?",
             "Have you got a car?"
-          ]
+          ],
+          "tip": {
+            "en": "haben = besitzen. Question.",
+            "de": "haben = besitzen. Frage."
+          },
+          "step": 0
         },
         {
           "de": "Sie trifft morgen ihren Anwalt.",
@@ -1318,7 +2308,12 @@
             "She is seeing her lawyer tomorrow.",
             "She's meeting her lawyer tomorrow.",
             "She is meeting her lawyer tomorrow."
-          ]
+          ],
+          "tip": {
+            "en": "treffen = see, arranged.",
+            "de": "treffen = see, verabredet."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -1327,7 +2322,13 @@
           "correct": [
             "We have a new product."
           ],
-          "why": "have = possess -> state -> simple"
+          "why": "have = possess -> state -> simple",
+          "tip": {
+            "en": "have = besitzen.",
+            "de": "have = besitzen."
+          },
+          "step": 0,
+          "whyDe": "have = besitzen -> Zustand -> simple"
         },
         {
           "wrong": "I am thinking he is on the wrong track.",
@@ -1335,7 +2336,13 @@
             "I think he is on the wrong track.",
             "I think he's on the wrong track."
           ],
-          "why": "think = opinion -> state -> simple"
+          "why": "think = opinion -> state -> simple",
+          "tip": {
+            "en": "think = opinion.",
+            "de": "think = Meinung."
+          },
+          "step": 1,
+          "whyDe": "think = Meinung -> Zustand -> simple"
         },
         {
           "wrong": "Look at them - they have a great time!",
@@ -1343,14 +2350,26 @@
             "Look at them - they're having a great time!",
             "Look at them - they are having a great time!"
           ],
-          "why": "have a good time = experience -> action -> progressive"
+          "why": "have a good time = experience -> action -> progressive",
+          "tip": {
+            "en": "have a great time = experience. Look!",
+            "de": "have a great time = Erlebnis. Look!"
+          },
+          "step": 0,
+          "whyDe": "have a good time = Erlebnis -> Handlung -> progressive"
         },
         {
           "wrong": "This soup is tasting too salty.",
           "correct": [
             "This soup tastes too salty."
           ],
-          "why": "quality -> state -> simple"
+          "why": "quality -> state -> simple",
+          "tip": {
+            "en": "A quality of the soup.",
+            "de": "Eine Eigenschaft der Suppe."
+          },
+          "step": 2,
+          "whyDe": "Eigenschaft -> Zustand -> simple"
         }
       ]
     }
