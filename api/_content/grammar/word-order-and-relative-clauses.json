@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "word-order-and-relative-clauses",
-  "version": 2,
+  "version": 3,
   "title": "Word Order and Relative Clauses",
   "language": "Englisch",
   "topics": [
@@ -9,6 +9,99 @@
       "id": "basic-word-order",
       "learnType": "rule",
       "name": "Basic word order: S-V-O-M-P-T",
+      "intro": {
+        "en": "German moves the verb around: Gestern haben wir ... / dass er in Berlin arbeitet. English keeps a fixed order: subject, verb, object – always.",
+        "de": "Deutsch verschiebt das Verb: Gestern haben wir ... / dass er in Berlin arbeitet. Englisch hat eine feste Reihenfolge: Subjekt, Verb, Objekt – immer."
+      },
+      "build": {
+        "text": {
+          "en": "Subject – Verb – Object – Manner – Place – Time. A time word can go to the front, but the subject still comes before the verb.",
+          "de": "Subjekt – Verb – Objekt – Art und Weise – Ort – Zeit. Eine Zeitangabe kann nach vorne, aber das Subjekt steht trotzdem vor dem Verb."
+        },
+        "example": "Yesterday we signed the contract."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "No verb swap",
+            "de": "Kein Verbtausch"
+          },
+          "text": {
+            "en": "After Yesterday, Tomorrow, Last week: subject first, then verb. Not: Yesterday have we ...",
+            "de": "Nach Yesterday, Tomorrow, Last week: zuerst Subjekt, dann Verb. Nicht: Yesterday have we ..."
+          },
+          "example": "Last week she wrote the report."
+        },
+        {
+          "title": {
+            "en": "No verb at the end",
+            "de": "Kein Verb am Ende"
+          },
+          "text": {
+            "en": "After that, because, if: same order. I know that he works in Berlin.",
+            "de": "Nach that, because, if: gleiche Reihenfolge. I know that he works in Berlin."
+          },
+          "example": "I know that she is coming tomorrow."
+        },
+        {
+          "title": {
+            "en": "Verb + object together",
+            "de": "Verb + Objekt zusammen"
+          },
+          "text": {
+            "en": "Nothing between verb and object: I like this idea very much.",
+            "de": "Nichts zwischen Verb und Objekt: I like this idea very much."
+          },
+          "example": "He speaks Japanese very well."
+        },
+        {
+          "title": {
+            "en": "Place before time",
+            "de": "Ort vor Zeit"
+          },
+          "text": {
+            "en": "in London last year – not last year in London.",
+            "de": "in London last year – nicht last year in London."
+          },
+          "example": "We met in Vienna in 2019."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Yesterday we signed the contract.",
+          "mark": [
+            "we signed"
+          ],
+          "why": {
+            "en": "Subject before verb, also after a time word.",
+            "de": "Subjekt vor Verb, auch nach einer Zeitangabe."
+          }
+        },
+        "wrong": {
+          "sentence": "Yesterday have we signed the contract.",
+          "mark": [
+            "have we"
+          ],
+          "why": {
+            "en": "German word order – English does not swap subject and verb.",
+            "de": "Deutsche Wortstellung – Englisch tauscht Subjekt und Verb nicht."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "S – V – O – Manner – Place – Time",
+          "de": "S – V – O – Art – Ort – Zeit"
+        },
+        {
+          "en": "No verb swap after a time word",
+          "de": "Kein Verbtausch nach einer Zeitangabe"
+        },
+        {
+          "en": "No verb at the end of a clause",
+          "de": "Kein Verb am Satzende"
+        }
+      ],
       "use": "English statements have a fixed order: Subject - Verb - Object - Manner - Place - Time. Unlike German, the verb does not move to second position after an introductory element and does not go to the end of a subordinate clause.",
       "form": "Subject + verb + object + manner + place + time: We presented the results confidently in Frankfurt last week. Time can also go to the front: Last year, we met in London. Never put an adverb between verb and object.",
       "signalWords": [
@@ -50,7 +143,12 @@
             "will we announce",
             "we announce will"
           ],
-          "hint": "(we / will announce)"
+          "hint": "(we / will announce)",
+          "tip": {
+            "en": "After Tomorrow: subject first.",
+            "de": "Nach Tomorrow: zuerst das Subjekt."
+          },
+          "step": 0
         },
         {
           "sentence": "She told me that ___ the job.",
@@ -61,7 +159,12 @@
             "she the job had accepted",
             "had she accepted"
           ],
-          "hint": "(she / had accepted)"
+          "hint": "(she / had accepted)",
+          "tip": {
+            "en": "After that: normal order, verb not at the end.",
+            "de": "Nach that: normale Reihenfolge, Verb nicht am Ende."
+          },
+          "step": 1
         },
         {
           "sentence": "We sold ___.",
@@ -72,7 +175,12 @@
             "last year in Spain many cars",
             "in Spain many cars last year"
           ],
-          "hint": "(many cars / in Spain / last year)"
+          "hint": "(many cars / in Spain / last year)",
+          "tip": {
+            "en": "Object – place – time.",
+            "de": "Objekt – Ort – Zeit."
+          },
+          "step": 3
         },
         {
           "sentence": "He speaks ___.",
@@ -83,7 +191,12 @@
             "very well Japanese",
             "well very Japanese"
           ],
-          "hint": "(Japanese / very well)"
+          "hint": "(Japanese / very well)",
+          "tip": {
+            "en": "Verb + object together, then how.",
+            "de": "Verb + Objekt zusammen, dann wie."
+          },
+          "step": 2
         },
         {
           "sentence": "I think ___ a good offer.",
@@ -94,7 +207,12 @@
             "is it",
             "it a good offer is"
           ],
-          "hint": "(it / is)"
+          "hint": "(it / is)",
+          "tip": {
+            "en": "After I think: subject + verb.",
+            "de": "Nach I think: Subjekt + Verb."
+          },
+          "step": 1
         },
         {
           "sentence": "Last month, ___ two new employees.",
@@ -105,7 +223,12 @@
             "hired we",
             "have we hired"
           ],
-          "hint": "(we / hired)"
+          "hint": "(we / hired)",
+          "tip": {
+            "en": "After Last month: subject first.",
+            "de": "Nach Last month: zuerst das Subjekt."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -120,7 +243,12 @@
             "Tomorrow I fly to Paris.",
             "Tomorrow I will fly to Paris.",
             "I will fly to Paris tomorrow."
-          ]
+          ],
+          "tip": {
+            "en": "Morgen fliege ich: subject before verb.",
+            "de": "Morgen fliege ich: Subjekt vor Verb."
+          },
+          "step": 0
         },
         {
           "de": "Ich weiß, dass sie morgen kommt.",
@@ -135,7 +263,12 @@
             "I know that she'll come tomorrow.",
             "I know that she comes tomorrow.",
             "I know she comes tomorrow."
-          ]
+          ],
+          "tip": {
+            "en": "dass sie kommt: verb not at the end.",
+            "de": "dass sie kommt: Verb nicht am Ende."
+          },
+          "step": 1
         },
         {
           "de": "Wir haben uns 2019 in Wien kennengelernt.",
@@ -143,7 +276,12 @@
             "We met in Vienna in 2019.",
             "In 2019 we met in Vienna.",
             "In 2019, we met in Vienna."
-          ]
+          ],
+          "tip": {
+            "en": "Place before time.",
+            "de": "Ort vor Zeit."
+          },
+          "step": 3
         },
         {
           "de": "Letzte Woche hat sie den Bericht geschrieben.",
@@ -151,7 +289,12 @@
             "Last week she wrote the report.",
             "Last week, she wrote the report.",
             "She wrote the report last week."
-          ]
+          ],
+          "tip": {
+            "en": "Letzte Woche hat sie: subject before verb.",
+            "de": "Letzte Woche hat sie: Subjekt vor Verb."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -160,21 +303,39 @@
           "correct": [
             "Yesterday we signed the contract."
           ],
-          "why": "subject before verb"
+          "why": "subject before verb",
+          "tip": {
+            "en": "Look at the order after Yesterday.",
+            "de": "Schau auf die Reihenfolge nach Yesterday."
+          },
+          "step": 0,
+          "whyDe": "Subjekt vor Verb"
         },
         {
           "wrong": "I like very much this idea.",
           "correct": [
             "I like this idea very much."
           ],
-          "why": "no adverb between verb and object"
+          "why": "no adverb between verb and object",
+          "tip": {
+            "en": "very much stands between verb and object.",
+            "de": "very much steht zwischen Verb und Objekt."
+          },
+          "step": 2,
+          "whyDe": "kein Adverb zwischen Verb und Objekt"
         },
         {
           "wrong": "I know that he in Berlin works.",
           "correct": [
             "I know that he works in Berlin."
           ],
-          "why": "the verb does not go to the end"
+          "why": "the verb does not go to the end",
+          "tip": {
+            "en": "Where is the verb after that?",
+            "de": "Wo steht das Verb nach that?"
+          },
+          "step": 1,
+          "whyDe": "das Verb kommt nicht ans Ende"
         },
         {
           "wrong": "We met last year in London.",
@@ -183,29 +344,60 @@
             "Last year we met in London.",
             "Last year, we met in London."
           ],
-          "why": "place before time"
+          "why": "place before time",
+          "tip": {
+            "en": "Which comes first: place or time?",
+            "de": "Was kommt zuerst: Ort oder Zeit?"
+          },
+          "step": 3,
+          "whyDe": "Ort vor Zeit"
         }
       ],
       "order": [
         {
           "sentence": "We presented the new strategy in Munich last week.",
-          "de": "Wir haben letzte Woche in München die neue Strategie vorgestellt."
+          "de": "Wir haben letzte Woche in München die neue Strategie vorgestellt.",
+          "tip": {
+            "en": "S – V – O – place – time.",
+            "de": "S – V – O – Ort – Zeit."
+          },
+          "step": 3
         },
         {
           "sentence": "Yesterday our team signed the contract.",
-          "de": "Gestern hat unser Team den Vertrag unterschrieben."
+          "de": "Gestern hat unser Team den Vertrag unterschrieben.",
+          "tip": {
+            "en": "Time word, then subject, then verb.",
+            "de": "Zeitangabe, dann Subjekt, dann Verb."
+          },
+          "step": 0
         },
         {
           "sentence": "I know that she works in Hamburg.",
-          "de": "Ich weiß, dass sie in Hamburg arbeitet."
+          "de": "Ich weiß, dass sie in Hamburg arbeitet.",
+          "tip": {
+            "en": "After that: subject + verb.",
+            "de": "Nach that: Subjekt + Verb."
+          },
+          "step": 1
         },
         {
           "sentence": "He explained the figures clearly at the meeting yesterday.",
-          "de": "Er hat die Zahlen gestern beim Meeting klar erklärt."
+          "de": "Er hat die Zahlen gestern beim Meeting klar erklärt.",
+          "tip": {
+            "en": "Object – manner – place – time.",
+            "de": "Objekt – Art – Ort – Zeit."
+          },
+          "step": 3
         },
         {
           "sentence": "I like your proposal very much.",
-          "de": "Dein Vorschlag gefällt mir sehr gut."
+          "de": "Dein Vorschlag gefällt mir sehr gut.",
+          "tip": {
+            "en": "Verb + object, then very much.",
+            "de": "Verb + Objekt, dann very much."
+          },
+          "step": 2
         }
       ]
     },
@@ -213,6 +405,88 @@
       "id": "relative-pronouns",
       "learnType": "form",
       "name": "Relative pronouns: who, which, that, whose ...",
+      "intro": {
+        "en": "A relative clause adds information about a noun: the man who called. Which word starts it depends on what it refers to – a person, a thing, a place or a time.",
+        "de": "Ein Relativsatz gibt mehr Information zu einem Nomen: the man who called. Welches Wort ihn einleitet, hängt vom Bezugswort ab – Person, Ding, Ort oder Zeit."
+      },
+      "build": {
+        "text": {
+          "en": "who = people. which = things. that = both (defining only). whose = possession. where = place. when = time. whom after prepositions.",
+          "de": "who = Personen. which = Dinge. that = beides (nur bestimmend). whose = Besitz. where = Ort. when = Zeit. whom nach Präpositionen."
+        },
+        "example": "The consultant who advised us was excellent."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "People or things?",
+            "de": "Personen oder Dinge?"
+          },
+          "text": {
+            "en": "who for people, which for things. that can replace both in defining clauses.",
+            "de": "who für Personen, which für Dinge. that kann in bestimmenden Sätzen beide ersetzen."
+          },
+          "example": "This is the product which we sell."
+        },
+        {
+          "title": {
+            "en": "whose = deren / dessen",
+            "de": "whose = deren / dessen"
+          },
+          "text": {
+            "en": "Possession, for people and things. Not who's (= who is).",
+            "de": "Besitz, für Personen und Dinge. Nicht who's (= who is)."
+          },
+          "example": "The client whose contract expires ..."
+        },
+        {
+          "title": {
+            "en": "where, when, whom",
+            "de": "where, when, whom"
+          },
+          "text": {
+            "en": "where = place, when = time. After a preposition (formal): to whom, with whom.",
+            "de": "where = Ort, when = Zeit. Nach einer Präposition (förmlich): to whom, with whom."
+          },
+          "example": "That's the hotel where we stayed."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I spoke to the man who called yesterday.",
+          "mark": [
+            "who called"
+          ],
+          "why": {
+            "en": "A person -> who.",
+            "de": "Eine Person -> who."
+          }
+        },
+        "wrong": {
+          "sentence": "I spoke to the man which called yesterday.",
+          "mark": [
+            "which called"
+          ],
+          "why": {
+            "en": "which is for things, not people.",
+            "de": "which ist für Dinge, nicht für Personen."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "who = people, which = things, that = both",
+          "de": "who = Personen, which = Dinge, that = beides"
+        },
+        {
+          "en": "whose = possession (not who's)",
+          "de": "whose = Besitz (nicht who's)"
+        },
+        {
+          "en": "where = place, when = time, whom after prepositions",
+          "de": "where = Ort, when = Zeit, whom nach Präpositionen"
+        }
+      ],
       "use": "A relative clause gives more information about a noun. The relative pronoun depends on what it refers to.",
       "form": "who = people (subject or object). whom = people as object (formal) and after prepositions. which = things, animals. that = people or things, only in defining clauses. whose = possession (people and things). where = place, when = time.",
       "note": "who's = who is / who has; whose = possession. In formal writing use whom after a preposition: the investor to whom we spoke.",
@@ -249,7 +523,12 @@
             "which",
             "whose"
           ],
-          "hint": "(who / which / whose)"
+          "hint": "(who / which / whose)",
+          "tip": {
+            "en": "An engineer is a person.",
+            "de": "Ein Ingenieur ist eine Person."
+          },
+          "step": 0
         },
         {
           "sentence": "The software ___ we use is outdated.",
@@ -262,7 +541,12 @@
             "who",
             "whose"
           ],
-          "hint": "(who / which / whose / Ø)"
+          "hint": "(who / which / whose / Ø)",
+          "tip": {
+            "en": "Software is a thing.",
+            "de": "Software ist ein Ding."
+          },
+          "step": 0
         },
         {
           "sentence": "She's the colleague ___ husband works at the bank.",
@@ -273,7 +557,12 @@
             "who's",
             "which"
           ],
-          "hint": "(who / whose / which)"
+          "hint": "(who / whose / which)",
+          "tip": {
+            "en": "Her husband – possession.",
+            "de": "Ihr Ehemann – Besitz."
+          },
+          "step": 1
         },
         {
           "sentence": "That's the hotel ___ we stayed last year.",
@@ -284,7 +573,12 @@
             "which",
             "when"
           ],
-          "hint": "(where / when / which)"
+          "hint": "(where / when / which)",
+          "tip": {
+            "en": "A hotel is a place.",
+            "de": "Ein Hotel ist ein Ort."
+          },
+          "step": 2
         },
         {
           "sentence": "2020 was the year ___ everything changed.",
@@ -295,7 +589,12 @@
             "where",
             "which"
           ],
-          "hint": "(where / when / which)"
+          "hint": "(where / when / which)",
+          "tip": {
+            "en": "A year is a time.",
+            "de": "Ein Jahr ist eine Zeit."
+          },
+          "step": 2
         },
         {
           "sentence": "The supplier with ___ we negotiated was very fair.",
@@ -306,7 +605,12 @@
             "who",
             "which"
           ],
-          "hint": "(who / whom / which)"
+          "hint": "(who / whom / which)",
+          "tip": {
+            "en": "After the preposition with.",
+            "de": "Nach der Präposition with."
+          },
+          "step": 2
         },
         {
           "sentence": "A company ___ products are cheap can grow fast.",
@@ -317,7 +621,12 @@
             "which",
             "who's"
           ],
-          "hint": "(whose / which / who's)"
+          "hint": "(whose / which / who's)",
+          "tip": {
+            "en": "Its products – possession.",
+            "de": "Ihre Produkte – Besitz."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -329,7 +638,12 @@
             "The man who phoned was my boss.",
             "The man that phoned was my boss.",
             "The man who rang was my boss."
-          ]
+          ],
+          "tip": {
+            "en": "der Mann – a person.",
+            "de": "der Mann – eine Person."
+          },
+          "step": 0
         },
         {
           "de": "Das ist das Produkt, das wir verkaufen.",
@@ -341,7 +655,12 @@
             "That is the product that we sell.",
             "That is the product we sell.",
             "That's the product we sell."
-          ]
+          ],
+          "tip": {
+            "en": "das Produkt – a thing.",
+            "de": "das Produkt – ein Ding."
+          },
+          "step": 0
         },
         {
           "de": "Die Frau, deren Auto kaputt ist, kommt später.",
@@ -350,7 +669,12 @@
             "The woman whose car is broken is coming later.",
             "The woman whose car has broken down is coming later.",
             "The woman whose car has broken down will come later."
-          ]
+          ],
+          "tip": {
+            "en": "deren = possession.",
+            "de": "deren = Besitz."
+          },
+          "step": 1
         },
         {
           "de": "Das ist die Stadt, in der ich geboren wurde.",
@@ -360,7 +684,12 @@
             "This is the town where I was born.",
             "This is the city in which I was born.",
             "That's the city where I was born."
-          ]
+          ],
+          "tip": {
+            "en": "in der = place.",
+            "de": "in der = Ort."
+          },
+          "step": 2
         }
       ],
       "fixes": [
@@ -370,14 +699,26 @@
             "I spoke to the man who called yesterday.",
             "I spoke to the man that called yesterday."
           ],
-          "why": "who for people"
+          "why": "who for people",
+          "tip": {
+            "en": "A man is a person.",
+            "de": "Ein Mann ist eine Person."
+          },
+          "step": 0,
+          "whyDe": "who für Personen"
         },
         {
           "wrong": "We visited the client who's contract expires soon.",
           "correct": [
             "We visited the client whose contract expires soon."
           ],
-          "why": "whose = possession"
+          "why": "whose = possession",
+          "tip": {
+            "en": "who's = who is.",
+            "de": "who's = who is."
+          },
+          "step": 1,
+          "whyDe": "whose = Besitz"
         },
         {
           "wrong": "This is the room which we have our meetings.",
@@ -385,14 +726,26 @@
             "This is the room where we have our meetings.",
             "This is the room in which we have our meetings."
           ],
-          "why": "place -> where"
+          "why": "place -> where",
+          "tip": {
+            "en": "A room is a place.",
+            "de": "Ein Raum ist ein Ort."
+          },
+          "step": 2,
+          "whyDe": "Ort -> where"
         },
         {
           "wrong": "The investor to who we spoke was interested.",
           "correct": [
             "The investor to whom we spoke was interested."
           ],
-          "why": "after a preposition: whom"
+          "why": "after a preposition: whom",
+          "tip": {
+            "en": "After the preposition to.",
+            "de": "Nach der Präposition to."
+          },
+          "step": 2,
+          "whyDe": "nach einer Präposition: whom"
         }
       ]
     },
@@ -400,6 +753,88 @@
       "id": "defining-or-non-defining",
       "learnType": "compare",
       "name": "Defining or non-defining relative clause?",
+      "intro": {
+        "en": "Is the relative clause needed to know which one you mean? Or is it just extra information? That decides about commas and about that.",
+        "de": "Braucht man den Relativsatz, um zu wissen, wer gemeint ist? Oder ist er nur Zusatzinfo? Das entscheidet über Kommas und über that."
+      },
+      "build": {
+        "text": {
+          "en": "Defining (which one?): no commas, that possible. Non-defining (extra info): commas, who / which, never that.",
+          "de": "Bestimmend (welcher?): keine Kommas, that möglich. Nicht bestimmend (Zusatzinfo): Kommas, who / which, nie that."
+        },
+        "example": "The report that I wrote ... / Our CFO, who joined in May, ..."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "The removal test",
+            "de": "Der Weglass-Test"
+          },
+          "text": {
+            "en": "Remove the clause. Still clear who is meant? Then it is extra info: commas.",
+            "de": "Lass den Satz weg. Noch klar, wer gemeint ist? Dann ist es Zusatzinfo: Kommas."
+          },
+          "example": "My brother, who lives in Rome, is a doctor."
+        },
+        {
+          "title": {
+            "en": "Defining: no commas",
+            "de": "Bestimmend: keine Kommas"
+          },
+          "text": {
+            "en": "Customers who pay early get a discount – only those. that is fine.",
+            "de": "Customers who pay early get a discount – nur die. that geht."
+          },
+          "example": "The contract that we signed is valid."
+        },
+        {
+          "title": {
+            "en": "Extra info: commas, no that",
+            "de": "Zusatzinfo: Kommas, kein that"
+          },
+          "text": {
+            "en": "Names, my mother, our CEO are already clear: commas and who / which.",
+            "de": "Namen, my mother, our CEO sind schon klar: Kommas und who / which."
+          },
+          "example": "Our office, which is central, is small."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "The offer that we sent is still valid.",
+          "mark": [
+            "offer that we sent"
+          ],
+          "why": {
+            "en": "Defining: no commas.",
+            "de": "Bestimmend: keine Kommas."
+          }
+        },
+        "wrong": {
+          "sentence": "The offer, that we sent, is still valid.",
+          "mark": [
+            ", that we sent,"
+          ],
+          "why": {
+            "en": "German puts commas around every relative clause – English does not.",
+            "de": "Deutsch setzt um jeden Relativsatz Kommas – Englisch nicht."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Needed to know which one -> no commas, that OK",
+          "de": "Nötig, um zu wissen welcher -> keine Kommas, that ok"
+        },
+        {
+          "en": "Extra info -> commas, who / which",
+          "de": "Zusatzinfo -> Kommas, who / which"
+        },
+        {
+          "en": "Never that after a comma",
+          "de": "Nie that nach einem Komma"
+        }
+      ],
       "use": "A defining clause tells you which one is meant and is necessary for the meaning: no commas, that is possible, and the pronoun can be left out when it is the object. A non-defining clause adds extra information that can be removed: commas around it, no that, the pronoun cannot be left out.",
       "form": "defining: The employees who work in sales get a bonus. (only those) The report (that) I wrote is ready. non-defining: Our CFO, who joined in May, left. (we have one CFO) Our new office, which is in Leipzig, opens in June.",
       "strict": true,
@@ -445,7 +880,12 @@
             "that",
             "which"
           ],
-          "hint": "(who / that / which)"
+          "hint": "(who / that / which)",
+          "tip": {
+            "en": "Commas: extra info about a person.",
+            "de": "Kommas: Zusatzinfo über eine Person."
+          },
+          "step": 2
         },
         {
           "sentence": "The laptop ___ I bought last week is already broken.",
@@ -458,7 +898,12 @@
             "who",
             "whose"
           ],
-          "hint": "(who / that / which / Ø)"
+          "hint": "(who / that / which / Ø)",
+          "tip": {
+            "en": "Needed to know the laptop – no commas.",
+            "de": "Nötig, um den Laptop zu kennen – keine Kommas."
+          },
+          "step": 1
         },
         {
           "sentence": "The Rhine, ___ flows through Cologne, is very long.",
@@ -469,7 +914,12 @@
             "that",
             "who"
           ],
-          "hint": "(who / that / which)"
+          "hint": "(who / that / which)",
+          "tip": {
+            "en": "Commas: extra info about a river.",
+            "de": "Kommas: Zusatzinfo über einen Fluss."
+          },
+          "step": 2
         },
         {
           "sentence": "Customers ___ pay early get a discount.",
@@ -481,7 +931,12 @@
             "which",
             "whose"
           ],
-          "hint": "(who / that / which)"
+          "hint": "(who / that / which)",
+          "tip": {
+            "en": "Which customers? Needed – people.",
+            "de": "Welche Kunden? Nötig – Personen."
+          },
+          "step": 1
         },
         {
           "sentence": "Our main supplier, ___ is based in Poland, has raised its prices.",
@@ -492,7 +947,12 @@
             "that",
             "who"
           ],
-          "hint": "(who / that / which)"
+          "hint": "(who / that / which)",
+          "tip": {
+            "en": "Commas: extra info about a company.",
+            "de": "Kommas: Zusatzinfo über eine Firma."
+          },
+          "step": 2
         },
         {
           "sentence": "Mr Lang, ___ you met yesterday, is our new head of sales.",
@@ -504,7 +964,12 @@
             "that",
             "which"
           ],
-          "hint": "(who / whom / that - non-defining)"
+          "hint": "(who / whom / that - non-defining)",
+          "tip": {
+            "en": "Commas: extra info about a person.",
+            "de": "Kommas: Zusatzinfo über eine Person."
+          },
+          "step": 2
         }
       ],
       "translate": [
@@ -512,7 +977,12 @@
           "de": "Mein Bruder, der in Rom lebt, ist Arzt.",
           "answer": [
             "My brother, who lives in Rome, is a doctor."
-          ]
+          ],
+          "tip": {
+            "en": "Mein Bruder (I have one) – extra info.",
+            "de": "Mein Bruder (ich habe einen) – Zusatzinfo."
+          },
+          "step": 2
         },
         {
           "de": "Der Vertrag, den wir unterschrieben haben, ist gültig.",
@@ -522,7 +992,12 @@
             "The contract we signed is valid.",
             "The contract that we have signed is valid.",
             "The contract we have signed is valid."
-          ]
+          ],
+          "tip": {
+            "en": "Which contract? Needed – no commas.",
+            "de": "Welcher Vertrag? Nötig – keine Kommas."
+          },
+          "step": 1
         },
         {
           "de": "Unser Büro, das in der Stadtmitte liegt, ist klein.",
@@ -532,14 +1007,24 @@
             "Our office, which is located in the city centre, is small.",
             "Our office, which is located in the city center, is small.",
             "Our office, which is in the town centre, is small."
-          ]
+          ],
+          "tip": {
+            "en": "Unser Büro – extra info about a thing.",
+            "de": "Unser Büro – Zusatzinfo über ein Ding."
+          },
+          "step": 2
         },
         {
           "de": "Kunden, die online bestellen, sparen Geld.",
           "answer": [
             "Customers who order online save money.",
             "Customers that order online save money."
-          ]
+          ],
+          "tip": {
+            "en": "Which customers? Needed – no commas.",
+            "de": "Welche Kunden? Nötig – keine Kommas."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -548,28 +1033,52 @@
           "correct": [
             "The offer that we sent is still valid."
           ],
-          "why": "defining clause: no commas"
+          "why": "defining clause: no commas",
+          "tip": {
+            "en": "Is the clause needed?",
+            "de": "Ist der Satz nötig?"
+          },
+          "step": 1,
+          "whyDe": "bestimmender Satz: keine Kommas"
         },
         {
           "wrong": "Our new trainee, that started in May, has already left.",
           "correct": [
             "Our new trainee, who started in May, has already left."
           ],
-          "why": "no that in non-defining clauses"
+          "why": "no that in non-defining clauses",
+          "tip": {
+            "en": "After a comma – which word?",
+            "de": "Nach einem Komma – welches Wort?"
+          },
+          "step": 2,
+          "whyDe": "kein that in nicht bestimmenden Sätzen"
         },
         {
           "wrong": "My mother who lives in Kiel is a teacher.",
           "correct": [
             "My mother, who lives in Kiel, is a teacher."
           ],
-          "why": "only one mother: non-defining -> commas"
+          "why": "only one mother: non-defining -> commas",
+          "tip": {
+            "en": "How many mothers?",
+            "de": "Wie viele Mütter?"
+          },
+          "step": 0,
+          "whyDe": "nur eine Mutter: nicht bestimmend -> Kommas"
         },
         {
           "wrong": "The new app, that we launched in May, is a success.",
           "correct": [
             "The new app, which we launched in May, is a success."
           ],
-          "why": "no that in non-defining clauses"
+          "why": "no that in non-defining clauses",
+          "tip": {
+            "en": "After a comma – which word?",
+            "de": "Nach einem Komma – welches Wort?"
+          },
+          "step": 2,
+          "whyDe": "kein that in nicht bestimmenden Sätzen"
         }
       ],
       "choices": [
@@ -583,6 +1092,15 @@
           "why": "non-defining (I have one father) -> who, never that",
           "reasons": [
             "defining clause -> that possible"
+          ],
+          "tip": {
+            "en": "One father – extra info.",
+            "de": "Ein Vater – Zusatzinfo."
+          },
+          "step": 2,
+          "whyDe": "nicht bestimmend (ein Vater) -> who, nie that",
+          "reasonsDe": [
+            "bestimmender Satz -> that möglich"
           ]
         },
         {
@@ -595,6 +1113,15 @@
           "why": "defining clause about things -> that / which",
           "reasons": [
             "people -> who"
+          ],
+          "tip": {
+            "en": "Which figures? Needed – things.",
+            "de": "Welche Zahlen? Nötig – Dinge."
+          },
+          "step": 1,
+          "whyDe": "bestimmender Satz über Dinge -> that / which",
+          "reasonsDe": [
+            "Personen -> who"
           ]
         },
         {
@@ -607,6 +1134,15 @@
           "why": "defining clause: no commas",
           "reasons": [
             "commas only around non-defining clauses"
+          ],
+          "tip": {
+            "en": "Which car? Needed – commas or not?",
+            "de": "Welches Auto? Nötig – Kommas oder nicht?"
+          },
+          "step": 1,
+          "whyDe": "bestimmender Satz: keine Kommas",
+          "reasonsDe": [
+            "Kommas nur um nicht bestimmende Sätze"
           ]
         }
       ]
