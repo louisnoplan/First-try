@@ -1,0 +1,127 @@
+# Grammatik-Bibliothek
+
+Die englische Grammatik liegt zentral auf dem Server. In der App lädt man sie kapitelweise herunter und lernt sie offline. Eigene Grammatik anlegen oder importieren gibt es nicht mehr; Vokabeln und Begriffe bleiben wie bisher.
+
+Grundlage der Inhalte ist der eigene Kurs-Guide „English Grammar – Complete Study Guide“ (PDF). Die PDF kommt nie ins Repository.
+
+Der Auftrag ist in drei Teile gegliedert:
+
+| Teil | Inhalt | Stand |
+|---|---|---|
+| 1 | Technik (Server, Laden/Speichern, Oberfläche, eigene Grammatik entfernen, geführter Lernablauf) und 2 Beispielkapitel: „Present Tenses“, „Commas“ | umgesetzt |
+| 2 | Alle übrigen Kapitel nach dem Inhaltsplan unten, Irregular Verbs als Vokabelstapel | offen |
+| 3 | Abschluss (Durchsicht, Feinschliff, Doku) | offen |
+
+## Ziel
+
+1. Die englische Grammatik liegt zentral auf dem Server. In der App lädt man Kapitel als Pakete herunter.
+2. Laden dürfen Hauptcode UND Gast-Code (kostet keine KI). Ohne oder mit falschem Code gibt es nichts.
+3. Eigene Grammatik hinzufügen fällt weg. Selbst anlegen und importieren geht nur noch bei Vokabeln und Begriffen.
+4. Jedes Thema hat einen geführten Lernablauf passend zu seiner Art.
+
+## Arbeitsweise
+
+- Bestehende Muster nutzen (Repositories, `jsonEndpoint`, `dispatch`, Zod, UI-Bausteine). App-Texte Deutsch, mobile first, hell/dunkel.
+- Ein Commit pro Phase; nach jeder Phase laufen `npm test` und `npm run build`.
+- Das Repository ist bewusst öffentlich (Entscheidung des Eigentümers). Die Code-Sperre soll nur verhindern, dass Leute mit der App ohne gültigen Code an die Grammatik kommen.
+
+## Technik (Teil 1)
+
+### Server
+
+- Inhalte als JSON unter `api/_content/grammar/`: `catalog.json` plus eine Datei pro Kapitel. Nie in `public/`, im Client-Bundle oder im Service-Worker-Precache.
+- `api/grammar/[name].ts` mit `dispatch` (Vercel-Limit 12 Functions):
+  - `GET /api/grammar/catalog` – Kapitel mit `id`, `title`, `order`, `section` (`course` | `extra`), `mode`, Themenzahl, `version`
+  - `GET /api/grammar/chapter?id=…` – ein ganzes Kapitel
+- `checkAccessCode`: Hauptcode und Gast-Code bekommen Daten, sonst 401. Kein `ANTHROPIC_API_KEY` nötig.
+- Die Kapitel-id wird nur im Katalog nachgeschlagen, nie als Dateipfad benutzt. Unbekannt → 404.
+- Die JSON-Dateien werden statisch importiert; Vercel bündelt sie dadurch in die Function.
+- Neues Kapitel: Datei anlegen, in `catalog.json` eintragen, in `api/_lib/grammarLibrary.ts` importieren, `version` erhöhen bei Änderungen. `npm run check:content` prüft alles.
+
+### Laden und Speichern
+
+- Jedes Kapitel ist intern ein Grammatik-Stapel mit `libraryId` und `libraryVersion`; jedes Thema hat eine feste `libraryTopicId`.
+- Laden pro Kapitel und „Alle Kapitel laden“; jedes Kapitel wird in einer eigenen Transaktion gespeichert, fertige Kapitel bleiben bei Abbruch erhalten.
+- Neuere Server-Version → „Aktualisieren“. Fortschritt bleibt über `libraryTopicId` erhalten.
+- Fällt ein Thema weg, wird es als „veraltet“ (`obsolete`) markiert und behalten, bis man es löscht.
+- Bibliotheks-Themen sind schreibgeschützt und nicht exportierbar. Sicherungen enthalten sie (damit die Wiederherstellung offline geht).
+
+### Oberfläche
+
+Englisch → Grammatik → Kapitel → Thema.
+
+- Status eines Themas: **neu** = nicht begonnen; **in Arbeit** = Stufe mc/write oder review mit weniger als 2 erfolgreichen Wiederholungen; **sicher** = review mit mindestens 2 erfolgreichen Wiederholungen.
+
+### Geführter Lernablauf
+
+Rahmen pro Thema: 1. Einstieg (2–3 Testfragen ohne Wertung) → 2. Verstehen → 3. Üben (erkennen → selbst schreiben) → 4. Wiederholen (Spaced Repetition, gemischt).
+
+| `learnType` | Verstehen | Üben |
+|---|---|---|
+| `form` | Erklärung, Bauplan, Signalwörter, Beispiele | MC → Lücken → umformen → übersetzen |
+| `compare` | zwei Sätze nebeneinander, Unterschied, Entscheidungsfrage | „A oder B?“ mit Begründung → gemischte Lücken → übersetzen |
+| `rule` | kurze Regel, richtig/falsch, Ausnahmen | Fehler finden → korrigieren oder Satz ordnen → übersetzen |
+| `memo` | kleine Gruppen, Merksatz | Karteikarten → Lücken → übersetzen, kürzere Abstände |
+
+Abschlusstest pro Kapitel: ca. 15 gemischte Aufgaben ohne Regelhinweis, nur lokal prüfbar (offline); am Ende Ergebnis, Fehler mit Begründung, schwächste Themen zum Üben. Der Test ändert den Lernstand nicht.
+
+## Inhaltsplan (umgesetzt in Teil 2)
+
+### Kurs (`section: "course"`)
+
+1. **Nouns** – mass nouns, unit words, number/amount und fewer/less, singular nouns ending in -s, countable vs. uncountable meaning, collective nouns, plural-only nouns, amounts and sums, plural forms | compare, Plural form
+2. **Articles** – a/an, a/an use, the, zero article, general vs. specific, places with a purpose, geographical names, institutions and groups, few/a few, little/a little, fixed expressions | compare, Namen/Wendungen memo
+3. **Pronouns and Possessives** – subject/object case, who/whom, reflexives, agreement, possessive apostrophe, its/it's u. ä. | rule
+4. **Adjectives and Adverbs** – adjective or adverb, linking verbs, adverb forms, hard/hardly u. ä., adverb position, comparison, comparison structures, adjective order, negative prefixes | rule, Steigerung form, Präfixe memo
+5. **Questions and Negatives** – auxiliary, do/does/did, subject questions, short answers and question tags, indirect questions | form
+6. **Present Tenses** – present simple, present progressive, simple vs. progressive, state verbs, state vs. action meaning | form, Vergleiche compare *(Beispielkapitel, Teil 1)*
+7. **Past Tenses** – past simple, past progressive, past perfect, used to/would, mixed | form, gemischt compare
+8. **Present Perfect** – form, done deals, past simple vs. present perfect, since/for, simple vs. progressive | form, Vergleiche compare
+9. **Future** – will, going to, present progressive, present simple, future progressive/perfect, choosing | form, Auswahl compare
+10. **Conditionals** – zero/first, second, third, mixed, alternatives to if, wish/if only, choosing | form, Auswahl compare
+11. **Gerund and Infinitive** – verbs + gerund, after prepositions, verbs + infinitive, bare infinitive, different meaning, used to/be used to, suggest/recommend | memo, Bedeutung compare
+12. **Prepositions** – verb + prep, adjective + prep, English vs. German, time, by/until, ago/before/since/for, place, transport, near/nearby | memo, Zeit/Ort compare
+13. **Word Order and Relative Clauses** – S-V-O-M-P-T, relative pronouns, defining vs. non-defining | rule
+14. **Commas** – lists and FANBOYS, introductory elements, extra information, relative clauses, no comma (that, second verb, following clause), quotes, dates and letters | rule, strict *(Beispielkapitel, Teil 1)*
+15. **Capitalization** – always, usually lowercase, titles and jobs, regions and directions, headings and colons | rule, strict
+16. **Spelling, Numbers and Dates** – numbers, dates, double letters, silent letters, ie/ei and endings, compounds | rule, strict
+17. **Commonly Confused Words** – time and order, similar adjectives, similar verbs and nouns, small grammar words | compare
+
+**Irregular Verbs** (Anhang A): kein Grammatik-Kapitel, sondern ein fertiger Vokabelstapel (`en` = „go - went - gone“, `de` = Bedeutung), ebenfalls zentral ladbar unter Englisch → Vokabeln (`mode: "vocab"` im Katalog).
+
+### Zusatz (`section: "extra"`)
+
+- **Passive** – all tenses, with modals, is said to/it is said that, have something done | form
+- **Reported Speech** – statements, questions, requests and commands, reporting verbs | form
+- **Modal Verbs** – can/could/be able to, must/have to/mustn't/needn't, should/ought to/may/might, should/must/could have | compare
+- **Linking Words** – contrast, reason and result, purpose and sequence | compare
+- **Advanced Structures (C1)** – inversion, cleft sentences, participle clauses | rule
+
+Themen sind Richtwerte (10–15 Minuten pro Thema); keine Regel aus dem Guide darf verloren gehen.
+
+### Umfang pro Thema
+
+- `name`/`use`/`form`/`note` auf Englisch, `signalWords` wo sinnvoll
+- 4–6 `examples` mit deutscher Übersetzung
+- 6–10 `gaps` (genau eine Lücke, alle richtigen Antworten, 2–3 typische falsche Optionen)
+- 4–6 `translate` DE→EN mit allen Varianten
+- 3–5 `fixes` mit `why`
+- `strict: true` nur bei Kommas, Großschreibung, Rechtschreibung/Zahlen. Bei memo/strict lieber weniger, aber sinnvolle Übungen (begründete Ausnahmen stehen in `minimumExceptions` des Themas).
+
+### Qualität
+
+- Alle „Common mistakes“-Zeilen und „When NOT to use a comma“ sowie Anhang-B-Aufgaben übernehmen (nicht aus dem Workbook).
+- StepUp-Workbook- und Kurssätze nicht wörtlich übernehmen, eigene Sätze mit derselben Regel.
+- Wo der Guide „for the course test“ vorgibt, gilt das; Alternativen in `note`.
+- Jede Aufgabe eindeutig lösbar (alle Antworten in `answer`, oder `hint` legt die Form fest).
+- Britisch UND amerikanisch, Kurz- und Langformen akzeptieren, nur gerade Apostrophe.
+- Beispiele aus Beruf, Studium, Alltag, B1–C1.
+
+## Fertig, wenn (Teil 1)
+
+- Hauptcode und Gast-Code laden die 2 Beispielkapitel und lernen offline; ohne/falscher Code bekommt nichts.
+- Kein Grammatikinhalt in `dist/`.
+- Nirgends mehr eigene Grammatik anlegen/importieren, bei Vokabeln/Begriffen schon.
+- Alte Grammatik-Stapel und Lernstand noch da.
+- Kapitel-Update behält Fortschritt, weggefallene Themen sind „veraltet“.
+- Tests, `check:content`, Build laufen; Doku aktuell.

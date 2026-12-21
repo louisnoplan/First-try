@@ -111,7 +111,7 @@ Tipp: In der Claude Console unter *Limits* ein monatliches Ausgabenlimit setzen.
 | Problem | Ursache / Lösung |
 |---|---|
 | Build schlägt fehl | Unter *Deployments* das Build-Log öffnen. Meist ist eine falsche Node-Version eingestellt: unter *Settings → General → Node.js Version* die neueste LTS wählen. |
-| „No more than 12 Serverless Functions“ | Der Hobby-Plan erlaubt höchstens 12 Functions. Die App nutzt 6 (`grade/[kind]` und `reminders/[action]` bündeln mehrere Endpunkte). Neue Endpunkte deshalb in eine dieser Dateien aufnehmen statt neue Dateien unter `api/` anzulegen. |
+| „No more than 12 Serverless Functions“ | Der Hobby-Plan erlaubt höchstens 12 Functions. Die App nutzt 7 (`grade/[kind]`, `grammar/[name]` und `reminders/[action]` bündeln mehrere Endpunkte). Neue Endpunkte deshalb in eine dieser Dateien aufnehmen statt neue Dateien unter `api/` anzulegen. |
 | „Der Server ist noch nicht eingerichtet“ | `ANTHROPIC_API_KEY` bzw. `APP_ACCESS_CODE` fehlt oder es wurde nicht neu deployt. |
 | „Der Zugangscode stimmt nicht“ | Tippfehler; Groß-/Kleinschreibung beachten. |
 | KI antwortet nicht / „nicht erreichbar“ | In der Claude Console Guthaben und Schlüssel prüfen; *Vercel → Logs* ansehen. |
