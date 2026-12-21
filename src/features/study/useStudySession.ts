@@ -68,7 +68,7 @@ export function useStudySession(scope: StudyScope) {
   /** Zuletzt gestellte Grammatik-Aufgabe je Karte (nicht zweimal dieselbe hintereinander) */
   const lastTask = useRef(new Map<string, string>());
   const summary = useRef<SessionSummary>({ answered: 0, correct: 0, cards: 0, toWrite: 0, toReview: 0, backwards: 0, pending: 0 });
-  const scopeKey = scope.kind === 'deck' ? scope.deckId : scope.mode;
+  const scopeKey = scope.kind === 'deck' ? scope.deckId : scope.kind === 'topic' ? scope.cardId : scope.mode;
 
   const buildQuestion = useCallback((cardId: string): Question | null => {
     const card = cards.current.get(cardId);
@@ -145,7 +145,11 @@ export function useStudySession(scope: StudyScope) {
       const introduced = new Map(d.introducedToday);
       if (extraNew > 0) for (const id of d.decks.keys()) introduced.set(id, (introduced.get(id) ?? 0) - extraNew);
 
-      const queue = buildSession({ candidates: d.candidates, decks: d.decks, introducedToday: introduced, now, size });
+      // Ein einzelnes Thema übt man auf Wunsch immer – auch über das Tageskontingent und vor der Fälligkeit
+      const queue =
+        scope.kind === 'topic'
+          ? d.candidates.map((c) => c.card.id)
+          : buildSession({ candidates: d.candidates, decks: d.decks, introducedToday: introduced, now, size });
       if (queue.length === 0) {
         setPhase({ kind: 'empty', hasNewLeft: d.candidates.some((c) => c.progress.stage === 'new') });
         return;

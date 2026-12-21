@@ -4,6 +4,7 @@ import type { Mode } from '@/domain/types';
 
 export function studyPath(scope: StudyScope): string {
   if (scope.kind === 'deck') return `/lernen?stapel=${scope.deckId}`;
+  if (scope.kind === 'topic') return `/lernen?thema=${scope.cardId}`;
   const lang = scope.language && scope.mode !== 'terms' ? `&sprache=${encodeURIComponent(scope.language)}` : '';
   return `/lernen?modus=${scope.mode}${lang}`;
 }

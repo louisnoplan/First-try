@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { Navigate, useNavigate, useParams } from 'react-router';
+import { chapterPath } from '../library/paths';
 import { useDeckCards, useDeckSummary } from '@/data/hooks';
 import { decks } from '@/data/repositories';
 import { PageHeader } from '@/components/PageHeader';
@@ -75,6 +76,8 @@ export function DeckPage() {
   }
 
   const { deck, stats } = summary;
+  // Kapitel der Grammatik-Bibliothek haben eine eigene Seite
+  if (deck.libraryId) return <Navigate to={chapterPath(deck.libraryId)} replace />;
   const language = deck.mode === 'terms' ? undefined : deckLanguage(deck);
   const listPath = deckListPath(deck.mode, language);
   const isGrammar = deck.mode === 'grammar';

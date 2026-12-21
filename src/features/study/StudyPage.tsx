@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { LIBRARY_LANGUAGE } from '@/domain/library/chapter';
 import { useNavigate, useSearchParams } from 'react-router';
 import { Button } from '@/components/Button';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
@@ -28,6 +29,8 @@ const EXTRA_NEW = 10;
 function scopeFrom(params: URLSearchParams): StudyScope | null {
   const deckId = params.get('stapel');
   if (deckId) return { kind: 'deck', deckId };
+  const cardId = params.get('thema');
+  if (cardId) return { kind: 'topic', cardId };
   const mode = params.get('modus');
   if (mode === 'vocab' || mode === 'terms' || mode === 'grammar') {
     const language = params.get('sprache') ?? undefined;
@@ -50,7 +53,8 @@ function StudySession({ scope }: { scope: StudyScope }) {
   const dismissToast = useDismissToast();
   // Meldungen anderer Seiten (z. B. „Importiert“) würden die Antworten verdecken
   useEffect(dismissToast, [dismissToast]);
-  const backPath = scope.kind === 'deck' ? `/stapel/${scope.deckId}` : deckListPath(scope.mode, scope.language);
+  const backPath =
+    scope.kind === 'deck' ? `/stapel/${scope.deckId}` : scope.kind === 'topic' ? deckListPath('grammar', LIBRARY_LANGUAGE) : deckListPath(scope.mode, scope.language);
 
   const leave = () => {
     const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0;
