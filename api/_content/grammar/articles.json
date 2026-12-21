@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "articles",
-  "version": 2,
+  "version": 3,
   "title": "Articles",
   "language": "Englisch",
   "topics": [
@@ -9,6 +9,88 @@
       "id": "a-or-an",
       "learnType": "form",
       "name": "A or an? The sound decides",
+      "intro": {
+        "en": "a or an? It is not the letter that decides, but the sound at the start of the next word. That is why it is a university, but an hour.",
+        "de": "a oder an? Nicht der Buchstabe entscheidet, sondern der Laut am Anfang des nächsten Wortes. Darum heißt es a university, aber an hour."
+      },
+      "build": {
+        "text": {
+          "en": "a + consonant sound (a company, a user). an + vowel sound (an idea, an hour, an MBA).",
+          "de": "a + Konsonantenlaut (a company, a user). an + Vokallaut (an idea, an hour, an MBA)."
+        },
+        "example": "a university / an hour"
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Listen, don't look",
+            "de": "Hören, nicht sehen"
+          },
+          "text": {
+            "en": "university and European start with a /j/ sound -> a. hour and honest have a silent h -> an.",
+            "de": "university und European beginnen mit /j/ -> a. hour und honest haben ein stummes h -> an."
+          },
+          "example": "an honest answer"
+        },
+        {
+          "title": {
+            "en": "Abbreviations",
+            "de": "Abkürzungen"
+          },
+          "text": {
+            "en": "Say the letters: M = em, H = aitch, S = es -> an. C = see, K = kay, U = you -> a.",
+            "de": "Sprich die Buchstaben: M = em, H = aitch, S = es -> an. C = see, K = kay, U = you -> a."
+          },
+          "example": "an MBA, a CEO"
+        },
+        {
+          "title": {
+            "en": "Adjective first",
+            "de": "Adjektiv zuerst"
+          },
+          "text": {
+            "en": "If an adjective comes first, its sound decides.",
+            "de": "Steht ein Adjektiv davor, entscheidet sein Laut."
+          },
+          "example": "an interesting company"
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "He has an MBA.",
+          "mark": [
+            "an MBA"
+          ],
+          "why": {
+            "en": "M is spoken em – a vowel sound.",
+            "de": "M spricht man em – ein Vokallaut."
+          }
+        },
+        "wrong": {
+          "sentence": "He has a MBA.",
+          "mark": [
+            "a MBA"
+          ],
+          "why": {
+            "en": "The letter M is a consonant, but the sound em starts with a vowel.",
+            "de": "Der Buchstabe M ist ein Konsonant, aber der Laut em beginnt mit einem Vokal."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "The sound decides, not the letter.",
+          "de": "Der Laut entscheidet, nicht der Buchstabe."
+        },
+        {
+          "en": "a university, a European – an hour, an honest",
+          "de": "a university, a European – an hour, an honest"
+        },
+        {
+          "en": "Abbreviations: say the letters (an MBA, a CEO).",
+          "de": "Abkürzungen: Buchstaben sprechen (an MBA, a CEO)."
+        }
+      ],
       "use": "a comes before a consonant sound, an before a vowel sound. The sound decides, not the letter. If an adjective comes first, the adjective decides.",
       "form": "a + consonant sound: a company, a university, a European, a user, a one-off event, a hotel, a historic event, a CEO, a KPI, a UN resolution, a C Corporation. an + vowel sound: an idea, an employee, an hour, an honest answer, an heir, an MBA, an HR manager, an X-ray, an SME, an FAQ, an EBIT, an RoA, an S Corporation, an Uber.",
       "signalWords": [
@@ -54,7 +136,12 @@
           "options": [
             "a",
             "the"
-          ]
+          ],
+          "tip": {
+            "en": "Say EBIT aloud: how does it start?",
+            "de": "Sprich EBIT laut: Wie fängt es an?"
+          },
+          "step": 1
         },
         {
           "sentence": "She works for ___ European bank.",
@@ -65,7 +152,12 @@
             "an",
             "the"
           ],
-          "hint": "(a / an)"
+          "hint": "(a / an)",
+          "tip": {
+            "en": "European starts with a /j/ sound.",
+            "de": "European beginnt mit einem /j/-Laut."
+          },
+          "step": 0
         },
         {
           "sentence": "I waited for ___ hour.",
@@ -76,7 +168,12 @@
             "a",
             "the"
           ],
-          "hint": "(a / an)"
+          "hint": "(a / an)",
+          "tip": {
+            "en": "Is the h in hour spoken?",
+            "de": "Spricht man das h in hour?"
+          },
+          "step": 0
         },
         {
           "sentence": "He is ___ CEO with twenty years of experience.",
@@ -87,7 +184,12 @@
             "an",
             "the"
           ],
-          "hint": "(a / an)"
+          "hint": "(a / an)",
+          "tip": {
+            "en": "Say the letter C aloud.",
+            "de": "Sprich den Buchstaben C laut."
+          },
+          "step": 1
         },
         {
           "sentence": "She is applying for ___ MSc in finance.",
@@ -98,7 +200,12 @@
             "a",
             "the"
           ],
-          "hint": "(a / an)"
+          "hint": "(a / an)",
+          "tip": {
+            "en": "Say the letter M aloud.",
+            "de": "Sprich den Buchstaben M laut."
+          },
+          "step": 1
         },
         {
           "sentence": "We stayed at ___ hotel near the station.",
@@ -109,7 +216,12 @@
             "an",
             "the"
           ],
-          "hint": "(a / an)"
+          "hint": "(a / an)",
+          "tip": {
+            "en": "In hotel you hear the h.",
+            "de": "In hotel hört man das h."
+          },
+          "step": 0
         },
         {
           "sentence": "Our firm is ___ SME with 80 employees.",
@@ -120,7 +232,12 @@
             "a",
             "the"
           ],
-          "hint": "(a / an)"
+          "hint": "(a / an)",
+          "tip": {
+            "en": "Say the letter S aloud.",
+            "de": "Sprich den Buchstaben S laut."
+          },
+          "step": 1
         },
         {
           "sentence": "That was ___ honest answer.",
@@ -131,7 +248,12 @@
             "a",
             "the"
           ],
-          "hint": "(a / an)"
+          "hint": "(a / an)",
+          "tip": {
+            "en": "Is the h in honest spoken?",
+            "de": "Spricht man das h in honest?"
+          },
+          "step": 0
         },
         {
           "sentence": "She sent ___ useful summary.",
@@ -142,7 +264,12 @@
             "an",
             "the"
           ],
-          "hint": "(a / an)"
+          "hint": "(a / an)",
+          "tip": {
+            "en": "The adjective useful starts with a /j/ sound.",
+            "de": "Das Adjektiv useful beginnt mit einem /j/-Laut."
+          },
+          "step": 2
         },
         {
           "sentence": "We booked ___ Uber to the airport.",
@@ -153,7 +280,12 @@
             "a",
             "the"
           ],
-          "hint": "(a / an)"
+          "hint": "(a / an)",
+          "tip": {
+            "en": "Uber starts with an oo sound.",
+            "de": "Uber beginnt mit einem u-Laut."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -162,14 +294,24 @@
           "answer": [
             "She has an MBA.",
             "She's got an MBA."
-          ]
+          ],
+          "tip": {
+            "en": "Say MBA: em-bee-ay.",
+            "de": "Sprich MBA: em-bie-ey."
+          },
+          "step": 1
         },
         {
           "de": "Ich brauche eine Stunde.",
           "answer": [
             "I need an hour.",
             "I need one hour."
-          ]
+          ],
+          "tip": {
+            "en": "Stunde = hour, silent h.",
+            "de": "Stunde = hour, stummes h."
+          },
+          "step": 0
         },
         {
           "de": "Er studiert an einer Universität in Berlin.",
@@ -177,7 +319,12 @@
             "He studies at a university in Berlin.",
             "He is studying at a university in Berlin.",
             "He's studying at a university in Berlin."
-          ]
+          ],
+          "tip": {
+            "en": "university starts with /j/.",
+            "de": "university beginnt mit /j/."
+          },
+          "step": 0
         },
         {
           "de": "Das ist eine interessante Firma.",
@@ -185,7 +332,12 @@
             "That is an interesting company.",
             "That's an interesting company.",
             "This is an interesting company."
-          ]
+          ],
+          "tip": {
+            "en": "The adjective decides: interesting.",
+            "de": "Das Adjektiv entscheidet: interesting."
+          },
+          "step": 2
         }
       ],
       "fixes": [
@@ -194,35 +346,65 @@
           "correct": [
             "She studies at a university in Vienna."
           ],
-          "why": "sound, not spelling, decides"
+          "why": "sound, not spelling, decides",
+          "tip": {
+            "en": "How does university sound?",
+            "de": "Wie klingt university?"
+          },
+          "step": 0,
+          "whyDe": "Der Laut entscheidet, nicht die Schreibung"
         },
         {
           "wrong": "The workshop takes a hour.",
           "correct": [
             "The workshop takes an hour."
           ],
-          "why": "silent h -> an"
+          "why": "silent h -> an",
+          "tip": {
+            "en": "Is the h in hour spoken?",
+            "de": "Spricht man das h in hour?"
+          },
+          "step": 0,
+          "whyDe": "stummes h -> an"
         },
         {
           "wrong": "He has a MBA from London.",
           "correct": [
             "He has an MBA from London."
           ],
-          "why": "M is pronounced em"
+          "why": "M is pronounced em",
+          "tip": {
+            "en": "Say the letter M aloud.",
+            "de": "Sprich den Buchstaben M laut."
+          },
+          "step": 1,
+          "whyDe": "M spricht man em"
         },
         {
           "wrong": "We met a HR manager.",
           "correct": [
             "We met an HR manager."
           ],
-          "why": "H is pronounced aitch"
+          "why": "H is pronounced aitch",
+          "tip": {
+            "en": "Say the letter H aloud.",
+            "de": "Sprich den Buchstaben H laut."
+          },
+          "step": 1,
+          "whyDe": "H spricht man aitch"
         },
         {
           "wrong": "It was a interesting talk.",
           "correct": [
             "It was an interesting talk."
           ],
-          "why": "the adjective decides"
+          "why": "the adjective decides",
+          "tip": {
+            "en": "Which word comes right after the article?",
+            "de": "Welches Wort steht direkt nach dem Artikel?"
+          },
+          "step": 2,
+          "whyDe": "Das Adjektiv entscheidet"
         }
       ]
     },
@@ -230,6 +412,88 @@
       "id": "uses-of-a-an",
       "learnType": "form",
       "name": "Using a / an",
+      "intro": {
+        "en": "a / an means one thing, not a specific one. You need it for jobs, for something new in the text, and in phrases like twice a week or such a good idea.",
+        "de": "a / an heißt: ein Ding, kein bestimmtes. Du brauchst es bei Berufen, wenn etwas neu im Text ist, und in Wendungen wie twice a week oder such a good idea."
+      },
+      "build": {
+        "text": {
+          "en": "a / an + singular countable noun. A singular countable noun can never stand alone.",
+          "de": "a / an + zählbares Nomen im Singular. Ein zählbares Nomen im Singular steht nie allein."
+        },
+        "example": "She is an accountant."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Jobs and first mention",
+            "de": "Beruf und erste Nennung"
+          },
+          "text": {
+            "en": "Jobs always take a / an. Something new: a; the second time: the.",
+            "de": "Berufe brauchen immer a / an. Etwas Neues: a; beim zweiten Mal: the."
+          },
+          "example": "We had a meeting. The meeting was long."
+        },
+        {
+          "title": {
+            "en": "Rates = per",
+            "de": "Raten = pro"
+          },
+          "text": {
+            "en": "once a week, 60 km an hour, €10 a kilo.",
+            "de": "once a week, 60 km an hour, €10 a kilo."
+          },
+          "example": "We meet twice a month."
+        },
+        {
+          "title": {
+            "en": "Word order",
+            "de": "Wortstellung"
+          },
+          "text": {
+            "en": "quite a, such a, what a, half an: the article comes after the first word.",
+            "de": "quite a, such a, what a, half an: der Artikel steht nach dem ersten Wort."
+          },
+          "example": "It was such a good day."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "She is a manager.",
+          "mark": [
+            "a manager"
+          ],
+          "why": {
+            "en": "Jobs take a / an in English.",
+            "de": "Berufe haben im Englischen a / an."
+          }
+        },
+        "wrong": {
+          "sentence": "She is manager.",
+          "mark": [
+            "is manager"
+          ],
+          "why": {
+            "en": "German Sie ist Managerin has no article – English needs one.",
+            "de": "Deutsch Sie ist Managerin hat keinen Artikel – Englisch braucht einen."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Jobs and first mention: a / an",
+          "de": "Beruf und erste Nennung: a / an"
+        },
+        {
+          "en": "Rates: twice a week, 60 km an hour",
+          "de": "Raten: twice a week, 60 km an hour"
+        },
+        {
+          "en": "quite a, such a, what a, half an",
+          "de": "quite a, such a, what a, half an"
+        }
+      ],
       "use": "a / an: one non-specific singular countable thing - first mention, jobs and roles, classifying, a typical member of a group, rates and prices (= per), numbers, exclamations and fixed phrases. A singular countable noun can never stand alone.",
       "form": "a / an + singular countable noun. Rates: once a week, 60 km an hour, €10 a kilo. Numbers: a hundred, a dozen, a couple of. Word order: quite a ..., such a ..., what a ..., half a / an ...",
       "note": "half a day / half an hour (BrE) = 50%; a half-day = a short working day; AmE often says a half hour. a kilogram, but two kilograms. half the price, half the time.",
@@ -273,7 +537,12 @@
             "a",
             "the"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "A job title – which sound does accountant start with?",
+            "de": "Ein Beruf – mit welchem Laut beginnt accountant?"
+          },
+          "step": 0
         },
         {
           "sentence": "She works as an accountant for ___ big company in Frankfurt.",
@@ -284,7 +553,12 @@
             "the",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "One company, mentioned for the first time.",
+            "de": "Eine Firma, zum ersten Mal genannt."
+          },
+          "step": 0
         },
         {
           "sentence": "Prices rose twice ___ year.",
@@ -295,7 +569,12 @@
             "the",
             "per the"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "twice ... year = twice per year.",
+            "de": "twice ... year = zweimal pro Jahr."
+          },
+          "step": 1
         },
         {
           "sentence": "We had ___ meeting yesterday. The meeting lasted an hour.",
@@ -306,7 +585,12 @@
             "the",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "The meeting is mentioned for the first time.",
+            "de": "Das Meeting wird zum ersten Mal genannt."
+          },
+          "step": 0
         },
         {
           "sentence": "We had a meeting yesterday. The meeting lasted ___ hour.",
@@ -317,7 +601,12 @@
             "a",
             "the"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "hour – is the h spoken?",
+            "de": "hour – spricht man das h?"
+          },
+          "step": 0
         },
         {
           "sentence": "Inflation is ___ problem in many countries.",
@@ -328,7 +617,12 @@
             "the",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "One problem among many.",
+            "de": "Ein Problem unter vielen."
+          },
+          "step": 0
         },
         {
           "sentence": "The train was travelling at 300 km ___ hour.",
@@ -339,7 +633,12 @@
           "options": [
             "a",
             "the"
-          ]
+          ],
+          "tip": {
+            "en": "A rate: so many km in one hour. Two answers work.",
+            "de": "300 km pro Stunde – zwei Möglichkeiten."
+          },
+          "step": 1
         },
         {
           "sentence": "It was such ___ difficult task.",
@@ -350,7 +649,12 @@
             "an",
             "the"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "such + article + adjective + noun.",
+            "de": "such + Artikel + Adjektiv + Nomen."
+          },
+          "step": 2
         },
         {
           "sentence": "We only need half ___ day for the workshop.",
@@ -361,7 +665,12 @@
             "an",
             "the"
           ],
-          "hint": "(BrE)"
+          "hint": "(BrE)",
+          "tip": {
+            "en": "half + article + day (BrE).",
+            "de": "half + Artikel + day (BrE)."
+          },
+          "step": 2
         },
         {
           "sentence": "I bought ___ dozen eggs.",
@@ -372,7 +681,12 @@
             "an",
             "the"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "A fixed number word: ... dozen.",
+            "de": "Ein festes Zahlwort: ... dozen."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -381,20 +695,35 @@
           "answer": [
             "He is a consultant.",
             "He's a consultant."
-          ]
+          ],
+          "tip": {
+            "en": "Jobs need an article in English.",
+            "de": "Berufe brauchen im Englischen einen Artikel."
+          },
+          "step": 0
         },
         {
           "de": "Was für eine gute Idee!",
           "answer": [
             "What a good idea!",
             "What a great idea!"
-          ]
+          ],
+          "tip": {
+            "en": "Was für ein ...! = What + article + adjective + noun!",
+            "de": "Was für ein ...! = What + Artikel + Adjektiv + Nomen!"
+          },
+          "step": 2
         },
         {
           "de": "Wir treffen uns zweimal im Monat.",
           "answer": [
             "We meet twice a month."
-          ]
+          ],
+          "tip": {
+            "en": "im Monat = per month: use the article.",
+            "de": "im Monat = pro Monat: nimm den Artikel."
+          },
+          "step": 1
         },
         {
           "de": "Ich habe eine halbe Stunde gewartet.",
@@ -405,7 +734,12 @@
             "I've waited half an hour.",
             "I waited a half hour.",
             "I waited for a half hour."
-          ]
+          ],
+          "tip": {
+            "en": "halbe Stunde: half comes first.",
+            "de": "halbe Stunde: half steht vorne."
+          },
+          "step": 2
         },
         {
           "de": "Das ist eine ziemlich schwierige Frage.",
@@ -413,7 +747,12 @@
             "That is quite a difficult question.",
             "That's quite a difficult question.",
             "This is quite a difficult question."
-          ]
+          ],
+          "tip": {
+            "en": "ziemlich = quite. Where does the article go?",
+            "de": "ziemlich = quite. Wohin kommt der Artikel?"
+          },
+          "step": 2
         }
       ],
       "fixes": [
@@ -422,28 +761,52 @@
           "correct": [
             "She is a manager."
           ],
-          "why": "jobs need a / an"
+          "why": "jobs need a / an",
+          "tip": {
+            "en": "A job without an article?",
+            "de": "Ein Beruf ohne Artikel?"
+          },
+          "step": 0,
+          "whyDe": "Berufe brauchen a / an"
         },
         {
           "wrong": "I bought laptop.",
           "correct": [
             "I bought a laptop."
           ],
-          "why": "singular countable noun needs a determiner"
+          "why": "singular countable noun needs a determiner",
+          "tip": {
+            "en": "laptop stands alone.",
+            "de": "laptop steht allein."
+          },
+          "step": 0,
+          "whyDe": "zählbares Nomen im Singular braucht einen Begleiter"
         },
         {
           "wrong": "It was a quite good result.",
           "correct": [
             "It was quite a good result."
           ],
-          "why": "word order: quite a"
+          "why": "word order: quite a",
+          "tip": {
+            "en": "Check the order of a and quite.",
+            "de": "Prüf die Reihenfolge von a und quite."
+          },
+          "step": 2,
+          "whyDe": "Wortstellung: quite a"
         },
         {
           "wrong": "We had a such good time.",
           "correct": [
             "We had such a good time."
           ],
-          "why": "word order: such a"
+          "why": "word order: such a",
+          "tip": {
+            "en": "Check the order of a and such.",
+            "de": "Prüf die Reihenfolge von a und such."
+          },
+          "step": 2,
+          "whyDe": "Wortstellung: such a"
         },
         {
           "wrong": "I waited a half hour in the rain.",
@@ -451,7 +814,13 @@
             "I waited half an hour in the rain."
           ],
           "why": "BrE: half an hour",
-          "task": "Rewrite in British English."
+          "task": "Rewrite in British English.",
+          "tip": {
+            "en": "British English puts half first.",
+            "de": "Britisches Englisch stellt half nach vorne."
+          },
+          "step": 2,
+          "whyDe": "BrE: half an hour"
         }
       ]
     },
@@ -459,6 +828,88 @@
       "id": "few-or-a-few",
       "learnType": "compare",
       "name": "A few or few? A little or little?",
+      "intro": {
+        "en": "a few and few sound almost the same, but mean the opposite. With a it is good news (some), without a it is bad news (hardly any).",
+        "de": "a few und few klingen fast gleich, bedeuten aber das Gegenteil. Mit a ist es eine gute Nachricht (einige), ohne a eine schlechte (kaum welche)."
+      },
+      "build": {
+        "text": {
+          "en": "a few / few + plural noun. a little / little + uncountable noun.",
+          "de": "a few / few + Nomen im Plural. a little / little + nicht zählbares Nomen."
+        },
+        "example": "a few days / little time"
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "With a: positive",
+            "de": "Mit a: positiv"
+          },
+          "text": {
+            "en": "a few, a little = some. Enough, it is fine.",
+            "de": "a few, a little = einige. Genug, alles gut."
+          },
+          "example": "We still have a few days."
+        },
+        {
+          "title": {
+            "en": "Without a: negative",
+            "de": "Ohne a: negativ"
+          },
+          "text": {
+            "en": "few, little = hardly any. Not enough, a problem.",
+            "de": "few, little = kaum welche. Zu wenig, ein Problem."
+          },
+          "example": "Few people came."
+        },
+        {
+          "title": {
+            "en": "few or little?",
+            "de": "few oder little?"
+          },
+          "text": {
+            "en": "few with countable plurals, little with uncountable nouns.",
+            "de": "few bei zählbaren Pluralen, little bei nicht zählbaren Nomen."
+          },
+          "example": "There is little hope."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I have a few questions.",
+          "mark": [
+            "a few questions"
+          ],
+          "why": {
+            "en": "questions are countable; some = a few.",
+            "de": "questions sind zählbar; einige = a few."
+          }
+        },
+        "wrong": {
+          "sentence": "I have a little questions.",
+          "mark": [
+            "a little questions"
+          ],
+          "why": {
+            "en": "a little is for uncountable nouns.",
+            "de": "a little ist für nicht zählbare Nomen."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "a few / a little = some (positive)",
+          "de": "a few / a little = einige (positiv)"
+        },
+        {
+          "en": "few / little = hardly any (negative)",
+          "de": "few / little = kaum (negativ)"
+        },
+        {
+          "en": "few + plural, little + uncountable",
+          "de": "few + Plural, little + nicht zählbar"
+        }
+      ],
       "use": "a few / a little are positive (= some). few / little are negative (= hardly any). few / a few go with plural countable nouns, little / a little with uncountable nouns.",
       "form": "a few + plural (some) / few + plural (hardly any) / a little + uncountable (some) / little + uncountable (hardly any)",
       "compare": {
@@ -502,7 +953,12 @@
             "few",
             "a little"
           ],
-          "hint": "(a few / few / a little / little - positive)"
+          "hint": "(a few / few / a little / little - positive)",
+          "tip": {
+            "en": "Don't worry – positive. weeks is countable.",
+            "de": "Don't worry – positiv. weeks ist zählbar."
+          },
+          "step": 0
         },
         {
           "sentence": "Sadly, ___ customers came to the opening.",
@@ -513,7 +969,12 @@
             "a few",
             "little"
           ],
-          "hint": "(a few / few / a little / little - negative)"
+          "hint": "(a few / few / a little / little - negative)",
+          "tip": {
+            "en": "Sadly – negative. customers is countable.",
+            "de": "Sadly – negativ. customers ist zählbar."
+          },
+          "step": 1
         },
         {
           "sentence": "Could you give me ___ help with the slides?",
@@ -524,7 +985,12 @@
             "little",
             "a few"
           ],
-          "hint": "(positive)"
+          "hint": "(positive)",
+          "tip": {
+            "en": "Some help – positive. help is uncountable.",
+            "de": "Etwas Hilfe – positiv. help ist nicht zählbar."
+          },
+          "step": 0
         },
         {
           "sentence": "There is ___ demand for this product, so we will stop selling it.",
@@ -535,7 +1001,12 @@
             "a little",
             "few"
           ],
-          "hint": "(negative)"
+          "hint": "(negative)",
+          "tip": {
+            "en": "We will stop selling – negative. demand is uncountable.",
+            "de": "Wir hören auf zu verkaufen – negativ. demand ist nicht zählbar."
+          },
+          "step": 1
         },
         {
           "sentence": "I have ___ questions about the contract.",
@@ -546,7 +1017,12 @@
             "a little",
             "little"
           ],
-          "hint": "(positive)"
+          "hint": "(positive)",
+          "tip": {
+            "en": "Some questions – positive and countable.",
+            "de": "Einige Fragen – positiv und zählbar."
+          },
+          "step": 0
         },
         {
           "sentence": "We had ___ time to prepare, so the result was poor.",
@@ -557,7 +1033,12 @@
             "a little",
             "few"
           ],
-          "hint": "(negative)"
+          "hint": "(negative)",
+          "tip": {
+            "en": "The result was poor – negative. time is uncountable.",
+            "de": "Das Ergebnis war schlecht – negativ. time ist nicht zählbar."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -566,7 +1047,12 @@
           "answer": [
             "I have a few questions.",
             "I've got a few questions."
-          ]
+          ],
+          "tip": {
+            "en": "ein paar = some, positive. Fragen is countable.",
+            "de": "ein paar = einige, positiv. Fragen ist zählbar."
+          },
+          "step": 0
         },
         {
           "de": "Wir haben kaum Zeit.",
@@ -575,7 +1061,12 @@
             "We have hardly any time.",
             "We've got hardly any time.",
             "We have very little time."
-          ]
+          ],
+          "tip": {
+            "en": "kaum = negative. Zeit is uncountable.",
+            "de": "kaum = negativ. Zeit ist nicht zählbar."
+          },
+          "step": 1
         },
         {
           "de": "Nur wenige Leute kamen.",
@@ -583,7 +1074,12 @@
             "Few people came.",
             "Only a few people came.",
             "Very few people came."
-          ]
+          ],
+          "tip": {
+            "en": "Nur wenige = negative. Leute is countable.",
+            "de": "Nur wenige = negativ. Leute ist zählbar."
+          },
+          "step": 1
         },
         {
           "de": "Hast du ein bisschen Zeit?",
@@ -591,7 +1087,12 @@
             "Do you have a little time?",
             "Have you got a little time?",
             "Do you have a bit of time?"
-          ]
+          ],
+          "tip": {
+            "en": "ein bisschen = positive. Zeit is uncountable.",
+            "de": "ein bisschen = positiv. Zeit ist nicht zählbar."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -600,7 +1101,13 @@
           "correct": [
             "We still have a few days, so we can relax."
           ],
-          "why": "positive meaning -> a few"
+          "why": "positive meaning -> a few",
+          "tip": {
+            "en": "We can relax – positive or negative?",
+            "de": "Wir können entspannen – positiv oder negativ?"
+          },
+          "step": 0,
+          "whyDe": "positive Bedeutung -> a few"
         },
         {
           "wrong": "There is a few information on the website.",
@@ -608,14 +1115,26 @@
             "There is little information on the website.",
             "There is a little information on the website."
           ],
-          "why": "uncountable -> little / a little"
+          "why": "uncountable -> little / a little",
+          "tip": {
+            "en": "Can information be counted?",
+            "de": "Kann man information zählen?"
+          },
+          "step": 2,
+          "whyDe": "nicht zählbar -> little / a little"
         },
         {
           "wrong": "I have a little questions.",
           "correct": [
             "I have a few questions."
           ],
-          "why": "plural countable -> a few"
+          "why": "plural countable -> a few",
+          "tip": {
+            "en": "Can questions be counted?",
+            "de": "Kann man questions zählen?"
+          },
+          "step": 2,
+          "whyDe": "zählbarer Plural -> a few"
         }
       ],
       "choices": [
@@ -629,6 +1148,15 @@
           "why": "positive (some ideas) -> a few",
           "reasons": [
             "negative: hardly any"
+          ],
+          "tip": {
+            "en": "Let's discuss them – good or bad news?",
+            "de": "Let's discuss them – gute oder schlechte Nachricht?"
+          },
+          "step": 0,
+          "whyDe": "positiv (einige Ideen) -> a few",
+          "reasonsDe": [
+            "negativ: kaum welche"
           ]
         },
         {
@@ -641,6 +1169,15 @@
           "why": "negative (hardly any chance) -> little",
           "reasons": [
             "positive: some"
+          ],
+          "tip": {
+            "en": "Prices will probably rise – good or bad news?",
+            "de": "Prices will probably rise – gute oder schlechte Nachricht?"
+          },
+          "step": 1,
+          "whyDe": "negativ (kaum eine Chance) -> little",
+          "reasonsDe": [
+            "positiv: etwas"
           ]
         },
         {
@@ -653,6 +1190,15 @@
           "why": "negative (hardly anyone) -> few",
           "reasons": [
             "positive: some"
+          ],
+          "tip": {
+            "en": "It is a hard question – positive or negative?",
+            "de": "Es ist eine schwere Frage – positiv oder negativ?"
+          },
+          "step": 1,
+          "whyDe": "negativ (kaum jemand) -> few",
+          "reasonsDe": [
+            "positiv: einige"
           ]
         }
       ]
@@ -661,6 +1207,99 @@
       "id": "uses-of-the",
       "learnType": "form",
       "name": "Using the",
+      "intro": {
+        "en": "Use the when the listener knows exactly which one you mean – because it was mentioned, it is unique, or the rest of the sentence makes it clear.",
+        "de": "Nimm the, wenn der Zuhörer genau weiß, welches gemeint ist – weil es schon genannt wurde, einmalig ist oder der Rest des Satzes es klar macht."
+      },
+      "build": {
+        "text": {
+          "en": "the + noun the listener can identify: mentioned, unique, superlative, first / next / only, or made specific by a phrase.",
+          "de": "the + Nomen, das der Zuhörer kennt: genannt, einmalig, Superlativ, first / next / only oder durch einen Zusatz bestimmt."
+        },
+        "example": "the best offer, the report you sent"
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Known or unique",
+            "de": "Bekannt oder einmalig"
+          },
+          "text": {
+            "en": "Mentioned before, clear from the situation, or there is only one: the sun, the internet.",
+            "de": "Schon genannt, aus der Situation klar oder es gibt nur eins: the sun, the internet."
+          },
+          "example": "Please close the door."
+        },
+        {
+          "title": {
+            "en": "Superlatives and order words",
+            "de": "Superlativ und Reihenfolge"
+          },
+          "text": {
+            "en": "the best, the most important, the first, the last, the only, the same.",
+            "de": "the best, the most important, the first, the last, the only, the same."
+          },
+          "example": "He was the only candidate."
+        },
+        {
+          "title": {
+            "en": "Made specific",
+            "de": "Genauer bestimmt"
+          },
+          "text": {
+            "en": "A phrase or clause after the noun makes it specific: the effects of inflation.",
+            "de": "Ein Zusatz nach dem Nomen macht es bestimmt: the effects of inflation."
+          },
+          "example": "The information in the report helped."
+        },
+        {
+          "title": {
+            "en": "Fixed uses",
+            "de": "Feste Fälle"
+          },
+          "text": {
+            "en": "The more ..., the better. Instruments: play the piano. But watch TV.",
+            "de": "The more ..., the better. Instrumente: play the piano. Aber watch TV."
+          },
+          "example": "The more you practise, the better you get."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "This is the best option.",
+          "mark": [
+            "the best"
+          ],
+          "why": {
+            "en": "Superlatives always need the.",
+            "de": "Superlative brauchen immer the."
+          }
+        },
+        "wrong": {
+          "sentence": "This is best option.",
+          "mark": [
+            "is best option"
+          ],
+          "why": {
+            "en": "A superlative without the is wrong.",
+            "de": "Ein Superlativ ohne the ist falsch."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Known, unique or made specific -> the",
+          "de": "Bekannt, einmalig oder bestimmt -> the"
+        },
+        {
+          "en": "the best, the first, the only, the same",
+          "de": "the best, the first, the only, the same"
+        },
+        {
+          "en": "The more ..., the better; play the piano; watch TV",
+          "de": "The more ..., the better; play the piano; watch TV"
+        }
+      ],
       "use": "Use the when the listener can tell exactly which person or thing you mean: already mentioned, clear from the situation, unique, superlatives, ordinals, only / same / main / following, a noun made specific by a phrase or clause, paired comparatives, instruments, media.",
       "form": "the + already mentioned / unique (the sun, the internet, the economy, the government) / the best, the most important / the first, the next, the last / the only, the same, the main / the effects of inflation, the report you sent / The more ..., the better ... / play the piano / listen to the radio, go to the cinema (but watch TV)",
       "note": "An of-phrase does not automatically need the: the list of terms in Unit 3 (specific), but knowledge of economics, a lack of information, a number of reasons (general). play piano is possible in AmE and jazz - the is the safe exam form.",
@@ -704,7 +1343,12 @@
             "A",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "Specific information: from this report.",
+            "de": "Welche information? Die im Bericht."
+          },
+          "step": 2
         },
         {
           "sentence": "The information in ___ report was very helpful.",
@@ -715,7 +1359,12 @@
             "a",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "Which report? One we both know.",
+            "de": "Welcher Bericht? Einer, den wir beide kennen."
+          },
+          "step": 0
         },
         {
           "sentence": "We had a meeting yesterday. ___ meeting lasted an hour.",
@@ -726,7 +1375,12 @@
             "A",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "This meeting was already mentioned.",
+            "de": "Das Meeting wurde schon genannt."
+          },
+          "step": 0
         },
         {
           "sentence": "___ more you invest, the higher the risk.",
@@ -737,7 +1391,12 @@
             "A",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "Je ... desto: a fixed pattern.",
+            "de": "Je ... desto: ein festes Muster."
+          },
+          "step": 3
         },
         {
           "sentence": "The more you invest, ___ higher the risk.",
@@ -748,7 +1407,12 @@
             "a",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "Second half of this pattern.",
+            "de": "Zweite Hälfte des Musters."
+          },
+          "step": 3
         },
         {
           "sentence": "The more you invest, the higher ___ risk.",
@@ -759,7 +1423,12 @@
             "a",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "Which risk? A specific one: from investing.",
+            "de": "Welches Risiko? Das beim Investieren."
+          },
+          "step": 2
         },
         {
           "sentence": "She plays ___ guitar and tennis.",
@@ -770,7 +1439,12 @@
             "a",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "An instrument after play.",
+            "de": "Ein Instrument nach play."
+          },
+          "step": 3
         },
         {
           "sentence": "This is ___ best offer we have had in the last ten years.",
@@ -781,7 +1455,12 @@
             "a",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "A superlative.",
+            "de": "Ein Superlativ."
+          },
+          "step": 1
         },
         {
           "sentence": "This is the best offer we have had in ___ last ten years.",
@@ -792,7 +1471,12 @@
             "a",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "Which ten years? A specific period up to now.",
+            "de": "Welche zehn Jahre? Ein bestimmter Zeitraum bis jetzt."
+          },
+          "step": 2
         },
         {
           "sentence": "He was ___ only candidate with an MBA.",
@@ -803,7 +1487,12 @@
             "an",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "only makes it unique.",
+            "de": "only macht es einmalig."
+          },
+          "step": 1
         },
         {
           "sentence": "We discussed ___ effects of inflation on wages.",
@@ -814,7 +1503,12 @@
             "an",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "Which effects? Those of inflation.",
+            "de": "Welche Effekte? Die der Inflation."
+          },
+          "step": 2
         }
       ],
       "translate": [
@@ -824,7 +1518,12 @@
             "That is the best solution.",
             "That's the best solution.",
             "This is the best solution."
-          ]
+          ],
+          "tip": {
+            "en": "A superlative.",
+            "de": "Ein Superlativ."
+          },
+          "step": 1
         },
         {
           "de": "Je mehr du übst, desto besser wirst du.",
@@ -833,13 +1532,23 @@
             "The more you practise, the better you become.",
             "The more you practice, the better you get.",
             "The more you practice, the better you become."
-          ]
+          ],
+          "tip": {
+            "en": "Je mehr ..., desto ... = The more ..., the ...",
+            "de": "Je mehr ..., desto ... = The more ..., the ..."
+          },
+          "step": 3
         },
         {
           "de": "Sie spielt Gitarre.",
           "answer": [
             "She plays the guitar."
-          ]
+          ],
+          "tip": {
+            "en": "An instrument after play.",
+            "de": "Ein Instrument nach play."
+          },
+          "step": 3
         },
         {
           "de": "Das ist das erste Kapitel.",
@@ -847,7 +1556,12 @@
             "That is the first chapter.",
             "That's the first chapter.",
             "This is the first chapter."
-          ]
+          ],
+          "tip": {
+            "en": "An order word: first.",
+            "de": "Ein Reihenfolge-Wort: first."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -856,7 +1570,13 @@
           "correct": [
             "This is the best option we have."
           ],
-          "why": "superlatives need the"
+          "why": "superlatives need the",
+          "tip": {
+            "en": "best is a superlative.",
+            "de": "best ist ein Superlativ."
+          },
+          "step": 1,
+          "whyDe": "Superlative brauchen the"
         },
         {
           "wrong": "She plays piano in a band.",
@@ -864,21 +1584,39 @@
             "She plays the piano in a band."
           ],
           "why": "play the + instrument (safe exam form)",
-          "task": "Use the safe exam form."
+          "task": "Use the safe exam form.",
+          "tip": {
+            "en": "An instrument after plays.",
+            "de": "Ein Instrument nach plays."
+          },
+          "step": 3,
+          "whyDe": "play the + Instrument (sichere Prüfungsform)"
         },
         {
           "wrong": "We watched the TV all evening.",
           "correct": [
             "We watched TV all evening."
           ],
-          "why": "watch TV: no article"
+          "why": "watch TV: no article",
+          "tip": {
+            "en": "TV is an exception.",
+            "de": "TV ist eine Ausnahme."
+          },
+          "step": 3,
+          "whyDe": "watch TV: kein Artikel"
         },
         {
           "wrong": "Effects of inflation are serious.",
           "correct": [
             "The effects of inflation are serious."
           ],
-          "why": "made specific by an of-phrase"
+          "why": "made specific by an of-phrase",
+          "tip": {
+            "en": "Which effects? Those of inflation.",
+            "de": "Welche Effekte? Die der Inflation."
+          },
+          "step": 2,
+          "whyDe": "durch einen of-Zusatz bestimmt"
         }
       ]
     },
@@ -886,6 +1624,88 @@
       "id": "general-or-specific",
       "learnType": "compare",
       "name": "General (Ø) or specific (the)?",
+      "intro": {
+        "en": "Talking about something in general? Then plural and uncountable nouns take no article. Talking about specific ones? Then use the.",
+        "de": "Sprichst du allgemein? Dann haben Plural und nicht zählbare Nomen keinen Artikel. Meinst du bestimmte? Dann nimm the."
+      },
+      "build": {
+        "text": {
+          "en": "General: Ø companies, Ø information, Ø life. Specific: the companies in this survey. the rich = a group (plural verb).",
+          "de": "Allgemein: Ø companies, Ø information, Ø life. Bestimmt: the companies in this survey. the rich = eine Gruppe (Verb im Plural)."
+        },
+        "example": "Life is short. / The life of a CEO is busy."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "In general: no article",
+            "de": "Allgemein: kein Artikel"
+          },
+          "text": {
+            "en": "Companies need customers. Inflation is rising. Life is short.",
+            "de": "Companies need customers. Inflation is rising. Life is short."
+          },
+          "example": "Money isn't everything."
+        },
+        {
+          "title": {
+            "en": "Specific: the",
+            "de": "Bestimmt: the"
+          },
+          "text": {
+            "en": "A phrase or clause makes it specific: the money in my account.",
+            "de": "Ein Zusatz macht es bestimmt: the money in my account."
+          },
+          "example": "The advice you gave me was useful."
+        },
+        {
+          "title": {
+            "en": "the + adjective",
+            "de": "the + Adjektiv"
+          },
+          "text": {
+            "en": "the rich, the poor, the elderly = groups of people. Plural verb.",
+            "de": "the rich, the poor, the elderly = Gruppen von Menschen. Verb im Plural."
+          },
+          "example": "The unemployed need support."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Life is short.",
+          "mark": [
+            "Life"
+          ],
+          "why": {
+            "en": "Life in general: no article.",
+            "de": "Leben allgemein: kein Artikel."
+          }
+        },
+        "wrong": {
+          "sentence": "The life is short.",
+          "mark": [
+            "The life"
+          ],
+          "why": {
+            "en": "German Das Leben has an article – English does not, when it is general.",
+            "de": "Deutsch Das Leben hat einen Artikel – Englisch nicht, wenn es allgemein ist."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "General plural or uncountable: no article",
+          "de": "Allgemein im Plural oder nicht zählbar: kein Artikel"
+        },
+        {
+          "en": "Made specific by a phrase -> the",
+          "de": "Durch einen Zusatz bestimmt -> the"
+        },
+        {
+          "en": "the rich / the elderly + plural verb",
+          "de": "the rich / the elderly + Verb im Plural"
+        }
+      ],
       "use": "Plural and uncountable nouns used in general take no article. When a phrase, clause or the situation makes them specific, use the. the + adjective = a group of people (plural verb). Generic statements: plural + Ø is the safest form.",
       "form": "General: Ø companies, Ø information, Ø life. Specific: the companies in this survey, the information in this report. the rich / the poor / the elderly / the unemployed + plural verb. Generic: Tigers are ... (safest) / A tiger is ... / The tiger is ... (formal).",
       "note": "Business English: the market, the economy, the euro (currency) - but inflation, growth, demand used in general = Ø.",
@@ -934,7 +1754,12 @@
             "An",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "A group of people: article + adjective.",
+            "de": "Eine Gruppe von Menschen: Artikel + Adjektiv."
+          },
+          "step": 2
         },
         {
           "sentence": "The elderly need ___ support.",
@@ -945,7 +1770,12 @@
             "a",
             "the"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "support in general.",
+            "de": "support allgemein."
+          },
+          "step": 0
         },
         {
           "sentence": "___ inflation is a problem in many countries.",
@@ -956,7 +1786,12 @@
             "The",
             "An"
           ],
-          "hint": "(a / an / the / Ø - in general)"
+          "hint": "(a / an / the / Ø - in general)",
+          "tip": {
+            "en": "Inflation in general.",
+            "de": "Inflation allgemein."
+          },
+          "step": 0
         },
         {
           "sentence": "___ life is short.",
@@ -967,7 +1802,12 @@
             "The",
             "A"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "Life in general.",
+            "de": "Leben allgemein."
+          },
+          "step": 0
         },
         {
           "sentence": "___ money in my account is for the rent.",
@@ -978,7 +1818,12 @@
             "A",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "Which money? Specific money: in my account.",
+            "de": "Welches Geld? Das auf meinem Konto."
+          },
+          "step": 1
         },
         {
           "sentence": "___ banks provide loans to companies.",
@@ -989,7 +1834,12 @@
             "The",
             "A"
           ],
-          "hint": "(a / an / the / Ø - in general)"
+          "hint": "(a / an / the / Ø - in general)",
+          "tip": {
+            "en": "Banks in general.",
+            "de": "Banken allgemein."
+          },
+          "step": 0
         },
         {
           "sentence": "The rich ___ getting richer.",
@@ -1000,7 +1850,12 @@
             "is",
             "was"
           ],
-          "hint": "(is / are)"
+          "hint": "(is / are)",
+          "tip": {
+            "en": "the rich = people. Singular or plural verb?",
+            "de": "the rich = Menschen. Verb im Singular oder Plural?"
+          },
+          "step": 2
         }
       ],
       "translate": [
@@ -1008,28 +1863,48 @@
           "de": "Das Leben ist kurz.",
           "answer": [
             "Life is short."
-          ]
+          ],
+          "tip": {
+            "en": "Leben in general – no article.",
+            "de": "Leben allgemein – kein Artikel."
+          },
+          "step": 0
         },
         {
           "de": "Geld ist nicht alles.",
           "answer": [
             "Money isn't everything.",
             "Money is not everything."
-          ]
+          ],
+          "tip": {
+            "en": "Geld in general – no article.",
+            "de": "Geld allgemein – kein Artikel."
+          },
+          "step": 0
         },
         {
           "de": "Die Armen brauchen Hilfe.",
           "answer": [
             "The poor need help.",
             "Poor people need help."
-          ]
+          ],
+          "tip": {
+            "en": "Die Armen = a group: article + adjective.",
+            "de": "Die Armen = eine Gruppe: Artikel + Adjektiv."
+          },
+          "step": 2
         },
         {
           "de": "Die Informationen in diesem Bericht sind falsch.",
           "answer": [
             "The information in this report is wrong.",
             "The information in this report is incorrect."
-          ]
+          ],
+          "tip": {
+            "en": "Which information? The one in this report.",
+            "de": "Welche Informationen? Die in diesem Bericht."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -1038,28 +1913,52 @@
           "correct": [
             "Life is short."
           ],
-          "why": "abstract noun used generally"
+          "why": "abstract noun used generally",
+          "tip": {
+            "en": "Life in general.",
+            "de": "Leben allgemein."
+          },
+          "step": 0,
+          "whyDe": "allgemein gebrauchtes abstraktes Nomen"
         },
         {
           "wrong": "The unemployed needs support.",
           "correct": [
             "The unemployed need support."
           ],
-          "why": "the + adjective = plural"
+          "why": "the + adjective = plural",
+          "tip": {
+            "en": "the unemployed = people.",
+            "de": "the unemployed = Menschen."
+          },
+          "step": 2,
+          "whyDe": "the + Adjektiv = Plural"
         },
         {
           "wrong": "The knowledge is power.",
           "correct": [
             "Knowledge is power."
           ],
-          "why": "abstract noun used generally"
+          "why": "abstract noun used generally",
+          "tip": {
+            "en": "Knowledge in general.",
+            "de": "Wissen allgemein."
+          },
+          "step": 0,
+          "whyDe": "allgemein gebrauchtes abstraktes Nomen"
         },
         {
           "wrong": "Companies in this survey performed well.",
           "correct": [
             "The companies in this survey performed well."
           ],
-          "why": "made specific by a phrase -> the"
+          "why": "made specific by a phrase -> the",
+          "tip": {
+            "en": "Which companies? Those in this survey.",
+            "de": "Welche Firmen? Die in dieser Umfrage."
+          },
+          "step": 1,
+          "whyDe": "durch einen Zusatz bestimmt -> the"
         }
       ],
       "choices": [
@@ -1073,6 +1972,15 @@
           "why": "general uncountable noun -> Ø",
           "reasons": [
             "specific -> the"
+          ],
+          "tip": {
+            "en": "In general or a specific one?",
+            "de": "Allgemein oder eine bestimmte?"
+          },
+          "step": 0,
+          "whyDe": "allgemeines nicht zählbares Nomen -> Ø",
+          "reasonsDe": [
+            "bestimmt -> the"
           ]
         },
         {
@@ -1085,6 +1993,15 @@
           "why": "made specific by a clause -> the",
           "reasons": [
             "general -> Ø"
+          ],
+          "tip": {
+            "en": "you sent me makes it specific.",
+            "de": "you sent me macht es bestimmt."
+          },
+          "step": 1,
+          "whyDe": "durch einen Nebensatz bestimmt -> the",
+          "reasonsDe": [
+            "allgemein -> Ø"
           ]
         },
         {
@@ -1097,6 +2014,15 @@
           "why": "the + adjective = people -> plural verb",
           "reasons": [
             "singular"
+          ],
+          "tip": {
+            "en": "the unemployed = many people.",
+            "de": "the unemployed = viele Menschen."
+          },
+          "step": 2,
+          "whyDe": "the + Adjektiv = Menschen -> Verb im Plural",
+          "reasonsDe": [
+            "Singular"
           ]
         }
       ]
@@ -1105,6 +2031,88 @@
       "id": "zero-article",
       "learnType": "form",
       "name": "No article (Ø)",
+      "intro": {
+        "en": "Many things in English take no article at all: languages, subjects, meals, sports, by car, next week. German often uses one here – English does not.",
+        "de": "Vieles hat im Englischen gar keinen Artikel: Sprachen, Fächer, Mahlzeiten, Sport, by car, next week. Deutsch hat hier oft einen – Englisch nicht."
+      },
+      "build": {
+        "text": {
+          "en": "Ø with languages, subjects, meals, sports, by + transport, next / last + time. my / this / every replace the article.",
+          "de": "Ø bei Sprachen, Fächern, Mahlzeiten, Sport, by + Verkehrsmittel, next / last + Zeit. my / this / every ersetzen den Artikel."
+        },
+        "example": "He goes to work by train."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Subjects, meals, sports",
+            "de": "Fächer, Mahlzeiten, Sport"
+          },
+          "text": {
+            "en": "He studies economics. We had lunch. She plays tennis.",
+            "de": "He studies economics. We had lunch. She plays tennis."
+          },
+          "example": "We usually have lunch at one."
+        },
+        {
+          "title": {
+            "en": "Transport and time",
+            "de": "Verkehrsmittel und Zeit"
+          },
+          "text": {
+            "en": "by car, by train. on Monday, in 2026, next week, at night.",
+            "de": "by car, by train. on Monday, in 2026, next week, at night."
+          },
+          "example": "We'll meet again next week."
+        },
+        {
+          "title": {
+            "en": "Other words replace it",
+            "de": "Andere Wörter ersetzen ihn"
+          },
+          "text": {
+            "en": "my, this, every, no + noun: no extra article. Body parts: my arm. Illness: a cold, a headache.",
+            "de": "my, this, every, no + Nomen: kein zusätzlicher Artikel. Körperteile: my arm. Krankheit: a cold, a headache."
+          },
+          "example": "She broke her arm."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I came by car.",
+          "mark": [
+            "by car"
+          ],
+          "why": {
+            "en": "by + transport: no article.",
+            "de": "by + Verkehrsmittel: kein Artikel."
+          }
+        },
+        "wrong": {
+          "sentence": "I came by the car.",
+          "mark": [
+            "by the car"
+          ],
+          "why": {
+            "en": "German mit dem Auto has an article; by car has none.",
+            "de": "Deutsch mit dem Auto hat einen Artikel; by car hat keinen."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Ø: subjects, meals, sports, by car, next week",
+          "de": "Ø: Fächer, Mahlzeiten, Sport, by car, next week"
+        },
+        {
+          "en": "my / this / every replace the article.",
+          "de": "my / this / every ersetzen den Artikel."
+        },
+        {
+          "en": "Body parts: my arm. Illness: a cold.",
+          "de": "Körperteile: my arm. Krankheit: a cold."
+        }
+      ],
       "use": "No article with languages and academic subjects, meals, sports and games, by + transport, seasons used generally, days / months / years, next / last, many time words and most illnesses. Possessives and other determiners replace the article.",
       "form": "Ø English, Ø economics / Ø breakfast, Ø lunch / Ø football, Ø chess / by car, by train / in summer / on Monday, in 2026, next year / at noon, at night / have Ø flu (but a cold, a headache). my / this / every / each / no + noun: no extra article.",
       "note": "Some quantifiers combine with an article: all the students, both the offers, half the price, such a problem, quite a few. Body parts: normally a possessive (I broke my arm) - but after a preposition the (He hit me on the head).",
@@ -1151,7 +2159,12 @@
             "the",
             "a"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "by + transport.",
+            "de": "by + Verkehrsmittel."
+          },
+          "step": 1
         },
         {
           "sentence": "She plays the guitar and ___ tennis.",
@@ -1162,7 +2175,12 @@
             "the",
             "a"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "A sport after play.",
+            "de": "Ein Sport nach play."
+          },
+          "step": 0
         },
         {
           "sentence": "He studies ___ economics in Mannheim.",
@@ -1173,7 +2191,12 @@
             "the",
             "an"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "A subject.",
+            "de": "Ein Fach."
+          },
+          "step": 0
         },
         {
           "sentence": "We had ___ breakfast at the hotel.",
@@ -1184,7 +2207,12 @@
             "the",
             "a"
           ],
-          "hint": "(a / an / the / Ø - routine meal)"
+          "hint": "(a / an / the / Ø - routine meal)",
+          "tip": {
+            "en": "A normal meal.",
+            "de": "Eine normale Mahlzeit."
+          },
+          "step": 0
         },
         {
           "sentence": "I have ___ headache.",
@@ -1195,7 +2223,12 @@
             "the",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "Some illnesses are countable: a cold, a ...",
+            "de": "Manche Krankheiten sind zählbar: a cold, a ..."
+          },
+          "step": 2
         },
         {
           "sentence": "She broke ___ arm skiing.",
@@ -1206,7 +2239,12 @@
             "the",
             "an"
           ],
-          "hint": "(possessive / the / an)"
+          "hint": "(possessive / the / an)",
+          "tip": {
+            "en": "Your own body part.",
+            "de": "Dein eigener Körperteil."
+          },
+          "step": 2
         },
         {
           "sentence": "We'll meet again ___ next week.",
@@ -1217,7 +2255,12 @@
             "the",
             "in the"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "next + time word.",
+            "de": "next + Zeitwort."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -1227,7 +2270,12 @@
             "He studies economics.",
             "He is studying economics.",
             "He's studying economics."
-          ]
+          ],
+          "tip": {
+            "en": "Wirtschaft as a subject.",
+            "de": "Wirtschaft als Fach."
+          },
+          "step": 0
         },
         {
           "de": "Wir fahren mit dem Zug.",
@@ -1239,7 +2287,12 @@
             "We're travelling by train.",
             "We are traveling by train.",
             "We take the train."
-          ]
+          ],
+          "tip": {
+            "en": "mit dem Zug = by + transport.",
+            "de": "mit dem Zug = by + Verkehrsmittel."
+          },
+          "step": 1
         },
         {
           "de": "Ich habe mir das Bein gebrochen.",
@@ -1247,7 +2300,12 @@
             "I broke my leg.",
             "I have broken my leg.",
             "I've broken my leg."
-          ]
+          ],
+          "tip": {
+            "en": "das Bein = your own body part.",
+            "de": "das Bein = dein eigener Körperteil."
+          },
+          "step": 2
         },
         {
           "de": "Sie hat eine Erkältung.",
@@ -1255,7 +2313,12 @@
             "She has a cold.",
             "She's got a cold.",
             "She has got a cold."
-          ]
+          ],
+          "tip": {
+            "en": "Erkältung is countable in English.",
+            "de": "Erkältung ist im Englischen zählbar."
+          },
+          "step": 2
         }
       ],
       "fixes": [
@@ -1264,28 +2327,52 @@
           "correct": [
             "He studies economics."
           ],
-          "why": "academic subject"
+          "why": "academic subject",
+          "tip": {
+            "en": "economics is a subject.",
+            "de": "economics ist ein Fach."
+          },
+          "step": 0,
+          "whyDe": "Studienfach"
         },
         {
           "wrong": "I came by the car.",
           "correct": [
             "I came by car."
           ],
-          "why": "by + transport: no article"
+          "why": "by + transport: no article",
+          "tip": {
+            "en": "Check the word after by.",
+            "de": "Prüf das Wort nach by."
+          },
+          "step": 1,
+          "whyDe": "by + Verkehrsmittel: kein Artikel"
         },
         {
           "wrong": "The my company is growing.",
           "correct": [
             "My company is growing."
           ],
-          "why": "possessive replaces the article"
+          "why": "possessive replaces the article",
+          "tip": {
+            "en": "The and my together?",
+            "de": "The und my zusammen?"
+          },
+          "step": 2,
+          "whyDe": "Possessiv ersetzt den Artikel"
         },
         {
           "wrong": "I washed the hands.",
           "correct": [
             "I washed my hands."
           ],
-          "why": "body parts: possessive"
+          "why": "body parts: possessive",
+          "tip": {
+            "en": "Whose hands?",
+            "de": "Wessen Hände?"
+          },
+          "step": 2,
+          "whyDe": "Körperteile: Possessiv"
         }
       ]
     },
@@ -1293,6 +2380,77 @@
       "id": "places-with-a-purpose",
       "learnType": "compare",
       "name": "School, work, hospital: Ø or the?",
+      "intro": {
+        "en": "go to school, go to bed, be in hospital: no article when you go there for the usual reason. If you mean the building, use the.",
+        "de": "go to school, go to bed, be in hospital: kein Artikel, wenn du aus dem üblichen Grund dort bist. Meinst du das Gebäude, nimm the."
+      },
+      "build": {
+        "text": {
+          "en": "Ø school, work, bed, hospital, prison, church = the usual purpose. the school = the building. go home, at home: no to, no article.",
+          "de": "Ø school, work, bed, hospital, prison, church = der übliche Zweck. the school = das Gebäude. go home, at home: kein to, kein Artikel."
+        },
+        "example": "She is in hospital. / We visited the hospital."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "The usual purpose",
+            "de": "Der übliche Zweck"
+          },
+          "text": {
+            "en": "As a pupil, patient, worker or to sleep: no article.",
+            "de": "Als Schüler, Patient, Arbeiter oder zum Schlafen: kein Artikel."
+          },
+          "example": "I went to bed early."
+        },
+        {
+          "title": {
+            "en": "The building",
+            "de": "Das Gebäude"
+          },
+          "text": {
+            "en": "Visiting for another reason: the. home has no article and no to after go.",
+            "de": "Für einen anderen Grund dort: the. home hat kein Artikel und kein to nach go."
+          },
+          "example": "Let's go home."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I go to work by bus.",
+          "mark": [
+            "go to work"
+          ],
+          "why": {
+            "en": "Usual purpose: no article.",
+            "de": "Üblicher Zweck: kein Artikel."
+          }
+        },
+        "wrong": {
+          "sentence": "I go to the work by bus.",
+          "mark": [
+            "the work"
+          ],
+          "why": {
+            "en": "go to work never takes the.",
+            "de": "go to work hat nie the."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Usual purpose: go to school / bed / work",
+          "de": "Üblicher Zweck: go to school / bed / work"
+        },
+        {
+          "en": "The building: the school, the hospital",
+          "de": "Das Gebäude: the school, the hospital"
+        },
+        {
+          "en": "go home, at home – no to, no article",
+          "de": "go home, at home – kein to, kein Artikel"
+        }
+      ],
       "use": "With school, university, work, bed, prison, hospital and church, no article means the usual purpose (as a student, as a patient, to sleep). the means a particular building or object.",
       "form": "go to Ø school / university / work / church / bed; be in Ø hospital (BrE) / prison; at Ø home, at Ø work, in Ø class, go Ø home. the school / the hospital = the building.",
       "note": "in hospital is BrE; AmE says in the hospital. For the course test use BrE and say so in the hint.",
@@ -1341,7 +2499,12 @@
             "the",
             "a"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "She goes there to work.",
+            "de": "Sie geht zum Arbeiten hin."
+          },
+          "step": 0
         },
         {
           "sentence": "She is in ___ hospital after an accident.",
@@ -1352,7 +2515,12 @@
             "the",
             "a"
           ],
-          "hint": "(a / an / the / Ø - BrE)"
+          "hint": "(a / an / the / Ø - BrE)",
+          "tip": {
+            "en": "She is there as a patient (BrE).",
+            "de": "Sie ist als Patientin dort (BrE)."
+          },
+          "step": 0
         },
         {
           "sentence": "She is in hospital after ___ accident.",
@@ -1363,7 +2531,11 @@
             "a",
             "the"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "One accident, first mention. Vowel sound.",
+            "de": "Ein Unfall, erste Nennung. Vokallaut."
+          }
         },
         {
           "sentence": "My parents drove to ___ university to see the new library.",
@@ -1374,7 +2546,12 @@
             "a",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "They went to see a library building, not to study.",
+            "de": "Sie wollten die Bibliothek sehen, nicht studieren."
+          },
+          "step": 1
         },
         {
           "sentence": "I usually go to ___ bed at eleven.",
@@ -1385,7 +2562,12 @@
             "the",
             "a"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "To sleep.",
+            "de": "Zum Schlafen."
+          },
+          "step": 0
         },
         {
           "sentence": "Let's go ___ home.",
@@ -1396,7 +2578,12 @@
             "to",
             "to the"
           ],
-          "hint": "(to / Ø)"
+          "hint": "(to / Ø)",
+          "tip": {
+            "en": "home after go.",
+            "de": "home nach go."
+          },
+          "step": 1
         },
         {
           "sentence": "The lawyer went to ___ prison to visit her client.",
@@ -1407,7 +2594,12 @@
             "a",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "The lawyer is not a prisoner – she visits the building.",
+            "de": "Die Anwältin ist keine Gefangene – sie besucht das Gebäude."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -1417,14 +2609,24 @@
             "I'm going to bed.",
             "I am going to bed.",
             "I go to bed."
-          ]
+          ],
+          "tip": {
+            "en": "ins Bett = to sleep.",
+            "de": "ins Bett = zum Schlafen."
+          },
+          "step": 0
         },
         {
           "de": "Sie ist noch bei der Arbeit.",
           "answer": [
             "She is still at work.",
             "She's still at work."
-          ]
+          ],
+          "tip": {
+            "en": "bei der Arbeit = usual purpose.",
+            "de": "bei der Arbeit = üblicher Zweck."
+          },
+          "step": 0
         },
         {
           "de": "Er liegt im Krankenhaus.",
@@ -1433,7 +2635,12 @@
             "He's in hospital.",
             "He is in the hospital.",
             "He's in the hospital."
-          ]
+          ],
+          "tip": {
+            "en": "im Krankenhaus as a patient (BrE).",
+            "de": "im Krankenhaus als Patient (BrE)."
+          },
+          "step": 0
         },
         {
           "de": "Wir gehen nach Hause.",
@@ -1441,7 +2648,12 @@
             "We are going home.",
             "We're going home.",
             "We go home."
-          ]
+          ],
+          "tip": {
+            "en": "nach Hause after go.",
+            "de": "nach Hause nach go."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -1450,21 +2662,39 @@
           "correct": [
             "I go to work by bus."
           ],
-          "why": "go to work: no article"
+          "why": "go to work: no article",
+          "tip": {
+            "en": "go to work: usual purpose.",
+            "de": "go to work: üblicher Zweck."
+          },
+          "step": 0,
+          "whyDe": "go to work: kein Artikel"
         },
         {
           "wrong": "Let's go to home.",
           "correct": [
             "Let's go home."
           ],
-          "why": "go home: no preposition, no article"
+          "why": "go home: no preposition, no article",
+          "tip": {
+            "en": "home after go.",
+            "de": "home nach go."
+          },
+          "step": 1,
+          "whyDe": "go home: keine Präposition, kein Artikel"
         },
         {
           "wrong": "She went to the bed at ten.",
           "correct": [
             "She went to bed at ten."
           ],
-          "why": "go to bed (to sleep): no article"
+          "why": "go to bed (to sleep): no article",
+          "tip": {
+            "en": "She went there to sleep.",
+            "de": "Sie ging zum Schlafen."
+          },
+          "step": 0,
+          "whyDe": "go to bed (zum Schlafen): kein Artikel"
         }
       ],
       "choices": [
@@ -1478,6 +2708,15 @@
           "why": "as a pupil (usual purpose) -> Ø",
           "reasons": [
             "the building -> the"
+          ],
+          "tip": {
+            "en": "He goes there as a pupil.",
+            "de": "Er geht als Schüler hin."
+          },
+          "step": 0,
+          "whyDe": "als Schüler (üblicher Zweck) -> Ø",
+          "reasonsDe": [
+            "das Gebäude -> the"
           ]
         },
         {
@@ -1490,6 +2729,15 @@
           "why": "the building -> the",
           "reasons": [
             "to worship -> Ø"
+          ],
+          "tip": {
+            "en": "They repair the roof of the building.",
+            "de": "Sie reparieren das Dach des Gebäudes."
+          },
+          "step": 1,
+          "whyDe": "das Gebäude -> the",
+          "reasonsDe": [
+            "zum Gottesdienst -> Ø"
           ]
         }
       ]
@@ -1498,6 +2746,88 @@
       "id": "names-and-places",
       "learnType": "memo",
       "name": "Names: the or no article?",
+      "intro": {
+        "en": "Most names take no article: Germany, Europe, Frankfurt. But some groups always take the: rivers, mountain ranges, plural countries and many organisations.",
+        "de": "Die meisten Namen haben keinen Artikel: Germany, Europe, Frankfurt. Aber manche Gruppen haben immer the: Flüsse, Gebirge, Länder im Plural und viele Organisationen."
+      },
+      "build": {
+        "text": {
+          "en": "Ø: continents, most countries, cities, lakes, single mountains, streets. the: rivers, seas, ranges, plural / Republic countries, organisations.",
+          "de": "Ø: Kontinente, die meisten Länder, Städte, Seen, einzelne Berge, Straßen. the: Flüsse, Meere, Gebirge, Länder im Plural / Republic, Organisationen."
+        },
+        "example": "the Rhine, Ø Lake Geneva"
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "No article",
+            "de": "Kein Artikel"
+          },
+          "text": {
+            "en": "Europe, Germany, Frankfurt, Lake Geneva, Mount Everest, Oxford Street, Microsoft.",
+            "de": "Europe, Germany, Frankfurt, Lake Geneva, Mount Everest, Oxford Street, Microsoft."
+          },
+          "example": "We moved to Germany."
+        },
+        {
+          "title": {
+            "en": "With the",
+            "de": "Mit the"
+          },
+          "text": {
+            "en": "the Rhine, the Alps, the Netherlands, the USA, the EU, the World Bank, the Smiths.",
+            "de": "the Rhine, the Alps, the Netherlands, the USA, the EU, the World Bank, the Smiths."
+          },
+          "example": "She lives in the Netherlands."
+        },
+        {
+          "title": {
+            "en": "Plural or of-names",
+            "de": "Plural- oder of-Namen"
+          },
+          "text": {
+            "en": "Plural names and names with of take the: the University of Oxford – but Oxford University.",
+            "de": "Namen im Plural und mit of haben the: the University of Oxford – aber Oxford University."
+          },
+          "example": "the United States"
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "She lives in the Netherlands.",
+          "mark": [
+            "the Netherlands"
+          ],
+          "why": {
+            "en": "Plural country name -> the.",
+            "de": "Ländername im Plural -> the."
+          }
+        },
+        "wrong": {
+          "sentence": "We moved to the Germany.",
+          "mark": [
+            "the Germany"
+          ],
+          "why": {
+            "en": "Most countries take no article.",
+            "de": "Die meisten Länder haben keinen Artikel."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Most names: no article (Germany, Lake Geneva)",
+          "de": "Die meisten Namen: kein Artikel (Germany, Lake Geneva)"
+        },
+        {
+          "en": "Rivers, ranges, plural countries: the",
+          "de": "Flüsse, Gebirge, Länder im Plural: the"
+        },
+        {
+          "en": "Names with of: the University of Oxford",
+          "de": "Namen mit of: the University of Oxford"
+        }
+      ],
       "use": "Most names take no article: continents, most countries, cities, single mountains, lakes and islands, streets, parks, many companies. the comes with rivers, seas, mountain ranges, deserts, island groups, plural or Republic / Kingdom / States countries, regions, many organisations, institutions and newspapers, families, decades.",
       "form": "the Rhine, the Alps, the Netherlands, the United States, the EU, the 1990s, the Smiths / Ø Europe, Ø Germany, Ø Frankfurt, Ø Mount Everest, Ø Lake Geneva, Ø Malta, Ø Oxford Street, Ø Microsoft",
       "note": "Names follow their established official form: Oxford University but the University of Oxford. Titles + names take no article: Dr Vaughn, Professor Smith. the Germans = a specific group; Germans = in general.",
@@ -1542,51 +2872,111 @@
       "pairs": [
         {
           "front": "Netherlands",
-          "back": "the Netherlands"
+          "back": "the Netherlands",
+          "tip": {
+            "en": "A plural country name.",
+            "de": "Ein Ländername im Plural."
+          },
+          "step": 2
         },
         {
           "front": "Germany",
-          "back": "Germany (Ø)"
+          "back": "Germany (Ø)",
+          "tip": {
+            "en": "A normal country.",
+            "de": "Ein normales Land."
+          },
+          "step": 0
         },
         {
           "front": "Rhine",
-          "back": "the Rhine"
+          "back": "the Rhine",
+          "tip": {
+            "en": "A river.",
+            "de": "Ein Fluss."
+          },
+          "step": 1
         },
         {
           "front": "Lake Geneva",
-          "back": "Lake Geneva (Ø)"
+          "back": "Lake Geneva (Ø)",
+          "tip": {
+            "en": "Lake + name.",
+            "de": "Lake + Name."
+          },
+          "step": 0
         },
         {
           "front": "Alps",
-          "back": "the Alps"
+          "back": "the Alps",
+          "tip": {
+            "en": "A mountain range.",
+            "de": "Ein Gebirge."
+          },
+          "step": 1
         },
         {
           "front": "Mount Everest",
-          "back": "Mount Everest (Ø)"
+          "back": "Mount Everest (Ø)",
+          "tip": {
+            "en": "Mount + name.",
+            "de": "Mount + Name."
+          },
+          "step": 0
         },
         {
           "front": "United States",
-          "back": "the United States"
+          "back": "the United States",
+          "tip": {
+            "en": "States is plural.",
+            "de": "States ist Plural."
+          },
+          "step": 2
         },
         {
           "front": "Hyde Park",
-          "back": "Hyde Park (Ø)"
+          "back": "Hyde Park (Ø)",
+          "tip": {
+            "en": "A park.",
+            "de": "Ein Park."
+          },
+          "step": 0
         },
         {
           "front": "European Union",
-          "back": "the European Union"
+          "back": "the European Union",
+          "tip": {
+            "en": "An organisation.",
+            "de": "Eine Organisation."
+          },
+          "step": 1
         },
         {
           "front": "Oxford University",
-          "back": "Oxford University (Ø)"
+          "back": "Oxford University (Ø)",
+          "tip": {
+            "en": "City name + University.",
+            "de": "Stadtname + University."
+          },
+          "step": 2
         },
         {
           "front": "University of Oxford",
-          "back": "the University of Oxford"
+          "back": "the University of Oxford",
+          "tip": {
+            "en": "University of + city.",
+            "de": "University of + Stadt."
+          },
+          "step": 2
         },
         {
           "front": "Sahara",
-          "back": "the Sahara"
+          "back": "the Sahara",
+          "tip": {
+            "en": "A desert.",
+            "de": "Eine Wüste."
+          },
+          "step": 1
         }
       ],
       "examples": [
@@ -1621,7 +3011,12 @@
             "A",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "Netherlands is a plural name.",
+            "de": "Netherlands ist ein Name im Plural."
+          },
+          "step": 1
         },
         {
           "sentence": "The Netherlands is ___ country in Europe.",
@@ -1632,7 +3027,11 @@
             "the",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "One country among many, first mention.",
+            "de": "Ein Land unter vielen, erste Nennung."
+          }
         },
         {
           "sentence": "The Netherlands is a country in ___ Europe.",
@@ -1643,7 +3042,12 @@
             "the",
             "a"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "A continent.",
+            "de": "Ein Kontinent."
+          },
+          "step": 0
         },
         {
           "sentence": "___ Smiths live near Lake Geneva.",
@@ -1654,7 +3058,12 @@
             "A",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "A family name in the plural.",
+            "de": "Ein Familienname im Plural."
+          },
+          "step": 1
         },
         {
           "sentence": "The Smiths live near ___ Lake Geneva.",
@@ -1665,7 +3074,12 @@
             "the",
             "a"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "Lake + name.",
+            "de": "Lake + Name."
+          },
+          "step": 0
         },
         {
           "sentence": "She works for a big company in ___ Frankfurt.",
@@ -1676,7 +3090,12 @@
             "the",
             "a"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "A city.",
+            "de": "Eine Stadt."
+          },
+          "step": 0
         },
         {
           "sentence": "Our office is near ___ Thames.",
@@ -1687,7 +3106,12 @@
             "a",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "A river.",
+            "de": "Ein Fluss."
+          },
+          "step": 1
         },
         {
           "sentence": "He works for ___ World Bank.",
@@ -1698,7 +3122,12 @@
             "a",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "An organisation.",
+            "de": "Eine Organisation."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -1708,7 +3137,12 @@
             "She lives in the USA.",
             "She lives in the US.",
             "She lives in the United States."
-          ]
+          ],
+          "tip": {
+            "en": "USA: States is plural.",
+            "de": "USA: States ist Plural."
+          },
+          "step": 2
         },
         {
           "de": "Wir fliegen in die Schweiz.",
@@ -1716,20 +3150,35 @@
             "We are flying to Switzerland.",
             "We're flying to Switzerland.",
             "We fly to Switzerland."
-          ]
+          ],
+          "tip": {
+            "en": "Schweiz = Switzerland, a normal country.",
+            "de": "Schweiz = Switzerland, ein normales Land."
+          },
+          "step": 0
         },
         {
           "de": "Er arbeitet für die Europäische Zentralbank.",
           "answer": [
             "He works for the European Central Bank.",
             "He works for the ECB."
-          ]
+          ],
+          "tip": {
+            "en": "An organisation with Central Bank.",
+            "de": "Eine Organisation mit Central Bank."
+          },
+          "step": 1
         },
         {
           "de": "Der Nil ist sehr lang.",
           "answer": [
             "The Nile is very long."
-          ]
+          ],
+          "tip": {
+            "en": "Nil = a river.",
+            "de": "Nil = ein Fluss."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -1738,21 +3187,39 @@
           "correct": [
             "We moved to Germany last year."
           ],
-          "why": "most countries: no article"
+          "why": "most countries: no article",
+          "tip": {
+            "en": "Germany is a normal country.",
+            "de": "Germany ist ein normales Land."
+          },
+          "step": 0,
+          "whyDe": "die meisten Länder: kein Artikel"
         },
         {
           "wrong": "She lives in Netherlands.",
           "correct": [
             "She lives in the Netherlands."
           ],
-          "why": "plural-form names take the"
+          "why": "plural-form names take the",
+          "tip": {
+            "en": "Netherlands is plural.",
+            "de": "Netherlands ist Plural."
+          },
+          "step": 2,
+          "whyDe": "Namen im Plural haben the"
         },
         {
           "wrong": "He climbed the Mount Everest.",
           "correct": [
             "He climbed Mount Everest."
           ],
-          "why": "Mount + name: no article"
+          "why": "Mount + name: no article",
+          "tip": {
+            "en": "Mount + name.",
+            "de": "Mount + Name."
+          },
+          "step": 0,
+          "whyDe": "Mount + Name: kein Artikel"
         }
       ]
     },
@@ -1760,6 +3227,88 @@
       "id": "fixed-expressions",
       "learnType": "memo",
       "name": "Fixed expressions with and without the",
+      "intro": {
+        "en": "Many phrases have a fixed article – or none. You cannot work them out, you learn them as a whole: in the end, but at first.",
+        "de": "Viele Wendungen haben einen festen Artikel – oder keinen. Man kann sie nicht herleiten, man lernt sie als Ganzes: in the end, aber at first."
+      },
+      "build": {
+        "text": {
+          "en": "With the: in the end, at the moment, by the way. Without: at first, in fact, by mistake, on foot, take place.",
+          "de": "Mit the: in the end, at the moment, by the way. Ohne: at first, in fact, by mistake, on foot, take place."
+        },
+        "example": "In the end, we signed."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "With the",
+            "de": "Mit the"
+          },
+          "text": {
+            "en": "in the end, at the end of, on the other hand, at the moment, by the way.",
+            "de": "in the end, at the end of, on the other hand, at the moment, by the way."
+          },
+          "example": "I'm busy at the moment."
+        },
+        {
+          "title": {
+            "en": "Without article",
+            "de": "Ohne Artikel"
+          },
+          "text": {
+            "en": "at first, in fact, by mistake, by chance, on foot, on purpose, at night, take place.",
+            "de": "at first, in fact, by mistake, by chance, on foot, on purpose, at night, take place."
+          },
+          "example": "I deleted it by mistake."
+        },
+        {
+          "title": {
+            "en": "Look-alikes",
+            "de": "Verwechselbar"
+          },
+          "text": {
+            "en": "in the end = finally; at the end of = last part. in future (BrE) = from now on.",
+            "de": "in the end = schließlich; at the end of = letzter Teil. in future (BrE) = ab jetzt."
+          },
+          "example": "at the end of the month"
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I sent it by mistake.",
+          "mark": [
+            "by mistake"
+          ],
+          "why": {
+            "en": "Fixed phrase without article.",
+            "de": "Feste Wendung ohne Artikel."
+          }
+        },
+        "wrong": {
+          "sentence": "I sent it by the mistake.",
+          "mark": [
+            "by the mistake"
+          ],
+          "why": {
+            "en": "by mistake never has the.",
+            "de": "by mistake hat nie the."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "in the end, at the moment, by the way",
+          "de": "in the end, at the moment, by the way"
+        },
+        {
+          "en": "at first, in fact, by mistake, on foot",
+          "de": "at first, in fact, by mistake, on foot"
+        },
+        {
+          "en": "Learn them as a whole.",
+          "de": "Als Ganzes lernen."
+        }
+      ],
       "use": "Many expressions have a fixed article (or none) and must be learned as a whole.",
       "form": "with the: in the end, at the end of, on the other hand, at the moment, in the past, in the future, in the middle, by the way, all the time, tell the truth, make the most of. Ø: at first, in fact, in general, by mistake, by chance, on foot, on purpose, in future (BrE), face to face, from time to time, take place, lose control.",
       "note": "in the end = finally; at the end of = at the last part of something. in future (BrE) = from now on; in the future = at some later time. at the weekend (BrE) / on the weekend (AmE).",
@@ -1807,51 +3356,111 @@
       "pairs": [
         {
           "front": "am Ende (schließlich)",
-          "back": "in the end"
+          "back": "in the end",
+          "tip": {
+            "en": "schließlich – with an article.",
+            "de": "schließlich – mit Artikel."
+          },
+          "step": 2
         },
         {
           "front": "am Ende des Monats",
-          "back": "at the end of the month"
+          "back": "at the end of the month",
+          "tip": {
+            "en": "The last part of the month.",
+            "de": "Der letzte Teil des Monats."
+          },
+          "step": 2
         },
         {
           "front": "zufällig",
-          "back": "by chance"
+          "back": "by chance",
+          "tip": {
+            "en": "Starts with by.",
+            "de": "Fängt mit by an."
+          },
+          "step": 1
         },
         {
           "front": "absichtlich",
-          "back": "on purpose"
+          "back": "on purpose",
+          "tip": {
+            "en": "Starts with on.",
+            "de": "Fängt mit on an."
+          },
+          "step": 1
         },
         {
           "front": "versehentlich",
-          "back": "by mistake"
+          "back": "by mistake",
+          "tip": {
+            "en": "Starts with by.",
+            "de": "Fängt mit by an."
+          },
+          "step": 1
         },
         {
           "front": "zu Fuß",
-          "back": "on foot"
+          "back": "on foot",
+          "tip": {
+            "en": "Starts with on.",
+            "de": "Fängt mit on an."
+          },
+          "step": 1
         },
         {
           "front": "im Moment",
-          "back": "at the moment"
+          "back": "at the moment",
+          "tip": {
+            "en": "Starts with at.",
+            "de": "Fängt mit at an."
+          },
+          "step": 0
         },
         {
           "front": "andererseits",
-          "back": "on the other hand"
+          "back": "on the other hand",
+          "tip": {
+            "en": "Starts with on.",
+            "de": "Fängt mit on an."
+          },
+          "step": 0
         },
         {
           "front": "übrigens",
-          "back": "by the way"
+          "back": "by the way",
+          "tip": {
+            "en": "Starts with by.",
+            "de": "Fängt mit by an."
+          },
+          "step": 0
         },
         {
           "front": "stattfinden",
-          "back": "take place"
+          "back": "take place",
+          "tip": {
+            "en": "A verb + place.",
+            "de": "Ein Verb + place."
+          },
+          "step": 1
         },
         {
           "front": "in Zukunft (ab jetzt)",
-          "back": "in future"
+          "back": "in future",
+          "tip": {
+            "en": "BrE, from now on.",
+            "de": "BrE, ab jetzt."
+          },
+          "step": 2
         },
         {
           "front": "nachts",
-          "back": "at night"
+          "back": "at night",
+          "tip": {
+            "en": "Starts with at.",
+            "de": "Fängt mit at an."
+          },
+          "step": 1
         }
       ],
       "examples": [
@@ -1886,7 +3495,12 @@
             "by the",
             "with"
           ],
-          "hint": "(by / by the)"
+          "hint": "(by / by the)",
+          "tip": {
+            "en": "zufällig = ... chance. Article or not?",
+            "de": "zufällig = ... chance. Mit oder ohne Artikel?"
+          },
+          "step": 1
         },
         {
           "sentence": "I'm busy at ___ moment.",
@@ -1897,7 +3511,12 @@
             "a",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "im Moment – fixed phrase.",
+            "de": "im Moment – feste Wendung."
+          },
+          "step": 0
         },
         {
           "sentence": "The invoice is due at ___ end of the month.",
@@ -1908,7 +3527,12 @@
             "an",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "Last part of this month.",
+            "de": "Der letzte Teil des Monats."
+          },
+          "step": 2
         },
         {
           "sentence": "In ___ fact, sales went up.",
@@ -1919,7 +3543,12 @@
             "the",
             "a"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "tatsächlich – fixed phrase.",
+            "de": "tatsächlich – feste Wendung."
+          },
+          "step": 1
         },
         {
           "sentence": "We went to the office on ___ foot.",
@@ -1930,7 +3559,12 @@
             "the",
             "a"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "zu Fuß – fixed phrase.",
+            "de": "zu Fuß – feste Wendung."
+          },
+          "step": 1
         },
         {
           "sentence": "Please be more careful in ___ future.",
@@ -1942,7 +3576,12 @@
             "a",
             "an"
           ],
-          "hint": "(a / an / the / Ø - two forms possible)"
+          "hint": "(a / an / the / Ø - two forms possible)",
+          "tip": {
+            "en": "from now on or some later time? Both work here.",
+            "de": "ab jetzt oder irgendwann später? Hier geht beides."
+          },
+          "step": 2
         },
         {
           "sentence": "I work late at ___ night.",
@@ -1953,7 +3592,12 @@
             "the",
             "a"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "nachts – fixed phrase.",
+            "de": "nachts – feste Wendung."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -1963,7 +3607,12 @@
             "In the end, it worked.",
             "In the end it worked.",
             "It worked in the end."
-          ]
+          ],
+          "tip": {
+            "en": "Am Ende = finally.",
+            "de": "Am Ende = schließlich."
+          },
+          "step": 2
         },
         {
           "de": "Das war keine Absicht.",
@@ -1972,7 +3621,12 @@
             "It was not on purpose.",
             "That wasn't on purpose.",
             "I didn't do it on purpose."
-          ]
+          ],
+          "tip": {
+            "en": "Absicht – fixed phrase with on.",
+            "de": "Absicht – feste Wendung mit on."
+          },
+          "step": 1
         },
         {
           "de": "Wir gehen zu Fuß.",
@@ -1983,7 +3637,12 @@
             "We are walking.",
             "We're walking.",
             "We go on foot."
-          ]
+          ],
+          "tip": {
+            "en": "zu Fuß – fixed phrase with on.",
+            "de": "zu Fuß – feste Wendung mit on."
+          },
+          "step": 1
         },
         {
           "de": "Übrigens, ich habe morgen frei.",
@@ -1992,7 +3651,12 @@
             "By the way, I'm off tomorrow.",
             "By the way, I am off tomorrow.",
             "By the way, I have the day off tomorrow."
-          ]
+          ],
+          "tip": {
+            "en": "Übrigens – fixed phrase with by.",
+            "de": "Übrigens – feste Wendung mit by."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -2001,21 +3665,39 @@
           "correct": [
             "I sent the email by mistake."
           ],
-          "why": "fixed expression: by mistake"
+          "why": "fixed expression: by mistake",
+          "tip": {
+            "en": "by mistake is fixed.",
+            "de": "by mistake ist fest."
+          },
+          "step": 1,
+          "whyDe": "feste Wendung: by mistake"
         },
         {
           "wrong": "At the first, I didn't understand it.",
           "correct": [
             "At first, I didn't understand it."
           ],
-          "why": "fixed expression: at first"
+          "why": "fixed expression: at first",
+          "tip": {
+            "en": "at first is fixed.",
+            "de": "at first ist fest."
+          },
+          "step": 1,
+          "whyDe": "feste Wendung: at first"
         },
         {
           "wrong": "The workshop will take the place in Berlin.",
           "correct": [
             "The workshop will take place in Berlin."
           ],
-          "why": "fixed expression: take place"
+          "why": "fixed expression: take place",
+          "tip": {
+            "en": "take place is fixed.",
+            "de": "take place ist fest."
+          },
+          "step": 1,
+          "whyDe": "feste Wendung: take place"
         }
       ]
     },
@@ -2023,6 +3705,88 @@
       "id": "article-decision",
       "learnType": "rule",
       "name": "The decision method",
+      "intro": {
+        "en": "Unsure which article to use? Go through five short questions – the first answer that fits decides.",
+        "de": "Unsicher, welcher Artikel passt? Geh fünf kurze Fragen durch – die erste passende Antwort entscheidet."
+      },
+      "build": {
+        "text": {
+          "en": "1. Determiner already there? 2. Name or fixed phrase? 3. Clear which one? -> the. 4. General plural / uncountable? -> Ø. 5. New singular countable? -> a / an.",
+          "de": "1. Schon ein Begleiter da? 2. Name oder feste Wendung? 3. Klar, welches? -> the. 4. Allgemeiner Plural / nicht zählbar? -> Ø. 5. Neues zählbares Nomen im Singular? -> a / an."
+        },
+        "example": "Every student needs a laptop."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "1–2: Determiner, name",
+            "de": "1–2: Begleiter, Name"
+          },
+          "text": {
+            "en": "my, this, every, some, no: no extra article. Names and fixed phrases: the learned form.",
+            "de": "my, this, every, some, no: kein zusätzlicher Artikel. Namen und feste Wendungen: die gelernte Form."
+          },
+          "example": "Each employee gets a laptop."
+        },
+        {
+          "title": {
+            "en": "3: Clear which one?",
+            "de": "3: Klar, welches?"
+          },
+          "text": {
+            "en": "Mentioned, unique, superlative or made specific -> the.",
+            "de": "Genannt, einmalig, Superlativ oder bestimmt -> the."
+          },
+          "example": "The euro is strong."
+        },
+        {
+          "title": {
+            "en": "4–5: General or new",
+            "de": "4–5: Allgemein oder neu"
+          },
+          "text": {
+            "en": "General plural or uncountable -> no article. New singular countable -> a / an by sound.",
+            "de": "Allgemeiner Plural oder nicht zählbar -> kein Artikel. Neues zählbares Nomen im Singular -> a / an nach Laut."
+          },
+          "example": "Demand is growing."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Every employee was invited.",
+          "mark": [
+            "Every employee"
+          ],
+          "why": {
+            "en": "every is already a determiner.",
+            "de": "every ist schon ein Begleiter."
+          }
+        },
+        "wrong": {
+          "sentence": "Every the employee was invited.",
+          "mark": [
+            "Every the"
+          ],
+          "why": {
+            "en": "Two determiners in a row are not possible.",
+            "de": "Zwei Begleiter hintereinander gehen nicht."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Determiner there? No extra article.",
+          "de": "Begleiter da? Kein zusätzlicher Artikel."
+        },
+        {
+          "en": "Clear which one -> the. General -> Ø.",
+          "de": "Klar welches -> the. Allgemein -> Ø."
+        },
+        {
+          "en": "New singular countable -> a / an by sound.",
+          "de": "Neues zählbares im Singular -> a / an nach Laut."
+        }
+      ],
       "use": "Use five steps for every gap: 1. Is there already a determiner? 2. Is it a name or a fixed expression? 3. Can the reader tell exactly which one? 4. Is it a general plural or uncountable noun? 5. Is it a singular countable noun, not specific?",
       "form": "1. my, this, some, every, no ... -> no extra article. 2. name / fixed expression -> learned form. 3. mentioned, unique, superlative, ordinal, extra information -> the. 4. general plural / uncountable -> Ø. 5. singular countable, new -> a / an (by sound).",
       "note": "Exam priorities: a / an by sound (incl. abbreviations), countable vs uncountable, first vs second mention, general = Ø, superlatives and ordinals = the, names and fixed expressions.",
@@ -2055,7 +3819,12 @@
             "an",
             "a"
           ],
-          "hint": "(a / an / some / Ø)"
+          "hint": "(a / an / some / Ø)",
+          "tip": {
+            "en": "advice is uncountable – a / an is impossible.",
+            "de": "advice ist nicht zählbar – a / an geht nicht."
+          },
+          "step": 2
         },
         {
           "sentence": "I need some advice about ___ MBA.",
@@ -2066,7 +3835,12 @@
             "a",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "Say MBA: em ...",
+            "de": "Sprich MBA: em ..."
+          },
+          "step": 2
         },
         {
           "sentence": "Each ___ employee gets a laptop.",
@@ -2077,7 +3851,12 @@
             "the",
             "an"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "Each is already a determiner.",
+            "de": "Each ist schon ein Begleiter."
+          },
+          "step": 0
         },
         {
           "sentence": "We sent the files to ___ our partners in Lyon.",
@@ -2088,7 +3867,12 @@
             "the",
             "a"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "our is already a determiner.",
+            "de": "our ist schon ein Begleiter."
+          },
+          "step": 0
         },
         {
           "sentence": "___ euro is the currency of many EU countries.",
@@ -2099,7 +3883,12 @@
             "A",
             "Ø"
           ],
-          "hint": "(a / an / the / Ø)"
+          "hint": "(a / an / the / Ø)",
+          "tip": {
+            "en": "The euro as a currency – unique.",
+            "de": "Der Euro als Währung – einmalig."
+          },
+          "step": 1
         },
         {
           "sentence": "___ demand for electric cars is growing.",
@@ -2110,7 +3899,12 @@
             "A",
             "An"
           ],
-          "hint": "(a / an / the / Ø - in general)"
+          "hint": "(a / an / the / Ø - in general)",
+          "tip": {
+            "en": "Demand in general.",
+            "de": "Nachfrage allgemein."
+          },
+          "step": 2
         }
       ],
       "translate": [
@@ -2120,7 +3914,12 @@
             "I need some advice.",
             "I need a piece of advice.",
             "I need advice."
-          ]
+          ],
+          "tip": {
+            "en": "Rat = advice, uncountable.",
+            "de": "Rat = advice, nicht zählbar."
+          },
+          "step": 2
         },
         {
           "de": "Jeder Mitarbeiter hat einen Laptop.",
@@ -2128,7 +3927,12 @@
             "Every employee has a laptop.",
             "Each employee has a laptop.",
             "Every member of staff has a laptop."
-          ]
+          ],
+          "tip": {
+            "en": "Jeder = every, then no extra article.",
+            "de": "Jeder = every, dann kein weiterer Artikel."
+          },
+          "step": 0
         },
         {
           "de": "Die Nachfrage steigt.",
@@ -2137,13 +3941,23 @@
             "Demand is increasing.",
             "Demand is growing.",
             "Demand is going up."
-          ]
+          ],
+          "tip": {
+            "en": "Nachfrage in general.",
+            "de": "Nachfrage allgemein."
+          },
+          "step": 2
         },
         {
           "de": "Der Euro ist stark.",
           "answer": [
             "The euro is strong."
-          ]
+          ],
+          "tip": {
+            "en": "Euro = the currency, unique.",
+            "de": "Euro = die Währung, einmalig."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -2154,7 +3968,13 @@
             "Can I give you a piece of advice?",
             "Can I give you advice?"
           ],
-          "why": "uncountable: no a / an"
+          "why": "uncountable: no a / an",
+          "tip": {
+            "en": "advice is uncountable.",
+            "de": "advice ist nicht zählbar."
+          },
+          "step": 2,
+          "whyDe": "nicht zählbar: kein a / an"
         },
         {
           "wrong": "We need an information about the price.",
@@ -2163,21 +3983,39 @@
             "We need a piece of information about the price.",
             "We need information about the price."
           ],
-          "why": "uncountable: no a / an"
+          "why": "uncountable: no a / an",
+          "tip": {
+            "en": "information is uncountable.",
+            "de": "information ist nicht zählbar."
+          },
+          "step": 2,
+          "whyDe": "nicht zählbar: kein a / an"
         },
         {
           "wrong": "I visited the Germany and Netherlands.",
           "correct": [
             "I visited Germany and the Netherlands."
           ],
-          "why": "most countries Ø; plural-form names the"
+          "why": "most countries Ø; plural-form names the",
+          "tip": {
+            "en": "A normal country and a plural name.",
+            "de": "Ein normales Land und ein Name im Plural."
+          },
+          "step": 0,
+          "whyDe": "die meisten Länder Ø; Namen im Plural mit the"
         },
         {
           "wrong": "Every the employee was invited.",
           "correct": [
             "Every employee was invited."
           ],
-          "why": "a determiner replaces the article"
+          "why": "a determiner replaces the article",
+          "tip": {
+            "en": "Every and the together?",
+            "de": "Every und the zusammen?"
+          },
+          "step": 0,
+          "whyDe": "ein Begleiter ersetzt den Artikel"
         }
       ]
     }
