@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "questions-and-negatives",
-  "version": 1,
+  "version": 2,
   "title": "Questions and Negatives",
   "language": "Englisch",
   "topics": [
@@ -612,8 +612,8 @@
           "translation": "Bist du einverstanden? - Ja."
         },
         {
-          "sentence": "It's late, isn't it?",
-          "translation": "Es ist spät, oder?"
+          "sentence": "It's freezing today, isn't it?",
+          "translation": "Es ist heute eiskalt, oder?"
         },
         {
           "sentence": "You don't mind, do you?",

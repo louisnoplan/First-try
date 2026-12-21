@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "conditionals",
-  "version": 1,
+  "version": 2,
   "title": "Conditionals",
   "language": "Englisch",
   "topics": [
@@ -717,7 +717,7 @@
             "get"
           ],
           "options": [
-            "will get",
+            "got",
             "would get"
           ],
           "hint": "(get - always true)"
@@ -775,7 +775,7 @@
             "die"
           ],
           "options": [
-            "will died",
+            "died",
             "would die"
           ],
           "hint": "(die - always true)"
@@ -855,8 +855,8 @@
           "translation": "Du kannst von zu Hause arbeiten, solange du telefonisch erreichbar bist."
         },
         {
-          "sentence": "Take an umbrella in case it rains.",
-          "translation": "Nimm einen Schirm mit, falls es regnet."
+          "sentence": "Take some cash in case the card machine doesn't work.",
+          "translation": "Nimm Bargeld mit, falls das Kartenlesegerät nicht funktioniert."
         },
         {
           "sentence": "I wish I had more time.",
@@ -1020,8 +1020,8 @@
           "translation": "Wenn sie zustimmen, schließen wir den Deal ab."
         },
         {
-          "sentence": "We'll close the deal if they agree.",
-          "translation": "Wir schließen den Deal ab, wenn sie zustimmen."
+          "sentence": "We'll sign the contract if the bank agrees.",
+          "translation": "Wir unterschreiben den Vertrag, wenn die Bank zustimmt."
         }
       ],
       "gaps": [
@@ -1130,9 +1130,9 @@
       ],
       "fixes": [
         {
-          "wrong": "We'll close the deal, if they agree.",
+          "wrong": "I'll send you the slides, if I have time.",
           "correct": [
-            "We'll close the deal if they agree."
+            "I'll send you the slides if I have time."
           ],
           "why": "no comma when the if-clause comes second"
         },

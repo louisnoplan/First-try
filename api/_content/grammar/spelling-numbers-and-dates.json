@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "spelling-numbers-and-dates",
-  "version": 1,
+  "version": 2,
   "title": "Spelling, Numbers and Dates",
   "language": "Englisch",
   "topics": [
@@ -1107,9 +1107,10 @@
           "answer": [
             "We are having two parties.",
             "We're having two parties.",
-            "We celebrate two parties.",
             "We are throwing two parties.",
-            "We're throwing two parties."
+            "We're throwing two parties.",
+            "We are holding two parties.",
+            "We're holding two parties."
           ]
         }
       ],

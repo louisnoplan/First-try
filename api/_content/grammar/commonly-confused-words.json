@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "commonly-confused-words",
-  "version": 1,
+  "version": 2,
   "title": "Commonly Confused Words",
   "language": "Englisch",
   "topics": [
@@ -1458,7 +1458,7 @@
           "hint": "(zu sehr)"
         },
         {
-          "sentence": "I wonder ___ they will accept our offer.",
+          "sentence": "Nobody knows ___ the bank will approve the loan.",
           "answer": [
             "whether"
           ],
@@ -1522,11 +1522,12 @@
           ]
         },
         {
-          "de": "Ich bin es gewohnt, früh aufzustehen.",
+          "de": "Ich bin es gewohnt, im Zug zu arbeiten.",
           "answer": [
-            "I'm used to getting up early.",
-            "I am used to getting up early.",
-            "I'm used to waking up early."
+            "I'm used to working on the train.",
+            "I am used to working on the train.",
+            "I'm used to working on trains.",
+            "I am used to working on trains."
           ]
         },
         {

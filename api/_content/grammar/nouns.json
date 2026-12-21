@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "nouns",
-  "version": 1,
+  "version": 2,
   "title": "Nouns",
   "language": "Englisch",
   "topics": [
@@ -92,8 +92,7 @@
         {
           "sentence": "We need ___ software for the new laptops.",
           "answer": [
-            "some",
-            "new"
+            "some"
           ],
           "options": [
             "a",
@@ -661,11 +660,13 @@
         {
           "de": "Es gibt nur wenige Informationen.",
           "answer": [
-            "There is only little information.",
             "There is very little information.",
             "There's very little information.",
             "There is not much information.",
-            "There isn't much information."
+            "There isn't much information.",
+            "There's not much information.",
+            "There is only a little information.",
+            "There's only a little information."
           ]
         }
       ],
@@ -1700,7 +1701,9 @@
         {
           "de": "Drei Tage sind genug.",
           "answer": [
-            "Three days is enough."
+            "Three days is enough.",
+            "Three days is enough time.",
+            "Three days is plenty."
           ]
         },
         {

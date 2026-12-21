@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "prepositions",
-  "version": 1,
+  "version": 2,
   "title": "Prepositions",
   "language": "Englisch",
   "topics": [
@@ -473,8 +473,8 @@
             "to"
           ],
           "options": [
-            "in",
-            "into"
+            "at",
+            "on"
           ],
           "hint": "(in einen Ordner)"
         }

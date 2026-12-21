@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "capitalization",
-  "version": 1,
+  "version": 2,
   "title": "Capitalization",
   "language": "Englisch",
   "topics": [
@@ -803,7 +803,7 @@
       "learnType": "compare",
       "name": "north or North? Directions and regions",
       "use": "A compass direction or a description of part of an area is lowercase. An established region name is capitalized.",
-      "form": "lowercase: drive north, the office faces west, northern Africa (the northern part), western Germany. capital: the North of England, the Middle East, North Africa, Western Europe, Latin America, Sub-Saharan Africa, Western approaches (the West as a cultural / political idea).",
+      "form": "lowercase: drive north, the office faces west, northern Africa (the northern part), western Germany. capital: the North of England, the Middle East, North Africa, Western Europe, Latin America, Sub-Saharan Africa, Western values (the West as a cultural / political idea).",
       "strict": true,
       "note": "If you are unsure whether a region name is established, check a dictionary. Middle Eastern and North African suppliers (region names) but suppliers in northern Africa (description).",
       "compare": {

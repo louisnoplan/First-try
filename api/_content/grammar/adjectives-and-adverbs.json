@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "adjectives-and-adverbs",
-  "version": 1,
+  "version": 2,
   "title": "Adjectives and Adverbs",
   "language": "Englisch",
   "topics": [
@@ -1216,11 +1216,18 @@
       ],
       "translate": [
         {
-          "de": "Das ist die beste Lösung.",
+          "de": "Das ist der schnellste Weg.",
           "answer": [
-            "That is the best solution.",
-            "That's the best solution.",
-            "This is the best solution."
+            "That is the fastest way.",
+            "That's the fastest way.",
+            "This is the fastest way.",
+            "That is the quickest way.",
+            "That's the quickest way.",
+            "This is the quickest way.",
+            "That is the fastest route.",
+            "That's the fastest route.",
+            "That is the quickest route.",
+            "That's the quickest route."
           ]
         },
         {
@@ -1627,7 +1634,7 @@
           "de": "Sie haben einen großen runden Glastisch."
         },
         {
-          "sentence": "It was a long boring business meeting.",
+          "sentence": "She has a nice big blue umbrella.",
           "de": "Es war eine lange, langweilige Geschäftsbesprechung."
         }
       ]

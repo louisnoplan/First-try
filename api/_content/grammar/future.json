@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "future",
-  "version": 1,
+  "version": 2,
   "title": "Future",
   "language": "Englisch",
   "topics": [
@@ -63,8 +63,8 @@
         {
           "sentence": "The phone is ringing. - I ___ get it!",
           "answer": [
-            "'ll",
-            "will"
+            "will",
+            "'ll"
           ],
           "options": [
             "am going to",
@@ -372,10 +372,10 @@
         {
           "sentence": "A: We've run out of milk. B: OK, I ___ some.",
           "answer": [
-            "'ll get",
             "will get",
-            "'ll buy",
-            "will buy"
+            "will buy",
+            "'ll get",
+            "'ll buy"
           ],
           "options": [
             "am going to get",
@@ -505,10 +505,10 @@
         {
           "sentence": "The phone's ringing. - I ___ answer it.",
           "options": [
-            "'ll",
-            "'m going to"
+            "will",
+            "am going to"
           ],
-          "answer": "'ll",
+          "answer": "will",
           "why": "decision at the moment of speaking -> will",
           "reasons": [
             "plan decided before -> going to"
@@ -517,10 +517,10 @@
         {
           "sentence": "I've booked the course. I ___ learn Spanish.",
           "options": [
-            "'m going to",
-            "'ll"
+            "am going to",
+            "will"
           ],
-          "answer": "'m going to",
+          "answer": "am going to",
           "why": "plan decided before -> going to",
           "reasons": [
             "decision now -> will"

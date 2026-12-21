@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "passive",
-  "version": 1,
+  "version": 2,
   "title": "Passive",
   "language": "Englisch",
   "topics": [
@@ -329,10 +329,11 @@
           ]
         },
         {
-          "de": "Was ist passiert?",
+          "de": "Was ist mit deinem Auto passiert?",
           "answer": [
-            "What happened?",
-            "What has happened?"
+            "What happened to your car?",
+            "What has happened to your car?",
+            "What's happened to your car?"
           ]
         }
       ],

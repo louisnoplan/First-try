@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "articles",
-  "version": 1,
+  "version": 2,
   "title": "Articles",
   "language": "Englisch",
   "topics": [
@@ -2136,7 +2136,7 @@
             "Demand is rising.",
             "Demand is increasing.",
             "Demand is growing.",
-            "The demand is rising."
+            "Demand is going up."
           ]
         },
         {

@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "word-order-and-relative-clauses",
-  "version": 1,
+  "version": 2,
   "title": "Word Order and Relative Clauses",
   "language": "Englisch",
   "topics": [
@@ -123,14 +123,18 @@
           ]
         },
         {
-          "de": "Ich glaube, dass er recht hat.",
+          "de": "Ich weiß, dass sie morgen kommt.",
           "answer": [
-            "I think that he is right.",
-            "I think he is right.",
-            "I think he's right.",
-            "I believe that he is right.",
-            "I believe he is right.",
-            "I believe he's right."
+            "I know that she is coming tomorrow.",
+            "I know she is coming tomorrow.",
+            "I know she's coming tomorrow.",
+            "I know that she's coming tomorrow.",
+            "I know that she will come tomorrow.",
+            "I know she will come tomorrow.",
+            "I know she'll come tomorrow.",
+            "I know that she'll come tomorrow.",
+            "I know that she comes tomorrow.",
+            "I know she comes tomorrow."
           ]
         },
         {
@@ -415,12 +419,12 @@
       },
       "examples": [
         {
-          "sentence": "The report that I wrote is ready.",
-          "translation": "Der Bericht, den ich geschrieben habe, ist fertig."
+          "sentence": "The offer that we sent is still valid.",
+          "translation": "Das Angebot, das wir geschickt haben, gilt noch."
         },
         {
-          "sentence": "The report I wrote is ready.",
-          "translation": "Der Bericht, den ich geschrieben habe, ist fertig."
+          "sentence": "The offer we sent is still valid.",
+          "translation": "Das Angebot, das wir geschickt haben, gilt noch."
         },
         {
           "sentence": "My sister, who lives in Spain, is visiting us.",
@@ -540,16 +544,16 @@
       ],
       "fixes": [
         {
-          "wrong": "The report, that I wrote, is ready.",
+          "wrong": "The offer, that we sent, is still valid.",
           "correct": [
-            "The report that I wrote is ready."
+            "The offer that we sent is still valid."
           ],
           "why": "defining clause: no commas"
         },
         {
-          "wrong": "Our CFO, that joined in May, left.",
+          "wrong": "Our new trainee, that started in May, has already left.",
           "correct": [
-            "Our CFO, who joined in May, left."
+            "Our new trainee, who started in May, has already left."
           ],
           "why": "no that in non-defining clauses"
         },
