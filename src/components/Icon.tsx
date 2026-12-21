@@ -32,6 +32,8 @@ const paths = {
   upload: 'M12 16V4m0 0-4 4m4-4 4 4M4 16v4h16v-4',
   download: 'M12 4v12m0 0-4-4m4 4 4-4M4 16v4h16v-4',
   check: 'M5 12.5 10 17.5 19 7',
+  bulb: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z',
+  book2: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0v16M8 7h7',
   play: 'M8 5v14l11-7z',
 } as const;
 

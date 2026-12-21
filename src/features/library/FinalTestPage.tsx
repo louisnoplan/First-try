@@ -13,6 +13,7 @@ import type { GrammarCard } from '@/domain/types';
 import { mcPromptLabel } from '../study/labels';
 import { OrderBoard } from '../grammar/OrderBoard';
 import { ProgressBar } from './ProgressBar';
+import { useAppSetting } from '@/data/appSettings';
 import { useChapter } from './ChapterPage';
 import { chapterPath, topicPath } from './paths';
 
@@ -31,11 +32,12 @@ export function FinalTestPage() {
   const chapter = useChapter(id);
   const navigate = useNavigate();
   const [round, setRound] = useState(0);
+  const explainDe = useAppSetting('grammarExplainDe');
   // Den Test nur einmal je Runde zusammenstellen – nicht bei jeder Änderung in der Datenbank
   const [items, setItems] = useState<{ round: number; list: FinalItem[] } | null>(null);
   useEffect(() => {
-    if (chapter && items?.round !== round) setItems({ round, list: buildFinalTest(chapter.topics, Math.random) });
-  }, [chapter, items, round]);
+    if (chapter && items?.round !== round) setItems({ round, list: buildFinalTest(chapter.topics, Math.random, undefined, explainDe) });
+  }, [chapter, items, round, explainDe]);
 
   const back = chapter ? chapterPath(chapter.deck.libraryId!) : '/sprachen';
   const leave = () => void navigate(back, { replace: true });

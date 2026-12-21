@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Button } from '@/components/Button';
 import { checkFix, checkGap, checkOrder, isNoArticle, matchesReference, orderTokens, type FixCheck, type GapCheck } from '@/domain/grammar/tasks';
 import { shuffle } from '@/lib/random';
@@ -14,12 +14,38 @@ import { AiFeedback, GradingSpinner, Note, ScoreBadge } from './AiNotes';
 import { GrammarDetails } from './GrammarDetails';
 
 type GrammarWriteQuestion = Extract<Question, { type: 'grammar-write' }>;
+/** Zusätze in der Grammatik-Lektion: Hilfe-Button, Begründung, Regel-Karte, Sprache */
+export interface WriteExtra {
+  /** Hilfe (Tipp/Regel-Karte) – wird vor dem Prüfen gezeigt */
+  help?: ReactNode;
+  /** Begründung nach der Antwort, wenn die Aufgabe keine eigene hat (z. B. Titel der Regel-Karte) */
+  why?: string;
+  /** Statt „Regel ansehen“ nach einer falschen Antwort */
+  rule?: ReactNode;
+  /** Offline: Übersetzung nicht zurückstellen, sondern selbst einschätzen */
+  allowDefer?: boolean;
+  /** Begründungen auf Deutsch */
+  de?: boolean;
+}
+
 type Props = {
   question: GrammarWriteQuestion;
   onSubmit: (score: number, graded: ReviewLog['graded']) => Promise<SubmitResult>;
   onDefer: (payload: OutboxPayload) => Promise<void>;
   onNext: () => void;
+  extra?: WriteExtra;
 };
+
+/** Begründung nach der Antwort (Lektion: auf Deutsch, wenn eingestellt) */
+function WhyNote({ text, lang }: { text?: string; lang?: string }) {
+  if (!text) return null;
+  return (
+    <p className="rounded-2xl bg-white p-4 text-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+      <span className="font-medium">Warum: </span>
+      <span lang={lang}>{text}</span>
+    </p>
+  );
+}
 
 const inputClass =
   'w-full rounded-xl bg-white px-4 py-3 text-lg ring-1 ring-slate-300 placeholder:text-slate-400 focus:ring-2 focus:ring-primary-500 focus:outline-none dark:bg-slate-950 dark:ring-slate-700';
@@ -88,7 +114,7 @@ type TranslatePhase =
   | { kind: 'graded'; ai: GrammarGradeResponse }
   | { kind: 'rate'; error?: string; canDefer: boolean };
 
-function TranslateView({ question, onSubmit, onDefer, onNext, item }: Props & { item: GrammarTranslation }) {
+function TranslateView({ question, onSubmit, onDefer, onNext, item, extra }: Props & { item: GrammarTranslation }) {
   const { card, lang } = question;
   const ai = useAiAvailability();
   const [answer, setAnswer] = useState('');
@@ -118,13 +144,13 @@ function TranslateView({ question, onSubmit, onDefer, onNext, item }: Props & { 
     if (!typed) return;
     if (matchesReference(typed, item.answer, card.strict)) return setPhase({ kind: 'exact' });
     if (ai === 'off') return setPhase({ kind: 'rate', canDefer: false });
-    if (ai === 'offline') return setPhase({ kind: 'rate', canDefer: true });
+    if (ai === 'offline') return setPhase({ kind: 'rate', canDefer: extra?.allowDefer !== false });
     setPhase({ kind: 'grading' });
     try {
       setPhase({ kind: 'graded', ai: await gradeGrammar(request()) });
     } catch (err) {
       if (!(err instanceof AiRequestError)) throw err;
-      setPhase({ kind: 'rate', error: err.message, canDefer: err.kind === 'offline' || err.kind === 'timeout' });
+      setPhase({ kind: 'rate', error: err.message, canDefer: extra?.allowDefer !== false && (err.kind === 'offline' || err.kind === 'timeout') });
     }
   };
 
@@ -185,6 +211,7 @@ function TranslateView({ question, onSubmit, onDefer, onNext, item }: Props & { 
           />
         </div>
         {grading && <GradingSpinner />}
+        {!grading && extra?.help}
         <div className="mt-auto grid grid-cols-[auto_1fr] gap-3">
           <Button variant="secondary" disabled={busy || grading} onClick={() => void finish(0, 'local')}>
             Weiß ich nicht
@@ -245,7 +272,7 @@ function TranslateView({ question, onSubmit, onDefer, onNext, item }: Props & { 
         {header}
         {reference}
         <AiFeedback text={phase.ai.feedback} />
-        {!phase.ai.ruleCorrect && <RuleHint question={question} />}
+        {!phase.ai.ruleCorrect && (extra?.rule ?? <RuleHint question={question} />)}
         <Button ref={nextRef} block className="mt-auto" loading={busy} onClick={() => void finish(phase.ai.score, 'ai')}>
           Weiter
         </Button>
@@ -307,7 +334,7 @@ function GapSentence({ sentence, fill, lang }: { sentence: string; fill?: string
   );
 }
 
-function GapView({ question, onSubmit, onNext, item }: Props & { item: GrammarGap }) {
+function GapView({ question, onSubmit, onNext, item, extra }: Props & { item: GrammarGap }) {
   const { lang } = question;
   const [answer, setAnswer] = useState('');
   const [result, setResult] = useState<GapCheck | null>(null);
@@ -365,7 +392,8 @@ function GapView({ question, onSubmit, onNext, item }: Props & { item: GrammarGa
             )}
           </Feedback>
         )}
-        {!result.correct && <RuleHint question={question} />}
+        <WhyNote text={extra?.why} />
+        {!result.correct && (extra?.rule ?? <RuleHint question={question} />)}
         <Button ref={nextRef} block className="mt-auto" loading={busy} onClick={() => void finish(result.correct ? 10 : 2, 'local')}>
           Weiter
         </Button>
@@ -394,6 +422,7 @@ function GapView({ question, onSubmit, onNext, item }: Props & { item: GrammarGa
           className={inputClass}
         />
       </div>
+      {extra?.help}
       <div className="mt-auto grid grid-cols-[auto_1fr] gap-3">
         <Button variant="secondary" onClick={() => setResult({ correct: false, expected: item.answer[0]! })}>
           Weiß ich nicht
@@ -408,7 +437,7 @@ function GapView({ question, onSubmit, onNext, item }: Props & { item: GrammarGa
 
 // ─── Fehler korrigieren / umformen ──────────────────────────────────────────
 
-function FixView({ question, onSubmit, onNext, item }: Props & { item: GrammarFix }) {
+function FixView({ question, onSubmit, onNext, item, extra }: Props & { item: GrammarFix }) {
   const { lang, card } = question;
   // Vorbelegt mit dem falschen Satz: man korrigiert, statt alles neu zu tippen
   const [answer, setAnswer] = useState(item.wrong);
@@ -483,13 +512,8 @@ function FixView({ question, onSubmit, onNext, item }: Props & { item: GrammarFi
             )}
           </Feedback>
         )}
-        {item.why && (
-          <p className="rounded-2xl bg-white p-4 text-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
-            <span className="font-medium">Warum: </span>
-            <span lang={lang.code}>{item.why}</span>
-          </p>
-        )}
-        {!result.correct && <RuleHint question={question} />}
+        <WhyNote text={(extra?.de && item.whyDe) || item.why || extra?.why} lang={extra?.de && item.whyDe ? 'de' : item.why ? lang.code : undefined} />
+        {!result.correct && (extra?.rule ?? <RuleHint question={question} />)}
         <div className="mt-auto flex flex-col gap-3">
           {!result.correct && typed && !result.unchanged && !gaveUp && (
             <Button variant="secondary" block disabled={busy} onClick={() => void finish(10, 'local')}>
@@ -530,6 +554,7 @@ function FixView({ question, onSubmit, onNext, item }: Props & { item: GrammarFi
           className={`${inputClass} min-h-24 text-base`}
         />
       </div>
+      {extra?.help}
       <div className="mt-auto grid grid-cols-[auto_1fr] gap-3">
         <Button
           variant="secondary"
@@ -560,7 +585,7 @@ function mixed(item: GrammarOrder): { tokens: string[] } {
   return { tokens: [...words].reverse() };
 }
 
-function OrderView({ question, onSubmit, onNext, item }: Props & { item: GrammarOrder }) {
+function OrderView({ question, onSubmit, onNext, item, extra }: Props & { item: GrammarOrder }) {
   const { lang } = question;
   const [{ tokens }] = useState(() => mixed(item));
   const [picked, setPicked] = useState<number[]>([]);
@@ -603,7 +628,9 @@ function OrderView({ question, onSubmit, onNext, item }: Props & { item: Grammar
           </p>
         </Feedback>
       )}
-      {correct === false && <RuleHint question={question} />}
+      {correct !== null && <WhyNote text={extra?.why} />}
+      {correct === false && (extra?.rule ?? <RuleHint question={question} />)}
+      {correct === null && extra?.help}
       <div className="mt-auto">
         {correct === null ? (
           <Button block disabled={!complete} onClick={() => setCorrect(checkOrder(picked.map((i) => tokens[i]!), item))}>

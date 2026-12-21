@@ -11,6 +11,7 @@ import { ReminderSettings } from './ReminderSettings';
 import { BackupSettings } from './BackupSettings';
 import { BulkImportSheet } from '@/features/io/BulkImportSheet';
 import { Button } from '@/components/Button';
+import { Switch } from '@/components/Switch';
 
 const themeOptions: { value: ThemePreference; label: string; icon: IconName }[] = [
   { value: 'light', label: 'Hell', icon: 'sun' },
@@ -76,6 +77,18 @@ function ImportSettings() {
   );
 }
 
+function GrammarSettings() {
+  const de = useAppSetting('grammarExplainDe');
+  return (
+    <Switch
+      label="Erklärungen auf Deutsch"
+      hint="Regeln, Tipps und Begründungen in den Grammatik-Lektionen auf Deutsch. Die Beispielsätze bleiben Englisch."
+      checked={de}
+      onChange={(v) => void setAppSetting('grammarExplainDe', v)}
+    />
+  );
+}
+
 function StudySettings() {
   const size = useAppSetting('sessionSize');
   const ratio = useAppSetting('deToEnPerCycle');
@@ -109,6 +122,9 @@ export function SettingsPage() {
     <>
       <PageHeader title="Einstellungen" />
       <div className="mx-auto max-w-xl px-4">
+        <Section title="Grammatik">
+          <GrammarSettings />
+        </Section>
         <Section title="Darstellung">
           <div role="radiogroup" aria-label="Farbschema" className="grid grid-cols-3 gap-2">
             {themeOptions.map((o) => (
