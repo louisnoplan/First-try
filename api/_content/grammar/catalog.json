@@ -111,6 +111,13 @@
       "order": 16,
       "section": "course",
       "mode": "grammar"
+    },
+    {
+      "id": "commonly-confused-words",
+      "title": "Commonly Confused Words",
+      "order": 17,
+      "section": "course",
+      "mode": "grammar"
     }
   ]
 }
