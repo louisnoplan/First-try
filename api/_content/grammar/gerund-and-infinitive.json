@@ -1,0 +1,1621 @@
+{
+  "format": "explain-it-grammar-library",
+  "id": "gerund-and-infinitive",
+  "version": 1,
+  "title": "Gerund and Infinitive",
+  "language": "Englisch",
+  "topics": [
+    {
+      "id": "gerund-uses",
+      "learnType": "form",
+      "name": "When to use the gerund (-ing)",
+      "use": "Use the gerund after prepositions (always), as the subject of a sentence, after certain verbs, after spend / waste time or money, after mean (= involve) and after fixed expressions.",
+      "form": "preposition + -ing: interested in expanding, by reducing, without asking, instead of waiting, Thank you for sending / subject: Building trust takes time. / spend time + -ing / it's worth, it's no use, there's no point (in), be busy, can't help + -ing",
+      "note": "Many e-mail phrases depend on this choice: Thank you for sending ... / I look forward to hearing from you.",
+      "examples": [
+        {
+          "sentence": "Thank you for sending the documents so quickly.",
+          "translation": "Danke, dass Sie die Unterlagen so schnell geschickt haben."
+        },
+        {
+          "sentence": "Building trust takes time.",
+          "translation": "Vertrauen aufzubauen braucht Zeit."
+        },
+        {
+          "sentence": "We spent months developing the app.",
+          "translation": "Wir haben Monate damit verbracht, die App zu entwickeln."
+        },
+        {
+          "sentence": "It's no use complaining now.",
+          "translation": "Es hat keinen Sinn, sich jetzt zu beschweren."
+        },
+        {
+          "sentence": "She left without saying goodbye.",
+          "translation": "Sie ist gegangen, ohne sich zu verabschieden."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Thank you for ___ us the quotation so quickly.",
+          "answer": [
+            "sending"
+          ],
+          "options": [
+            "send",
+            "to send"
+          ],
+          "hint": "(send)"
+        },
+        {
+          "sentence": "By ___ discounts, we won back many customers.",
+          "answer": [
+            "offering"
+          ],
+          "options": [
+            "offer",
+            "to offer"
+          ],
+          "hint": "(offer)"
+        },
+        {
+          "sentence": "Instead of ___ for an answer, call them.",
+          "answer": [
+            "waiting"
+          ],
+          "options": [
+            "wait",
+            "to wait"
+          ],
+          "hint": "(wait)"
+        },
+        {
+          "sentence": "___ in a team is not always easy.",
+          "answer": [
+            "Working"
+          ],
+          "options": [
+            "Work",
+            "To working"
+          ],
+          "hint": "(work - subject)"
+        },
+        {
+          "sentence": "It's not worth ___ the old printer.",
+          "answer": [
+            "repairing"
+          ],
+          "options": [
+            "repair",
+            "to repair"
+          ],
+          "hint": "(repair)"
+        },
+        {
+          "sentence": "We wasted two hours ___ for the bus.",
+          "answer": [
+            "waiting"
+          ],
+          "options": [
+            "wait",
+            "to wait"
+          ],
+          "hint": "(wait)"
+        },
+        {
+          "sentence": "Are you interested in ___ abroad?",
+          "answer": [
+            "working"
+          ],
+          "options": [
+            "work",
+            "to work"
+          ],
+          "hint": "(work)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Danke fürs Zuhören.",
+          "answer": [
+            "Thank you for listening.",
+            "Thanks for listening."
+          ]
+        },
+        {
+          "de": "Rauchen ist ungesund.",
+          "answer": [
+            "Smoking is unhealthy.",
+            "Smoking is bad for your health."
+          ]
+        },
+        {
+          "de": "Er ist gegangen, ohne zu zahlen.",
+          "answer": [
+            "He left without paying.",
+            "He went without paying."
+          ]
+        },
+        {
+          "de": "Es lohnt sich nicht zu warten.",
+          "answer": [
+            "It's not worth waiting.",
+            "It is not worth waiting.",
+            "It isn't worth waiting."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "By to reduce costs, we saved money.",
+          "correct": [
+            "By reducing costs, we saved money."
+          ],
+          "why": "preposition + gerund"
+        },
+        {
+          "wrong": "Thank you for help me.",
+          "correct": [
+            "Thank you for helping me."
+          ],
+          "why": "preposition + gerund"
+        },
+        {
+          "wrong": "He left without to say goodbye.",
+          "correct": [
+            "He left without saying goodbye."
+          ],
+          "why": "preposition + gerund"
+        },
+        {
+          "wrong": "We spent years to build goodwill.",
+          "correct": [
+            "We spent years building goodwill."
+          ],
+          "why": "spend time + gerund"
+        }
+      ]
+    },
+    {
+      "id": "to-as-preposition",
+      "learnType": "rule",
+      "name": "to as a preposition: look forward to + -ing",
+      "use": "In some expressions to is a preposition, not part of the infinitive. Then a gerund follows. Test: can you put it or a noun after to? I look forward to it -> preposition -> gerund.",
+      "form": "look forward to, be used to, get used to, object to, be committed to, in addition to, when it comes to + -ing",
+      "examples": [
+        {
+          "sentence": "We look forward to hearing from you.",
+          "translation": "Wir freuen uns darauf, von Ihnen zu hören."
+        },
+        {
+          "sentence": "Our team is used to working with tight deadlines.",
+          "translation": "Unser Team ist es gewohnt, mit knappen Fristen zu arbeiten."
+        },
+        {
+          "sentence": "We are committed to reducing our emissions.",
+          "translation": "Wir haben uns verpflichtet, unsere Emissionen zu senken."
+        },
+        {
+          "sentence": "When it comes to negotiating, she is the best.",
+          "translation": "Wenn es ums Verhandeln geht, ist sie die Beste."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "We look forward to ___ you at the conference next week.",
+          "answer": [
+            "meeting"
+          ],
+          "options": [
+            "meet",
+            "be meeting"
+          ],
+          "hint": "(meet)"
+        },
+        {
+          "sentence": "Our sales team is used to ___ with tight deadlines.",
+          "answer": [
+            "working"
+          ],
+          "options": [
+            "work",
+            "be working"
+          ],
+          "hint": "(work)"
+        },
+        {
+          "sentence": "I object to ___ on Saturdays.",
+          "answer": [
+            "working"
+          ],
+          "options": [
+            "work",
+            "be working"
+          ],
+          "hint": "(work)"
+        },
+        {
+          "sentence": "In addition to ___ the budget, she manages the team.",
+          "answer": [
+            "planning"
+          ],
+          "options": [
+            "plan",
+            "be planning"
+          ],
+          "hint": "(plan)"
+        },
+        {
+          "sentence": "You'll soon get used to ___ in English.",
+          "answer": [
+            "speaking"
+          ],
+          "options": [
+            "speak",
+            "be speaking"
+          ],
+          "hint": "(speak)"
+        },
+        {
+          "sentence": "We are committed to ___ the best service.",
+          "answer": [
+            "providing"
+          ],
+          "options": [
+            "provide",
+            "be providing"
+          ],
+          "hint": "(provide)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich freue mich darauf, Sie kennenzulernen.",
+          "answer": [
+            "I look forward to meeting you.",
+            "I am looking forward to meeting you.",
+            "I'm looking forward to meeting you."
+          ]
+        },
+        {
+          "de": "Ich bin es gewohnt, früh aufzustehen.",
+          "answer": [
+            "I am used to getting up early.",
+            "I'm used to getting up early."
+          ]
+        },
+        {
+          "de": "Sie gewöhnt sich daran, im Homeoffice zu arbeiten.",
+          "answer": [
+            "She is getting used to working from home.",
+            "She's getting used to working from home.",
+            "She is getting used to working at home."
+          ]
+        },
+        {
+          "de": "Wir freuen uns auf Ihre Antwort.",
+          "answer": [
+            "We look forward to hearing from you.",
+            "We look forward to your reply.",
+            "We look forward to your answer.",
+            "We are looking forward to your reply."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "We look forward to hear from you.",
+          "correct": [
+            "We look forward to hearing from you."
+          ],
+          "why": "to = preposition"
+        },
+        {
+          "wrong": "I am used to work late.",
+          "correct": [
+            "I am used to working late."
+          ],
+          "why": "be used to + gerund"
+        },
+        {
+          "wrong": "She got used to live in London.",
+          "correct": [
+            "She got used to living in London."
+          ],
+          "why": "get used to + gerund"
+        },
+        {
+          "wrong": "I look forward to see you.",
+          "correct": [
+            "I look forward to seeing you."
+          ],
+          "why": "to = preposition"
+        }
+      ]
+    },
+    {
+      "id": "infinitive-uses",
+      "learnType": "form",
+      "name": "When to use the infinitive (to + verb)",
+      "use": "Use the infinitive after verbs of plans and decisions, after adjectives, to express purpose, after too / enough, after verb + object and in used to.",
+      "form": "decide / plan / want / need ... + to + verb / adjective + to: happy to help, wrong to assume / purpose: I called to confirm. / too small to ..., enough staff to ... / verb + object + to: ask, tell, allow, advise, remind, persuade, enable, invite, want, expect",
+      "examples": [
+        {
+          "sentence": "I called to confirm the date.",
+          "translation": "Ich habe angerufen, um den Termin zu bestätigen."
+        },
+        {
+          "sentence": "We'd be happy to help.",
+          "translation": "Wir helfen gern."
+        },
+        {
+          "sentence": "The budget is too small to cover this.",
+          "translation": "Das Budget ist zu klein, um das abzudecken."
+        },
+        {
+          "sentence": "We have enough staff to finish on time.",
+          "translation": "Wir haben genug Personal, um rechtzeitig fertig zu werden."
+        },
+        {
+          "sentence": "The manager allowed us to leave early.",
+          "translation": "Die Managerin hat uns erlaubt, früher zu gehen."
+        },
+        {
+          "sentence": "You are right to ask.",
+          "translation": "Es ist richtig, dass du fragst."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "It is wrong ___ that customers will always stay.",
+          "answer": [
+            "to assume"
+          ],
+          "options": [
+            "assuming",
+            "assume"
+          ],
+          "hint": "(assume)"
+        },
+        {
+          "sentence": "She went to the bank ___ a loan.",
+          "answer": [
+            "to ask for"
+          ],
+          "options": [
+            "asking for",
+            "for asking"
+          ],
+          "hint": "(ask for - purpose)"
+        },
+        {
+          "sentence": "He is too young ___ the contract.",
+          "answer": [
+            "to sign"
+          ],
+          "options": [
+            "signing",
+            "for signing"
+          ],
+          "hint": "(sign)"
+        },
+        {
+          "sentence": "Our boss told us ___ the report by Friday.",
+          "answer": [
+            "to finish"
+          ],
+          "options": [
+            "finishing",
+            "finish"
+          ],
+          "hint": "(finish)"
+        },
+        {
+          "sentence": "We are happy ___ you with the move.",
+          "answer": [
+            "to help"
+          ],
+          "options": [
+            "helping",
+            "help"
+          ],
+          "hint": "(help)"
+        },
+        {
+          "sentence": "The new software enables us ___ faster.",
+          "answer": [
+            "to work"
+          ],
+          "options": [
+            "working",
+            "work"
+          ],
+          "hint": "(work)"
+        },
+        {
+          "sentence": "The company used ___ a small family business.",
+          "answer": [
+            "to be"
+          ],
+          "options": [
+            "being",
+            "be"
+          ],
+          "hint": "(be)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich bin gekommen, um zu helfen.",
+          "answer": [
+            "I came to help.",
+            "I have come to help.",
+            "I've come to help."
+          ]
+        },
+        {
+          "de": "Sie hat mich gebeten zu warten.",
+          "answer": [
+            "She asked me to wait."
+          ]
+        },
+        {
+          "de": "Es ist zu spät, um anzurufen.",
+          "answer": [
+            "It's too late to call.",
+            "It is too late to call.",
+            "It's too late to phone.",
+            "It is too late to phone."
+          ]
+        },
+        {
+          "de": "Wir helfen gern.",
+          "answer": [
+            "We are happy to help.",
+            "We're happy to help.",
+            "We'd be happy to help.",
+            "We would be happy to help.",
+            "We're glad to help.",
+            "We are glad to help."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "It is wrong assuming that prices will fall.",
+          "correct": [
+            "It is wrong to assume that prices will fall."
+          ],
+          "why": "adjective + infinitive"
+        },
+        {
+          "wrong": "He allowed us leaving early.",
+          "correct": [
+            "He allowed us to leave early."
+          ],
+          "why": "verb + object + infinitive"
+        },
+        {
+          "wrong": "I came here for to learn English.",
+          "correct": [
+            "I came here to learn English."
+          ],
+          "why": "purpose: to + verb"
+        },
+        {
+          "wrong": "She advised me taking a break.",
+          "correct": [
+            "She advised me to take a break."
+          ],
+          "why": "verb + object + infinitive"
+        }
+      ]
+    },
+    {
+      "id": "bare-infinitive",
+      "learnType": "form",
+      "name": "Infinitive without to",
+      "use": "Use the base form without to after modal verbs, after let and make + object, and after had better and would rather.",
+      "form": "must / can / will / should / may / might / could / would + base form / let + object + base form / make + object + base form (passive: be made to + verb) / had better, would rather + base form",
+      "examples": [
+        {
+          "sentence": "Let me explain.",
+          "translation": "Lass mich erklären."
+        },
+        {
+          "sentence": "The boss made us redo the report.",
+          "translation": "Der Chef hat uns den Bericht neu schreiben lassen."
+        },
+        {
+          "sentence": "We were made to redo it.",
+          "translation": "Wir mussten ihn neu schreiben."
+        },
+        {
+          "sentence": "You'd better hurry.",
+          "translation": "Du solltest dich besser beeilen."
+        },
+        {
+          "sentence": "I'd rather wait.",
+          "translation": "Ich warte lieber."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Let me ___ the new process.",
+          "answer": [
+            "explain"
+          ],
+          "options": [
+            "to explain",
+            "explaining"
+          ],
+          "hint": "(explain)"
+        },
+        {
+          "sentence": "She made him ___ the whole text.",
+          "answer": [
+            "rewrite"
+          ],
+          "options": [
+            "to rewrite",
+            "rewriting"
+          ],
+          "hint": "(rewrite)"
+        },
+        {
+          "sentence": "We were made ___ overtime.",
+          "answer": [
+            "to work"
+          ],
+          "options": [
+            "work",
+            "working"
+          ],
+          "hint": "(work - passive)"
+        },
+        {
+          "sentence": "You'd better ___ your boss.",
+          "answer": [
+            "tell"
+          ],
+          "options": [
+            "to tell",
+            "telling"
+          ],
+          "hint": "(tell)"
+        },
+        {
+          "sentence": "I'd rather ___ the train.",
+          "answer": [
+            "take"
+          ],
+          "options": [
+            "to take",
+            "taking"
+          ],
+          "hint": "(take)"
+        },
+        {
+          "sentence": "We must ___ to attach the invoice.",
+          "answer": [
+            "remember"
+          ],
+          "options": [
+            "to remember",
+            "remembering"
+          ],
+          "hint": "(remember)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Lass mich dir helfen.",
+          "answer": [
+            "Let me help you."
+          ]
+        },
+        {
+          "de": "Du solltest besser gehen.",
+          "answer": [
+            "You'd better go.",
+            "You had better go.",
+            "You'd better leave.",
+            "You had better leave."
+          ]
+        },
+        {
+          "de": "Ich würde lieber zu Hause bleiben.",
+          "answer": [
+            "I'd rather stay at home.",
+            "I would rather stay at home.",
+            "I'd rather stay home.",
+            "I would rather stay home."
+          ]
+        },
+        {
+          "de": "Er hat mich lachen lassen.",
+          "answer": [
+            "He made me laugh."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Let me to explain.",
+          "correct": [
+            "Let me explain."
+          ],
+          "why": "let + bare infinitive"
+        },
+        {
+          "wrong": "You'd better to call her.",
+          "correct": [
+            "You'd better call her."
+          ],
+          "why": "had better + bare infinitive"
+        },
+        {
+          "wrong": "They made us to wait outside.",
+          "correct": [
+            "They made us wait outside."
+          ],
+          "why": "make + object + bare infinitive"
+        },
+        {
+          "wrong": "We must to finish today.",
+          "correct": [
+            "We must finish today."
+          ],
+          "why": "modal + bare infinitive"
+        }
+      ]
+    },
+    {
+      "id": "verbs-with-gerund-or-infinitive",
+      "learnType": "memo",
+      "name": "Which verbs take -ing, which take to?",
+      "use": "Some verbs are followed by a gerund, others by an infinitive, some by both with almost the same meaning. Learn them in groups.",
+      "form": "+ -ing: enjoy, avoid, finish, keep, risk, suggest, recommend, consider, postpone, delay, admit, deny, imagine, mind, practise, involve, can't help, miss, quit, give up, can't stand / + to: decide, agree, plan, hope, expect, want, need, afford, manage, refuse, promise, offer, fail, aim, intend, arrange, learn, tend, seem, appear, deserve, would like, strive, resolve (= decide) / both: begin, start, continue, like, love, hate, prefer",
+      "note": "Avoid two -ing forms in a row: We are starting to work (not starting working). would like / would love / would prefer always take to: I would like to apply. Tip: plan, decision or purpose -> to; after a preposition -> -ing.",
+      "groups": [
+        {
+          "title": "+ gerund (-ing)",
+          "items": [
+            "enjoy",
+            "avoid",
+            "finish",
+            "keep",
+            "risk",
+            "suggest",
+            "recommend",
+            "consider",
+            "postpone",
+            "delay",
+            "admit",
+            "deny",
+            "imagine",
+            "mind",
+            "practise",
+            "involve",
+            "can't help",
+            "miss",
+            "quit",
+            "give up",
+            "can't stand"
+          ]
+        },
+        {
+          "title": "+ infinitive (to)",
+          "items": [
+            "decide",
+            "agree",
+            "plan",
+            "hope",
+            "expect",
+            "want",
+            "need",
+            "afford",
+            "manage",
+            "refuse",
+            "promise",
+            "offer",
+            "fail",
+            "aim",
+            "intend",
+            "arrange",
+            "learn",
+            "tend",
+            "seem",
+            "appear",
+            "deserve",
+            "would like",
+            "strive",
+            "resolve"
+          ]
+        },
+        {
+          "title": "both (same meaning)",
+          "items": [
+            "begin",
+            "start",
+            "continue",
+            "like",
+            "love",
+            "hate",
+            "prefer"
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "front": "enjoy",
+          "back": "enjoy doing"
+        },
+        {
+          "front": "decide",
+          "back": "decide to do"
+        },
+        {
+          "front": "avoid",
+          "back": "avoid doing"
+        },
+        {
+          "front": "afford",
+          "back": "afford to do"
+        },
+        {
+          "front": "risk",
+          "back": "risk doing"
+        },
+        {
+          "front": "refuse",
+          "back": "refuse to do"
+        },
+        {
+          "front": "consider",
+          "back": "consider doing"
+        },
+        {
+          "front": "manage",
+          "back": "manage to do"
+        },
+        {
+          "front": "deserve",
+          "back": "deserve to do"
+        },
+        {
+          "front": "postpone",
+          "back": "postpone doing"
+        },
+        {
+          "front": "would like",
+          "back": "would like to do"
+        },
+        {
+          "front": "give up",
+          "back": "give up doing"
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "I enjoy working with international clients.",
+          "translation": "Ich arbeite gern mit internationalen Kunden."
+        },
+        {
+          "sentence": "The board decided to expand into Asia.",
+          "translation": "Der Vorstand hat beschlossen, nach Asien zu expandieren."
+        },
+        {
+          "sentence": "We can't afford to lose this client.",
+          "translation": "Wir können es uns nicht leisten, diesen Kunden zu verlieren."
+        },
+        {
+          "sentence": "I prefer working in teams.",
+          "translation": "Ich arbeite lieber im Team."
+        },
+        {
+          "sentence": "She would like to apply for the job.",
+          "translation": "Sie würde sich gern auf die Stelle bewerben."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "The board decided ___ into the Asian market.",
+          "answer": [
+            "to expand"
+          ],
+          "options": [
+            "expanding",
+            "expand"
+          ],
+          "hint": "(expand)"
+        },
+        {
+          "sentence": "We cannot afford ___ this client.",
+          "answer": [
+            "to lose"
+          ],
+          "options": [
+            "losing",
+            "lose"
+          ],
+          "hint": "(lose)"
+        },
+        {
+          "sentence": "They refused ___ the terms again.",
+          "answer": [
+            "to negotiate"
+          ],
+          "options": [
+            "negotiating",
+            "negotiate"
+          ],
+          "hint": "(negotiate)"
+        },
+        {
+          "sentence": "If we delay the delivery, we risk ___ our biggest customer.",
+          "answer": [
+            "losing"
+          ],
+          "options": [
+            "to lose",
+            "lose"
+          ],
+          "hint": "(lose)"
+        },
+        {
+          "sentence": "Would you mind ___ the window?",
+          "answer": [
+            "closing"
+          ],
+          "options": [
+            "to close",
+            "close"
+          ],
+          "hint": "(close)"
+        },
+        {
+          "sentence": "We finally managed ___ the deal.",
+          "answer": [
+            "to close"
+          ],
+          "options": [
+            "closing",
+            "close"
+          ],
+          "hint": "(close)"
+        },
+        {
+          "sentence": "We're starting ___ on the new project.",
+          "answer": [
+            "to work"
+          ],
+          "options": [
+            "working",
+            "work"
+          ],
+          "hint": "(work)"
+        },
+        {
+          "sentence": "Our team deserves ___ a bonus.",
+          "answer": [
+            "to get"
+          ],
+          "options": [
+            "getting",
+            "get"
+          ],
+          "hint": "(get)"
+        },
+        {
+          "sentence": "We can finally start ___ again.",
+          "answer": [
+            "winning",
+            "to win"
+          ],
+          "options": [
+            "win",
+            "won"
+          ],
+          "hint": "(win)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich habe beschlossen zu kündigen.",
+          "answer": [
+            "I have decided to quit.",
+            "I've decided to quit.",
+            "I decided to quit.",
+            "I have decided to resign.",
+            "I decided to resign.",
+            "I've decided to resign."
+          ]
+        },
+        {
+          "de": "Sie hat aufgehört zu rauchen.",
+          "answer": [
+            "She has stopped smoking.",
+            "She stopped smoking.",
+            "She has given up smoking.",
+            "She gave up smoking.",
+            "She's stopped smoking.",
+            "She quit smoking."
+          ]
+        },
+        {
+          "de": "Ich würde gern bezahlen.",
+          "answer": [
+            "I would like to pay.",
+            "I'd like to pay."
+          ]
+        },
+        {
+          "de": "Er vermeidet es, Fehler zu machen.",
+          "answer": [
+            "He avoids making mistakes."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "We risk to lose the client.",
+          "correct": [
+            "We risk losing the client."
+          ],
+          "why": "risk + gerund"
+        },
+        {
+          "wrong": "He avoided to answer.",
+          "correct": [
+            "He avoided answering."
+          ],
+          "why": "avoid + gerund"
+        },
+        {
+          "wrong": "We decided hiring more staff.",
+          "correct": [
+            "We decided to hire more staff."
+          ],
+          "why": "decide + infinitive"
+        },
+        {
+          "wrong": "They refused paying the fee.",
+          "correct": [
+            "They refused to pay the fee."
+          ],
+          "why": "refuse + infinitive"
+        },
+        {
+          "wrong": "We need changing our strategy.",
+          "correct": [
+            "We need to change our strategy."
+          ],
+          "why": "need + infinitive"
+        },
+        {
+          "wrong": "We deserve being given a chance.",
+          "correct": [
+            "We deserve to be given a chance."
+          ],
+          "why": "deserve + infinitive"
+        },
+        {
+          "wrong": "I would like applying for the job.",
+          "correct": [
+            "I would like to apply for the job."
+          ],
+          "why": "would like + infinitive"
+        }
+      ]
+    },
+    {
+      "id": "gerund-or-infinitive-meaning",
+      "learnType": "compare",
+      "name": "remember, forget, stop, try ...: different meanings",
+      "use": "Some verbs change their meaning: remember, forget, regret, stop, try, go on and mean.",
+      "form": "remember / forget + -ing = a past action / + to = a task (not) done / regret + -ing = sorry about the past; regret to inform = formal bad news / stop + -ing = cease; stop to = pause in order to / try + -ing = experiment; try to = make an effort / go on + -ing = continue; go on to = move on to something new / mean + -ing = involve; mean to = intend",
+      "note": "forget + -ing (forgot that you already did it) is the meaning tested in class. In everyday English it is most common in negative sentences: I'll never forget meeting her.",
+      "compare": {
+        "a": {
+          "label": "+ -ing: the past action",
+          "sentence": "I remember meeting the client at the trade fair.",
+          "translation": "Ich erinnere mich daran, den Kunden auf der Messe getroffen zu haben."
+        },
+        "b": {
+          "label": "+ to: the task",
+          "sentence": "Please remember to send the contract.",
+          "translation": "Denk bitte daran, den Vertrag zu schicken."
+        },
+        "difference": "Look back at something done -> -ing. Look ahead at a task or purpose -> to."
+      },
+      "examples": [
+        {
+          "sentence": "I regret signing that contract.",
+          "translation": "Ich bereue es, den Vertrag unterschrieben zu haben."
+        },
+        {
+          "sentence": "We regret to inform you that the position has been filled.",
+          "translation": "Leider müssen wir Ihnen mitteilen, dass die Stelle besetzt ist."
+        },
+        {
+          "sentence": "We stopped using the old software.",
+          "translation": "Wir haben aufgehört, die alte Software zu benutzen."
+        },
+        {
+          "sentence": "We stopped to have a coffee.",
+          "translation": "Wir haben angehalten, um einen Kaffee zu trinken."
+        },
+        {
+          "sentence": "Try restarting the router.",
+          "translation": "Versuch mal, den Router neu zu starten."
+        },
+        {
+          "sentence": "After the welcome, she went on to present the figures.",
+          "translation": "Nach der Begrüßung präsentierte sie dann die Zahlen."
+        },
+        {
+          "sentence": "I meant to call you yesterday.",
+          "translation": "Ich wollte dich gestern anrufen."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Please remember ___ the contract to your email.",
+          "answer": [
+            "to attach"
+          ],
+          "options": [
+            "attaching",
+            "attach"
+          ],
+          "hint": "(attach - do not forget)"
+        },
+        {
+          "sentence": "I remember ___ the client at the trade fair in 2022.",
+          "answer": [
+            "meeting"
+          ],
+          "options": [
+            "to meet",
+            "meet"
+          ],
+          "hint": "(meet - past)"
+        },
+        {
+          "sentence": "We regret ___ you that your application was unsuccessful.",
+          "answer": [
+            "to inform"
+          ],
+          "options": [
+            "informing",
+            "inform"
+          ],
+          "hint": "(inform - formal)"
+        },
+        {
+          "sentence": "If the app crashes, try ___ the cache first.",
+          "answer": [
+            "clearing"
+          ],
+          "options": [
+            "to clear",
+            "clear"
+          ],
+          "hint": "(clear - experiment)"
+        },
+        {
+          "sentence": "After the break, the speaker went on ___ about pricing.",
+          "answer": [
+            "to talk"
+          ],
+          "options": [
+            "talking",
+            "talk"
+          ],
+          "hint": "(talk - moved on to a new topic)"
+        },
+        {
+          "sentence": "She forgot ___ the supplier, so the order was never placed.",
+          "answer": [
+            "to call"
+          ],
+          "options": [
+            "calling",
+            "call"
+          ],
+          "hint": "(call)"
+        },
+        {
+          "sentence": "He forgot ___ the invoice, so he sent it a second time.",
+          "answer": [
+            "sending"
+          ],
+          "options": [
+            "to send",
+            "send"
+          ],
+          "hint": "(send - forgot that he had done it)"
+        },
+        {
+          "sentence": "The speaker went on ___ for another hour.",
+          "answer": [
+            "talking"
+          ],
+          "options": [
+            "to talk",
+            "talk"
+          ],
+          "hint": "(talk - continued)"
+        },
+        {
+          "sentence": "The new job means ___ a lot.",
+          "answer": [
+            "travelling"
+          ],
+          "options": [
+            "to travel",
+            "travel"
+          ],
+          "hint": "(travel - involves)"
+        },
+        {
+          "sentence": "We never stopped ___ new ideas.",
+          "answer": [
+            "developing"
+          ],
+          "options": [
+            "to develop",
+            "develop"
+          ],
+          "hint": "(develop - always continued)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Vergiss nicht, die Tür abzuschließen.",
+          "answer": [
+            "Don't forget to lock the door.",
+            "Do not forget to lock the door.",
+            "Remember to lock the door."
+          ]
+        },
+        {
+          "de": "Ich erinnere mich, dass ich ihn getroffen habe.",
+          "answer": [
+            "I remember meeting him.",
+            "I remember that I met him.",
+            "I remember having met him."
+          ]
+        },
+        {
+          "de": "Er hat aufgehört zu rauchen.",
+          "answer": [
+            "He stopped smoking.",
+            "He has stopped smoking.",
+            "He's stopped smoking.",
+            "He gave up smoking.",
+            "He has given up smoking."
+          ]
+        },
+        {
+          "de": "Ich wollte dir das sagen.",
+          "answer": [
+            "I meant to tell you that.",
+            "I meant to tell you.",
+            "I wanted to tell you that.",
+            "I wanted to tell you."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Please remember sending the file tomorrow.",
+          "correct": [
+            "Please remember to send the file tomorrow."
+          ],
+          "why": "future task -> remember to"
+        },
+        {
+          "wrong": "We regret informing you that the course is full.",
+          "correct": [
+            "We regret to inform you that the course is full."
+          ],
+          "why": "formal bad news -> regret to"
+        },
+        {
+          "wrong": "I meant calling you, but I forgot.",
+          "correct": [
+            "I meant to call you, but I forgot."
+          ],
+          "why": "mean = intend -> to"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "I'll never forget ___ the CEO for the first time.",
+          "options": [
+            "meeting",
+            "to meet"
+          ],
+          "answer": "meeting",
+          "why": "a memory of a past action -> -ing",
+          "reasons": [
+            "a task -> to"
+          ]
+        },
+        {
+          "sentence": "On the way home, we stopped ___ some milk.",
+          "options": [
+            "to buy",
+            "buying"
+          ],
+          "answer": "to buy",
+          "why": "pause in order to do something -> to",
+          "reasons": [
+            "cease an activity -> -ing"
+          ]
+        },
+        {
+          "sentence": "I tried ___ the window, but it was stuck.",
+          "options": [
+            "to open",
+            "opening"
+          ],
+          "answer": "to open",
+          "why": "make an effort that failed -> to",
+          "reasons": [
+            "experiment -> -ing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "used-to-or-be-used-to",
+      "learnType": "compare",
+      "name": "used to, be used to, get used to",
+      "use": "used to + infinitive: a past habit or state that is no longer true. be used to + -ing: be familiar with, accustomed to. get / become used to + -ing: become accustomed to.",
+      "form": "used to + base form / be used to + -ing / get used to + -ing",
+      "compare": {
+        "a": {
+          "label": "Past habit: used to + verb",
+          "sentence": "I used to work night shifts.",
+          "translation": "Früher habe ich Nachtschichten gearbeitet."
+        },
+        "b": {
+          "label": "Accustomed: be used to + -ing",
+          "sentence": "I am used to working night shifts.",
+          "translation": "Ich bin Nachtschichten gewohnt."
+        },
+        "difference": "Was it true in the past but not now? -> used to + verb. Is it normal and familiar for you? -> be / get used to + -ing."
+      },
+      "examples": [
+        {
+          "sentence": "The company used to be the market leader.",
+          "translation": "Die Firma war früher Marktführer."
+        },
+        {
+          "sentence": "We are used to working under pressure.",
+          "translation": "Wir sind es gewohnt, unter Druck zu arbeiten."
+        },
+        {
+          "sentence": "The brand has become used to being second.",
+          "translation": "Die Marke hat sich daran gewöhnt, Zweite zu sein."
+        },
+        {
+          "sentence": "I'm getting used to the new system.",
+          "translation": "Ich gewöhne mich an das neue System."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "I ___ to live in Paris, but I moved to Berlin.",
+          "answer": [
+            "used"
+          ],
+          "options": [
+            "am used",
+            "use"
+          ],
+          "hint": "(past)"
+        },
+        {
+          "sentence": "She is used ___ long hours.",
+          "answer": [
+            "to working"
+          ],
+          "options": [
+            "to work",
+            "working"
+          ],
+          "hint": "(work)"
+        },
+        {
+          "sentence": "It took me months to get used to ___ on the left.",
+          "answer": [
+            "driving"
+          ],
+          "options": [
+            "drive",
+            "drove"
+          ],
+          "hint": "(drive)"
+        },
+        {
+          "sentence": "We ___ used to the noise now.",
+          "answer": [
+            "are"
+          ],
+          "options": [
+            "were",
+            "use"
+          ],
+          "hint": "(be - present)"
+        },
+        {
+          "sentence": "He used ___ a lot, but now he doesn't.",
+          "answer": [
+            "to travel"
+          ],
+          "options": [
+            "to travelling",
+            "travelling"
+          ],
+          "hint": "(travel)"
+        },
+        {
+          "sentence": "Are you used to ___ up so early?",
+          "answer": [
+            "getting"
+          ],
+          "options": [
+            "get",
+            "got"
+          ],
+          "hint": "(get)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich bin es gewohnt, allein zu arbeiten.",
+          "answer": [
+            "I am used to working alone.",
+            "I'm used to working alone.",
+            "I am used to working on my own.",
+            "I'm used to working on my own."
+          ]
+        },
+        {
+          "de": "Früher hat er in Rom gelebt.",
+          "answer": [
+            "He used to live in Rome."
+          ]
+        },
+        {
+          "de": "Du wirst dich daran gewöhnen.",
+          "answer": [
+            "You'll get used to it.",
+            "You will get used to it."
+          ]
+        },
+        {
+          "de": "Wir haben uns an das Wetter gewöhnt.",
+          "answer": [
+            "We have got used to the weather.",
+            "We've got used to the weather.",
+            "We have gotten used to the weather.",
+            "We got used to the weather."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "I am used to get up early.",
+          "correct": [
+            "I am used to getting up early."
+          ],
+          "why": "be used to + gerund"
+        },
+        {
+          "wrong": "I'm used to live in the city when I was young.",
+          "correct": [
+            "I used to live in the city when I was young."
+          ],
+          "why": "past habit -> used to + verb"
+        },
+        {
+          "wrong": "We are getting used to work from home.",
+          "correct": [
+            "We are getting used to working from home."
+          ],
+          "why": "get used to + gerund"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "I ___ in a bank, but now I work for a startup.",
+          "options": [
+            "used to work",
+            "am used to working"
+          ],
+          "answer": "used to work",
+          "why": "past habit, no longer true -> used to + verb",
+          "reasons": [
+            "accustomed to -> be used to + -ing"
+          ]
+        },
+        {
+          "sentence": "Don't worry, I ___ under pressure.",
+          "options": [
+            "am used to working",
+            "used to work"
+          ],
+          "answer": "am used to working",
+          "why": "accustomed to it now -> be used to + -ing",
+          "reasons": [
+            "past habit -> used to + verb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suggest-and-recommend",
+      "learnType": "rule",
+      "name": "suggest and recommend",
+      "use": "suggest and recommend take a gerund or a that-clause - never object + to.",
+      "form": "I suggest meeting on Monday. / I suggest (that) we meet on Monday. / I recommend overhauling the strategy. / I recommend (that) we overhaul it.",
+      "examples": [
+        {
+          "sentence": "I suggest postponing the launch until March.",
+          "translation": "Ich schlage vor, den Launch auf März zu verschieben."
+        },
+        {
+          "sentence": "Our CFO suggested reducing travel costs.",
+          "translation": "Unser CFO hat vorgeschlagen, die Reisekosten zu senken."
+        },
+        {
+          "sentence": "I recommend that we hire an expert.",
+          "translation": "Ich empfehle, dass wir einen Experten einstellen."
+        },
+        {
+          "sentence": "She suggested we meet at the station.",
+          "translation": "Sie schlug vor, dass wir uns am Bahnhof treffen."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Our CFO suggested ___ travel costs.",
+          "answer": [
+            "reducing"
+          ],
+          "options": [
+            "to reduce",
+            "reduce"
+          ],
+          "hint": "(reduce)"
+        },
+        {
+          "sentence": "I recommend ___ the contract carefully.",
+          "answer": [
+            "reading"
+          ],
+          "options": [
+            "to read",
+            "you to read"
+          ],
+          "hint": "(read)"
+        },
+        {
+          "sentence": "She suggested that we ___ earlier.",
+          "answer": [
+            "start",
+            "should start"
+          ],
+          "options": [
+            "to start",
+            "starting"
+          ],
+          "hint": "(start)"
+        },
+        {
+          "sentence": "I suggest ___ a short break.",
+          "answer": [
+            "taking"
+          ],
+          "options": [
+            "to take",
+            "you to take"
+          ],
+          "hint": "(take)"
+        },
+        {
+          "sentence": "They recommended ___ a lawyer.",
+          "answer": [
+            "hiring"
+          ],
+          "options": [
+            "to hire",
+            "us to hire"
+          ],
+          "hint": "(hire)"
+        },
+        {
+          "sentence": "I recommend that he ___ the offer.",
+          "answer": [
+            "accept",
+            "should accept",
+            "accepts"
+          ],
+          "options": [
+            "to accept",
+            "accepting"
+          ],
+          "hint": "(accept)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich schlage vor, dass wir morgen anfangen.",
+          "answer": [
+            "I suggest that we start tomorrow.",
+            "I suggest we start tomorrow.",
+            "I suggest starting tomorrow."
+          ]
+        },
+        {
+          "de": "Sie empfahl, das Hotel zu buchen.",
+          "answer": [
+            "She recommended booking the hotel.",
+            "She recommended that we book the hotel.",
+            "She recommended that we booked the hotel."
+          ]
+        },
+        {
+          "de": "Er hat vorgeschlagen, eine Pause zu machen.",
+          "answer": [
+            "He suggested taking a break.",
+            "He suggested having a break.",
+            "He suggested that we take a break.",
+            "He suggested we take a break."
+          ]
+        },
+        {
+          "de": "Ich empfehle, früh zu buchen.",
+          "answer": [
+            "I recommend booking early.",
+            "I recommend that you book early.",
+            "I recommend you book early."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "I suggest to meet on Monday.",
+          "correct": [
+            "I suggest meeting on Monday.",
+            "I suggest that we meet on Monday.",
+            "I suggest we meet on Monday."
+          ],
+          "why": "suggest + gerund / that-clause"
+        },
+        {
+          "wrong": "I suggest you to call the client.",
+          "correct": [
+            "I suggest that you call the client.",
+            "I suggest you call the client.",
+            "I suggest calling the client."
+          ],
+          "why": "never suggest + object + to"
+        },
+        {
+          "wrong": "I recommend you to check the figures.",
+          "correct": [
+            "I recommend that you check the figures.",
+            "I recommend you check the figures.",
+            "I recommend checking the figures."
+          ],
+          "why": "never recommend + object + to"
+        }
+      ]
+    }
+  ]
+}

@@ -71,6 +71,13 @@
       "mode": "grammar"
     },
     {
+      "id": "gerund-and-infinitive",
+      "title": "Gerund and Infinitive",
+      "order": 11,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
       "id": "commas",
       "title": "Commas",
       "order": 14,
