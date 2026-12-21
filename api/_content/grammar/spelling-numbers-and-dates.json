@@ -1,0 +1,1389 @@
+{
+  "format": "explain-it-grammar-library",
+  "id": "spelling-numbers-and-dates",
+  "version": 1,
+  "title": "Spelling, Numbers and Dates",
+  "language": "Englisch",
+  "topics": [
+    {
+      "id": "numbers-written-and-spoken",
+      "learnType": "form",
+      "name": "Numbers: written and spoken",
+      "use": "Large numbers, decimals and percentages are written and spoken differently from German.",
+      "form": "bn = billion (German Milliarde); trillion = German Billion. k = thousand (informal). No -s on hundred / thousand / million / billion after a number: two million euros (but millions of euros). BrE says and after hundred: four hundred and fifty. Hyphen in 21-99: fifty-six. Decimals: zero point two three (say each digit). 12 noon / 12 midnight instead of 12 a.m. / 12 p.m. per cent (BrE) / percent (AmE); in figures always %.",
+      "strict": true,
+      "note": "German Milliarde = billion, German Billion = trillion.",
+      "examples": [
+        {
+          "sentence": "The company is worth $3bn.",
+          "translation": "Die Firma ist 3 Milliarden Dollar wert."
+        },
+        {
+          "sentence": "Sales rose by 4.5 per cent.",
+          "translation": "Der Umsatz stieg um 4,5 Prozent."
+        },
+        {
+          "sentence": "They invested two million euros.",
+          "translation": "Sie haben zwei Millionen Euro investiert."
+        },
+        {
+          "sentence": "Millions of euros were lost.",
+          "translation": "Millionen Euro gingen verloren."
+        },
+        {
+          "sentence": "The meeting starts at 12 noon.",
+          "translation": "Das Meeting beginnt um 12 Uhr mittags."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "The project cost three ___ euros.",
+          "answer": [
+            "million"
+          ],
+          "options": [
+            "millions",
+            "Million"
+          ],
+          "hint": "(Millionen)"
+        },
+        {
+          "sentence": "The deal is worth one ___ dollars.",
+          "answer": [
+            "billion"
+          ],
+          "options": [
+            "milliard",
+            "billions"
+          ],
+          "hint": "(eine Milliarde)"
+        },
+        {
+          "sentence": "The app has ___ users.",
+          "answer": [
+            "450k"
+          ],
+          "options": [
+            "450K's",
+            "450.000k"
+          ],
+          "hint": "(450.000, informal)"
+        },
+        {
+          "sentence": "Thirty-two in words: ___.",
+          "answer": [
+            "thirty-two"
+          ],
+          "options": [
+            "thirtytwo",
+            "thirty two"
+          ],
+          "hint": "(32)"
+        },
+        {
+          "sentence": "We sold two hundred ___ fifty units.",
+          "answer": [
+            "and"
+          ],
+          "options": [
+            "und",
+            "an"
+          ],
+          "hint": "(BrE)"
+        },
+        {
+          "sentence": "The interest rate is two ___ five per cent.",
+          "answer": [
+            "point"
+          ],
+          "options": [
+            "comma",
+            "dot"
+          ],
+          "hint": "(2,5 %)"
+        },
+        {
+          "sentence": "Unemployment fell to 5.2 ___.",
+          "answer": [
+            "per cent"
+          ],
+          "options": [
+            "procent",
+            "percents"
+          ],
+          "hint": "(BrE)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Wir haben fünf Millionen Euro verdient.",
+          "answer": [
+            "We earned five million euros.",
+            "We made five million euros.",
+            "We have earned five million euros."
+          ]
+        },
+        {
+          "de": "Die Firma ist zwei Milliarden Dollar wert.",
+          "answer": [
+            "The company is worth two billion dollars.",
+            "The company is worth $2bn.",
+            "The company is worth $2 billion.",
+            "The firm is worth two billion dollars."
+          ]
+        },
+        {
+          "de": "Der Preis ist um drei Prozent gestiegen.",
+          "answer": [
+            "The price has risen by three per cent.",
+            "The price rose by three per cent.",
+            "The price has risen by 3%.",
+            "The price rose by 3%.",
+            "The price has gone up by three per cent.",
+            "The price went up by 3%.",
+            "The price has risen by three percent.",
+            "The price rose by three percent."
+          ]
+        },
+        {
+          "de": "Das Treffen ist um Mitternacht.",
+          "answer": [
+            "The meeting is at midnight.",
+            "The meeting is at 12 midnight."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "We lost two millions euros.",
+          "correct": [
+            "We lost two million euros."
+          ],
+          "why": "no plural -s after a number"
+        },
+        {
+          "wrong": "The firm made a profit of five billions dollars.",
+          "correct": [
+            "The firm made a profit of five billion dollars."
+          ],
+          "why": "no plural -s after a number"
+        },
+        {
+          "wrong": "We have twenty one branches.",
+          "correct": [
+            "We have twenty-one branches."
+          ],
+          "why": "hyphen in 21-99"
+        },
+        {
+          "wrong": "Inflation is three procent.",
+          "correct": [
+            "Inflation is three per cent.",
+            "Inflation is three percent.",
+            "Inflation is 3%."
+          ],
+          "why": "per cent / percent / %"
+        }
+      ]
+    },
+    {
+      "id": "decimals-and-thousands",
+      "learnType": "rule",
+      "name": "Decimal point, thousands comma, currency symbol",
+      "use": "English uses a point for decimals and a comma for thousands - the opposite of German. The currency symbol goes before the number, with no space; % follows directly.",
+      "form": "€1,250.50 (German: 1.250,50 €). 0.23% (German: 0,23 %). €2,000,000 / $1bn / £300.",
+      "strict": true,
+      "examples": [
+        {
+          "sentence": "The ticket costs €1,250.50.",
+          "translation": "Das Ticket kostet 1.250,50 €."
+        },
+        {
+          "sentence": "The rate fell to 0.23%.",
+          "translation": "Der Zinssatz fiel auf 0,23 %."
+        },
+        {
+          "sentence": "We raised €4,500,000.",
+          "translation": "Wir haben 4.500.000 € eingesammelt."
+        },
+        {
+          "sentence": "Revenue was 756,568 units.",
+          "translation": "Der Absatz lag bei 756.568 Einheiten."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "The total is ___.",
+          "answer": [
+            "€3,499.99"
+          ],
+          "options": [
+            "3.499,99 €",
+            "€3.499,99"
+          ],
+          "hint": "(3.499,99 €)"
+        },
+        {
+          "sentence": "Growth was ___ last month.",
+          "answer": [
+            "1.8%"
+          ],
+          "options": [
+            "1,8 %",
+            "1,8%"
+          ],
+          "hint": "(1,8 %)"
+        },
+        {
+          "sentence": "The budget is ___.",
+          "answer": [
+            "$12,000"
+          ],
+          "options": [
+            "12.000 $",
+            "$12.000"
+          ],
+          "hint": "(12.000 $)"
+        },
+        {
+          "sentence": "The car costs ___.",
+          "answer": [
+            "£45,000"
+          ],
+          "options": [
+            "45.000 £",
+            "45,000£"
+          ],
+          "hint": "(45.000 £)"
+        },
+        {
+          "sentence": "The population is ___.",
+          "answer": [
+            "83,200,000"
+          ],
+          "options": [
+            "83.200.000",
+            "83 200 000,0"
+          ],
+          "hint": "(83.200.000)"
+        },
+        {
+          "sentence": "The shares rose by ___.",
+          "answer": [
+            "0.5%"
+          ],
+          "options": [
+            "0,5 %",
+            "0,5%"
+          ],
+          "hint": "(0,5 %)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Das kostet 1.500 €.",
+          "answer": [
+            "That costs €1,500.",
+            "It costs €1,500.",
+            "This costs €1,500.",
+            "That costs 1,500 euros.",
+            "It costs 1,500 euros."
+          ]
+        },
+        {
+          "de": "Die Rate liegt bei 2,5 %.",
+          "answer": [
+            "The rate is 2.5%.",
+            "The rate is 2.5 per cent.",
+            "The rate is 2.5 percent.",
+            "The rate stands at 2.5%."
+          ]
+        },
+        {
+          "de": "Wir haben 10.000 Kunden.",
+          "answer": [
+            "We have 10,000 customers.",
+            "We have 10,000 clients.",
+            "We've got 10,000 customers."
+          ]
+        },
+        {
+          "de": "Der Umsatz betrug 3,2 Millionen Euro.",
+          "answer": [
+            "Sales were €3.2 million.",
+            "Revenue was €3.2 million.",
+            "Sales were 3.2 million euros.",
+            "Revenue was 3.2 million euros.",
+            "Turnover was €3.2 million.",
+            "Turnover was 3.2 million euros."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "The rate is 0,23 %.",
+          "correct": [
+            "The rate is 0.23%."
+          ],
+          "why": "decimal point"
+        },
+        {
+          "wrong": "The prize is 1.000.000 €.",
+          "correct": [
+            "The prize is €1,000,000."
+          ],
+          "why": "comma for thousands, symbol first"
+        },
+        {
+          "wrong": "It costs 49,99 $.",
+          "correct": [
+            "It costs $49.99."
+          ],
+          "why": "decimal point, symbol first"
+        },
+        {
+          "wrong": "We sold 12.500 units.",
+          "correct": [
+            "We sold 12,500 units."
+          ],
+          "why": "comma for thousands"
+        }
+      ]
+    },
+    {
+      "id": "writing-dates",
+      "learnType": "compare",
+      "name": "Dates: British and American",
+      "use": "British and American English write and say dates differently. In international correspondence write the month as a word, because 09/05/2027 is ambiguous.",
+      "form": "BrE: 9 May 2027 (said: the ninth of May, twenty twenty-seven). AmE: May 9, 2027 (said: May ninth, twenty twenty-seven). With a weekday: Monday, 17 September 2026 (BrE) / Monday, September 17, 2026 (AmE). Ordinal endings (9th May) are possible but not necessary in modern UK style.",
+      "strict": true,
+      "compare": {
+        "a": {
+          "label": "British English",
+          "sentence": "The contract ends on 9 May 2027.",
+          "translation": "Der Vertrag endet am 9. Mai 2027."
+        },
+        "b": {
+          "label": "American English",
+          "sentence": "The contract ends on May 9, 2027.",
+          "translation": "Der Vertrag endet am 9. Mai 2027."
+        },
+        "difference": "BrE: day - month - year, no commas. AmE: month - day, comma - year. Never 09/05/2027 in international mail."
+      },
+      "examples": [
+        {
+          "sentence": "The fair opens on 14 March 2026.",
+          "translation": "Die Messe öffnet am 14. März 2026."
+        },
+        {
+          "sentence": "Please reply by June 30, 2026.",
+          "translation": "Bitte antworten Sie bis zum 30. Juni 2026."
+        },
+        {
+          "sentence": "The office was founded on Friday, 2 October 2015.",
+          "translation": "Das Büro wurde am Freitag, dem 2. Oktober 2015 gegründet."
+        },
+        {
+          "sentence": "Our meeting is on Monday, November 3, 2025.",
+          "translation": "Unser Meeting ist am Montag, dem 3. November 2025."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "BrE: The deadline is ___.",
+          "answer": [
+            "21 August 2026"
+          ],
+          "options": [
+            "August 21, 2026",
+            "21.08.2026"
+          ],
+          "hint": "(21.08.2026, BrE)"
+        },
+        {
+          "sentence": "AmE: The deadline is ___.",
+          "answer": [
+            "August 21, 2026"
+          ],
+          "options": [
+            "21 August 2026",
+            "08/21/2026"
+          ],
+          "hint": "(21.08.2026, AmE)"
+        },
+        {
+          "sentence": "BrE: We met on ___.",
+          "answer": [
+            "3 January 2024"
+          ],
+          "options": [
+            "January 3, 2024",
+            "03/01/2024"
+          ],
+          "hint": "(03.01.2024, BrE)"
+        },
+        {
+          "sentence": "AmE: The payment is due on ___.",
+          "answer": [
+            "July 1, 2027"
+          ],
+          "options": [
+            "1 July 2027",
+            "07/01/2027"
+          ],
+          "hint": "(01.07.2027, AmE)"
+        },
+        {
+          "sentence": "BrE: The event is on Thursday, ___.",
+          "answer": [
+            "5 February 2026"
+          ],
+          "options": [
+            "February 5, 2026",
+            "05.02.2026"
+          ],
+          "hint": "(05.02.2026, BrE)"
+        },
+        {
+          "sentence": "AmE: She started on ___.",
+          "answer": [
+            "March 12, 2025"
+          ],
+          "options": [
+            "12 March 2025",
+            "03/12/2025"
+          ],
+          "hint": "(12.03.2025, AmE)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Die Konferenz ist am 12. Mai 2026.",
+          "answer": [
+            "The conference is on 12 May 2026.",
+            "The conference is on May 12, 2026.",
+            "The conference is on 12th May 2026.",
+            "The conference will be on 12 May 2026.",
+            "The conference will be on May 12, 2026."
+          ]
+        },
+        {
+          "de": "Ich bin am 1. April 2000 geboren.",
+          "answer": [
+            "I was born on 1 April 2000.",
+            "I was born on April 1, 2000.",
+            "I was born on 1st April 2000."
+          ]
+        },
+        {
+          "de": "Bitte zahlen Sie bis zum 30. September.",
+          "answer": [
+            "Please pay by 30 September.",
+            "Please pay by September 30.",
+            "Please pay by 30th September."
+          ]
+        },
+        {
+          "de": "Das Büro schließt am 23. Dezember.",
+          "answer": [
+            "The office closes on 23 December.",
+            "The office closes on December 23.",
+            "The office will close on 23 December.",
+            "The office will close on December 23.",
+            "The office closes on 23rd December.",
+            "The office is closed on 23 December."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "BrE: The meeting is on 17. September 2026.",
+          "correct": [
+            "BrE: The meeting is on 17 September 2026."
+          ],
+          "why": "no point after the day"
+        },
+        {
+          "wrong": "AmE: The contract starts on January 5 2026.",
+          "correct": [
+            "AmE: The contract starts on January 5, 2026."
+          ],
+          "why": "AmE: comma before the year"
+        },
+        {
+          "wrong": "International mail: Please reply by 09/05/2027.",
+          "correct": [
+            "International mail: Please reply by 9 May 2027.",
+            "International mail: Please reply by May 9, 2027."
+          ],
+          "why": "write the month as a word"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "An e-mail to partners in the US and the UK:",
+          "options": [
+            "The deadline is 4 June 2026.",
+            "The deadline is 04/06/2026."
+          ],
+          "answer": "The deadline is 4 June 2026.",
+          "why": "month as a word -> clear for everyone",
+          "reasons": [
+            "numbers only -> 4 June or 6 April?"
+          ]
+        },
+        {
+          "sentence": "A letter in American English:",
+          "options": [
+            "We will call you on October 8, 2026.",
+            "We will call you on October 8 2026."
+          ],
+          "answer": "We will call you on October 8, 2026.",
+          "why": "AmE: comma before the year",
+          "reasons": [
+            "BrE: no comma"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "double-letters",
+      "learnType": "memo",
+      "name": "Double letters",
+      "use": "Many spelling mistakes come from doubling the wrong letter or forgetting to double one. Learn the tricky words.",
+      "form": "double: accommodation (cc + mm), address (dd + ss), accomplish (cc, one m), successfully (cc, ss, ll), totally (one t + ll), appropriate (pp), etiquette (one t, tt at the end), stressful (one l), too (= zu, auch). single: afraid, professional (one f, ss, one n), internationally (one n before -al).",
+      "note": "-ful always has one l: stressful, useful. too = zu / auch, to = zu (Präposition / Infinitiv).",
+      "groups": [
+        {
+          "title": "double letters",
+          "items": [
+            "accommodation",
+            "address",
+            "accomplish",
+            "successfully",
+            "appropriate",
+            "etiquette",
+            "totally",
+            "too"
+          ]
+        },
+        {
+          "title": "single letter where Germans often double",
+          "items": [
+            "afraid",
+            "professional",
+            "internationally",
+            "stressful",
+            "useful"
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "front": "Unterkunft",
+          "back": "accommodation"
+        },
+        {
+          "front": "Adresse",
+          "back": "address"
+        },
+        {
+          "front": "ängstlich, besorgt",
+          "back": "afraid"
+        },
+        {
+          "front": "erreichen, vollbringen",
+          "back": "accomplish"
+        },
+        {
+          "front": "angemessen",
+          "back": "appropriate"
+        },
+        {
+          "front": "Etikette",
+          "back": "etiquette"
+        },
+        {
+          "front": "professionell",
+          "back": "professional"
+        },
+        {
+          "front": "international (Adverb)",
+          "back": "internationally"
+        },
+        {
+          "front": "erfolgreich (Adverb)",
+          "back": "successfully"
+        },
+        {
+          "front": "viel zu stressig",
+          "back": "much too stressful"
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Please send me your address.",
+          "translation": "Bitte schick mir deine Adresse."
+        },
+        {
+          "sentence": "We booked accommodation near the fair.",
+          "translation": "Wir haben eine Unterkunft in der Nähe der Messe gebucht."
+        },
+        {
+          "sentence": "She completed the project successfully.",
+          "translation": "Sie hat das Projekt erfolgreich abgeschlossen."
+        },
+        {
+          "sentence": "That is a much too stressful way to do it.",
+          "translation": "Das ist eine viel zu stressige Art, es zu machen."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "I'm ___ we can't come.",
+          "answer": [
+            "afraid"
+          ],
+          "options": [
+            "affraid",
+            "afrayed"
+          ],
+          "hint": "(leider)"
+        },
+        {
+          "sentence": "Please update your ___ in the system.",
+          "answer": [
+            "address"
+          ],
+          "options": [
+            "adress",
+            "addres"
+          ],
+          "hint": "(Adresse)"
+        },
+        {
+          "sentence": "Is this outfit ___ for the interview?",
+          "answer": [
+            "appropriate"
+          ],
+          "options": [
+            "approppriate",
+            "apropriate"
+          ],
+          "hint": "(angemessen)"
+        },
+        {
+          "sentence": "The ___ was very expensive.",
+          "answer": [
+            "accommodation"
+          ],
+          "options": [
+            "accomodation",
+            "acommodation"
+          ],
+          "hint": "(Unterkunft)"
+        },
+        {
+          "sentence": "She is a very ___ speaker.",
+          "answer": [
+            "professional"
+          ],
+          "options": [
+            "proffessional",
+            "professionnal"
+          ],
+          "hint": "(professionell)"
+        },
+        {
+          "sentence": "Business ___ differs from country to country.",
+          "answer": [
+            "etiquette"
+          ],
+          "options": [
+            "ettiquette",
+            "etiquete"
+          ],
+          "hint": "(Etikette)"
+        },
+        {
+          "sentence": "Our brand is known ___.",
+          "answer": [
+            "internationally"
+          ],
+          "options": [
+            "internationnally",
+            "internationaly"
+          ],
+          "hint": "(international)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Wie ist deine Adresse?",
+          "answer": [
+            "What is your address?",
+            "What's your address?"
+          ]
+        },
+        {
+          "de": "Wir brauchen eine Unterkunft.",
+          "answer": [
+            "We need accommodation.",
+            "We need somewhere to stay.",
+            "We need a place to stay."
+          ]
+        },
+        {
+          "de": "Das war total stressig.",
+          "answer": [
+            "That was totally stressful.",
+            "It was totally stressful.",
+            "That was really stressful.",
+            "It was really stressful."
+          ]
+        },
+        {
+          "de": "Wir haben das Ziel erfolgreich erreicht.",
+          "answer": [
+            "We have successfully accomplished the goal.",
+            "We successfully accomplished the goal.",
+            "We successfully reached the goal.",
+            "We have successfully reached the goal.",
+            "We successfully achieved the goal.",
+            "We have successfully achieved the goal."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Please confirm your adress.",
+          "correct": [
+            "Please confirm your address."
+          ],
+          "why": "double letters: dd + ss"
+        },
+        {
+          "wrong": "The acomodation was excellent.",
+          "correct": [
+            "The accommodation was excellent."
+          ],
+          "why": "double letters: cc + mm"
+        },
+        {
+          "wrong": "It was a proffessional presentation.",
+          "correct": [
+            "It was a professional presentation."
+          ],
+          "why": "one f in professional"
+        },
+        {
+          "wrong": "This is to stressfull.",
+          "correct": [
+            "This is too stressful."
+          ],
+          "why": "too = zu; -ful has one l"
+        }
+      ]
+    },
+    {
+      "id": "silent-letters-and-ie",
+      "learnType": "rule",
+      "name": "Silent letters, -ely and i before e",
+      "use": "Some letters are silent or unstressed and are easily left out. Keep the -e before -ly. For the long ee sound write i before e, except after c.",
+      "form": "-e + ly: definitely, unfortunately, sincerely, adequately. silent / unstressed letters: previous, different, debt (silent b). whether (ob) vs. weather (Wetter); were (waren) vs. where (wo). i before e: believe, achieve, relieve. except after c: receive, deceive, perceive.",
+      "signalWords": [
+        "-ely",
+        "ie / ei",
+        "whether / weather",
+        "were / where"
+      ],
+      "note": "If I were you, I would know where to go.",
+      "examples": [
+        {
+          "sentence": "I will definitely be there.",
+          "translation": "Ich werde auf jeden Fall da sein."
+        },
+        {
+          "sentence": "Unfortunately, the flight was cancelled.",
+          "translation": "Leider wurde der Flug gestrichen."
+        },
+        {
+          "sentence": "We received your payment.",
+          "translation": "Wir haben Ihre Zahlung erhalten."
+        },
+        {
+          "sentence": "I'm not sure whether the weather will be good.",
+          "translation": "Ich bin nicht sicher, ob das Wetter gut wird."
+        },
+        {
+          "sentence": "The company has no debt.",
+          "translation": "Die Firma hat keine Schulden."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "We ___ your order yesterday.",
+          "answer": [
+            "received"
+          ],
+          "options": [
+            "recieved",
+            "receeved"
+          ],
+          "hint": "(erhalten)"
+        },
+        {
+          "sentence": "I ___ we can win this client.",
+          "answer": [
+            "believe"
+          ],
+          "options": [
+            "beleive",
+            "belive"
+          ],
+          "hint": "(glauben)"
+        },
+        {
+          "sentence": "___, the hotel is fully booked.",
+          "answer": [
+            "Unfortunately"
+          ],
+          "options": [
+            "Unfortunatly",
+            "Unfortunatelly"
+          ],
+          "hint": "(leider)"
+        },
+        {
+          "sentence": "Yours ___,",
+          "answer": [
+            "sincerely"
+          ],
+          "options": [
+            "sincerly",
+            "sincerelly"
+          ],
+          "hint": "(Briefschluss)"
+        },
+        {
+          "sentence": "I don't know ___ she will come.",
+          "answer": [
+            "whether"
+          ],
+          "options": [
+            "weather",
+            "wether"
+          ],
+          "hint": "(ob)"
+        },
+        {
+          "sentence": "We ___ in Paris last week.",
+          "answer": [
+            "were"
+          ],
+          "options": [
+            "where",
+            "wer"
+          ],
+          "hint": "(waren)"
+        },
+        {
+          "sentence": "We have a very ___ approach.",
+          "answer": [
+            "different"
+          ],
+          "options": [
+            "diffrent",
+            "diferent"
+          ],
+          "hint": "(anders)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich komme auf jeden Fall.",
+          "answer": [
+            "I'm definitely coming.",
+            "I am definitely coming.",
+            "I will definitely come.",
+            "I'll definitely come."
+          ]
+        },
+        {
+          "de": "Wir haben Ihre E-Mail erhalten.",
+          "answer": [
+            "We have received your e-mail.",
+            "We've received your e-mail.",
+            "We received your e-mail.",
+            "We have received your email.",
+            "We've received your email.",
+            "We received your email."
+          ]
+        },
+        {
+          "de": "Leider bin ich krank.",
+          "answer": [
+            "Unfortunately, I am ill.",
+            "Unfortunately, I'm ill.",
+            "Unfortunately I am ill.",
+            "Unfortunately I'm ill.",
+            "Unfortunately, I'm sick.",
+            "Unfortunately, I am sick.",
+            "Unfortunately I'm sick."
+          ]
+        },
+        {
+          "de": "Wo warst du gestern?",
+          "answer": [
+            "Where were you yesterday?"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "I will definitly call you.",
+          "correct": [
+            "I will definitely call you."
+          ],
+          "why": "keep the -e before -ly"
+        },
+        {
+          "wrong": "Unfortunatly, we lost the client.",
+          "correct": [
+            "Unfortunately, we lost the client."
+          ],
+          "why": "keep the -e before -ly"
+        },
+        {
+          "wrong": "Did you recieve my e-mail?",
+          "correct": [
+            "Did you receive my e-mail?"
+          ],
+          "why": "i before e, except after c"
+        },
+        {
+          "wrong": "I beleive she is right.",
+          "correct": [
+            "I believe she is right."
+          ],
+          "why": "i before e"
+        }
+      ]
+    },
+    {
+      "id": "no-german-or-french-spelling",
+      "learnType": "rule",
+      "name": "No German or French spelling",
+      "use": "Do not transfer German or French spelling rules to English. English writes most compounds separately or with a hyphen and forms -ies plurals after a consonant.",
+      "form": "responsibility (not responsability), independence (not independance). dress code, fast food, small talk, eye-catcher (not dresscode, fastfood, smalltalk, eyecatcher). companies, parties, babies, communities (consonant + y -> -ies). Avoid guesswork spelling: criticized, supervised, bankrupt, uncaring, expensive.",
+      "note": "criticized / supervised: -ize is AmE and also accepted BrE (criticised is BrE too).",
+      "examples": [
+        {
+          "sentence": "Customer service is our responsibility.",
+          "translation": "Kundenservice liegt in unserer Verantwortung."
+        },
+        {
+          "sentence": "Is there a dress code for the dinner?",
+          "translation": "Gibt es einen Dresscode für das Abendessen?"
+        },
+        {
+          "sentence": "Small talk is important in business.",
+          "translation": "Smalltalk ist im Geschäftsleben wichtig."
+        },
+        {
+          "sentence": "Several companies went bankrupt.",
+          "translation": "Mehrere Firmen gingen pleite."
+        },
+        {
+          "sentence": "Business is often criticized for being uncaring.",
+          "translation": "Der Wirtschaft wird oft vorgeworfen, gleichgültig zu sein."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "She values her ___.",
+          "answer": [
+            "independence"
+          ],
+          "options": [
+            "independance",
+            "indipendence"
+          ],
+          "hint": "(Unabhängigkeit)"
+        },
+        {
+          "sentence": "Let's start with some ___ before the meeting.",
+          "answer": [
+            "small talk"
+          ],
+          "options": [
+            "smalltalk",
+            "smal talk"
+          ],
+          "hint": "(Smalltalk)"
+        },
+        {
+          "sentence": "Three ___ applied for the contract.",
+          "answer": [
+            "companies"
+          ],
+          "options": [
+            "companys",
+            "companyes"
+          ],
+          "hint": "(company)"
+        },
+        {
+          "sentence": "Eating ___ every day is unhealthy.",
+          "answer": [
+            "fast food"
+          ],
+          "options": [
+            "fastfood",
+            "fasfood"
+          ],
+          "hint": "(Fastfood)"
+        },
+        {
+          "sentence": "The new logo is a real ___.",
+          "answer": [
+            "eye-catcher"
+          ],
+          "options": [
+            "eyecatcher",
+            "eye catcher"
+          ],
+          "hint": "(Hingucker)"
+        },
+        {
+          "sentence": "Who has ___ for this project?",
+          "answer": [
+            "responsibility"
+          ],
+          "options": [
+            "responsability",
+            "responsibilty"
+          ],
+          "hint": "(Verantwortung)"
+        },
+        {
+          "sentence": "If the firm goes ___, many jobs will be lost.",
+          "answer": [
+            "bankrupt"
+          ],
+          "options": [
+            "bankrot",
+            "bancrupt"
+          ],
+          "hint": "(pleite)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Das ist deine Verantwortung.",
+          "answer": [
+            "That is your responsibility.",
+            "That's your responsibility.",
+            "This is your responsibility."
+          ]
+        },
+        {
+          "de": "Gibt es einen Dresscode?",
+          "answer": [
+            "Is there a dress code?"
+          ]
+        },
+        {
+          "de": "Viele Firmen haben Probleme.",
+          "answer": [
+            "Many companies have problems.",
+            "Many companies are having problems.",
+            "A lot of companies have problems.",
+            "Lots of companies have problems."
+          ]
+        },
+        {
+          "de": "Wir feiern zwei Partys.",
+          "answer": [
+            "We are having two parties.",
+            "We're having two parties.",
+            "We celebrate two parties.",
+            "We are throwing two parties.",
+            "We're throwing two parties."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Quality is everybody's responsability.",
+          "correct": [
+            "Quality is everybody's responsibility."
+          ],
+          "why": "not French spelling"
+        },
+        {
+          "wrong": "The dresscode is business casual.",
+          "correct": [
+            "The dress code is business casual."
+          ],
+          "why": "compounds written separately"
+        },
+        {
+          "wrong": "Many local communitys support the project.",
+          "correct": [
+            "Many local communities support the project."
+          ],
+          "why": "consonant + y -> -ies"
+        },
+        {
+          "wrong": "Managers need to be supervized so they don't loose sight of costs.",
+          "correct": [
+            "Managers need to be supervised so they don't lose sight of costs."
+          ],
+          "why": "no guesswork spelling; lose = verlieren"
+        }
+      ]
+    },
+    {
+      "id": "spelling-rules-to-learn",
+      "learnType": "memo",
+      "name": "Spelling rules to learn",
+      "use": "Some spelling rules are unsystematic and differ between BrE and AmE. Learn the common words.",
+      "form": "BrE doubles l: cancelled, travelled, labelled, modelling (AmE: canceled, traveled, labeled, modeling); cancellation in both. -able after silent -e: drop the e (believable, solvable, desirable, usable). Keep the e after soft c / g: noticeable, replaceable, traceable, pronounceable, changeable, manageable, chargeable, challengeable. lose (verlieren) vs. loose (locker).",
+      "groups": [
+        {
+          "title": "drop the -e",
+          "items": [
+            "believable",
+            "solvable",
+            "desirable",
+            "usable"
+          ]
+        },
+        {
+          "title": "keep the -e (soft c / g)",
+          "items": [
+            "noticeable",
+            "replaceable",
+            "traceable",
+            "pronounceable",
+            "changeable",
+            "manageable",
+            "chargeable",
+            "challengeable"
+          ]
+        },
+        {
+          "title": "BrE double l",
+          "items": [
+            "cancelled",
+            "travelled",
+            "labelled",
+            "modelling",
+            "cancellation (BrE and AmE)"
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "front": "absagen (BrE, Vergangenheit)",
+          "back": "cancelled"
+        },
+        {
+          "front": "reisen (BrE, Vergangenheit)",
+          "back": "travelled"
+        },
+        {
+          "front": "bemerkbar",
+          "back": "noticeable"
+        },
+        {
+          "front": "überschaubar",
+          "back": "manageable"
+        },
+        {
+          "front": "glaubwürdig",
+          "back": "believable"
+        },
+        {
+          "front": "lösbar",
+          "back": "solvable"
+        },
+        {
+          "front": "austauschbar",
+          "back": "replaceable"
+        },
+        {
+          "front": "verlieren",
+          "back": "lose"
+        },
+        {
+          "front": "locker",
+          "back": "loose"
+        },
+        {
+          "front": "Absage",
+          "back": "cancellation"
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "The flight was cancelled.",
+          "translation": "Der Flug wurde annulliert."
+        },
+        {
+          "sentence": "There was a noticeable drop in sales.",
+          "translation": "Es gab einen spürbaren Umsatzrückgang."
+        },
+        {
+          "sentence": "The workload is manageable.",
+          "translation": "Die Arbeitsbelastung ist zu bewältigen."
+        },
+        {
+          "sentence": "Don't lose money on risky deals.",
+          "translation": "Verlier kein Geld bei riskanten Geschäften."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "BrE: Our trip was ___ because of the strike.",
+          "answer": [
+            "cancelled"
+          ],
+          "options": [
+            "canceled",
+            "cancelld"
+          ],
+          "hint": "(absagen, BrE)"
+        },
+        {
+          "sentence": "AmE: She ___ to Chicago last week.",
+          "answer": [
+            "traveled"
+          ],
+          "options": [
+            "travelled",
+            "travelt"
+          ],
+          "hint": "(reisen, AmE)"
+        },
+        {
+          "sentence": "The problem is ___.",
+          "answer": [
+            "solvable"
+          ],
+          "options": [
+            "solveable",
+            "solvible"
+          ],
+          "hint": "(lösbar)"
+        },
+        {
+          "sentence": "The difference is hardly ___.",
+          "answer": [
+            "noticeable"
+          ],
+          "options": [
+            "noticable",
+            "noticeble"
+          ],
+          "hint": "(bemerkbar)"
+        },
+        {
+          "sentence": "Is the battery ___?",
+          "answer": [
+            "replaceable"
+          ],
+          "options": [
+            "replacable",
+            "replaceble"
+          ],
+          "hint": "(austauschbar)"
+        },
+        {
+          "sentence": "We can't afford to ___ this client.",
+          "answer": [
+            "lose"
+          ],
+          "options": [
+            "loose",
+            "loos"
+          ],
+          "hint": "(verlieren)"
+        },
+        {
+          "sentence": "A ___ fee applies.",
+          "answer": [
+            "cancellation"
+          ],
+          "options": [
+            "cancelation",
+            "cancellacion"
+          ],
+          "hint": "(Stornogebühr)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Das Meeting wurde abgesagt.",
+          "answer": [
+            "The meeting was cancelled.",
+            "The meeting was canceled.",
+            "The meeting has been cancelled.",
+            "The meeting has been canceled."
+          ]
+        },
+        {
+          "de": "Das ist machbar.",
+          "answer": [
+            "That is manageable.",
+            "That's manageable.",
+            "That is doable.",
+            "That's doable.",
+            "This is manageable."
+          ]
+        },
+        {
+          "de": "Wir dürfen keine Zeit verlieren.",
+          "answer": [
+            "We must not lose time.",
+            "We mustn't lose time.",
+            "We must not lose any time.",
+            "We mustn't lose any time.",
+            "We can't lose any time.",
+            "We cannot lose any time."
+          ]
+        },
+        {
+          "de": "Die Schraube ist locker.",
+          "answer": [
+            "The screw is loose."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "We could loose a lot of money.",
+          "correct": [
+            "We could lose a lot of money."
+          ],
+          "why": "lose = verlieren, loose = locker"
+        },
+        {
+          "wrong": "The change was hardly noticable.",
+          "correct": [
+            "The change was hardly noticeable."
+          ],
+          "why": "keep the e after soft c"
+        },
+        {
+          "wrong": "The story is not believeable.",
+          "correct": [
+            "The story is not believable."
+          ],
+          "why": "drop the -e before -able"
+        }
+      ]
+    }
+  ]
+}
