@@ -132,6 +132,13 @@
       "order": 1,
       "section": "extra",
       "mode": "grammar"
+    },
+    {
+      "id": "reported-speech",
+      "title": "Reported Speech",
+      "order": 2,
+      "section": "extra",
+      "mode": "grammar"
     }
   ]
 }

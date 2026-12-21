@@ -1,0 +1,776 @@
+{
+  "format": "explain-it-grammar-library",
+  "id": "reported-speech",
+  "version": 1,
+  "title": "Reported Speech",
+  "language": "Englisch",
+  "topics": [
+    {
+      "id": "reported-statements",
+      "learnType": "form",
+      "name": "Reported statements: backshift",
+      "use": "When the reporting verb is in the past (said, told), the tense in the reported sentence usually moves one step back. Pronouns and time and place words change to fit the new situation.",
+      "form": "present simple -> past simple; present progressive -> past progressive; present perfect / past simple -> past perfect; will -> would; can -> could; may -> might; must -> had to. now -> then; today -> that day; tomorrow -> the next day / the following day; yesterday -> the day before / the previous day; here -> there; this -> that. say (that) ... / tell + person (that) ...",
+      "signalWords": [
+        "said (that)",
+        "told me (that)",
+        "the next day",
+        "the day before"
+      ],
+      "note": "No backshift is needed if the statement is still true: She said the office opens at nine. Past perfect, would, could, should, might do not change.",
+      "examples": [
+        {
+          "sentence": "He said that he was tired.",
+          "translation": "Er sagte, er sei müde."
+        },
+        {
+          "sentence": "She told me she had finished the report.",
+          "translation": "Sie sagte mir, sie habe den Bericht fertiggestellt."
+        },
+        {
+          "sentence": "They said they would call the next day.",
+          "translation": "Sie sagten, sie würden am nächsten Tag anrufen."
+        },
+        {
+          "sentence": "Tom said he couldn't come to the meeting.",
+          "translation": "Tom sagte, er könne nicht zum Meeting kommen."
+        },
+        {
+          "sentence": "She said the shop opens at nine.",
+          "translation": "Sie sagte, der Laden öffnet um neun."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "\"I work in sales.\" -> She said she ___ in sales.",
+          "answer": [
+            "worked"
+          ],
+          "options": [
+            "works",
+            "has worked"
+          ],
+          "hint": "(work)"
+        },
+        {
+          "sentence": "\"We are moving to Berlin.\" -> They said they ___ to Berlin.",
+          "answer": [
+            "were moving"
+          ],
+          "options": [
+            "are moving",
+            "moved"
+          ],
+          "hint": "(move)"
+        },
+        {
+          "sentence": "\"I have lost my keys.\" -> He said he ___ his keys.",
+          "answer": [
+            "had lost"
+          ],
+          "options": [
+            "has lost",
+            "lost"
+          ],
+          "hint": "(lose)"
+        },
+        {
+          "sentence": "\"I will send it tomorrow.\" -> She said she ___ it the next day.",
+          "answer": [
+            "would send"
+          ],
+          "options": [
+            "will send",
+            "sends"
+          ],
+          "hint": "(send)"
+        },
+        {
+          "sentence": "\"I can't help you.\" -> He said he ___ help me.",
+          "answer": [
+            "couldn't"
+          ],
+          "options": [
+            "can't",
+            "won't"
+          ],
+          "hint": "(can't)"
+        },
+        {
+          "sentence": "\"We must leave now.\" -> They said they ___ leave then.",
+          "answer": [
+            "had to"
+          ],
+          "options": [
+            "must to",
+            "have to"
+          ],
+          "hint": "(must)"
+        },
+        {
+          "sentence": "\"I saw her yesterday.\" -> He said he had seen her ___.",
+          "answer": [
+            "the day before",
+            "the previous day"
+          ],
+          "options": [
+            "yesterday",
+            "tomorrow"
+          ],
+          "hint": "(yesterday)"
+        },
+        {
+          "sentence": "She ___ me that the deal was off.",
+          "answer": [
+            "told"
+          ],
+          "options": [
+            "said",
+            "said to"
+          ],
+          "hint": "(say / tell)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Er sagte, er sei krank.",
+          "answer": [
+            "He said he was ill.",
+            "He said that he was ill.",
+            "He said he was sick.",
+            "He said that he was sick."
+          ]
+        },
+        {
+          "de": "Sie sagte mir, sie habe keine Zeit.",
+          "answer": [
+            "She told me she had no time.",
+            "She told me that she had no time.",
+            "She told me she didn't have time.",
+            "She told me that she didn't have time.",
+            "She told me she didn't have any time."
+          ]
+        },
+        {
+          "de": "Sie sagten, sie würden später kommen.",
+          "answer": [
+            "They said they would come later.",
+            "They said that they would come later."
+          ]
+        },
+        {
+          "de": "Er sagte, er habe den Vertrag schon unterschrieben.",
+          "answer": [
+            "He said he had already signed the contract.",
+            "He said that he had already signed the contract.",
+            "He said he had signed the contract already."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "She said me that she was busy.",
+          "correct": [
+            "She told me that she was busy.",
+            "She told me she was busy.",
+            "She said that she was busy."
+          ],
+          "why": "say sth / tell sb sth"
+        },
+        {
+          "wrong": "He told that he will come.",
+          "correct": [
+            "He said that he would come.",
+            "He said he would come.",
+            "He told me that he would come."
+          ],
+          "why": "tell needs a person; will -> would"
+        },
+        {
+          "wrong": "She said she has finished the work yesterday.",
+          "correct": [
+            "She said she had finished the work the day before.",
+            "She said she had finished the work the previous day."
+          ],
+          "why": "backshift and time words"
+        }
+      ]
+    },
+    {
+      "id": "reported-questions",
+      "learnType": "form",
+      "name": "Reported questions",
+      "use": "Reported questions use statement word order and no question mark. Yes/no questions use if or whether; wh-questions keep the question word.",
+      "form": "\"Are you free?\" -> She asked if / whether I was free. \"Where do you live?\" -> He asked where I lived (not where did I live). No do / does / did, subject before verb, backshift as in statements.",
+      "note": "The same word order is used in polite indirect questions: Could you tell me where the station is?",
+      "examples": [
+        {
+          "sentence": "She asked me if I was free on Friday.",
+          "translation": "Sie fragte mich, ob ich am Freitag Zeit habe."
+        },
+        {
+          "sentence": "He asked where the meeting room was.",
+          "translation": "Er fragte, wo der Besprechungsraum sei."
+        },
+        {
+          "sentence": "They wanted to know how much it cost.",
+          "translation": "Sie wollten wissen, wie viel es kostet."
+        },
+        {
+          "sentence": "The client asked whether we could deliver earlier.",
+          "translation": "Der Kunde fragte, ob wir früher liefern könnten."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "\"Do you speak French?\" -> She asked me ___ French.",
+          "answer": [
+            "if I spoke",
+            "whether I spoke"
+          ],
+          "options": [
+            "did I speak",
+            "do I speak"
+          ],
+          "hint": "(if / whether)"
+        },
+        {
+          "sentence": "\"Where is the station?\" -> He asked where the station ___.",
+          "answer": [
+            "was"
+          ],
+          "options": [
+            "is it",
+            "was it"
+          ],
+          "hint": "(be)"
+        },
+        {
+          "sentence": "\"What time does the train leave?\" -> She asked what time the train ___.",
+          "answer": [
+            "left"
+          ],
+          "options": [
+            "did leave",
+            "leaves it"
+          ],
+          "hint": "(leave)"
+        },
+        {
+          "sentence": "\"Have you finished?\" -> My boss asked ___ finished.",
+          "answer": [
+            "if I had",
+            "whether I had"
+          ],
+          "options": [
+            "had I",
+            "have I"
+          ],
+          "hint": "(if / whether)"
+        },
+        {
+          "sentence": "\"Why are you late?\" -> He asked me why I ___ late.",
+          "answer": [
+            "was"
+          ],
+          "options": [
+            "am",
+            "was I"
+          ],
+          "hint": "(be)"
+        },
+        {
+          "sentence": "\"Can you help me?\" -> She asked ___ help her.",
+          "answer": [
+            "if I could",
+            "whether I could"
+          ],
+          "options": [
+            "could I",
+            "can I"
+          ],
+          "hint": "(if / whether)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Er fragte, ob ich Zeit habe.",
+          "answer": [
+            "He asked if I had time.",
+            "He asked whether I had time.",
+            "He asked me if I had time.",
+            "He asked me whether I had time."
+          ]
+        },
+        {
+          "de": "Sie fragte, wo ich wohne.",
+          "answer": [
+            "She asked where I lived.",
+            "She asked me where I lived."
+          ]
+        },
+        {
+          "de": "Der Kunde fragte, wann wir liefern könnten.",
+          "answer": [
+            "The customer asked when we could deliver.",
+            "The client asked when we could deliver."
+          ]
+        },
+        {
+          "de": "Sie wollte wissen, wie viel es kostet.",
+          "answer": [
+            "She wanted to know how much it cost.",
+            "She wanted to know how much it costs."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "He asked me where did I work.",
+          "correct": [
+            "He asked me where I worked."
+          ],
+          "why": "statement word order, no did"
+        },
+        {
+          "wrong": "She asked me do I like the job.",
+          "correct": [
+            "She asked me if I liked the job.",
+            "She asked me whether I liked the job."
+          ],
+          "why": "yes/no question -> if / whether"
+        },
+        {
+          "wrong": "They asked what was my name?",
+          "correct": [
+            "They asked what my name was."
+          ],
+          "why": "statement word order, no question mark"
+        }
+      ],
+      "order": [
+        {
+          "sentence": "She asked me where I worked.",
+          "de": "Sie fragte mich, wo ich arbeite."
+        },
+        {
+          "sentence": "He wanted to know if we had a discount.",
+          "de": "Er wollte wissen, ob wir einen Rabatt haben."
+        },
+        {
+          "sentence": "They asked how long the project would take.",
+          "de": "Sie fragten, wie lange das Projekt dauern würde."
+        }
+      ]
+    },
+    {
+      "id": "reported-requests-and-commands",
+      "learnType": "form",
+      "name": "Reported requests and commands",
+      "use": "Requests, commands and advice are usually reported with a verb + person + to-infinitive. A negative becomes not to.",
+      "form": "ask / tell / remind / advise / warn / order + person + (not) to + infinitive: \"Please call me.\" -> She asked me to call her. \"Don't be late.\" -> He told us not to be late.",
+      "note": "Not: She said me to call. say does not take a person + to-infinitive.",
+      "examples": [
+        {
+          "sentence": "She asked me to send the file again.",
+          "translation": "Sie bat mich, die Datei noch einmal zu schicken."
+        },
+        {
+          "sentence": "The manager told us not to discuss the deal.",
+          "translation": "Der Manager sagte uns, wir sollten nicht über den Deal sprechen."
+        },
+        {
+          "sentence": "He reminded me to book the hotel.",
+          "translation": "Er erinnerte mich daran, das Hotel zu buchen."
+        },
+        {
+          "sentence": "The doctor advised her to rest.",
+          "translation": "Die Ärztin riet ihr, sich auszuruhen."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "\"Please wait here.\" -> The receptionist asked us ___ there.",
+          "answer": [
+            "to wait"
+          ],
+          "options": [
+            "wait",
+            "waiting"
+          ],
+          "hint": "(wait)"
+        },
+        {
+          "sentence": "\"Don't touch the screen.\" -> He told me ___ the screen.",
+          "answer": [
+            "not to touch"
+          ],
+          "options": [
+            "to not touching",
+            "don't touch"
+          ],
+          "hint": "(not touch)"
+        },
+        {
+          "sentence": "\"Remember to lock the door.\" -> She reminded me ___ the door.",
+          "answer": [
+            "to lock"
+          ],
+          "options": [
+            "locking",
+            "lock"
+          ],
+          "hint": "(lock)"
+        },
+        {
+          "sentence": "\"Don't sign anything yet.\" -> Our lawyer advised us ___ anything yet.",
+          "answer": [
+            "not to sign"
+          ],
+          "options": [
+            "to not sign",
+            "not signing"
+          ],
+          "hint": "(not sign)"
+        },
+        {
+          "sentence": "\"Send me the figures.\" -> My boss ___ me to send him the figures.",
+          "answer": [
+            "told",
+            "asked"
+          ],
+          "options": [
+            "said",
+            "said to"
+          ],
+          "hint": "(say / tell / ask)"
+        },
+        {
+          "sentence": "\"Be careful!\" -> She warned us ___ careful.",
+          "answer": [
+            "to be"
+          ],
+          "options": [
+            "being",
+            "be"
+          ],
+          "hint": "(be)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Sie bat mich, sie anzurufen.",
+          "answer": [
+            "She asked me to call her.",
+            "She asked me to phone her.",
+            "She asked me to ring her."
+          ]
+        },
+        {
+          "de": "Er sagte uns, wir sollten warten.",
+          "answer": [
+            "He told us to wait."
+          ]
+        },
+        {
+          "de": "Sie sagte mir, ich solle nicht zu spät kommen.",
+          "answer": [
+            "She told me not to be late.",
+            "She told me not to come late."
+          ]
+        },
+        {
+          "de": "Der Arzt riet ihm, weniger zu arbeiten.",
+          "answer": [
+            "The doctor advised him to work less."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "She said me to call her back.",
+          "correct": [
+            "She told me to call her back.",
+            "She asked me to call her back."
+          ],
+          "why": "tell / ask + person + to-infinitive"
+        },
+        {
+          "wrong": "He told us don't be late.",
+          "correct": [
+            "He told us not to be late."
+          ],
+          "why": "negative: not to + infinitive"
+        },
+        {
+          "wrong": "They asked me that I send the report.",
+          "correct": [
+            "They asked me to send the report."
+          ],
+          "why": "ask + person + to-infinitive"
+        }
+      ]
+    },
+    {
+      "id": "reporting-verbs",
+      "learnType": "memo",
+      "name": "Reporting verbs",
+      "use": "Instead of say and tell, reporting verbs show what kind of speech act it was. Each verb has its own pattern.",
+      "form": "verb + that: admit, explain, claim, promise, complain, deny (also deny + -ing). verb + to-infinitive: agree, offer, refuse, promise, threaten. verb + person + to-infinitive: ask, tell, advise, remind, warn, persuade, encourage. verb + -ing: suggest, recommend, deny, admit. verb + preposition + -ing: apologise for, insist on, accuse sb of, blame sb for.",
+      "note": "suggest / recommend: never + person + to-infinitive (see Gerund and Infinitive).",
+      "groups": [
+        {
+          "title": "+ that-clause",
+          "items": [
+            "admit",
+            "explain",
+            "claim",
+            "complain",
+            "promise"
+          ]
+        },
+        {
+          "title": "+ to-infinitive",
+          "items": [
+            "agree",
+            "offer",
+            "refuse",
+            "promise",
+            "threaten"
+          ]
+        },
+        {
+          "title": "+ person + to-infinitive",
+          "items": [
+            "ask",
+            "tell",
+            "advise",
+            "remind",
+            "warn",
+            "persuade",
+            "encourage"
+          ]
+        },
+        {
+          "title": "+ -ing / preposition + -ing",
+          "items": [
+            "suggest",
+            "recommend",
+            "deny",
+            "admit",
+            "apologise for",
+            "insist on",
+            "accuse sb of"
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "front": "zugeben",
+          "back": "admit"
+        },
+        {
+          "front": "ablehnen, sich weigern",
+          "back": "refuse"
+        },
+        {
+          "front": "anbieten",
+          "back": "offer"
+        },
+        {
+          "front": "sich entschuldigen für",
+          "back": "apologise for"
+        },
+        {
+          "front": "bestehen auf",
+          "back": "insist on"
+        },
+        {
+          "front": "leugnen, bestreiten",
+          "back": "deny"
+        },
+        {
+          "front": "überreden",
+          "back": "persuade"
+        },
+        {
+          "front": "warnen",
+          "back": "warn"
+        },
+        {
+          "front": "drohen",
+          "back": "threaten"
+        },
+        {
+          "front": "vorschlagen",
+          "back": "suggest"
+        },
+        {
+          "front": "beschuldigen",
+          "back": "accuse sb of"
+        },
+        {
+          "front": "sich beschweren",
+          "back": "complain"
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "He admitted that he had made a mistake.",
+          "translation": "Er gab zu, dass er einen Fehler gemacht hatte."
+        },
+        {
+          "sentence": "She refused to sign the contract.",
+          "translation": "Sie weigerte sich, den Vertrag zu unterschreiben."
+        },
+        {
+          "sentence": "They offered to help us with the move.",
+          "translation": "Sie boten an, uns beim Umzug zu helfen."
+        },
+        {
+          "sentence": "He apologised for being late.",
+          "translation": "Er entschuldigte sich für die Verspätung."
+        },
+        {
+          "sentence": "She denied taking the money.",
+          "translation": "Sie bestritt, das Geld genommen zu haben."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "The supplier refused ___ the price.",
+          "answer": [
+            "to lower"
+          ],
+          "options": [
+            "lowering",
+            "lower"
+          ],
+          "hint": "(lower)"
+        },
+        {
+          "sentence": "He apologised ___ the delay.",
+          "answer": [
+            "for"
+          ],
+          "options": [
+            "about",
+            "to"
+          ]
+        },
+        {
+          "sentence": "She suggested ___ a taxi.",
+          "answer": [
+            "taking"
+          ],
+          "options": [
+            "to take",
+            "us to take"
+          ],
+          "hint": "(take)"
+        },
+        {
+          "sentence": "They accused him ___ lying.",
+          "answer": [
+            "of"
+          ],
+          "options": [
+            "for",
+            "with"
+          ]
+        },
+        {
+          "sentence": "I persuaded my boss ___ me a day off.",
+          "answer": [
+            "to give"
+          ],
+          "options": [
+            "giving",
+            "give"
+          ],
+          "hint": "(give)"
+        },
+        {
+          "sentence": "The client insisted ___ speaking to the manager.",
+          "answer": [
+            "on"
+          ],
+          "options": [
+            "to",
+            "for"
+          ]
+        },
+        {
+          "sentence": "He agreed ___ the report by Monday.",
+          "answer": [
+            "to finish"
+          ],
+          "options": [
+            "finishing",
+            "finish"
+          ],
+          "hint": "(finish)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Sie bot an, mich zu fahren.",
+          "answer": [
+            "She offered to drive me.",
+            "She offered to give me a lift.",
+            "She offered to give me a ride."
+          ]
+        },
+        {
+          "de": "Er gab zu, dass er es vergessen hatte.",
+          "answer": [
+            "He admitted that he had forgotten it.",
+            "He admitted he had forgotten it.",
+            "He admitted forgetting it.",
+            "He admitted having forgotten it."
+          ]
+        },
+        {
+          "de": "Sie weigerten sich zu zahlen.",
+          "answer": [
+            "They refused to pay."
+          ]
+        },
+        {
+          "de": "Ich entschuldige mich für den Fehler.",
+          "answer": [
+            "I apologise for the mistake.",
+            "I apologize for the mistake.",
+            "I'm sorry for the mistake."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "She suggested me to call the bank.",
+          "correct": [
+            "She suggested that I call the bank.",
+            "She suggested that I should call the bank.",
+            "She suggested calling the bank."
+          ],
+          "why": "suggest: no person + to-infinitive"
+        },
+        {
+          "wrong": "He refused signing the contract.",
+          "correct": [
+            "He refused to sign the contract."
+          ],
+          "why": "refuse + to-infinitive"
+        },
+        {
+          "wrong": "They apologised to be late.",
+          "correct": [
+            "They apologised for being late.",
+            "They apologized for being late."
+          ],
+          "why": "apologise for + -ing"
+        }
+      ]
+    }
+  ]
+}
