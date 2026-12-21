@@ -9,7 +9,7 @@ Persönliche Lern-App (PWA, mobile first) für **Sprachen** (Vokabeln und Gramma
 - **Lernen:** Multiple Choice → Schreiben → Spaced Repetition; Deutsch → Fremdsprache doppelt so oft (einstellbar), Groß-/Kleinschreibung zählt, Synonyme zählen; die Runde endet bei der angezeigten Kartenzahl
 - **Umschreibungen:** Wort → Umschreibung (Auswahl und Schreiben), Deutsch → Wort und Umschreibung (beides anklicken bzw. beides schreiben); Karten auch ohne Deutsch, nur mit Umschreibung
 - **Grammatik (Englisch):** zentrale Bibliothek auf dem Server; Kapitel mit dem Hauptcode aufs Handy laden und offline lernen: Kennenlernen → Zuordnen → Übersetzen (KI prüft Satz und Zeitform), Lücken und Fehlersätze lokal geprüft → Wiederholen; Status pro Thema und Kapitel ([`docs/GRAMMATIK.md`](docs/GRAMMATIK.md)); 22 Kapitel (17 aus dem Kurs, 5 Zusatz) mit 134 Themen
-- **Irregular Verbs:** fertiger Vokabelstapel (119 Verben) zum Laden unter *Englisch → Vokabeln* – bewusst nicht im Grammatik-Teil
+- **Irregular Verbs:** fertiger Vokabelstapel (119 Verben) unter *Englisch → Vokabeln*, wird mit gültigem Code automatisch geladen – bewusst nicht im Grammatik-Teil
 - **KI-Bewertung** (Claude) für Umschreibungen und Begriffserklärungen mit 0–10 Punkten und Feedback; offline Selbsteinschätzung oder Bewertung später
 - **KI-Assistent:** Karten aus PDF/Fotos vorschlagen lassen, Felder per „Vorschlag“ ergänzen
 - **Durchblättern** ohne Einfluss auf den Fortschritt

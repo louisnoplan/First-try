@@ -14,7 +14,7 @@ Die Liste folgt der Reihenfolge des Kurses. Darunter steht **Zusatz (nicht im Ku
 
 Es gibt 17 Kapitel aus dem Kurs und 5 Zusatzkapitel (Übersicht: [`GRAMMATIK-BIBLIOTHEK.md`](GRAMMATIK-BIBLIOTHEK.md)). „Alle Kapitel laden“ holt nur Kapitel, die noch fehlen oder ein Update haben.
 
-**Irregular Verbs** sind kein Grammatik-Kapitel: Du findest sie unter **Englisch → Vokabeln** als fertigen Stapel zum Laden (gleicher Code wie für die Grammatik).
+**Irregular Verbs** sind kein Grammatik-Kapitel, sondern ein fertiger Stapel unter **Englisch → Vokabeln**. Mit gültigem Code wird er beim ersten Öffnen von Vokabeln automatisch geladen (nur einmal – löschst du ihn, kommt er nicht ungefragt zurück; neu laden geht dort über „Aus der Bibliothek“).
 
 Für andere Sprachen gibt es noch keine Grammatik.
 
