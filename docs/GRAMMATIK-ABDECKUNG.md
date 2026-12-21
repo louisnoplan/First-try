@@ -310,7 +310,7 @@ Regeln dafür:
 | 17.5 Common mistakes (8 Zeilen) | rise-or-raise (Prices raised), lie-or-lay (laying in bed), either-or-neither (didn't know neither), time-and-order-words (At first Thailand, at least, in time), historic-classic-economic (historical turning point), small-confusable-words (it's strategy) | fixes |
 | Appendix B | – | Kein B-Abschnitt für Kapitel 17 |
 
-## 18. Irregular Verbs (`irregular-verbs`)
+## 18. Irregular Verbs (`irregular-verbs`) – kein Grammatik-Kapitel, Vokabelstapel unter Englisch → Vokabeln
 
 | Leitfaden-Regel | Thema | Wo |
 |---|---|---|

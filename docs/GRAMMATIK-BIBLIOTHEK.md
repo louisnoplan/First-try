@@ -179,9 +179,10 @@ Stand Teil 3 – Abschluss:
 | *Zusatz:* Linking Words | 3 | 46 |
 | *Zusatz:* Advanced Structures (C1) | 3 | 44 |
 | **Summe** | **134** | **2325** |
-| Irregular Verbs (Vokabeln) | – | 119 Verben |
 
 „Aufgaben“ zählt Lücken, Übersetzungen, Fehlersätze, A-oder-B, Satz ordnen, Paare und Gruppen.
+
+Getrennt davon, unter *Englisch → Vokabeln*: **Irregular Verbs** (Vokabel-Paket, 119 Verben).
 
 Stand Teil 2 – fertig: Nouns, Articles, Pronouns and Possessives, Adjectives and Adverbs, Questions and Negatives (Paket 1); Past Tenses, Present Perfect, Future, Conditionals (Paket 2); Gerund and Infinitive, Prepositions, Word Order and Relative Clauses (Paket 3); Capitalization, Spelling, Numbers and Dates, Commonly Confused Words (Paket 4); Irregular Verbs als Vokabel-Paket mit 119 Verben (Paket 5); Zusatzkapitel Passive, Reported Speech, Modal Verbs, Linking Words, Advanced Structures (C1) aus allgemeinem Grammatikwissen, nicht aus dem Leitfaden (Paket 6). Teil 2 ist abgeschlossen.
 
