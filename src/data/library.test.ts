@@ -38,7 +38,8 @@ describe('Grammatik-Bibliothek: Kapitel speichern', () => {
     const repo = createCardRepository(db);
     await expect(repo.update(cards[0]!.id, { name: 'x' })).rejects.toThrow(/schreibgeschützt/);
     await expect(repo.remove(cards[0]!.id)).rejects.toThrow(/schreibgeschützt/);
-    await expect(repo.createMany([{ kind: 'grammar', deckId: deck.id, name: 'Eigenes', use: 'u', form: 'f' }])).rejects.toThrow(/schreibgeschützt/);
+    await expect(repo.createMany([{ kind: 'grammar', deckId: deck.id, name: 'Eigenes', use: 'u', form: 'f' }])).rejects.toThrow(/nicht mehr anlegen/);
+    await expect(repo.createMany([{ kind: 'term', deckId: deck.id, term: 'x', explanation: 'y' }])).rejects.toThrow(/schreibgeschützt/);
   });
 
   it('Update behält Lernstand, markiert weggefallene Themen als veraltet und holt sie bei Rückkehr zurück', async () => {

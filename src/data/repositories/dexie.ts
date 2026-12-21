@@ -18,6 +18,8 @@ const active = <T extends { deletedAt?: string }>(x: T | undefined): x is T => !
 export const DEFAULT_NEW_PER_DAY = 15;
 
 const READ_ONLY = 'Themen aus der Grammatik-Bibliothek sind schreibgeschützt.';
+/** Eigene Grammatik gibt es nicht mehr – sie kommt aus der Bibliothek (Englisch → Grammatik). */
+export const OWN_GRAMMAR = 'Eigene Grammatik lässt sich nicht mehr anlegen. Die englische Grammatik lädst du unter Englisch → Grammatik.';
 
 export function createDeckRepository(db: AppDatabase): DeckRepository {
   return {
@@ -34,6 +36,7 @@ export function createDeckRepository(db: AppDatabase): DeckRepository {
     async create(input: NewDeck) {
       const name = input.name.trim();
       if (!name) throw new Error('Der Stapel braucht einen Namen.');
+      if (input.mode === 'grammar') throw new Error(OWN_GRAMMAR);
       const now = nowIso();
       const count = await db.decks.where('mode').equals(input.mode).count();
       const deck: Deck = {
@@ -129,6 +132,7 @@ export function createCardRepository(db: AppDatabase): CardRepository {
 
     async createMany(inputs) {
       const now = nowIso();
+      if (inputs.some((i) => i.kind === 'grammar')) throw new Error(OWN_GRAMMAR);
       for (const deckId of new Set(inputs.map((i) => i.deckId))) {
         if ((await db.decks.get(deckId))?.libraryId) throw new Error(READ_ONLY);
       }

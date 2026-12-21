@@ -5,13 +5,12 @@ import { ApiError } from './http.js';
 import {
   CARDS_TERM_SYSTEM,
   SUGGEST_TERM_SYSTEM,
-  cardsGrammarSystem,
   cardsUserText,
   cardsVocabSystem,
   suggestUserMessage,
   suggestVocabSystem,
 } from './prompts.js';
-import type { CardsFromSourceRequest, CardsFromSourceResponse, GeneratedCard, GeneratedGrammar, SuggestRequest, SuggestResponse } from './schemas.js';
+import type { CardsFromSourceRequest, CardsFromSourceResponse, GeneratedCard, SuggestRequest, SuggestResponse } from './schemas.js';
 
 export interface Assistant {
   suggest(r: SuggestRequest): Promise<SuggestResponse>;
@@ -37,21 +36,6 @@ const termCardsOutput = z.object({
   note: z.string(),
 });
 
-const grammarCardsOutput = z.object({
-  cards: z.array(
-    z.object({
-      name: z.string(),
-      use: z.string(),
-      form: z.string(),
-      signalWords: z.array(z.string()),
-      examples: z.array(z.object({ sentence: z.string(), translation: z.string().nullable() })),
-      gaps: z.array(z.object({ sentence: z.string(), answer: z.array(z.string()), options: z.array(z.string()), hint: z.string().nullable() })),
-      translate: z.array(z.object({ de: z.string(), answer: z.array(z.string()) })),
-    }),
-  ),
-  note: z.string(),
-});
-
 const clean = (s: string | null | undefined) => (s ?? '').trim().replace(/\s+/g, ' ');
 const cleanList = (l: string[], max: number) => [...new Set(l.map(clean).filter(Boolean))].slice(0, max);
 const optional = (s: string | null | undefined) => clean(s) || undefined;
@@ -62,9 +46,7 @@ export function tidyCards(cards: GeneratedCard[], max: number): GeneratedCard[] 
   const out: GeneratedCard[] = [];
   for (const c of cards) {
     let card: GeneratedCard | undefined;
-    if (c.kind === 'grammar') {
-      card = tidyGrammar(c);
-    } else if (c.kind === 'vocab') {
+    if (c.kind === 'vocab') {
       const en = cleanList(c.en, 3);
       const de = cleanList(c.de, 3);
       if (en.length && de.length) card = { kind: 'vocab', en, de, enParaphrase: optional(c.enParaphrase), deParaphrase: optional(c.deParaphrase) };
@@ -75,46 +57,13 @@ export function tidyCards(cards: GeneratedCard[], max: number): GeneratedCard[] 
       if (term && explanation) card = { kind: 'term', term, explanation, aliases: aliases.length ? aliases : undefined };
     }
     if (!card) continue;
-    const key = (card.kind === 'vocab' ? (card.en[0] ?? '') : card.kind === 'grammar' ? card.name : card.term).toLowerCase();
+    const key = (card.kind === 'vocab' ? (card.en[0] ?? '') : card.term).toLowerCase();
     if (seen.has(key)) continue;
     seen.add(key);
     out.push(card);
     if (out.length >= max) break;
   }
   return out;
-}
-
-/** Grammatik-Thema der KI bereinigen; ohne Name/Verwendung/Bildung ⇒ verworfen */
-function tidyGrammar(c: GeneratedGrammar): GeneratedGrammar | undefined {
-  const name = clean(c.name);
-  const use = (c.use ?? '').trim();
-  const form = (c.form ?? '').trim();
-  if (!name || !use || !form) return undefined;
-  const examples = (c.examples ?? [])
-    .map((e) => ({ sentence: clean(e.sentence), translation: optional(e.translation) }))
-    .filter((e) => e.sentence)
-    .slice(0, 5);
-  const gaps = (c.gaps ?? [])
-    .map((g) => ({ sentence: clean(g.sentence), answer: cleanList(g.answer, 3), options: cleanList(g.options ?? [], 3), hint: optional(g.hint) }))
-    .filter((g) => g.sentence.includes('___') && g.answer.length)
-    .map((g) => ({ ...g, options: g.options.filter((o) => !g.answer.some((a) => a.toLowerCase() === o.toLowerCase())) }))
-    .map((g) => ({ sentence: g.sentence, answer: g.answer, ...(g.options.length && { options: g.options }), ...(g.hint && { hint: g.hint }) }))
-    .slice(0, 6);
-  const translate = (c.translate ?? [])
-    .map((t) => ({ de: clean(t.de), answer: cleanList(t.answer, 3) }))
-    .filter((t) => t.de && t.answer.length)
-    .slice(0, 6);
-  const signalWords = cleanList(c.signalWords ?? [], 8);
-  return {
-    kind: 'grammar',
-    name,
-    use,
-    form,
-    ...(signalWords.length && { signalWords }),
-    ...(examples.length && { examples }),
-    ...(gaps.length && { gaps }),
-    ...(translate.length && { translate }),
-  };
 }
 
 export function claudeAssistant(client: Anthropic, model: string): Assistant {
@@ -143,18 +92,6 @@ export function claudeAssistant(client: Anthropic, model: string): Assistant {
       if (r.mode === 'vocab') {
         const out = await askStructured(client, { ...common, system: cardsVocabSystem(r.language), schema: vocabCardsOutput });
         const cards = out.cards.map((c): GeneratedCard => ({ kind: 'vocab', en: c.en, de: c.de, enParaphrase: c.enParaphrase ?? undefined, deParaphrase: c.deParaphrase ?? undefined }));
-        return { cards: tidyCards(cards, r.maxCards), note: out.note.trim() };
-      }
-      if (r.mode === 'grammar') {
-        const out = await askStructured(client, { ...common, system: cardsGrammarSystem(r.language), schema: grammarCardsOutput });
-        const cards = out.cards.map(
-          (c): GeneratedCard => ({
-            kind: 'grammar',
-            ...c,
-            examples: c.examples.map((e) => ({ sentence: e.sentence, translation: e.translation ?? undefined })),
-            gaps: c.gaps.map((g) => ({ ...g, hint: g.hint ?? undefined })),
-          }),
-        );
         return { cards: tidyCards(cards, r.maxCards), note: out.note.trim() };
       }
       const out = await askStructured(client, { ...common, system: CARDS_TERM_SYSTEM, schema: termCardsOutput });

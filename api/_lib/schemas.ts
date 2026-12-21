@@ -142,8 +142,9 @@ export const FILE_MEDIA_TYPES = ['application/pdf', 'image/jpeg', 'image/png', '
 
 export const cardsFromSourceRequestSchema = z
   .object({
-    mode: z.enum(['vocab', 'term', 'grammar']),
-    /** Fremdsprache (Vokabeln/Grammatik) */
+    /** Grammatik kommt aus der Bibliothek – der Assistent erstellt nur Vokabeln und Begriffe */
+    mode: z.enum(['vocab', 'term']),
+    /** Fremdsprache (Vokabeln) */
     language,
     /** Datei als Base64 (PDF ohne Textebene oder Bild) */
     file: z
@@ -164,21 +165,9 @@ export const cardsFromSourceRequestSchema = z
   .refine((r) => r.file !== undefined || r.text !== undefined, { message: 'Datei oder Text angeben' });
 export type CardsFromSourceRequest = z.infer<typeof cardsFromSourceRequestSchema>;
 
-export interface GeneratedGrammar {
-  kind: 'grammar';
-  name: string;
-  use: string;
-  form: string;
-  signalWords?: string[];
-  examples?: { sentence: string; translation?: string }[];
-  gaps?: { sentence: string; answer: string[]; options?: string[]; hint?: string }[];
-  translate?: { de: string; answer: string[] }[];
-}
-
 export type GeneratedCard =
   | { kind: 'vocab'; en: string[]; de: string[]; enParaphrase?: string; deParaphrase?: string }
-  | { kind: 'term'; term: string; explanation: string; aliases?: string[] }
-  | GeneratedGrammar;
+  | { kind: 'term'; term: string; explanation: string; aliases?: string[] };
 
 export interface CardsFromSourceResponse {
   cards: GeneratedCard[];

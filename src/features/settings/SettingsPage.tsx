@@ -66,7 +66,7 @@ function ImportSettings() {
     <div className="flex flex-col gap-3">
       <div>
         <p className="font-medium">Dateien importieren</p>
-        <p className="text-sm text-slate-500 dark:text-slate-400">Grammatik, Vokabeln und Begriffe – mehrere Dateien auf einmal. Die App sortiert sie selbst ein.</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">Vokabeln und Begriffe – mehrere Dateien auf einmal. Die App sortiert sie selbst ein.</p>
       </div>
       <Button variant="secondary" onClick={() => setOpen(true)}>
         Dateien importieren

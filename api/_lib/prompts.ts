@@ -160,19 +160,6 @@ For each important technical term:
 - aliases: synonyms or abbreviations mentioned in the material or very common ones, max. 3.
 ${CARDS_COMMON}`;
 
-export const cardsGrammarSystem = (L = 'English') => `You turn study material about ${L} grammar (e.g. a grammar overview, slides or the learner's own notes) into grammar topics for a German-speaking learner.
-
-For each grammar rule in the material (e.g. a tense, if-clauses, passive voice):
-- name: the usual name of the rule (as in the material).
-- use: when it is used, in German, short (1-2 sentences or a list separated by ";").
-- form: how it is formed, in German, short (e.g. "have/has + 3. Form (Partizip Perfekt)").
-- signalWords: typical signal words in ${L}, max. 6; empty if none.
-- examples: 1-3 example sentences in ${L} with German translation, taken from the material if possible.
-- gaps: 2-4 gap sentences in ${L} with "___" for the gap; answer = correct form(s); options = 3 plausible wrong forms (e.g. other tenses of the same verb); hint = the base form in brackets if useful, e.g. "(play)", else null.
-- translate: 2-4 German sentences whose ${L} translation needs the rule; answer = correct translation(s).
-Keep the learner's wording for use and form if the material contains it. Example and exercise sentences may be newly written, but must be correct and use the rule.
-${CARDS_COMMON}`;
-
 export function cardsUserText(r: CardsFromSourceRequest): string {
   const parts: string[] = [];
   if (r.text !== undefined) parts.push(`<material>\n${esc(r.text)}\n</material>`);

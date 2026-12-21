@@ -7,7 +7,7 @@ import { parseDeckFile } from './deckFile';
 const docUrl = new URL('../../../docs/PROMPT.md', import.meta.url);
 const read = (p: string) => JSON.parse(readFileSync(new URL(`../../../${p}`, import.meta.url), 'utf8'));
 const ajv = new Ajv2020({ allErrors: true, strict: false });
-const schemas = { deck: ajv.compile(read('docs/deck.schema.json')), grammar: ajv.compile(read('docs/grammar.schema.json')) };
+const validateDeck = ajv.compile(read('docs/deck.schema.json'));
 
 /** docs/PROMPT.md wird aus dem Code erzeugt: UPDATE_PROMPT_DOC=1 npx vitest run claudePrompt */
 const promptDoc = () =>
@@ -23,32 +23,26 @@ describe('Prompt für den Claude-Chat', () => {
     it(`Beispiele sind fehlerfrei importierbar und passen zum Schema (${language})`, () => {
       const ex = promptExamples(language);
       for (const [kind, file] of Object.entries(ex)) {
-        const validate = kind === 'grammar' ? schemas.grammar : schemas.deck;
-        expect(validate(file), `${kind}: ${JSON.stringify(validate.errors)}`).toBe(true);
+        expect(validateDeck(file), `${kind}: ${JSON.stringify(validateDeck.errors)}`).toBe(true);
         const r = parseDeckFile(JSON.stringify(file));
         expect(r.ok, kind).toBe(true);
         if (!r.ok) return;
         expect(r.file.errors, kind).toEqual([]);
         expect(r.file.warnings, kind).toEqual([]);
-        const items = (file as { topics?: unknown[]; cards?: unknown[] }).topics ?? (file as { cards?: unknown[] }).cards ?? [];
-        expect(r.file.cards.length, kind).toBe(items.length);
+        expect(r.file.cards.length, kind).toBe(file.cards.length);
         if (kind !== 'terms') expect(r.file.deck.language).toBe(language);
       }
-      // alle Abfragearten kommen im Grammatik-Beispiel vor
-      const g = parseDeckFile(JSON.stringify(ex.grammar));
-      const topics = g.ok ? g.file.cards : [];
-      expect(topics.some((t) => t.kind === 'grammar' && t.strict)).toBe(true);
-      expect(topics.some((t) => t.kind === 'grammar' && t.fixes?.some((f) => f.task))).toBe(true);
-      expect(topics.some((t) => t.kind === 'grammar' && t.gaps?.some((x) => x.answer.includes('Ø')))).toBe(true);
     });
   }
 
-  it('enthält die Beispiele, die Sprache und die wichtigen Regeln', () => {
+  it('enthält die Beispiele, die Sprache und die wichtigen Regeln – aber keine Grammatik-Dateien', () => {
     const p = buildClaudePrompt('Französisch');
     for (const file of Object.values(promptExamples('Französisch'))) expect(p).toContain(JSON.stringify(file, null, 2));
     expect(p).toContain('"language": "Französisch"');
-    for (const s of ['IMMER NUR EINE Datei', 'warte auf „weiter“', 'EINE PRO KAPITEL', '"strict": true', '"Ø"', '"fixes"', '"task"', 'enParaphrase', '"de": deutsche Übersetzung', 'gleiche "deck.name"', 'gültiges JSON', 'auf Französisch'])
+    for (const s of ['IMMER NUR EINE Datei', 'warte auf „weiter“', 'Grammatikregeln überspringst du', '"distractors"', 'enParaphrase', '"de": deutsche Übersetzung', 'gleiche "deck.name"', 'gültiges JSON', 'auf Französisch'])
       expect(p, s).toContain(s);
+    expect(p).not.toContain('explain-it-grammar');
+    expect(p).not.toContain('"topics"');
     // Verben mit „to“ nur bei Englisch
     expect(p).not.toContain('Verben mit "to"');
     expect(buildClaudePrompt('Englisch')).toContain('Verben mit "to"');

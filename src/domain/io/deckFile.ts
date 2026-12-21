@@ -22,6 +22,10 @@ export const GRAMMAR_FORMAT = 'explain-it-grammar';
 const FORMAT_ALIASES = [FILE_FORMAT, 'explain-it-deck', GRAMMAR_FORMAT];
 export const FILE_VERSION = 1;
 
+/** Grammatik-Dateien werden nicht mehr importiert (eigene Grammatik entfällt) */
+export const GRAMMAR_IMPORT_REMOVED =
+  'Grammatik-Dateien lassen sich nicht mehr importieren. Die englische Grammatik lädst du in der App unter Englisch → Grammatik.';
+
 // ---------- Bausteine ----------
 
 const dedupe = (list: string[]) => [...new Set(list)];
@@ -275,6 +279,7 @@ export function parseDeckFile(text: string): ParseResult {
   const root = { ...(data as Record<string, unknown>) };
   const warnings: string[] = [];
 
+  if (root.format === 'explain-it-grammar-library') return { ok: false, error: GRAMMAR_IMPORT_REMOVED };
   if (root.format !== undefined && !FORMAT_ALIASES.includes(String(root.format))) {
     return { ok: false, error: `Unbekanntes Format „${String(root.format)}“ – erwartet wird „${FILE_FORMAT}“ oder „${GRAMMAR_FORMAT}“.` };
   }
@@ -295,17 +300,19 @@ export function parseDeckFile(text: string): ParseResult {
     return { ok: false, error: describeIssue(root.deck, first, 'Stapel').replace('Stapel: Eintrag fehlt', 'Feld „deck“ fehlt') };
   }
   const deck = deckResult.data;
+  // Eigene Grammatik gibt es nicht mehr – sie kommt aus der Bibliothek
+  if (deck.mode === 'grammar') return { ok: false, error: GRAMMAR_IMPORT_REMOVED };
 
   if (!Array.isArray(root.cards)) {
-    return { ok: false, error: deck.mode === 'grammar' ? 'Feld „topics“ fehlt oder ist keine Liste.' : 'Feld „cards“ fehlt oder ist keine Liste.' };
+    return { ok: false, error: 'Feld „cards“ fehlt oder ist keine Liste.' };
   }
 
   const cards: ParsedCard[] = [];
   const errors: string[] = [];
   let progressIgnored = 0;
-  const schema = deck.mode === 'vocab' ? vocabCardSchema : deck.mode === 'grammar' ? grammarCardSchema : termCardSchema;
-  const kind = deck.mode === 'vocab' ? 'vocab' : deck.mode === 'grammar' ? 'grammar' : 'term';
-  const itemLabel = deck.mode === 'grammar' ? 'Thema' : 'Karte';
+  const schema = deck.mode === 'vocab' ? vocabCardSchema : termCardSchema;
+  const kind = deck.mode === 'vocab' ? 'vocab' : 'term';
+  const itemLabel = 'Karte';
 
   root.cards.forEach((raw, i) => {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
@@ -326,12 +333,8 @@ export function parseDeckFile(text: string): ParseResult {
     cards.push({ ...r.data, kind, progress } as ParsedCard);
   });
 
-  if (progressIgnored) warnings.push(`Bei ${progressIgnored} ${itemLabel === 'Thema' ? 'Thema/Themen' : 'Karte(n)'} war der Lernfortschritt ungültig und wird ignoriert.`);
-  if (root.cards.length === 0) warnings.push(deck.mode === 'grammar' ? 'Die Datei enthält keine Themen.' : 'Die Datei enthält keine Karten.');
-  if (deck.mode === 'grammar') {
-    const bare = cards.filter((c) => c.kind === 'grammar' && !c.translate && !c.gaps && !c.fixes).length;
-    if (bare) warnings.push(`${bare} ${bare === 1 ? 'Thema hat' : 'Themen haben'} keine Lücken-, Fehler- oder Übersetzungssätze – dort erklärst du die Regel stattdessen selbst.`);
-  }
+  if (progressIgnored) warnings.push(`Bei ${progressIgnored} Karte(n) war der Lernfortschritt ungültig und wird ignoriert.`);
+  if (root.cards.length === 0) warnings.push('Die Datei enthält keine Karten.');
 
   return { ok: true, file: { deck, cards, errors, warnings, hasProgress: cards.some((c) => c.progress) } };
 }

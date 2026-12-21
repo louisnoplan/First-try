@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { buildDeckFile, parseDeckFile } from '../io/deckFile';
+import { libraryTopicSchema } from '../library/chapter';
 import { buildGrammarMc, grammarMcVariants } from '../questions/grammarMc';
 import { checkFix, checkGap, chooseGrammarTask, isNoArticle, matchesReference, sameAnswer, strictSentence, taskKey } from './tasks';
-import { grammarFormFromCard, validateGrammarForm } from './form';
 import { seededRng } from '@/lib/random';
-import type { Deck, GrammarCard } from '../types';
+import type { GrammarCard } from '../types';
 
 const now = '2026-12-15T10:00:00.000Z';
 const topic = (id: string, name: string, extra: Partial<GrammarCard> = {}): GrammarCard => ({
@@ -109,63 +108,36 @@ describe('Fehler korrigieren', () => {
   });
 });
 
-describe('Datei: fixes und strict', () => {
-  it('liest, prüft und schreibt sie wieder', () => {
-    const r = parseDeckFile(
-      JSON.stringify({
-        format: 'explain-it-grammar',
-        version: 1,
-        deck: { name: 'Commas', language: 'Englisch' },
-        topics: [
-          {
-            name: 'No comma before a following if-clause',
-            use: 'No comma when the dependent clause comes second.',
-            form: 'main clause + if-clause (no comma)',
-            strict: true,
-            note: 'Comma only when the if-clause comes first.',
-            fixes: [
-              { wrong: "We'll close the deal, if they agree.", correct: "We'll close the deal if they agree.", why: 'dependent clause second' },
-              { wrong: 'Same', correct: 'Same' },
-              { wrong: 'the offices of the managers', correct: ["the managers' offices"], task: 'Rewrite with a possessive' },
-              { correct: 'kaputt' },
-            ],
-            gaps: [{ sentence: 'We met on ___.', answer: 'Monday', options: ['monday', 'Monday'] }],
-          },
-        ],
-      }),
-    );
-    expect(r.ok).toBe(true);
-    if (!r.ok) return;
-    const t = r.file.cards[0]!;
-    if (t.kind !== 'grammar') throw new Error();
-    expect(t.strict).toBe(true);
-    expect(t.fixes).toEqual([
+describe('Bibliotheks-Thema: fixes und strict', () => {
+  it('liest und prüft sie', () => {
+    const r = libraryTopicSchema.safeParse({
+      id: 'no-comma-before-if',
+      learnType: 'rule',
+      name: 'No comma before a following if-clause',
+      use: 'No comma when the dependent clause comes second.',
+      form: 'main clause + if-clause (no comma)',
+      strict: true,
+      note: 'Comma only when the if-clause comes first.',
+      fixes: [
+        { wrong: "We'll close the deal, if they agree.", correct: "We'll close the deal if they agree.", why: 'dependent clause second' },
+        { wrong: 'Same', correct: 'Same' },
+        { wrong: 'the offices of the managers', correct: ["the managers' offices"], task: 'Rewrite with a possessive' },
+        { correct: 'kaputt' },
+      ],
+      gaps: [{ sentence: 'We met on ___.', answer: 'Monday', options: ['monday', 'Monday'] }],
+    });
+    expect(r.success).toBe(true);
+    if (!r.success) return;
+    expect(r.data.strict).toBe(true);
+    expect(r.data.fixes).toEqual([
       { wrong: "We'll close the deal, if they agree.", correct: ["We'll close the deal if they agree."], why: 'dependent clause second' },
       { wrong: 'the offices of the managers', correct: ["the managers' offices"], task: 'Rewrite with a possessive' },
     ]);
-    expect(t.gaps?.[0]?.options).toEqual(['monday']);
-    expect(r.file.warnings).toEqual([]);
-
-    const deck: Deck = { id: 'd', name: 'Commas', mode: 'grammar', newPerDay: 10, createdAt: now, updatedAt: now } as Deck;
-    const out = buildDeckFile(deck, [{ ...t, id: 'x', deckId: 'd', createdAt: now, updatedAt: now } as GrammarCard], null, '1') as { topics: object[] };
-    expect(out.topics[0]).toMatchObject({ strict: true, fixes: [{ correct: "We'll close the deal if they agree." }, { task: 'Rewrite with a possessive' }] });
-    const again = parseDeckFile(JSON.stringify(out));
-    expect(again.ok && again.file.cards[0]).toMatchObject({ strict: true, fixes: t.fixes });
+    expect(r.data.gaps?.[0]?.options).toEqual(['monday']);
   });
 
   it('nicht strenge Themen bekommen kein strict-Feld', () => {
-    const r = parseDeckFile(JSON.stringify({ deck: { name: 'X' }, topics: [{ name: 'A', use: 'u', form: 'f', strict: false }] }));
-    expect(r.ok && r.file.cards[0]).not.toHaveProperty('strict', true);
-  });
-});
-
-describe('Formular', () => {
-  it('behält unveränderte Fehlersätze mit Semikolon bei', () => {
-    const card = topic('c', 'Commas', { strict: true, fixes: [{ wrong: 'We cut costs, sales rose.', correct: ['We cut costs, and sales rose.', 'We cut costs; sales rose.'], why: 'comma splice' }] });
-    const values = grammarFormFromCard(card);
-    expect(values.strict).toBe(true);
-    const r = validateGrammarForm({ ...values, name: 'Commas (new)' }, 'd1', card);
-    expect(r.ok && r.card.fixes).toEqual(card.fixes);
-    expect(r.ok && r.card.strict).toBe(true);
+    const r = libraryTopicSchema.safeParse({ id: 'a', learnType: 'rule', name: 'A', use: 'u', form: 'f', strict: false });
+    expect(r.success && r.data).not.toHaveProperty('strict', true);
   });
 });

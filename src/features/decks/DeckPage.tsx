@@ -23,7 +23,7 @@ import { Fab } from '@/components/Fab';
 import type { Card } from '@/domain/types';
 import { browsePath, deckListPath, studyPath } from '../study/paths';
 import { deckLanguage, languageInfo } from '@/domain/languages';
-import { GrammarFormSheet } from '../cards/GrammarFormSheet';
+import { GrammarTopicSheet } from '../cards/GrammarTopicSheet';
 
 function Stat({ label, value, accent = false }: { label: string; value: number; accent?: boolean }) {
   return (
@@ -178,33 +178,24 @@ export function DeckPage() {
             <div className="rounded-2xl bg-white ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
               <EmptyState
                 icon="layers"
-                title={isGrammar ? 'Noch keine Themen' : 'Noch keine Karten'}
+                title={isGrammar ? 'Keine Themen' : 'Noch keine Karten'}
                 text={
                   isGrammar
-                    ? 'Importiere deine Grammatik-Datei oder lege Themen direkt an. Aus jedem Thema werden automatisch Übungen.'
+                    ? 'Eigene Grammatik-Stapel lassen sich nicht mehr erweitern. Die englische Grammatik lädst du unter Englisch → Grammatik.'
                     : 'Lege Karten direkt an oder importiere eine JSON-Datei.'
                 }
                 action={
-                  <div className="flex flex-col gap-2">
-                    {isGrammar ? (
-                      <>
-                        <Button onClick={() => setImportOpen(true)}>Grammatik-Datei importieren</Button>
-                        <Button variant="secondary" onClick={() => setCardForm({ open: true })}>
-                          Erstes Thema anlegen
-                        </Button>
-                      </>
-                    ) : (
+                  isGrammar ? undefined : (
+                    <div className="flex flex-col gap-2">
                       <Button onClick={() => setCardForm({ open: true })}>Erste Karte anlegen</Button>
-                    )}
-                    <Button variant={isGrammar ? 'ghost' : 'secondary'} onClick={() => void navigate(`/assistent?stapel=${deck.id}`)}>
-                      <Icon name="sparkles" className="size-5" /> Aus PDF oder Foto erstellen
-                    </Button>
-                    {!isGrammar && (
+                      <Button variant="secondary" onClick={() => void navigate(`/assistent?stapel=${deck.id}`)}>
+                        <Icon name="sparkles" className="size-5" /> Aus PDF oder Foto erstellen
+                      </Button>
                       <Button variant="ghost" onClick={() => setImportOpen(true)}>
                         JSON importieren
                       </Button>
-                    )}
-                  </div>
+                    </div>
+                  )
                 }
               />
             </div>
@@ -231,36 +222,43 @@ export function DeckPage() {
           >
             <Icon name="pencil" className="size-5" /> Bearbeiten
           </button>
-          <button
-            type="button"
-            className="flex min-h-14 items-center gap-3 rounded-xl px-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800"
-            onClick={() => {
-              setActionsOpen(false);
-              setImportOpen(true);
-            }}
-          >
-            <Icon name="upload" className="size-5" /> {noun.many} importieren (JSON)
-          </button>
-          <button
-            type="button"
-            className="flex min-h-14 items-center gap-3 rounded-xl px-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800"
-            onClick={() => {
-              setActionsOpen(false);
-              void navigate(`/assistent?stapel=${deck.id}`);
-            }}
-          >
-            <Icon name="sparkles" className="size-5" /> {noun.many} aus Datei erstellen (KI)
-          </button>
-          <button
-            type="button"
-            className="flex min-h-14 items-center gap-3 rounded-xl px-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800"
-            onClick={() => {
-              setActionsOpen(false);
-              setExportOpen(true);
-            }}
-          >
-            <Icon name="download" className="size-5" /> Exportieren (JSON)
-          </button>
+          {/* Eigene Grammatik-Stapel (alt): nicht mehr erweiterbar */}
+          {!isGrammar && (
+            <>
+              <button
+                type="button"
+                className="flex min-h-14 items-center gap-3 rounded-xl px-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800"
+                onClick={() => {
+                  setActionsOpen(false);
+                  setImportOpen(true);
+                }}
+              >
+                <Icon name="upload" className="size-5" /> {noun.many} importieren (JSON)
+              </button>
+              <button
+                type="button"
+                className="flex min-h-14 items-center gap-3 rounded-xl px-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800"
+                onClick={() => {
+                  setActionsOpen(false);
+                  void navigate(`/assistent?stapel=${deck.id}`);
+                }}
+              >
+                <Icon name="sparkles" className="size-5" /> {noun.many} aus Datei erstellen (KI)
+              </button>
+            </>
+          )}
+          {!isGrammar && (
+            <button
+              type="button"
+              className="flex min-h-14 items-center gap-3 rounded-xl px-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800"
+              onClick={() => {
+                setActionsOpen(false);
+                setExportOpen(true);
+              }}
+            >
+              <Icon name="download" className="size-5" /> Exportieren (JSON)
+            </button>
+          )}
           <button
             type="button"
             className="flex min-h-14 items-center gap-3 rounded-xl px-2 text-left text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950"
@@ -274,13 +272,13 @@ export function DeckPage() {
         </div>
       </Sheet>
 
-      {(deckCards?.cards.length ?? 0) > 0 && <Fab label={noun.one} onClick={() => setCardForm({ open: true })} />}
+      {!isGrammar && (deckCards?.cards.length ?? 0) > 0 && <Fab label={noun.one} onClick={() => setCardForm({ open: true })} />}
       {isGrammar ? (
-        <GrammarFormSheet
+        <GrammarTopicSheet
           open={cardForm.open}
           onClose={() => setCardForm((f) => ({ ...f, open: false }))}
-          deck={deck}
           card={cardForm.card?.kind === 'grammar' ? cardForm.card : undefined}
+          lang={language ? languageInfo(language).code : undefined}
         />
       ) : (
         <CardFormSheet
@@ -291,7 +289,7 @@ export function DeckPage() {
           existing={deckCards?.cards ?? []}
         />
       )}
-      <ImportSheet open={importOpen} onClose={() => setImportOpen(false)} mode={deck.mode} deck={deck} />
+      {!isGrammar && <ImportSheet open={importOpen} onClose={() => setImportOpen(false)} mode={deck.mode} deck={deck} />}
       <ExportSheet open={exportOpen} onClose={() => setExportOpen(false)} deck={deck} cardCount={stats.total} />
       <DeckFormSheet open={editOpen} onClose={() => setEditOpen(false)} mode={deck.mode} deck={deck} />
 
