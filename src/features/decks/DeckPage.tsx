@@ -24,6 +24,7 @@ import type { Card } from '@/domain/types';
 import { browsePath, deckListPath, studyPath } from '../study/paths';
 import { deckLanguage, languageInfo } from '@/domain/languages';
 import { GrammarTopicSheet } from '../cards/GrammarTopicSheet';
+import { LibraryCardSheet } from '../library/LibraryCardSheet';
 
 function Stat({ label, value, accent = false }: { label: string; value: number; accent?: boolean }) {
   return (
@@ -47,6 +48,7 @@ export function DeckPage() {
   const [exportOpen, setExportOpen] = useState(false);
   const [cardForm, setCardForm] = useState<{ open: boolean; card?: Card }>({ open: false });
   const deckCards = useDeckCards(deckId);
+  const [shown, setShown] = useState<Card | null>(null);
 
   if (summary === undefined) {
     return (
@@ -77,7 +79,9 @@ export function DeckPage() {
 
   const { deck, stats } = summary;
   // Kapitel der Grammatik-Bibliothek haben eine eigene Seite
-  if (deck.libraryId) return <Navigate to={chapterPath(deck.libraryId)} replace />;
+  if (deck.libraryId && deck.mode === 'grammar') return <Navigate to={chapterPath(deck.libraryId)} replace />;
+  // Vokabel-Pakete der Bibliothek: lernen ja, bearbeiten/importieren/exportieren nein
+  const fromLibrary = !!deck.libraryId;
   const language = deck.mode === 'terms' ? undefined : deckLanguage(deck);
   const listPath = deckListPath(deck.mode, language);
   const isGrammar = deck.mode === 'grammar';
@@ -120,6 +124,7 @@ export function DeckPage() {
           {MODE_LABELS[deck.mode]}
           {language && ` · ${language}`}
           {deck.description && ` · ${deck.description}`}
+          {fromLibrary && ' · aus der Bibliothek, schreibgeschützt'}
         </p>
 
         {deck.targetDate && days !== null && (
@@ -204,7 +209,7 @@ export function DeckPage() {
               cards={deckCards.cards}
               progress={deckCards.progress}
               lang={language ? languageInfo(language).code : undefined}
-              onSelect={(card) => setCardForm({ open: true, card })}
+              onSelect={(card) => (fromLibrary ? setShown(card) : setCardForm({ open: true, card }))}
             />
           )}
         </section>
@@ -212,18 +217,20 @@ export function DeckPage() {
 
       <Sheet open={actionsOpen} onClose={() => setActionsOpen(false)} title={deck.name}>
         <div className="flex flex-col">
-          <button
-            type="button"
-            className="flex min-h-14 items-center gap-3 rounded-xl px-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800"
-            onClick={() => {
-              setActionsOpen(false);
-              setEditOpen(true);
-            }}
-          >
-            <Icon name="pencil" className="size-5" /> Bearbeiten
-          </button>
-          {/* Eigene Grammatik-Stapel (alt): nicht mehr erweiterbar */}
-          {!isGrammar && (
+          {!fromLibrary && (
+            <button
+              type="button"
+              className="flex min-h-14 items-center gap-3 rounded-xl px-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800"
+              onClick={() => {
+                setActionsOpen(false);
+                setEditOpen(true);
+              }}
+            >
+              <Icon name="pencil" className="size-5" /> Bearbeiten
+            </button>
+          )}
+          {/* Eigene Grammatik-Stapel (alt): nicht mehr erweiterbar; Bibliotheks-Pakete: schreibgeschützt */}
+          {!isGrammar && !fromLibrary && (
             <>
               <button
                 type="button"
@@ -247,7 +254,7 @@ export function DeckPage() {
               </button>
             </>
           )}
-          {!isGrammar && (
+          {!isGrammar && !fromLibrary && (
             <button
               type="button"
               className="flex min-h-14 items-center gap-3 rounded-xl px-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800"
@@ -272,7 +279,7 @@ export function DeckPage() {
         </div>
       </Sheet>
 
-      {!isGrammar && (deckCards?.cards.length ?? 0) > 0 && <Fab label={noun.one} onClick={() => setCardForm({ open: true })} />}
+      {!isGrammar && !fromLibrary && (deckCards?.cards.length ?? 0) > 0 && <Fab label={noun.one} onClick={() => setCardForm({ open: true })} />}
       {isGrammar ? (
         <GrammarTopicSheet
           open={cardForm.open}
@@ -289,7 +296,8 @@ export function DeckPage() {
           existing={deckCards?.cards ?? []}
         />
       )}
-      {!isGrammar && <ImportSheet open={importOpen} onClose={() => setImportOpen(false)} mode={deck.mode} deck={deck} />}
+      <LibraryCardSheet card={shown} onClose={() => setShown(null)} />
+      {!isGrammar && !fromLibrary && <ImportSheet open={importOpen} onClose={() => setImportOpen(false)} mode={deck.mode} deck={deck} />}
       <ExportSheet open={exportOpen} onClose={() => setExportOpen(false)} deck={deck} cardCount={stats.total} />
       <DeckFormSheet open={editOpen} onClose={() => setEditOpen(false)} mode={deck.mode} deck={deck} />
 

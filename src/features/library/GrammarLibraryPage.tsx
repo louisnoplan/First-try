@@ -6,7 +6,7 @@ import { Icon } from '@/components/Icon';
 import { Skeleton } from '@/components/Skeleton';
 import { useDeckSummaries } from '@/data/hooks';
 import { useLanguages } from '@/data/languages';
-import { chapterState } from '@/data/library';
+import { GUEST_HINT, chapterState } from '@/data/library';
 import { languagePath, normalizeLanguageName, sameLanguage } from '@/domain/languages';
 import { LIBRARY_LANGUAGE, type CatalogChapter } from '@/domain/library/chapter';
 import { useOnline } from '@/lib/useOnline';
@@ -66,6 +66,7 @@ function LibraryList() {
   const rows = new Map<string, Row>();
   for (const e of entries) rows.set(e.id, { id: e.id, title: e.title, order: e.order, section: e.section, entry: e });
   for (const [id, l] of loaded) {
+    if (l.deck.mode !== 'grammar') continue; // Vokabel-Pakete stehen unter Vokabeln
     const r = rows.get(id);
     if (r) r.loaded = l;
     else rows.set(id, { id, title: l.deck.name, order: l.deck.libraryOrder ?? 999, section: l.deck.librarySection ?? 'course', loaded: l });
@@ -76,7 +77,25 @@ function LibraryList() {
   const loadedMap = new Map([...loaded].map(([id, l]) => [id, l.deck]));
   const todo = entries.filter((e) => chapterState(e, loadedMap) !== 'loaded');
 
+  // Gast-Code: wie ohne Code ein freundlicher Hinweis; geladene Kapitel bleiben nutzbar
+  const guest = !!state.guest;
+  const canLoad = hasCode && !guest;
+
   if (rows.size === 0) {
+    if (guest) {
+      return (
+        <EmptyState
+          icon="grammar"
+          title="Grammatik nur mit dem Hauptcode"
+          text="Mit deinem Gast-Code kannst du Vokabeln und Begriffe lernen. Die Grammatik-Kapitel gibt es nur mit dem Hauptcode – frag die Person, die dir die App gegeben hat."
+          action={
+            <Link to="/einstellungen" className="font-medium text-primary-600 dark:text-primary-400">
+              Code in den Einstellungen ändern
+            </Link>
+          }
+        />
+      );
+    }
     if (!hasCode) {
       return (
         <EmptyState
@@ -116,17 +135,20 @@ function LibraryList() {
           </Link>
         </p>
       )}
-      {state.status === 'ready' && state.error && online && hasCode && (
+      {online && guest && (
+        <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-300">{GUEST_HINT}</p>
+      )}
+      {state.status === 'ready' && state.error && online && canLoad && (
         <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-300">{state.error}</p>
       )}
-      {todo.length > 0 && online && hasCode && (
+      {todo.length > 0 && online && canLoad && (
         <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
           {all.progress ? (
             <>
-              <p className="text-sm font-medium">
+              <p className="text-sm font-medium" role="status">
                 Lade Kapitel {Math.min(all.progress.done + 1, all.progress.total)} von {all.progress.total} …
               </p>
-              <ProgressBar value={all.progress.done} total={all.progress.total} className="mt-2 h-2" />
+              <ProgressBar value={all.progress.done} total={all.progress.total} className="mt-2 h-2" label={`${all.progress.done} von ${all.progress.total} Kapiteln geladen`} />
               <Button variant="ghost" className="mt-2" onClick={all.cancel}>
                 Abbrechen
               </Button>
@@ -139,11 +161,11 @@ function LibraryList() {
           )}
         </div>
       )}
-      <ChapterList rows={course} busy={download.busy} disabled={!online || !hasCode || !!all.progress} onLoad={download.run} />
+      <ChapterList rows={course} busy={download.busy} disabled={!online || !canLoad || !!all.progress} onLoad={download.run} />
       {extra.length > 0 && (
         <>
           <h2 className="mt-4 text-sm font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Zusatz (nicht im Kurs)</h2>
-          <ChapterList rows={extra} busy={download.busy} disabled={!online || !hasCode || !!all.progress} onLoad={download.run} />
+          <ChapterList rows={extra} busy={download.busy} disabled={!online || !canLoad || !!all.progress} onLoad={download.run} />
         </>
       )}
     </div>
@@ -201,10 +223,10 @@ function ChapterList({
               <div className={card}>
                 <Link to={chapterPath(r.id)} className="block transition active:scale-[0.99]">
                   {head}
-                  <ProgressBar value={p!.secure} secondary={p!.learning} total={p!.total} className="mt-3 h-1.5" />
+                  <ProgressBar value={p!.secure} secondary={p!.learning} total={p!.total} className="mt-3 h-1.5" label={`${p!.secure} von ${p!.total} Themen sicher`} />
                 </Link>
                 {state === 'update' && r.entry && (
-                  <Button variant="secondary" className="mt-3 min-h-10! text-sm" loading={busy.has(r.id)} disabled={disabled} onClick={() => void onLoad(r.entry!, true)}>
+                  <Button variant="secondary" className="mt-3 min-h-10! text-sm" loading={busy.has(r.id)} disabled={disabled} aria-label={`${r.title} aktualisieren`} onClick={() => void onLoad(r.entry!, true)}>
                     <Icon name="refresh" className="size-4" />
                     Aktualisieren
                   </Button>
@@ -213,7 +235,7 @@ function ChapterList({
             ) : (
               <div className={card}>
                 {head}
-                <Button variant="secondary" className="mt-3 min-h-10! text-sm" loading={busy.has(r.id)} disabled={disabled || !r.entry} onClick={() => void onLoad(r.entry!, false)}>
+                <Button variant="secondary" className="mt-3 min-h-10! text-sm" loading={busy.has(r.id)} disabled={disabled || !r.entry} aria-label={`${r.title} laden`} onClick={() => void onLoad(r.entry!, false)}>
                   <Icon name="download" className="size-4" />
                   Laden
                 </Button>

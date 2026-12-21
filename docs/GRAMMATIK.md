@@ -6,11 +6,15 @@ Technik, Auftrag und Inhaltsplan: [`GRAMMATIK-BIBLIOTHEK.md`](GRAMMATIK-BIBLIOTH
 
 ## Kapitel laden
 
-1. In den **Einstellungen** den Zugangscode eingeben. Haupt-Code und Gast-Code funktionieren beide. Ohne (gültigen) Code gibt es keine Inhalte.
+1. In den **Einstellungen** den Zugangscode eingeben. Laden kann nur der Hauptcode (Gast-Codes nur, wenn das in Vercel freigeschaltet ist, siehe [`DEPLOY.md`](DEPLOY.md)). Ohne (gültigen) Code gibt es keine Inhalte. Schon geladene Kapitel bleiben mit jedem Code nutzbar.
 2. **Sprachen → Englisch → Grammatik** öffnen.
 3. Bei einem Kapitel auf **Laden** tippen – oder oben **Alle Kapitel laden**. Ein Fortschrittsbalken zeigt, wie weit es ist; Abbrechen geht jederzeit.
 
 Die Liste folgt der Reihenfolge des Kurses. Darunter steht **Zusatz (nicht im Kurs)**. Pro Kapitel siehst du einen Balken, „x/y sicher“ und ob es geladen ist oder ein Update hat.
+
+Es gibt 17 Kapitel aus dem Kurs und 5 Zusatzkapitel (Übersicht: [`GRAMMATIK-BIBLIOTHEK.md`](GRAMMATIK-BIBLIOTHEK.md)). „Alle Kapitel laden“ holt nur Kapitel, die noch fehlen oder ein Update haben.
+
+**Irregular Verbs** sind kein Grammatik-Kapitel, sondern ein fertiger Stapel unter **Englisch → Vokabeln**. Mit gültigem Code wird er beim ersten Öffnen von Vokabeln automatisch geladen (nur einmal – löschst du ihn, kommt er nicht ungefragt zurück; neu laden geht dort über „Aus der Bibliothek“).
 
 Für andere Sprachen gibt es noch keine Grammatik.
 

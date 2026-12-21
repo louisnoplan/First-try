@@ -1,0 +1,1149 @@
+{
+  "format": "explain-it-grammar-library",
+  "id": "capitalization",
+  "version": 2,
+  "title": "Capitalization",
+  "language": "Englisch",
+  "topics": [
+    {
+      "id": "always-capitalize",
+      "learnType": "rule",
+      "name": "Always capitalize",
+      "use": "Proper nouns - names of particular people, places, organisations, events - are capitalized, and so is everything derived from them. Unlike German, ordinary nouns are lowercase.",
+      "form": "Capital letter for: the first word of a sentence, the pronoun I, names of people, places and organisations, days and months, languages and nationalities (nouns and adjectives), countries, continents and named regions, companies and brands (in their own spelling), acronyms (EU, CEO, GDP), historical events (the Industrial Revolution, Brexit), religions and holidays (Islam, Easter, New Year's Day), named rivers, seas, mountains (the River Thames, Mount Everest).",
+      "signalWords": [
+        "Monday, January",
+        "English, German, Asian",
+        "I",
+        "Easter, Christmas",
+        "EU, CEO",
+        "the Industrial Revolution"
+      ],
+      "strict": true,
+      "note": "Brand names keep their own spelling, even at the start of a sentence: eBay, iPhone.",
+      "examples": [
+        {
+          "sentence": "My colleagues and I work together.",
+          "translation": "Meine Kollegen und ich arbeiten zusammen."
+        },
+        {
+          "sentence": "We met on a Friday in September.",
+          "translation": "Wir haben uns an einem Freitag im September getroffen."
+        },
+        {
+          "sentence": "Many German companies export to Asian markets.",
+          "translation": "Viele deutsche Firmen exportieren auf asiatische Märkte."
+        },
+        {
+          "sentence": "The office is closed on New Year's Day.",
+          "translation": "Das Büro ist an Neujahr geschlossen."
+        },
+        {
+          "sentence": "Brexit changed trade with the EU.",
+          "translation": "Der Brexit hat den Handel mit der EU verändert."
+        },
+        {
+          "sentence": "eBay was founded in 1995.",
+          "translation": "eBay wurde 1995 gegründet."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Our next board meeting is on ___.",
+          "answer": [
+            "Tuesday"
+          ],
+          "options": [
+            "tuesday",
+            "TUESDAY"
+          ],
+          "hint": "(dienstag)"
+        },
+        {
+          "sentence": "Do you speak ___?",
+          "answer": [
+            "Italian"
+          ],
+          "options": [
+            "italian",
+            "ITALIAN"
+          ],
+          "hint": "(italienisch)"
+        },
+        {
+          "sentence": "We work with many ___ suppliers.",
+          "answer": [
+            "Polish"
+          ],
+          "options": [
+            "polish",
+            "POLISH"
+          ],
+          "hint": "(polnisch)"
+        },
+        {
+          "sentence": "Our fiscal year starts in ___.",
+          "answer": [
+            "April"
+          ],
+          "options": [
+            "april",
+            "APRIL"
+          ],
+          "hint": "(april)"
+        },
+        {
+          "sentence": "The factory changed a lot during the ___.",
+          "answer": [
+            "Industrial Revolution"
+          ],
+          "options": [
+            "industrial revolution",
+            "Industrial revolution"
+          ],
+          "hint": "(industrial revolution)"
+        },
+        {
+          "sentence": "Most shops are closed at ___.",
+          "answer": [
+            "Easter"
+          ],
+          "options": [
+            "easter",
+            "EASTER"
+          ],
+          "hint": "(easter)"
+        },
+        {
+          "sentence": "Our ___ will present the results.",
+          "answer": [
+            "CEO"
+          ],
+          "options": [
+            "ceo",
+            "Ceo"
+          ],
+          "hint": "(ceo)"
+        },
+        {
+          "sentence": "I bought a new ___ yesterday.",
+          "answer": [
+            "iPhone"
+          ],
+          "options": [
+            "Iphone",
+            "IPhone"
+          ],
+          "hint": "(iphone)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich spreche Englisch und Französisch.",
+          "answer": [
+            "I speak English and French."
+          ]
+        },
+        {
+          "de": "Am Montag fliege ich nach Japan.",
+          "answer": [
+            "On Monday I'm flying to Japan.",
+            "On Monday I am flying to Japan.",
+            "I'm flying to Japan on Monday.",
+            "I am flying to Japan on Monday.",
+            "On Monday I fly to Japan.",
+            "I fly to Japan on Monday.",
+            "On Monday I will fly to Japan.",
+            "I will fly to Japan on Monday."
+          ]
+        },
+        {
+          "de": "Wir feiern Weihnachten mit der Familie.",
+          "answer": [
+            "We celebrate Christmas with the family.",
+            "We celebrate Christmas with our family.",
+            "We celebrate Christmas with family."
+          ]
+        },
+        {
+          "de": "Die EU ist ein wichtiger Markt.",
+          "answer": [
+            "The EU is an important market."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "We met on monday in january.",
+          "correct": [
+            "We met on Monday in January."
+          ],
+          "why": "days and months"
+        },
+        {
+          "wrong": "I speak english.",
+          "correct": [
+            "I speak English."
+          ],
+          "why": "languages"
+        },
+        {
+          "wrong": "Yesterday i think i lost my keys.",
+          "correct": [
+            "Yesterday I think I lost my keys."
+          ],
+          "why": "pronoun I"
+        },
+        {
+          "wrong": "Many german companies invest in China.",
+          "correct": [
+            "Many German companies invest in China."
+          ],
+          "why": "nationality adjectives"
+        },
+        {
+          "wrong": "We visited the river thames.",
+          "correct": [
+            "We visited the River Thames."
+          ],
+          "why": "named river"
+        }
+      ]
+    },
+    {
+      "id": "normally-lowercase",
+      "learnType": "rule",
+      "name": "Normally lowercase",
+      "use": "Common nouns - general words - are lowercase in English, even where German capitalizes every noun or a form writes words in capitals.",
+      "form": "lowercase: general job titles (manager, professor), general subjects (economics, accounting), seasons (summer, winter), general geographical terms (river, mountain, city), directions (drive north), currency names (euros, dollars - but EUR, USD), semesters (winter semester), general references to departments (our marketing team), common nouns such as customers, company, project group, leadership, the curriculum, the internet economy.",
+      "strict": true,
+      "note": "internet in lowercase is now standard; Internet is older style. Forms often write field names in capitals (FULL NAME) - in a sentence they are common nouns: full name, phone number, email.",
+      "examples": [
+        {
+          "sentence": "The manager approved the budget.",
+          "translation": "Die Managerin hat das Budget genehmigt."
+        },
+        {
+          "sentence": "We pay our suppliers in euros.",
+          "translation": "Wir bezahlen unsere Lieferanten in Euro."
+        },
+        {
+          "sentence": "Sales are always low in winter.",
+          "translation": "Im Winter ist der Umsatz immer niedrig."
+        },
+        {
+          "sentence": "Please enter your full name and phone number.",
+          "translation": "Bitte geben Sie Ihren vollständigen Namen und Ihre Telefonnummer ein."
+        },
+        {
+          "sentence": "The internet economy keeps growing.",
+          "translation": "Die Internetwirtschaft wächst weiter."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "The ___ of our company are very loyal.",
+          "answer": [
+            "customers"
+          ],
+          "options": [
+            "Customers",
+            "CUSTOMERS"
+          ],
+          "hint": "(Kunden)"
+        },
+        {
+          "sentence": "We hope to launch the app this ___.",
+          "answer": [
+            "spring"
+          ],
+          "options": [
+            "Spring",
+            "SPRING"
+          ],
+          "hint": "(Frühling)"
+        },
+        {
+          "sentence": "The project cost five million ___.",
+          "answer": [
+            "euros"
+          ],
+          "options": [
+            "Euros",
+            "EUROS"
+          ],
+          "hint": "(Euro)"
+        },
+        {
+          "sentence": "Drive ___ for ten kilometres.",
+          "answer": [
+            "south"
+          ],
+          "options": [
+            "South",
+            "SOUTH"
+          ],
+          "hint": "(Süden - a direction)"
+        },
+        {
+          "sentence": "The course starts in the winter ___.",
+          "answer": [
+            "semester"
+          ],
+          "options": [
+            "Semester",
+            "SEMESTER"
+          ],
+          "hint": "(Semester)"
+        },
+        {
+          "sentence": "She is a ___ at a bank.",
+          "answer": [
+            "manager"
+          ],
+          "options": [
+            "Manager",
+            "MANAGER"
+          ],
+          "hint": "(general job title)"
+        },
+        {
+          "sentence": "Our team is working on a new e-learning ___.",
+          "answer": [
+            "initiative"
+          ],
+          "options": [
+            "Initiative",
+            "INITIATIVE"
+          ],
+          "hint": "(Initiative)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Der Manager hat angerufen.",
+          "answer": [
+            "The manager called.",
+            "The manager phoned.",
+            "The manager rang.",
+            "The manager has called."
+          ]
+        },
+        {
+          "de": "Im Sommer machen wir Urlaub.",
+          "answer": [
+            "In summer we go on holiday.",
+            "In the summer we go on holiday.",
+            "We go on holiday in summer.",
+            "We go on holiday in the summer.",
+            "In summer we go on vacation.",
+            "We go on vacation in summer.",
+            "We go on vacation in the summer."
+          ]
+        },
+        {
+          "de": "Das kostet hundert Dollar.",
+          "answer": [
+            "That costs a hundred dollars.",
+            "That costs one hundred dollars.",
+            "It costs a hundred dollars.",
+            "It costs one hundred dollars.",
+            "This costs a hundred dollars.",
+            "That costs 100 dollars.",
+            "It costs 100 dollars."
+          ]
+        },
+        {
+          "de": "Unsere Kunden sind zufrieden.",
+          "answer": [
+            "Our customers are satisfied.",
+            "Our customers are happy.",
+            "Our clients are satisfied.",
+            "Our clients are happy."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "We always travel in the Summer.",
+          "correct": [
+            "We always travel in the summer."
+          ],
+          "why": "seasons are lowercase"
+        },
+        {
+          "wrong": "The Manager said the numbers were good.",
+          "correct": [
+            "The manager said the numbers were good."
+          ],
+          "why": "general job title"
+        },
+        {
+          "wrong": "We asked the Customers of our Company.",
+          "correct": [
+            "We asked the customers of our company."
+          ],
+          "why": "common nouns are lowercase (German habit)"
+        },
+        {
+          "wrong": "It costs ten Dollars.",
+          "correct": [
+            "It costs ten dollars."
+          ],
+          "why": "currency names are lowercase"
+        }
+      ]
+    },
+    {
+      "id": "job-titles-and-family-words",
+      "learnType": "compare",
+      "name": "Professor Lee or the professor?",
+      "use": "A title directly before a name, or used to address someone, is capitalized. A title after a name, without a name or as a job description is lowercase. Family words are capitalized only when used as a name.",
+      "form": "Professor Lee, Dr Meyer, Senior Vice President Maria Costa, Good morning, Professor. / Ana Ruiz, a professor of law; the logistics manager; our current chief financial officer. / I called Mum. / My mother is very kind.",
+      "strict": true,
+      "compare": {
+        "a": {
+          "label": "Title before a name",
+          "sentence": "Professor Lee will open the conference.",
+          "translation": "Professorin Lee eröffnet die Konferenz."
+        },
+        "b": {
+          "label": "Title without a name",
+          "sentence": "The professor gave an interesting lecture.",
+          "translation": "Die Professorin hielt eine interessante Vorlesung."
+        },
+        "difference": "Directly before a name or in direct address -> capital. After a name, with a / the / our or as a job description -> lowercase."
+      },
+      "examples": [
+        {
+          "sentence": "Our new chief financial officer starts in May.",
+          "translation": "Unser neuer Finanzvorstand fängt im Mai an."
+        },
+        {
+          "sentence": "Chief Executive Laura Berg opened the meeting.",
+          "translation": "Vorstandschefin Laura Berg eröffnete das Meeting."
+        },
+        {
+          "sentence": "Thank you, Doctor.",
+          "translation": "Danke, Frau Doktor."
+        },
+        {
+          "sentence": "Did Dad call you?",
+          "translation": "Hat Papa dich angerufen?"
+        },
+        {
+          "sentence": "My father works in Berlin.",
+          "translation": "Mein Vater arbeitet in Berlin."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "I have an appointment with ___ Brandt at ten.",
+          "answer": [
+            "Dr"
+          ],
+          "options": [
+            "dr",
+            "DR"
+          ],
+          "hint": "(dr)"
+        },
+        {
+          "sentence": "Jan Novak, a ___ of economics, wrote the study.",
+          "answer": [
+            "professor"
+          ],
+          "options": [
+            "Professor",
+            "PROFESSOR"
+          ],
+          "hint": "(professor)"
+        },
+        {
+          "sentence": "Please send the invoice to the logistics ___.",
+          "answer": [
+            "manager"
+          ],
+          "options": [
+            "Manager",
+            "MANAGER"
+          ],
+          "hint": "(manager)"
+        },
+        {
+          "sentence": "Good afternoon, ___. Please take a seat.",
+          "answer": [
+            "Professor"
+          ],
+          "options": [
+            "professor",
+            "PROFESSOR"
+          ],
+          "hint": "(professor - direct address)"
+        },
+        {
+          "sentence": "I'll ask ___ if she can pick us up.",
+          "answer": [
+            "Mum"
+          ],
+          "options": [
+            "mum",
+            "MUM"
+          ],
+          "hint": "(mum - used as a name)"
+        },
+        {
+          "sentence": "My ___ is a nurse.",
+          "answer": [
+            "mother"
+          ],
+          "options": [
+            "Mother",
+            "MOTHER"
+          ],
+          "hint": "(mother)"
+        },
+        {
+          "sentence": "Yesterday Senior Vice ___ Tom Hale visited our plant.",
+          "answer": [
+            "President"
+          ],
+          "options": [
+            "president",
+            "PRESIDENT"
+          ],
+          "hint": "(president - title before a name)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Professor Klein ist krank.",
+          "answer": [
+            "Professor Klein is ill.",
+            "Professor Klein is sick."
+          ]
+        },
+        {
+          "de": "Unsere Finanzchefin ist im Urlaub.",
+          "answer": [
+            "Our chief financial officer is on holiday.",
+            "Our chief financial officer is on vacation.",
+            "Our CFO is on holiday.",
+            "Our CFO is on vacation.",
+            "Our finance director is on holiday."
+          ]
+        },
+        {
+          "de": "Mein Onkel ist Lehrer.",
+          "answer": [
+            "My uncle is a teacher."
+          ]
+        },
+        {
+          "de": "Danke, Herr Doktor.",
+          "answer": [
+            "Thank you, Doctor.",
+            "Thanks, Doctor."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "We hired a new Accountant.",
+          "correct": [
+            "We hired a new accountant."
+          ],
+          "why": "general job title"
+        },
+        {
+          "wrong": "The meeting was led by professor Weber.",
+          "correct": [
+            "The meeting was led by Professor Weber."
+          ],
+          "why": "title directly before a name"
+        },
+        {
+          "wrong": "My Mother called me yesterday.",
+          "correct": [
+            "My mother called me yesterday."
+          ],
+          "why": "my + family word -> lowercase"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "A job title without a name:",
+          "options": [
+            "We met the professor after class.",
+            "We met the Professor after class."
+          ],
+          "answer": "We met the professor after class.",
+          "why": "no name -> lowercase",
+          "reasons": [
+            "title before a name -> capital"
+          ]
+        },
+        {
+          "sentence": "A title directly before a name:",
+          "options": [
+            "We met Professor Hall after class.",
+            "We met professor Hall after class."
+          ],
+          "answer": "We met Professor Hall after class.",
+          "why": "title directly before a name -> capital",
+          "reasons": [
+            "no name -> lowercase"
+          ]
+        },
+        {
+          "sentence": "my + family word:",
+          "options": [
+            "I visited my Grandma.",
+            "I visited my grandma."
+          ],
+          "answer": "I visited my grandma.",
+          "why": "my + family word -> lowercase",
+          "reasons": [
+            "family word used as a name -> capital"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subjects-courses-departments",
+      "learnType": "compare",
+      "name": "Subjects, courses and departments",
+      "use": "General subjects, fields and departments are lowercase. Official names of courses, degrees, departments and institutions are capitalized. Languages are always capitalized.",
+      "form": "lowercase: economics, accounting, microeconomics, project management, the human resources department, our marketing team, a human resources specialist, business education. capital: Advanced Statistics (official course title), Bachelor of Business Administration, the Human Resources Department (full official name), the University of Freiburg, the European Central Bank, English, Spanish.",
+      "strict": true,
+      "compare": {
+        "a": {
+          "label": "General subject or field",
+          "sentence": "I study economics and accounting.",
+          "translation": "Ich studiere VWL und Rechnungswesen."
+        },
+        "b": {
+          "label": "Official course or institution",
+          "sentence": "I passed Advanced Statistics at the University of Bonn.",
+          "translation": "Ich habe Advanced Statistics an der Universität Bonn bestanden."
+        },
+        "difference": "Is it the official name of one specific course, degree, department or institution? -> capitals. A general subject or field? -> lowercase. Languages -> always capital."
+      },
+      "examples": [
+        {
+          "sentence": "I work in project management.",
+          "translation": "Ich arbeite im Projektmanagement."
+        },
+        {
+          "sentence": "She has a Master of Science in Finance.",
+          "translation": "Sie hat einen Master of Science in Finance."
+        },
+        {
+          "sentence": "He teaches Spanish and history.",
+          "translation": "Er unterrichtet Spanisch und Geschichte."
+        },
+        {
+          "sentence": "Please contact the human resources department.",
+          "translation": "Bitte wenden Sie sich an die Personalabteilung."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "My favourite subject is ___.",
+          "answer": [
+            "marketing"
+          ],
+          "options": [
+            "Marketing",
+            "MARKETING"
+          ],
+          "hint": "(marketing - general subject)"
+        },
+        {
+          "sentence": "She teaches ___ at a language school.",
+          "answer": [
+            "German"
+          ],
+          "options": [
+            "german",
+            "GERMAN"
+          ],
+          "hint": "(german)"
+        },
+        {
+          "sentence": "I'm a human resources ___.",
+          "answer": [
+            "specialist"
+          ],
+          "options": [
+            "Specialist",
+            "SPECIALIST"
+          ],
+          "hint": "(specialist)"
+        },
+        {
+          "sentence": "He is studying at the University of ___.",
+          "answer": [
+            "Mannheim"
+          ],
+          "options": [
+            "mannheim",
+            "MANNHEIM"
+          ],
+          "hint": "(mannheim)"
+        },
+        {
+          "sentence": "We all had to take ___ in our first year.",
+          "answer": [
+            "microeconomics"
+          ],
+          "options": [
+            "Microeconomics",
+            "MICROECONOMICS"
+          ],
+          "hint": "(microeconomics - general subject)"
+        },
+        {
+          "sentence": "The course ___ Strategy starts in October.",
+          "answer": [
+            "Corporate"
+          ],
+          "options": [
+            "corporate",
+            "CORPORATE"
+          ],
+          "hint": "(corporate - official course title)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich studiere BWL.",
+          "answer": [
+            "I study business administration.",
+            "I am studying business administration.",
+            "I'm studying business administration.",
+            "I study business.",
+            "I'm studying business."
+          ]
+        },
+        {
+          "de": "Sie spricht Spanisch.",
+          "answer": [
+            "She speaks Spanish."
+          ]
+        },
+        {
+          "de": "Er arbeitet in der Buchhaltung.",
+          "answer": [
+            "He works in accounting.",
+            "He works in the accounting department.",
+            "He works in accounts."
+          ]
+        },
+        {
+          "de": "Ich habe an der Universität Köln studiert.",
+          "answer": [
+            "I studied at the University of Cologne.",
+            "I have studied at the University of Cologne."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "I study Economics.",
+          "correct": [
+            "I study economics."
+          ],
+          "why": "general subject -> lowercase"
+        },
+        {
+          "wrong": "Our Accounting Team is very small.",
+          "correct": [
+            "Our accounting team is very small."
+          ],
+          "why": "general reference to a department"
+        },
+        {
+          "wrong": "She speaks fluent spanish.",
+          "correct": [
+            "She speaks fluent Spanish."
+          ],
+          "why": "languages are capitalized"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "A general subject:",
+          "options": [
+            "I study Economics.",
+            "I study economics."
+          ],
+          "answer": "I study economics.",
+          "why": "general subject -> lowercase",
+          "reasons": [
+            "official course name -> capitals"
+          ]
+        },
+        {
+          "sentence": "A general reference to a team:",
+          "options": [
+            "She works in our Marketing Team.",
+            "She works in our marketing team."
+          ],
+          "answer": "She works in our marketing team.",
+          "why": "general reference to a team -> lowercase",
+          "reasons": [
+            "full official name -> capitals"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "directions-and-regions",
+      "learnType": "compare",
+      "name": "north or North? Directions and regions",
+      "use": "A compass direction or a description of part of an area is lowercase. An established region name is capitalized.",
+      "form": "lowercase: drive north, the office faces west, northern Africa (the northern part), western Germany. capital: the North of England, the Middle East, North Africa, Western Europe, Latin America, Sub-Saharan Africa, Western values (the West as a cultural / political idea).",
+      "strict": true,
+      "note": "If you are unsure whether a region name is established, check a dictionary. Middle Eastern and North African suppliers (region names) but suppliers in northern Africa (description).",
+      "compare": {
+        "a": {
+          "label": "Direction / description",
+          "sentence": "Our new plant is in western Germany.",
+          "translation": "Unser neues Werk ist im Westen Deutschlands."
+        },
+        "b": {
+          "label": "Region name",
+          "sentence": "We export to Western Europe and the Middle East.",
+          "translation": "Wir exportieren nach Westeuropa und in den Nahen Osten."
+        },
+        "difference": "Does it only describe a direction or part of an area? -> lowercase. Is it an established name of a region? -> capitals."
+      },
+      "examples": [
+        {
+          "sentence": "We drove north for two hours.",
+          "translation": "Wir sind zwei Stunden nach Norden gefahren."
+        },
+        {
+          "sentence": "Unemployment is higher in the North of England.",
+          "translation": "Die Arbeitslosigkeit ist im Norden Englands höher."
+        },
+        {
+          "sentence": "Our partners are based in Latin America.",
+          "translation": "Unsere Partner sitzen in Lateinamerika."
+        },
+        {
+          "sentence": "The company grew fast in southern Spain.",
+          "translation": "Die Firma ist im Süden Spaniens schnell gewachsen."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "The hotel faces ___.",
+          "answer": [
+            "east"
+          ],
+          "options": [
+            "East",
+            "EAST"
+          ],
+          "hint": "(osten - direction)"
+        },
+        {
+          "sentence": "Oil prices depend on the situation in the Middle ___.",
+          "answer": [
+            "East"
+          ],
+          "options": [
+            "east",
+            "EAST"
+          ],
+          "hint": "(region name)"
+        },
+        {
+          "sentence": "We have two plants in ___ Italy.",
+          "answer": [
+            "northern"
+          ],
+          "options": [
+            "Northern",
+            "NORTHERN"
+          ],
+          "hint": "(the northern part)"
+        },
+        {
+          "sentence": "Many start-ups in Sub-Saharan ___ use mobile banking.",
+          "answer": [
+            "Africa"
+          ],
+          "options": [
+            "africa",
+            "AFRICA"
+          ],
+          "hint": "(africa)"
+        },
+        {
+          "sentence": "___ Europe is our biggest market.",
+          "answer": [
+            "Western"
+          ],
+          "options": [
+            "western",
+            "WESTERN"
+          ],
+          "hint": "(political region)"
+        },
+        {
+          "sentence": "Turn ___ at the next junction.",
+          "answer": [
+            "left"
+          ],
+          "options": [
+            "Left",
+            "LEFT"
+          ],
+          "hint": "(direction)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Wir fahren nach Süden.",
+          "answer": [
+            "We are driving south.",
+            "We're driving south.",
+            "We drive south.",
+            "We are going south.",
+            "We're going south."
+          ]
+        },
+        {
+          "de": "Sie lebt in Nordengland.",
+          "answer": [
+            "She lives in the North of England.",
+            "She lives in northern England.",
+            "She lives in the north of England."
+          ]
+        },
+        {
+          "de": "Der Nahe Osten ist ein wichtiger Markt.",
+          "answer": [
+            "The Middle East is an important market."
+          ]
+        },
+        {
+          "de": "Wir verkaufen viel in Lateinamerika.",
+          "answer": [
+            "We sell a lot in Latin America."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "We drove North after the meeting.",
+          "correct": [
+            "We drove north after the meeting."
+          ],
+          "why": "direction -> lowercase"
+        },
+        {
+          "wrong": "Our clients are in the middle east.",
+          "correct": [
+            "Our clients are in the Middle East."
+          ],
+          "why": "region name -> capitals"
+        },
+        {
+          "wrong": "We opened a shop in Western Germany.",
+          "correct": [
+            "We opened a shop in western Germany."
+          ],
+          "why": "description of a part -> lowercase"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "A description of part of an area:",
+          "options": [
+            "We buy from suppliers in northern Africa.",
+            "We buy from suppliers in Northern africa."
+          ],
+          "answer": "We buy from suppliers in northern Africa.",
+          "why": "description of a part -> lowercase; Africa is a name",
+          "reasons": [
+            "region name -> capitals"
+          ]
+        },
+        {
+          "sentence": "An established region name:",
+          "options": [
+            "We have offices in North Africa.",
+            "We have offices in north Africa."
+          ],
+          "answer": "We have offices in North Africa.",
+          "why": "established region name -> capitals",
+          "reasons": [
+            "direction -> lowercase"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "titles-headings-colons",
+      "learnType": "rule",
+      "name": "Titles, headings, colons and dates",
+      "use": "Titles of publications and courses use Title Case. Headings use Title Case or sentence case - consistently. After a colon, a full sentence starts lowercase in BrE (often a capital in AmE); a list after a colon is lowercase.",
+      "form": "Title Case: capitalize nouns, verbs, adjectives, adverbs and pronouns; a, an, the, and, but, or, in, on, of, to stay lowercase unless first or last: The Art of Business Management. Colon: BrE There was one problem: the budget was too small. AmE ...: The budget was too small. Dates: Monday, 17 September 2026 (BrE) / Monday, September 17, 2026 (AmE).",
+      "strict": true,
+      "note": "For the course test use the BrE rule after a colon (lowercase) unless a proper noun follows.",
+      "examples": [
+        {
+          "sentence": "Have you read The Psychology of Money?",
+          "translation": "Hast du The Psychology of Money gelesen?"
+        },
+        {
+          "sentence": "The plan has two parts: research and testing.",
+          "translation": "Der Plan hat zwei Teile: Recherche und Tests."
+        },
+        {
+          "sentence": "There was one problem: the deadline was too short.",
+          "translation": "Es gab ein Problem: Die Frist war zu kurz."
+        },
+        {
+          "sentence": "The workshop is on Thursday, 5 March 2026.",
+          "translation": "Der Workshop ist am Donnerstag, dem 5. März 2026."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "My seminar paper is called \"Risk ___ Corporate Finance\".",
+          "answer": [
+            "in"
+          ],
+          "options": [
+            "In",
+            "IN"
+          ],
+          "hint": "(Title Case - short preposition)"
+        },
+        {
+          "sentence": "Our reading list starts with \"The Future ___ Work\".",
+          "answer": [
+            "of"
+          ],
+          "options": [
+            "Of",
+            "OF"
+          ],
+          "hint": "(Title Case - short preposition)"
+        },
+        {
+          "sentence": "The course is called \"Culture ___ Leadership\".",
+          "answer": [
+            "and"
+          ],
+          "options": [
+            "And",
+            "AND"
+          ],
+          "hint": "(Title Case - conjunction)"
+        },
+        {
+          "sentence": "We had one goal: ___ wanted to win the contract.",
+          "answer": [
+            "we"
+          ],
+          "options": [
+            "We",
+            "WE"
+          ],
+          "hint": "(BrE, for the course test)"
+        },
+        {
+          "sentence": "Please bring the following: ___ passport, a pen and your laptop.",
+          "answer": [
+            "your"
+          ],
+          "options": [
+            "Your",
+            "YOUR"
+          ],
+          "hint": "(list after a colon)"
+        },
+        {
+          "sentence": "The deadline is ___, 30 June.",
+          "answer": [
+            "Friday"
+          ],
+          "options": [
+            "friday",
+            "FRIDAY"
+          ],
+          "hint": "(friday)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Die Messe beginnt am Dienstag, dem 4. Mai.",
+          "answer": [
+            "The trade fair starts on Tuesday, 4 May.",
+            "The trade fair begins on Tuesday, 4 May.",
+            "The trade fair starts on Tuesday, May 4.",
+            "The trade fair begins on Tuesday, May 4.",
+            "The fair starts on Tuesday, 4 May."
+          ]
+        },
+        {
+          "de": "Wir brauchen zwei Dinge: Zeit und Geld.",
+          "answer": [
+            "We need two things: time and money."
+          ]
+        },
+        {
+          "de": "Es gab ein Problem: Niemand hatte die Datei.",
+          "answer": [
+            "There was one problem: nobody had the file.",
+            "There was one problem: no one had the file.",
+            "There was a problem: nobody had the file.",
+            "There was a problem: no one had the file."
+          ]
+        },
+        {
+          "de": "Das Buch heißt The Art of War.",
+          "answer": [
+            "The book is called The Art of War."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "We need three things: Time, money and patience.",
+          "correct": [
+            "We need three things: time, money and patience."
+          ],
+          "why": "list after a colon -> lowercase"
+        },
+        {
+          "wrong": "I'm reading The Art Of Business Management.",
+          "correct": [
+            "I'm reading The Art of Business Management."
+          ],
+          "why": "Title Case: short prepositions lowercase"
+        },
+        {
+          "wrong": "There was one problem: The budget was too small.",
+          "correct": [
+            "There was one problem: the budget was too small."
+          ],
+          "why": "BrE: lowercase after a colon (course test)"
+        },
+        {
+          "wrong": "The meeting is on monday, 3 june.",
+          "correct": [
+            "The meeting is on Monday, 3 June."
+          ],
+          "why": "weekdays and months"
+        }
+      ]
+    }
+  ]
+}

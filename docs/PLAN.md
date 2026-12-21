@@ -434,6 +434,8 @@ Jeder Schritt endet mit lauffähigem, getestetem Stand und einem Commit.
 | **22** | Grammatik-Bibliothek Teil 1: Inhalte zentral auf dem Server (`api/_content/grammar`, `/api/grammar/catalog`, `/api/grammar/chapter`, nur mit Haupt- oder Gast-Code), Kapitel laden/aktualisieren/entfernen (Fortschritt bleibt, fehlende Themen „veraltet“, schreibgeschützt), Pfad Englisch → Grammatik → Kapitel → Thema mit Status; eigene Grammatik entfernt (Formular, Import, Assistent, Prompt), alte Stapel unter „Eigene Stapel (alt)“ – siehe [`GRAMMATIK-BIBLIOTHEK.md`](GRAMMATIK-BIBLIOTHEK.md) | Grammatik aus einer Quelle |
 | **23** | Geführter Lernablauf je `learnType` (Einstieg ohne Wertung → Verstehen → erkennen → schreiben → Wiederholen; „A oder B mit Begründung“, „Fehler finden“, „Satz ordnen“, Karteikarten, kürzere Abstände bei memo); Abschlusstest pro Kapitel (`/abschlusstest`, lokal geprüft, ändert den Lernstand nicht) | Grammatik Schritt für Schritt |
 | **24** | Beispielkapitel „Present Tenses“ und „Commas“ vollständig nach Inhaltsplan; `npm run check:content` (auch in den Tests); `docs/grammar.schema.json` beschreibt das Bibliotheks-Kapitel | Inhalte geprüft |
+| **25** | Grammatik-Bibliothek Teil 2: Laden nur mit Hauptcode (`GRAMMAR_GUEST_ACCESS=true` erlaubt Gäste); alle übrigen Kapitel nach dem Inhaltsplan, 5 Zusatzkapitel; Irregular Verbs als Vokabel-Paket (`mode: "vocab"`) unter Englisch → Vokabeln; `GRAMMATIK-ABDECKUNG.md` | Ganze Grammatik ladbar |
+| **26** | Grammatik-Bibliothek Teil 3: Durchsicht gegen den Leitfaden (Fehler, Mehrdeutigkeiten, Duplikate zwischen Kapiteln), Browser-Stichproben hell/dunkel, Zugang geprüft, Barrierefreiheit und Fortschritt bei „Alle Kapitel laden“, Doku | Bibliothek fertig |
 
 ---
 

@@ -1,9 +1,93 @@
 {
   "chapters": [
     {
+      "id": "nouns",
+      "title": "Nouns",
+      "order": 1,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
+      "id": "articles",
+      "title": "Articles",
+      "order": 2,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
+      "id": "pronouns-and-possessives",
+      "title": "Pronouns and Possessives",
+      "order": 3,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
+      "id": "adjectives-and-adverbs",
+      "title": "Adjectives and Adverbs",
+      "order": 4,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
+      "id": "questions-and-negatives",
+      "title": "Questions and Negatives",
+      "order": 5,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
       "id": "present-tenses",
       "title": "Present Tenses",
       "order": 6,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
+      "id": "past-tenses",
+      "title": "Past Tenses",
+      "order": 7,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
+      "id": "present-perfect",
+      "title": "Present Perfect",
+      "order": 8,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
+      "id": "future",
+      "title": "Future",
+      "order": 9,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
+      "id": "conditionals",
+      "title": "Conditionals",
+      "order": 10,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
+      "id": "gerund-and-infinitive",
+      "title": "Gerund and Infinitive",
+      "order": 11,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
+      "id": "prepositions",
+      "title": "Prepositions",
+      "order": 12,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
+      "id": "word-order-and-relative-clauses",
+      "title": "Word Order and Relative Clauses",
+      "order": 13,
       "section": "course",
       "mode": "grammar"
     },
@@ -12,6 +96,69 @@
       "title": "Commas",
       "order": 14,
       "section": "course",
+      "mode": "grammar"
+    },
+    {
+      "id": "capitalization",
+      "title": "Capitalization",
+      "order": 15,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
+      "id": "spelling-numbers-and-dates",
+      "title": "Spelling, Numbers and Dates",
+      "order": 16,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
+      "id": "commonly-confused-words",
+      "title": "Commonly Confused Words",
+      "order": 17,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
+      "id": "irregular-verbs",
+      "title": "Irregular Verbs",
+      "order": 18,
+      "section": "course",
+      "mode": "vocab"
+    },
+    {
+      "id": "passive",
+      "title": "Passive",
+      "order": 1,
+      "section": "extra",
+      "mode": "grammar"
+    },
+    {
+      "id": "reported-speech",
+      "title": "Reported Speech",
+      "order": 2,
+      "section": "extra",
+      "mode": "grammar"
+    },
+    {
+      "id": "modal-verbs",
+      "title": "Modal Verbs",
+      "order": 3,
+      "section": "extra",
+      "mode": "grammar"
+    },
+    {
+      "id": "linking-words",
+      "title": "Linking Words",
+      "order": 4,
+      "section": "extra",
+      "mode": "grammar"
+    },
+    {
+      "id": "advanced-structures",
+      "title": "Advanced Structures (C1)",
+      "order": 5,
+      "section": "extra",
       "mode": "grammar"
     }
   ]

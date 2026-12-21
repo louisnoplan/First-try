@@ -1,0 +1,1945 @@
+{
+  "format": "explain-it-grammar-library",
+  "id": "nouns",
+  "version": 2,
+  "title": "Nouns",
+  "language": "Englisch",
+  "topics": [
+    {
+      "id": "mass-nouns",
+      "learnType": "rule",
+      "name": "Mass nouns: the five rules",
+      "use": "Mass (uncountable) nouns name things English does not count: substances, abstract ideas and many business words - information, advice, feedback, news, evidence, progress, research, work, equipment, furniture, luggage, accommodation, software, traffic.",
+      "form": "1. no plural (no -s, no number before them). 2. singular verb. 3. this / that / it, not these / those / they. 4. much, little, less, an amount of - not many, few, a number of. 5. never a / an: use some, any or a unit word.",
+      "signalWords": [
+        "information",
+        "advice",
+        "feedback",
+        "news",
+        "evidence",
+        "progress",
+        "research",
+        "equipment",
+        "furniture",
+        "luggage",
+        "accommodation",
+        "software",
+        "traffic",
+        "knowledge",
+        "experience (= Erfahrung)",
+        "training"
+      ],
+      "note": "Follow English grammar, not German logic: die Informationen is plural in German, information is never plural in English.",
+      "examples": [
+        {
+          "sentence": "Our information is not up to date.",
+          "translation": "Unsere Informationen sind nicht aktuell."
+        },
+        {
+          "sentence": "Significant progress was made last quarter.",
+          "translation": "Im letzten Quartal wurden deutliche Fortschritte gemacht."
+        },
+        {
+          "sentence": "Here is the evidence. It will help us in court.",
+          "translation": "Hier sind die Beweise. Sie werden uns vor Gericht helfen."
+        },
+        {
+          "sentence": "We bought new furniture for the meeting rooms.",
+          "translation": "Wir haben neue Möbel für die Besprechungsräume gekauft."
+        },
+        {
+          "sentence": "Please give me some feedback on my draft.",
+          "translation": "Bitte gib mir Feedback zu meinem Entwurf."
+        },
+        {
+          "sentence": "What terrible traffic!",
+          "translation": "Was für ein schrecklicher Verkehr!"
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Thank you for your feedback. ___ information is very useful.",
+          "answer": [
+            "This"
+          ],
+          "options": [
+            "These",
+            "Those"
+          ],
+          "hint": "(this / these)"
+        },
+        {
+          "sentence": "The equipment in our lab ___ very expensive.",
+          "answer": [
+            "is"
+          ],
+          "options": [
+            "are",
+            "were"
+          ],
+          "hint": "(be, present)"
+        },
+        {
+          "sentence": "How ___ research have you done on the topic?",
+          "answer": [
+            "much"
+          ],
+          "options": [
+            "many",
+            "few"
+          ]
+        },
+        {
+          "sentence": "We need ___ software for the new laptops.",
+          "answer": [
+            "some"
+          ],
+          "options": [
+            "a",
+            "an"
+          ],
+          "hint": "(a / some)"
+        },
+        {
+          "sentence": "The advice she gave me was good, and I followed ___.",
+          "answer": [
+            "it"
+          ],
+          "options": [
+            "them",
+            "they"
+          ]
+        },
+        {
+          "sentence": "There ___ very little information about the new tax rules.",
+          "answer": [
+            "is"
+          ],
+          "options": [
+            "are",
+            "were"
+          ],
+          "hint": "(be, present)"
+        },
+        {
+          "sentence": "We have made ___ progress this week.",
+          "answer": [
+            "little"
+          ],
+          "options": [
+            "few",
+            "a few"
+          ],
+          "hint": "(little / few)"
+        },
+        {
+          "sentence": "Our luggage ___ been lost.",
+          "answer": [
+            "has"
+          ],
+          "options": [
+            "have",
+            "are"
+          ],
+          "hint": "(have, present perfect)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Die Informationen sind veraltet.",
+          "answer": [
+            "The information is outdated.",
+            "The information is out of date.",
+            "This information is outdated.",
+            "This information is out of date."
+          ]
+        },
+        {
+          "de": "Hast du Neuigkeiten?",
+          "answer": [
+            "Do you have any news?",
+            "Have you got any news?",
+            "Is there any news?"
+          ]
+        },
+        {
+          "de": "Wir haben viel Erfahrung mit Kunden aus Asien.",
+          "answer": [
+            "We have a lot of experience with clients from Asia.",
+            "We have a lot of experience with customers from Asia.",
+            "We have much experience with clients from Asia.",
+            "We have lots of experience with clients from Asia."
+          ]
+        },
+        {
+          "de": "Die neuen Möbel sind schon da.",
+          "answer": [
+            "The new furniture is already here.",
+            "The new furniture has already arrived.",
+            "The new furniture is here already."
+          ]
+        },
+        {
+          "de": "Wir haben Fortschritte gemacht.",
+          "answer": [
+            "We have made progress.",
+            "We've made progress.",
+            "We made progress.",
+            "We have made some progress.",
+            "We've made some progress."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "We got an interesting feedback from the client.",
+          "correct": [
+            "We got interesting feedback from the client."
+          ],
+          "why": "mass noun: no a / an"
+        },
+        {
+          "wrong": "These information is outdated.",
+          "correct": [
+            "This information is outdated."
+          ],
+          "why": "mass noun: singular determiner"
+        },
+        {
+          "wrong": "Our equipment are very modern.",
+          "correct": [
+            "Our equipment is very modern."
+          ],
+          "why": "mass noun: singular verb"
+        },
+        {
+          "wrong": "We need more informations.",
+          "correct": [
+            "We need more information."
+          ],
+          "why": "mass noun: no plural"
+        },
+        {
+          "wrong": "How many luggage do you have?",
+          "correct": [
+            "How much luggage do you have?"
+          ],
+          "why": "mass noun: much, not many"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "We have ___ knowledge of the market.",
+          "options": [
+            "a lot of",
+            "many"
+          ],
+          "answer": "a lot of",
+          "why": "knowledge is a mass noun -> a lot of / much",
+          "reasons": [
+            "countable noun -> many"
+          ]
+        },
+        {
+          "sentence": "Thank you for ___.",
+          "options": [
+            "your advice",
+            "your advices"
+          ],
+          "answer": "your advice",
+          "why": "advice is a mass noun -> no plural",
+          "reasons": [
+            "countable noun -> plural -s"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-words",
+      "learnType": "memo",
+      "name": "Counting mass nouns: unit words",
+      "use": "To count a mass noun, use a countable unit word: a piece of advice, two items of news, three hours of time.",
+      "form": "a piece of / an item of / a bit of + mass noun; or a countable noun with a similar meaning (work -> a job, a task).",
+      "note": "You cannot say an advice or two informations - but you can say a piece of advice and two pieces of information.",
+      "groups": [
+        {
+          "title": "piece(s) of / item(s) of",
+          "items": [
+            "information",
+            "advice",
+            "evidence",
+            "furniture",
+            "luggage",
+            "equipment",
+            "news"
+          ]
+        },
+        {
+          "title": "countable partner word",
+          "items": [
+            "time -> hours, minutes, days",
+            "money -> euros, dollars",
+            "work -> jobs, tasks",
+            "knowledge -> skills",
+            "training -> courses, seminars",
+            "accommodation -> rooms, places to stay",
+            "quality -> grades",
+            "equipment -> tools, devices"
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "front": "advice",
+          "back": "a piece of advice"
+        },
+        {
+          "front": "work",
+          "back": "a job / a task"
+        },
+        {
+          "front": "time",
+          "back": "an hour / a day"
+        },
+        {
+          "front": "knowledge",
+          "back": "a skill"
+        },
+        {
+          "front": "training",
+          "back": "a course / a seminar"
+        },
+        {
+          "front": "accommodation",
+          "back": "a room / a place to stay"
+        },
+        {
+          "front": "news",
+          "back": "an item of news / a news report"
+        },
+        {
+          "front": "equipment",
+          "back": "a piece of equipment / a tool"
+        },
+        {
+          "front": "money",
+          "back": "a euro / a dollar"
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Let me give you a piece of advice.",
+          "translation": "Lass mich dir einen Rat geben."
+        },
+        {
+          "sentence": "Two important pieces of information are missing.",
+          "translation": "Zwei wichtige Informationen fehlen."
+        },
+        {
+          "sentence": "Each piece of furniture was checked.",
+          "translation": "Jedes Möbelstück wurde geprüft."
+        },
+        {
+          "sentence": "I have three tasks left for today.",
+          "translation": "Ich habe heute noch drei Aufgaben."
+        },
+        {
+          "sentence": "She completed two online courses last year.",
+          "translation": "Sie hat letztes Jahr zwei Online-Kurse gemacht."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Can I give you a ___ of advice?",
+          "answer": [
+            "piece"
+          ],
+          "options": [
+            "peace",
+            "lot"
+          ]
+        },
+        {
+          "sentence": "The police found two new pieces of ___.",
+          "answer": [
+            "evidence"
+          ],
+          "options": [
+            "evidences",
+            "an evidence"
+          ]
+        },
+        {
+          "sentence": "Every ___ of furniture in the office is new.",
+          "answer": [
+            "piece",
+            "item"
+          ],
+          "options": [
+            "pieces",
+            "furnitures"
+          ]
+        },
+        {
+          "sentence": "We still have three ___ to finish today.",
+          "answer": [
+            "jobs",
+            "tasks"
+          ],
+          "options": [
+            "works",
+            "a work"
+          ],
+          "hint": "(work -> countable word)"
+        },
+        {
+          "sentence": "I'm looking for ___ in Munich for two weeks.",
+          "answer": [
+            "accommodation",
+            "a place to stay",
+            "a room"
+          ],
+          "options": [
+            "an accommodation",
+            "accommodations"
+          ],
+          "hint": "(BrE)"
+        },
+        {
+          "sentence": "Two important ___ of news came in this morning.",
+          "answer": [
+            "items",
+            "pieces"
+          ],
+          "options": [
+            "news",
+            "newses"
+          ]
+        }
+      ],
+      "translate": [
+        {
+          "de": "Kannst du mir einen Rat geben?",
+          "answer": [
+            "Can you give me a piece of advice?",
+            "Can you give me some advice?",
+            "Could you give me a piece of advice?",
+            "Could you give me some advice?",
+            "Can you give me advice?",
+            "Could you give me advice?"
+          ]
+        },
+        {
+          "de": "Mir fehlen noch zwei Informationen.",
+          "answer": [
+            "I still need two pieces of information.",
+            "I am still missing two pieces of information.",
+            "I'm still missing two pieces of information.",
+            "Two pieces of information are still missing."
+          ]
+        },
+        {
+          "de": "Wir haben drei Möbelstücke bestellt.",
+          "answer": [
+            "We have ordered three pieces of furniture.",
+            "We've ordered three pieces of furniture.",
+            "We ordered three pieces of furniture.",
+            "We have ordered three items of furniture.",
+            "We ordered three items of furniture."
+          ]
+        },
+        {
+          "de": "Ich habe heute noch viele Aufgaben.",
+          "answer": [
+            "I still have a lot of tasks today.",
+            "I still have many tasks today.",
+            "I still have lots of tasks to do today.",
+            "I still have a lot of tasks to do today.",
+            "I've still got a lot of tasks today."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Could you give me an advice on pricing?",
+          "correct": [
+            "Could you give me a piece of advice on pricing?",
+            "Could you give me some advice on pricing?",
+            "Could you give me advice on pricing?"
+          ],
+          "why": "count advice with a unit word"
+        },
+        {
+          "wrong": "She gave me one advice that changed my career.",
+          "correct": [
+            "She gave me a piece of advice that changed my career."
+          ],
+          "why": "one advice -> a piece of advice"
+        },
+        {
+          "wrong": "I bought a new furniture for my flat.",
+          "correct": [
+            "I bought a new piece of furniture for my flat.",
+            "I bought new furniture for my flat.",
+            "I bought some new furniture for my flat."
+          ],
+          "why": "furniture: no a / an"
+        },
+        {
+          "wrong": "We have two new works for you.",
+          "correct": [
+            "We have two new jobs for you.",
+            "We have two new tasks for you."
+          ],
+          "why": "work is a mass noun -> jobs / tasks"
+        }
+      ]
+    },
+    {
+      "id": "number-or-amount",
+      "learnType": "compare",
+      "name": "Number or amount? Many or much? Fewer or less?",
+      "use": "German eine Menge needs two English words: a number of with countable nouns, an amount of with mass nouns. The same split: many / much, few / little, fewer / less. a lot of works with both.",
+      "form": "countable: a (large) number of, many, few, fewer + plural noun. mass: a (large) amount of, much, little, less + singular noun. both: a lot of, lots of, some, any.",
+      "note": "In informal speech less is often heard with plurals (less mistakes) - in writing use fewer.",
+      "compare": {
+        "a": {
+          "label": "Countable",
+          "sentence": "We had a large number of meetings.",
+          "translation": "Wir hatten eine Menge Besprechungen."
+        },
+        "b": {
+          "label": "Mass noun",
+          "sentence": "We had a large amount of work.",
+          "translation": "Wir hatten eine Menge Arbeit."
+        },
+        "difference": "Can you count it (meetings, people, problems)? -> number / many / few / fewer. Mass noun (work, time, money, news)? -> amount / much / little / less."
+      },
+      "examples": [
+        {
+          "sentence": "A large number of customers complained.",
+          "translation": "Eine Menge Kunden haben sich beschwert."
+        },
+        {
+          "sentence": "We spent a huge amount of money on the launch.",
+          "translation": "Wir haben eine riesige Menge Geld für den Launch ausgegeben."
+        },
+        {
+          "sentence": "We made fewer mistakes this year.",
+          "translation": "Wir haben dieses Jahr weniger Fehler gemacht."
+        },
+        {
+          "sentence": "I have less time than last week.",
+          "translation": "Ich habe weniger Zeit als letzte Woche."
+        },
+        {
+          "sentence": "There is little news about the merger.",
+          "translation": "Es gibt wenig Neues über die Fusion."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "We received a large ___ of applications.",
+          "answer": [
+            "number"
+          ],
+          "options": [
+            "amount",
+            "deal"
+          ],
+          "hint": "(number / amount)"
+        },
+        {
+          "sentence": "Quite a large ___ of work is still waiting.",
+          "answer": [
+            "amount"
+          ],
+          "options": [
+            "number",
+            "many"
+          ],
+          "hint": "(number / amount)"
+        },
+        {
+          "sentence": "There were ___ people at the trade fair than last year.",
+          "answer": [
+            "fewer"
+          ],
+          "options": [
+            "less",
+            "little"
+          ],
+          "hint": "(fewer / less)"
+        },
+        {
+          "sentence": "We need to spend ___ money on travel.",
+          "answer": [
+            "less"
+          ],
+          "options": [
+            "fewer",
+            "few"
+          ],
+          "hint": "(fewer / less)"
+        },
+        {
+          "sentence": "How ___ employees work in this department?",
+          "answer": [
+            "many"
+          ],
+          "options": [
+            "much",
+            "lot"
+          ]
+        },
+        {
+          "sentence": "How ___ time do we have?",
+          "answer": [
+            "much"
+          ],
+          "options": [
+            "many",
+            "few"
+          ]
+        },
+        {
+          "sentence": "Very ___ customers asked for a refund.",
+          "answer": [
+            "few"
+          ],
+          "options": [
+            "little",
+            "less"
+          ],
+          "hint": "(few / little)"
+        },
+        {
+          "sentence": "There was ___ interest in the new product.",
+          "answer": [
+            "little"
+          ],
+          "options": [
+            "few",
+            "fewer"
+          ],
+          "hint": "(few / little)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Wir hatten eine Menge Probleme.",
+          "answer": [
+            "We had a lot of problems.",
+            "We had a large number of problems.",
+            "We had lots of problems.",
+            "We had a great number of problems."
+          ]
+        },
+        {
+          "de": "Das ist eine Menge Arbeit.",
+          "answer": [
+            "That is a lot of work.",
+            "That's a lot of work.",
+            "That is a large amount of work.",
+            "That's a large amount of work.",
+            "This is a lot of work."
+          ]
+        },
+        {
+          "de": "Wir brauchen weniger Meetings.",
+          "answer": [
+            "We need fewer meetings."
+          ]
+        },
+        {
+          "de": "Wie viel Geld brauchst du?",
+          "answer": [
+            "How much money do you need?"
+          ]
+        },
+        {
+          "de": "Es gibt nur wenige Informationen.",
+          "answer": [
+            "There is very little information.",
+            "There's very little information.",
+            "There is not much information.",
+            "There isn't much information.",
+            "There's not much information.",
+            "There is only a little information.",
+            "There's only a little information."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "We've had too many bad news this year.",
+          "correct": [
+            "We've had too much bad news this year."
+          ],
+          "why": "news is a mass noun -> much"
+        },
+        {
+          "wrong": "I have a large amount of meetings this week.",
+          "correct": [
+            "I have a large number of meetings this week."
+          ],
+          "why": "meetings is countable -> number"
+        },
+        {
+          "wrong": "We have a large amount of unsold sunglasses in stock.",
+          "correct": [
+            "We have a large number of unsold sunglasses in stock."
+          ],
+          "why": "sunglasses is plural-only -> number"
+        },
+        {
+          "wrong": "We sold an enormous amount of headphones.",
+          "correct": [
+            "We sold an enormous number of headphones."
+          ],
+          "why": "plural-only noun -> number"
+        },
+        {
+          "wrong": "Few news about the merger has reached us.",
+          "correct": [
+            "Little news about the merger has reached us.",
+            "Few pieces of news about the merger have reached us."
+          ],
+          "why": "news is a mass noun -> little"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "We have ___ of problems with the new system.",
+          "options": [
+            "a large number",
+            "a large amount"
+          ],
+          "answer": "a large number",
+          "why": "problems are countable -> number",
+          "reasons": [
+            "mass noun -> amount"
+          ]
+        },
+        {
+          "sentence": "There is a huge ___ of paperwork.",
+          "options": [
+            "number",
+            "amount"
+          ],
+          "answer": "amount",
+          "why": "paperwork is a mass noun -> amount",
+          "reasons": [
+            "countable noun -> number"
+          ]
+        },
+        {
+          "sentence": "This year we had ___ complaints.",
+          "options": [
+            "fewer",
+            "less"
+          ],
+          "answer": "fewer",
+          "why": "complaints are countable -> fewer",
+          "reasons": [
+            "mass noun -> less"
+          ]
+        },
+        {
+          "sentence": "We have ___ time than we thought.",
+          "options": [
+            "fewer",
+            "less"
+          ],
+          "answer": "less",
+          "why": "time is a mass noun -> less",
+          "reasons": [
+            "countable noun -> fewer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "singular-nouns-in-s",
+      "learnType": "rule",
+      "name": "Looks plural, but is singular",
+      "use": "Some nouns end in -s but are singular: news, measles and subjects such as economics, physics, politics, mathematics, statistics. They take a singular verb.",
+      "form": "news / economics / physics / politics + is, has, was. Exceptions: statistics = figures -> plural (The statistics are clear). the economics of ... = financial side -> usually plural.",
+      "note": "Subject or figures? Statistics is difficult (subject). The statistics show a drop (figures).",
+      "exceptions": [
+        "statistics meaning figures / data takes a plural verb: The statistics are clear.",
+        "the economics of something (the financial side) usually takes a plural verb: The economics of the project dictate a smaller budget."
+      ],
+      "examples": [
+        {
+          "sentence": "The news is good.",
+          "translation": "Die Nachrichten sind gut."
+        },
+        {
+          "sentence": "Economics is the most popular subject at our faculty.",
+          "translation": "VWL ist das beliebteste Fach an unserer Fakultät."
+        },
+        {
+          "sentence": "Politics is not my favourite topic.",
+          "translation": "Politik ist nicht mein Lieblingsthema."
+        },
+        {
+          "sentence": "The statistics are clear: sales are falling.",
+          "translation": "Die Zahlen sind eindeutig: Der Umsatz sinkt."
+        },
+        {
+          "sentence": "The economics of the deal dictate a lower price.",
+          "translation": "Die wirtschaftliche Seite des Geschäfts verlangt einen niedrigeren Preis."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "The news ___ that our biggest client wants to renew the contract.",
+          "answer": [
+            "is"
+          ],
+          "options": [
+            "are",
+            "were"
+          ],
+          "hint": "(is / are)"
+        },
+        {
+          "sentence": "Economics ___ a compulsory subject in the first semester.",
+          "answer": [
+            "is"
+          ],
+          "options": [
+            "are",
+            "were"
+          ],
+          "hint": "(is / are)"
+        },
+        {
+          "sentence": "The statistics ___ that sales dropped in the third quarter.",
+          "answer": [
+            "show"
+          ],
+          "options": [
+            "shows",
+            "is showing"
+          ],
+          "hint": "(show / shows)"
+        },
+        {
+          "sentence": "Mathematics ___ never been my strength.",
+          "answer": [
+            "has"
+          ],
+          "options": [
+            "have",
+            "are"
+          ],
+          "hint": "(has / have)"
+        },
+        {
+          "sentence": "Statistics ___ a difficult subject for many students.",
+          "answer": [
+            "is"
+          ],
+          "options": [
+            "are",
+            "were"
+          ],
+          "hint": "(is / are - the subject)"
+        },
+        {
+          "sentence": "No news ___ good news.",
+          "answer": [
+            "is"
+          ],
+          "options": [
+            "are",
+            "were"
+          ],
+          "hint": "(is / are)"
+        },
+        {
+          "sentence": "Physics ___ taught in the first year.",
+          "answer": [
+            "is"
+          ],
+          "options": [
+            "are",
+            "were"
+          ],
+          "hint": "(is / are)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Die Nachrichten sind schlecht.",
+          "answer": [
+            "The news is bad."
+          ]
+        },
+        {
+          "de": "Politik interessiert mich nicht.",
+          "answer": [
+            "Politics doesn't interest me.",
+            "Politics does not interest me.",
+            "I'm not interested in politics.",
+            "I am not interested in politics."
+          ]
+        },
+        {
+          "de": "Die Statistiken zeigen einen Anstieg.",
+          "answer": [
+            "The statistics show an increase.",
+            "The statistics show a rise.",
+            "The figures show an increase."
+          ]
+        },
+        {
+          "de": "Mathe ist mein Lieblingsfach.",
+          "answer": [
+            "Maths is my favourite subject.",
+            "Math is my favorite subject.",
+            "Mathematics is my favourite subject.",
+            "Mathematics is my favorite subject."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "The news are good.",
+          "correct": [
+            "The news is good."
+          ],
+          "why": "looks plural, is singular"
+        },
+        {
+          "wrong": "Economics are difficult.",
+          "correct": [
+            "Economics is difficult."
+          ],
+          "why": "subject name: singular"
+        },
+        {
+          "wrong": "The statistics clearly shows a decline.",
+          "correct": [
+            "The statistics clearly show a decline."
+          ],
+          "why": "statistics = figures -> plural"
+        },
+        {
+          "wrong": "Physics are my best subject.",
+          "correct": [
+            "Physics is my best subject."
+          ],
+          "why": "subject name: singular"
+        }
+      ]
+    },
+    {
+      "id": "countable-or-mass-meaning",
+      "learnType": "compare",
+      "name": "Countable or mass: two meanings",
+      "use": "Some nouns are countable with one meaning and uncountable with another: a business (a company) / business (trade), a paper (a document) / paper (the material).",
+      "form": "a / an + noun = one item or instance. No article = the substance or the general idea.",
+      "note": "experience: an experience = ein Erlebnis; experience (no article) = Erfahrung.",
+      "compare": {
+        "a": {
+          "label": "Countable: one item",
+          "sentence": "I had an interesting experience in Japan.",
+          "translation": "Ich hatte ein interessantes Erlebnis in Japan."
+        },
+        "b": {
+          "label": "Mass: the general idea",
+          "sentence": "She has a lot of experience in sales.",
+          "translation": "Sie hat viel Erfahrung im Vertrieb."
+        },
+        "difference": "With a / an or a plural it is one thing or event; without, it is the substance or the idea."
+      },
+      "examples": [
+        {
+          "sentence": "I run a small business.",
+          "translation": "Ich habe eine kleine Firma."
+        },
+        {
+          "sentence": "Business is going well this year.",
+          "translation": "Die Geschäfte laufen dieses Jahr gut."
+        },
+        {
+          "sentence": "Can you get me a paper on your way?",
+          "translation": "Kannst du mir unterwegs eine Zeitung mitbringen?"
+        },
+        {
+          "sentence": "We need paper for the printer.",
+          "translation": "Wir brauchen Papier für den Drucker."
+        },
+        {
+          "sentence": "I'll have a coffee, please.",
+          "translation": "Ich nehme einen Kaffee, bitte."
+        },
+        {
+          "sentence": "She has a good knowledge of economics.",
+          "translation": "Sie hat gute Kenntnisse in VWL."
+        },
+        {
+          "sentence": "The museum bought a work of art by Paul Klee.",
+          "translation": "Das Museum hat ein Kunstwerk von Paul Klee gekauft."
+        },
+        {
+          "sentence": "There is a light in the hallway.",
+          "translation": "Im Flur ist eine Lampe."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "We had ___ great time at the conference.",
+          "answer": [
+            "a"
+          ],
+          "options": [
+            "the",
+            "Ø"
+          ]
+        },
+        {
+          "sentence": "Time ___ money.",
+          "answer": [
+            "is"
+          ],
+          "options": [
+            "are",
+            "were"
+          ],
+          "hint": "(is / are)"
+        },
+        {
+          "sentence": "I need ___ paper on climate risk for my thesis.",
+          "answer": [
+            "a"
+          ],
+          "options": [
+            "Ø",
+            "some"
+          ],
+          "hint": "(= an article)"
+        },
+        {
+          "sentence": "Light ___ faster than sound.",
+          "answer": [
+            "travels"
+          ],
+          "options": [
+            "travel",
+            "are travelling"
+          ]
+        },
+        {
+          "sentence": "Could you switch off ___ light, please?",
+          "answer": [
+            "the"
+          ],
+          "options": [
+            "Ø",
+            "a"
+          ],
+          "hint": "(the lamp in this room)"
+        },
+        {
+          "sentence": "Coffee ___ grown in Brazil and Vietnam.",
+          "answer": [
+            "is"
+          ],
+          "options": [
+            "are",
+            "were"
+          ],
+          "hint": "(is / are)"
+        },
+        {
+          "sentence": "The library has all the ___ of Shakespeare.",
+          "answer": [
+            "works"
+          ],
+          "options": [
+            "work",
+            "working"
+          ],
+          "hint": "(work - his books and plays)"
+        },
+        {
+          "sentence": "I have too much ___ this week.",
+          "answer": [
+            "work"
+          ],
+          "options": [
+            "works",
+            "a work"
+          ],
+          "hint": "(work = Arbeit)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Sie hat viel Erfahrung.",
+          "answer": [
+            "She has a lot of experience.",
+            "She has lots of experience.",
+            "She has much experience.",
+            "She's got a lot of experience."
+          ]
+        },
+        {
+          "de": "Das war ein tolles Erlebnis.",
+          "answer": [
+            "That was a great experience.",
+            "It was a great experience.",
+            "That was an amazing experience."
+          ]
+        },
+        {
+          "de": "Ich brauche Papier.",
+          "answer": [
+            "I need paper.",
+            "I need some paper."
+          ]
+        },
+        {
+          "de": "Er hat eine eigene Firma.",
+          "answer": [
+            "He has his own business.",
+            "He has his own company.",
+            "He runs his own business.",
+            "He owns his own business."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "She has an experience in marketing.",
+          "correct": [
+            "She has experience in marketing."
+          ],
+          "why": "experience = Erfahrung -> no article"
+        },
+        {
+          "wrong": "I need a paper to print the slides.",
+          "correct": [
+            "I need paper to print the slides.",
+            "I need some paper to print the slides."
+          ],
+          "why": "paper = the material -> no article"
+        },
+        {
+          "wrong": "Her quality are teamwork and patience.",
+          "correct": [
+            "Her qualities are teamwork and patience."
+          ],
+          "why": "qualities = Eigenschaften -> countable"
+        },
+        {
+          "wrong": "Knowledges is power.",
+          "correct": [
+            "Knowledge is power."
+          ],
+          "why": "knowledge as a general idea -> mass noun"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "I have ___ in project management.",
+          "options": [
+            "experience",
+            "an experience"
+          ],
+          "answer": "experience",
+          "why": "experience = Erfahrung -> mass noun, no article",
+          "reasons": [
+            "an event -> countable"
+          ]
+        },
+        {
+          "sentence": "Meeting the CEO was ___ I won't forget.",
+          "options": [
+            "an experience",
+            "experience"
+          ],
+          "answer": "an experience",
+          "why": "an experience = one event -> countable",
+          "reasons": [
+            "Erfahrung -> mass noun"
+          ]
+        },
+        {
+          "sentence": "She owns ___ in Hamburg.",
+          "options": [
+            "a business",
+            "business"
+          ],
+          "answer": "a business",
+          "why": "a business = one company -> countable",
+          "reasons": [
+            "commercial activity -> mass noun"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "collective-nouns",
+      "learnType": "compare",
+      "name": "Collective nouns: singular or plural?",
+      "use": "A collective noun names a group: team, staff, board, management, government, audience, company, committee, family. Singular verb when the group acts as one unit, plural verb (mainly BrE) when the members act as individuals. police is always plural.",
+      "form": "unit -> has, is, it, its. members (BrE) -> have, are, they, their. Be consistent within a sentence.",
+      "signalWords": [
+        "unit: decides, announces, takes a position, is the largest",
+        "members: all, each, cheering, disagree, filing out"
+      ],
+      "note": "For the course test the British rule applies: plural when the clues show individual members (were all cheering, were filing out, are not in agreement), singular for one unit (takes a clear position, is the largest). AmE prefers the singular almost always.",
+      "compare": {
+        "a": {
+          "label": "One unit",
+          "sentence": "The board has approved its budget.",
+          "translation": "Der Vorstand hat sein Budget genehmigt."
+        },
+        "b": {
+          "label": "Individual members (BrE)",
+          "sentence": "The board are still not in agreement.",
+          "translation": "Die Vorstandsmitglieder sind sich noch nicht einig."
+        },
+        "difference": "Does the group act as one? -> singular (it, its). Do the members act as individuals? -> plural (they, their) in BrE."
+      },
+      "examples": [
+        {
+          "sentence": "The government takes a clear position on the new tax law.",
+          "translation": "Die Regierung bezieht klar Stellung zum neuen Steuergesetz."
+        },
+        {
+          "sentence": "The staff are working from home today.",
+          "translation": "Die Mitarbeiter arbeiten heute von zu Hause."
+        },
+        {
+          "sentence": "The police are investigating. They will arrive soon.",
+          "translation": "Die Polizei ermittelt. Sie kommt bald."
+        },
+        {
+          "sentence": "The company has announced its results; it plans to expand.",
+          "translation": "Die Firma hat ihre Ergebnisse bekannt gegeben; sie will expandieren."
+        },
+        {
+          "sentence": "The team were all cheering when the deal was signed.",
+          "translation": "Das ganze Team jubelte, als der Vertrag unterschrieben wurde."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "The management ___ decided to close the branch in Kassel.",
+          "answer": [
+            "has"
+          ],
+          "options": [
+            "have",
+            "are"
+          ],
+          "hint": "(has / have - the management as one unit)"
+        },
+        {
+          "sentence": "After the keynote, the audience ___ leaving the hall in small groups.",
+          "answer": [
+            "were"
+          ],
+          "options": [
+            "was",
+            "is"
+          ],
+          "hint": "(was / were - BrE rule for the course test)"
+        },
+        {
+          "sentence": "The police ___ looking for two witnesses.",
+          "answer": [
+            "are"
+          ],
+          "options": [
+            "is",
+            "was"
+          ],
+          "hint": "(is / are)"
+        },
+        {
+          "sentence": "Our department ___ the largest and most productive in the company.",
+          "answer": [
+            "is"
+          ],
+          "options": [
+            "are",
+            "were"
+          ],
+          "hint": "(is / are)"
+        },
+        {
+          "sentence": "The jury ___ still not in agreement.",
+          "answer": [
+            "are"
+          ],
+          "options": [
+            "is",
+            "was"
+          ],
+          "hint": "(is / are - BrE rule)"
+        },
+        {
+          "sentence": "The committee has published ___ report.",
+          "answer": [
+            "its"
+          ],
+          "options": [
+            "their",
+            "it's"
+          ],
+          "hint": "(its / their)"
+        },
+        {
+          "sentence": "The crowd ___ all waving flags.",
+          "answer": [
+            "were"
+          ],
+          "options": [
+            "was",
+            "is"
+          ],
+          "hint": "(was / were - BrE rule)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Die Polizei ist schon da.",
+          "answer": [
+            "The police are already here.",
+            "The police are here already."
+          ]
+        },
+        {
+          "de": "Der Vorstand hat seine Entscheidung getroffen.",
+          "answer": [
+            "The board has made its decision.",
+            "The board has taken its decision."
+          ]
+        },
+        {
+          "de": "Die Belegschaft ist heute im Homeoffice.",
+          "answer": [
+            "The staff are working from home today.",
+            "The staff is working from home today.",
+            "The staff are at home today.",
+            "The staff members are working from home today."
+          ]
+        },
+        {
+          "de": "Die Firma hat ihre Preise erhöht.",
+          "answer": [
+            "The company has raised its prices.",
+            "The company has increased its prices.",
+            "The company raised its prices.",
+            "The company increased its prices."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "The police is investigating the case. It will publish a statement soon.",
+          "correct": [
+            "The police are investigating the case. They will publish a statement soon."
+          ],
+          "why": "police is always plural"
+        },
+        {
+          "wrong": "The police is here. It'll be quick.",
+          "correct": [
+            "The police are here. They'll be quick."
+          ],
+          "why": "police is always plural"
+        },
+        {
+          "wrong": "The company have announced its results.",
+          "correct": [
+            "The company has announced its results."
+          ],
+          "why": "do not mix singular and plural"
+        },
+        {
+          "wrong": "The company have announced their results; it plans to expand.",
+          "correct": [
+            "The company has announced its results; it plans to expand."
+          ],
+          "why": "be consistent: all singular"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "The team ___ all cheering.",
+          "options": [
+            "was",
+            "were"
+          ],
+          "answer": "were",
+          "why": "all / cheering -> individual members -> plural (BrE)",
+          "reasons": [
+            "one unit -> singular"
+          ]
+        },
+        {
+          "sentence": "The government ___ a clear decision.",
+          "options": [
+            "has made",
+            "have made"
+          ],
+          "answer": "has made",
+          "why": "the group acts as one unit -> singular",
+          "reasons": [
+            "individual members -> plural (BrE)"
+          ]
+        },
+        {
+          "sentence": "The police ___ here.",
+          "options": [
+            "is",
+            "are"
+          ],
+          "answer": "are",
+          "why": "police is always plural",
+          "reasons": [
+            "one unit -> singular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plural-only-nouns",
+      "learnType": "rule",
+      "name": "Plural-only nouns",
+      "use": "Some nouns exist only in the plural: scissors, glasses, sunglasses, headphones, trousers, jeans, clothes, premises, thanks, goods, savings, earnings, belongings, outskirts.",
+      "form": "Always plural verb (are, were, go). No a / an. Pair words: a pair of / two pairs of. Quantity: many, few, a number of.",
+      "note": "premises means one building or site but is still plural: The premises are closed.",
+      "exceptions": [
+        "assets is not plural-only: an asset exists (Our people are our greatest asset).",
+        "savings (money saved) is plural, but a saving of 10% (an amount saved) is singular."
+      ],
+      "examples": [
+        {
+          "sentence": "The premises are under construction.",
+          "translation": "Das Gelände wird gerade umgebaut."
+        },
+        {
+          "sentence": "My thanks go to everyone involved.",
+          "translation": "Mein Dank gilt allen Beteiligten."
+        },
+        {
+          "sentence": "I need a new pair of headphones.",
+          "translation": "Ich brauche neue Kopfhörer."
+        },
+        {
+          "sentence": "The goods were shipped yesterday.",
+          "translation": "Die Waren wurden gestern verschickt."
+        },
+        {
+          "sentence": "Her earnings have doubled.",
+          "translation": "Ihr Einkommen hat sich verdoppelt."
+        },
+        {
+          "sentence": "Our people are our greatest asset.",
+          "translation": "Unsere Mitarbeiter sind unser größtes Kapital."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Our premises ___ too small for 200 employees.",
+          "answer": [
+            "are"
+          ],
+          "options": [
+            "is",
+            "was"
+          ],
+          "hint": "(is / are)"
+        },
+        {
+          "sentence": "Our thanks ___ to everyone who supported the launch.",
+          "answer": [
+            "go"
+          ],
+          "options": [
+            "goes",
+            "is going"
+          ],
+          "hint": "(go / goes)"
+        },
+        {
+          "sentence": "I bought two ___ of jeans.",
+          "answer": [
+            "pairs"
+          ],
+          "options": [
+            "pair",
+            "piece"
+          ]
+        },
+        {
+          "sentence": "The goods ___ damaged during transport.",
+          "answer": [
+            "were"
+          ],
+          "options": [
+            "was",
+            "is"
+          ],
+          "hint": "(was / were)"
+        },
+        {
+          "sentence": "Where ___ my glasses?",
+          "answer": [
+            "are"
+          ],
+          "options": [
+            "is",
+            "was"
+          ],
+          "hint": "(is / are)"
+        },
+        {
+          "sentence": "We moved to the ___ of the city.",
+          "answer": [
+            "outskirts"
+          ],
+          "options": [
+            "outskirt",
+            "outskirt's"
+          ]
+        },
+        {
+          "sentence": "We achieved a ___ of 10% on energy costs.",
+          "answer": [
+            "saving"
+          ],
+          "options": [
+            "savings",
+            "savings'"
+          ],
+          "hint": "(an amount saved)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Die Waren sind angekommen.",
+          "answer": [
+            "The goods have arrived.",
+            "The goods arrived."
+          ]
+        },
+        {
+          "de": "Ich brauche eine neue Brille.",
+          "answer": [
+            "I need new glasses.",
+            "I need a new pair of glasses.",
+            "I need some new glasses."
+          ]
+        },
+        {
+          "de": "Das Firmengelände ist am Wochenende geschlossen.",
+          "answer": [
+            "The premises are closed at the weekend.",
+            "The premises are closed on weekends.",
+            "The premises are closed at weekends.",
+            "The company premises are closed at the weekend."
+          ]
+        },
+        {
+          "de": "Meine Jeans ist zu groß.",
+          "answer": [
+            "My jeans are too big.",
+            "My jeans are too large."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "The premises is closed.",
+          "correct": [
+            "The premises are closed."
+          ],
+          "why": "plural-only noun"
+        },
+        {
+          "wrong": "Can I borrow a scissors?",
+          "correct": [
+            "Can I borrow a pair of scissors?",
+            "Can I borrow your scissors?"
+          ],
+          "why": "pair word: a pair of"
+        },
+        {
+          "wrong": "The goods was delivered with a scissors in the box.",
+          "correct": [
+            "The goods were delivered with a pair of scissors in the box."
+          ],
+          "why": "plural-only noun + pair word"
+        },
+        {
+          "wrong": "Her clothes is in the suitcase.",
+          "correct": [
+            "Her clothes are in the suitcase."
+          ],
+          "why": "plural-only noun"
+        },
+        {
+          "wrong": "Our assets is our people.",
+          "correct": [
+            "Our people are our greatest asset."
+          ],
+          "why": "assets is not plural-only: an asset exists",
+          "task": "Rewrite with the singular an asset: Our people are our greatest ..."
+        }
+      ]
+    },
+    {
+      "id": "amounts-as-one-unit",
+      "learnType": "rule",
+      "name": "Amounts, distances, sums and periods",
+      "use": "An amount, a distance, a sum of money or a period of time is treated as one unit and takes a singular verb, even though the noun is plural.",
+      "form": "Ten thousand euros is ... / Five hundred meters is ... / Two weeks is ...",
+      "note": "Think: one sum, one distance, one period -> is.",
+      "examples": [
+        {
+          "sentence": "Five hundred meters is a short distance.",
+          "translation": "Fünfhundert Meter sind eine kurze Strecke."
+        },
+        {
+          "sentence": "Ten thousand euros is a lot of money.",
+          "translation": "Zehntausend Euro sind viel Geld."
+        },
+        {
+          "sentence": "Two weeks is enough time.",
+          "translation": "Zwei Wochen sind genug Zeit."
+        },
+        {
+          "sentence": "Thirty minutes is too long for this presentation.",
+          "translation": "Dreißig Minuten sind zu lang für diese Präsentation."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Fifty euros ___ a fair price for this service.",
+          "answer": [
+            "is"
+          ],
+          "options": [
+            "are",
+            "were"
+          ],
+          "hint": "(is / are)"
+        },
+        {
+          "sentence": "Three hours ___ not enough for the exam.",
+          "answer": [
+            "is"
+          ],
+          "options": [
+            "are",
+            "were"
+          ],
+          "hint": "(is / are)"
+        },
+        {
+          "sentence": "Two hundred kilometres ___ a long way to commute.",
+          "answer": [
+            "is"
+          ],
+          "options": [
+            "are",
+            "were"
+          ],
+          "hint": "(is / are)"
+        },
+        {
+          "sentence": "Five years ___ a long time to wait.",
+          "answer": [
+            "is"
+          ],
+          "options": [
+            "are",
+            "were"
+          ],
+          "hint": "(is / are)"
+        },
+        {
+          "sentence": "A million dollars ___ been invested.",
+          "answer": [
+            "has"
+          ],
+          "options": [
+            "have",
+            "are"
+          ],
+          "hint": "(has / have)"
+        },
+        {
+          "sentence": "Ten days ___ the maximum we can offer.",
+          "answer": [
+            "is"
+          ],
+          "options": [
+            "are",
+            "were"
+          ],
+          "hint": "(is / are)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Fünfzig Euro sind zu viel.",
+          "answer": [
+            "Fifty euros is too much."
+          ]
+        },
+        {
+          "de": "Drei Tage sind genug.",
+          "answer": [
+            "Three days is enough.",
+            "Three days is enough time.",
+            "Three days is plenty."
+          ]
+        },
+        {
+          "de": "Zehn Kilometer sind keine große Entfernung.",
+          "answer": [
+            "Ten kilometres is not a long distance.",
+            "Ten kilometers is not a long distance.",
+            "Ten kilometres isn't a long distance.",
+            "Ten kilometers isn't a long distance.",
+            "Ten kilometres is not a great distance."
+          ]
+        },
+        {
+          "de": "Zwei Stunden sind zu kurz.",
+          "answer": [
+            "Two hours is too short.",
+            "Two hours is not long enough.",
+            "Two hours isn't long enough."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Ten thousand euros are a lot.",
+          "correct": [
+            "Ten thousand euros is a lot."
+          ],
+          "why": "sum of money = one unit"
+        },
+        {
+          "wrong": "Two weeks are enough time for the project.",
+          "correct": [
+            "Two weeks is enough time for the project."
+          ],
+          "why": "period of time = one unit"
+        },
+        {
+          "wrong": "Five hundred meters are a short walk.",
+          "correct": [
+            "Five hundred meters is a short walk."
+          ],
+          "why": "distance = one unit"
+        }
+      ]
+    },
+    {
+      "id": "plural-forms",
+      "learnType": "form",
+      "name": "Plural forms",
+      "use": "Most nouns add -s. Some add -es, change -y to -ies or -f to -ves; some are irregular or keep Greek / Latin plurals.",
+      "form": "+ -s (reports) / -es after -s, -ss, -sh, -ch, -x (taxes, branches, businesses) / consonant + y -> -ies (companies; but days, keys) / some -f, -fe -> -ves (halves, lives, shelves; but chiefs, roofs) / irregular: men, women, children, people, feet, teeth / analysis -> analyses, crisis -> crises, criterion -> criteria, phenomenon -> phenomena, medium -> media, curriculum -> curricula / same form: series, species, means, sheep, aircraft.",
+      "note": "data is often used as a mass noun: the data is ...",
+      "examples": [
+        {
+          "sentence": "Several branches had to close.",
+          "translation": "Mehrere Filialen mussten schließen."
+        },
+        {
+          "sentence": "Small companies often have flat hierarchies.",
+          "translation": "Kleine Firmen haben oft flache Hierarchien."
+        },
+        {
+          "sentence": "We discussed two different analyses.",
+          "translation": "Wir haben zwei verschiedene Analysen besprochen."
+        },
+        {
+          "sentence": "The criteria for the bonus are clear.",
+          "translation": "Die Kriterien für den Bonus sind klar."
+        },
+        {
+          "sentence": "Both series were a success.",
+          "translation": "Beide Serien waren ein Erfolg."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "We pay too many ___.",
+          "answer": [
+            "taxes"
+          ],
+          "options": [
+            "taxs",
+            "taxies"
+          ],
+          "hint": "(tax)"
+        },
+        {
+          "sentence": "Both ___ grew by 5%.",
+          "answer": [
+            "companies"
+          ],
+          "options": [
+            "companys",
+            "company's"
+          ],
+          "hint": "(company)"
+        },
+        {
+          "sentence": "The ___ in the warehouse are full.",
+          "answer": [
+            "shelves"
+          ],
+          "options": [
+            "shelfs",
+            "shelfes"
+          ],
+          "hint": "(shelf)"
+        },
+        {
+          "sentence": "Three ___ applied for the job.",
+          "answer": [
+            "women"
+          ],
+          "options": [
+            "womans",
+            "womens"
+          ],
+          "hint": "(woman)"
+        },
+        {
+          "sentence": "The economic ___ of 2008 and 2020 were very different.",
+          "answer": [
+            "crises"
+          ],
+          "options": [
+            "crisises",
+            "crisis"
+          ],
+          "hint": "(crisis)"
+        },
+        {
+          "sentence": "Which ___ do you use for the ranking?",
+          "answer": [
+            "criteria"
+          ],
+          "options": [
+            "criterions",
+            "criterias"
+          ],
+          "hint": "(criterion)"
+        },
+        {
+          "sentence": "We stayed there for three ___.",
+          "answer": [
+            "days"
+          ],
+          "options": [
+            "daies",
+            "dayes"
+          ],
+          "hint": "(day)"
+        },
+        {
+          "sentence": "The ___ often report on our products.",
+          "answer": [
+            "media"
+          ],
+          "options": [
+            "mediums",
+            "medias"
+          ],
+          "hint": "(medium)"
+        },
+        {
+          "sentence": "Two ___ landed at the same time.",
+          "answer": [
+            "aircraft"
+          ],
+          "options": [
+            "aircrafts",
+            "aircraftes"
+          ],
+          "hint": "(aircraft)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Wir haben drei neue Filialen.",
+          "answer": [
+            "We have three new branches.",
+            "We've got three new branches."
+          ]
+        },
+        {
+          "de": "Viele Leute arbeiten von zu Hause.",
+          "answer": [
+            "Many people work from home.",
+            "A lot of people work from home.",
+            "Lots of people work from home."
+          ]
+        },
+        {
+          "de": "Die Kinder sind in der Schule.",
+          "answer": [
+            "The children are at school.",
+            "The children are in school.",
+            "The kids are at school."
+          ]
+        },
+        {
+          "de": "Diese Phänomene sind neu.",
+          "answer": [
+            "These phenomena are new."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "We visited three citys.",
+          "correct": [
+            "We visited three cities."
+          ],
+          "why": "consonant + y -> -ies"
+        },
+        {
+          "wrong": "I have two analysis to finish.",
+          "correct": [
+            "I have two analyses to finish."
+          ],
+          "why": "analysis -> analyses"
+        },
+        {
+          "wrong": "All the persons in the room agreed.",
+          "correct": [
+            "All the people in the room agreed."
+          ],
+          "why": "person -> people"
+        },
+        {
+          "wrong": "The roves were damaged in the storm.",
+          "correct": [
+            "The roofs were damaged in the storm."
+          ],
+          "why": "roof -> roofs (no -ves)"
+        }
+      ]
+    }
+  ]
+}

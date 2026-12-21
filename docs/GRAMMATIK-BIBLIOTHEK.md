@@ -9,13 +9,13 @@ Der Auftrag ist in drei Teile gegliedert:
 | Teil | Inhalt | Stand |
 |---|---|---|
 | 1 | Technik (Server, Laden/Speichern, Oberfläche, eigene Grammatik entfernen, geführter Lernablauf) und 2 Beispielkapitel: „Present Tenses“, „Commas“ | umgesetzt |
-| 2 | Alle übrigen Kapitel nach dem Inhaltsplan unten, Irregular Verbs als Vokabelstapel | offen |
-| 3 | Abschluss (Durchsicht, Feinschliff, Doku) | offen |
+| 2 | Zugang nur mit Hauptcode; alle übrigen Kapitel nach dem Inhaltsplan unten, Irregular Verbs als Vokabelstapel | umgesetzt |
+| 3 | Abschluss (Durchsicht, Feinschliff, Doku) | umgesetzt |
 
 ## Ziel
 
 1. Die englische Grammatik liegt zentral auf dem Server. In der App lädt man Kapitel als Pakete herunter.
-2. Laden dürfen Hauptcode UND Gast-Code (kostet keine KI). Ohne oder mit falschem Code gibt es nichts.
+2. Laden darf der Hauptcode; Gast-Codes nur mit `GRAMMAR_GUEST_ACCESS=true` (Teil 2, vorher: beide). Ohne oder mit falschem Code gibt es nichts.
 3. Eigene Grammatik hinzufügen fällt weg. Selbst anlegen und importieren geht nur noch bei Vokabeln und Begriffen.
 4. Jedes Thema hat einen geführten Lernablauf passend zu seiner Art.
 
@@ -33,10 +33,10 @@ Der Auftrag ist in drei Teile gegliedert:
 - `api/grammar/[name].ts` mit `dispatch` (Vercel-Limit 12 Functions):
   - `GET /api/grammar/catalog` – Kapitel mit `id`, `title`, `order`, `section` (`course` | `extra`), `mode`, Themenzahl, `version`
   - `GET /api/grammar/chapter?id=…` – ein ganzes Kapitel
-- `checkAccessCode`: Hauptcode und Gast-Code bekommen Daten, sonst 401. Kein `ANTHROPIC_API_KEY` nötig.
+- `checkLibraryAccess` (`api/_lib/grammarAccess.ts`, einzige Stelle für die Regel): Hauptcode bekommt Daten; Gast-Code 403 „Die Grammatik-Bibliothek ist nur mit dem Hauptcode verfügbar.“, außer `GRAMMAR_GUEST_ACCESS=true`; kein/falscher/abgelaufener Code 401. Ein späteres Bezahlmodell würde hier andocken. Kein `ANTHROPIC_API_KEY` nötig.
 - Die Kapitel-id wird nur im Katalog nachgeschlagen, nie als Dateipfad benutzt. Unbekannt → 404.
-- Die JSON-Dateien werden statisch importiert; Vercel bündelt sie dadurch in die Function.
-- Neues Kapitel: Datei anlegen, in `catalog.json` eintragen, in `api/_lib/grammarLibrary.ts` importieren, `version` erhöhen bei Änderungen. `npm run check:content` prüft alles.
+- Die Function liest die JSON-Dateien zur Laufzeit; Vercel bündelt sie über `includeFiles` in `vercel.json` mit.
+- Neues Kapitel: Datei anlegen und in `catalog.json` eintragen (kein Code nötig), `version` erhöhen bei Änderungen. `npm run check:content` prüft alles.
 
 ### Laden und Speichern
 
@@ -45,6 +45,14 @@ Der Auftrag ist in drei Teile gegliedert:
 - Neuere Server-Version → „Aktualisieren“. Fortschritt bleibt über `libraryTopicId` erhalten.
 - Fällt ein Thema weg, wird es als „veraltet“ (`obsolete`) markiert und behalten, bis man es löscht.
 - Bibliotheks-Themen sind schreibgeschützt und nicht exportierbar. Sicherungen enthalten sie (damit die Wiederherstellung offline geht).
+
+### Vokabel-Pakete (Teil 2)
+
+- Katalog-Einträge mit `mode: "vocab"` sind Vokabel-Pakete (bisher: **Irregular Verbs**, Anhang A). Datei-Format `explain-it-vocab-library`: `{ format, id, version, title, language: "Englisch", cards: [{ id, en: [...], de: [...], note? }] }`. `en[0]` ist die Hauptform („go - went - gone“), weitere Einträge gelten ebenfalls (z. B. „burn - burned - burned“).
+- Gleicher Server-Endpunkt und damit dieselbe Zugangsregel wie die Grammatik (`checkLibraryAccess`).
+- In der App: Englisch → Vokabeln → „Aus der Bibliothek“ → Laden / Aktualisieren. Es entsteht ein normaler Vokabel-Stapel mit `libraryId`; jede Karte hat eine feste `libraryCardId`. Update behält den Lernstand, weggefallene Karten werden „veraltet“ und nicht mehr neu eingeführt.
+- Schreibgeschützt: keine neuen Karten, kein Bearbeiten, kein Import, kein Export; Karten lassen sich nur ansehen. Den ganzen Stapel kann man löschen und neu laden.
+- Code: `installVocabChapter` und `downloadChapter` in `src/data/library.ts`, `VocabLibrarySection`, `LibraryCardSheet`.
 
 ### Oberfläche
 
@@ -134,7 +142,49 @@ Themen sind Richtwerte (10–15 Minuten pro Thema); keine Regel aus dem Guide da
 
 1. Kapitel als `api/_content/grammar/<id>.json` anlegen (Format: [`grammar.schema.json`](grammar.schema.json)), im Katalog `catalog.json` eintragen (`id`, `title`, `order`, `section`, `mode`).
 2. Themen-ids nie ändern – sonst verlieren Lernende ihren Fortschritt. Bei jeder Änderung `version` erhöhen; die App bietet dann ein Update an.
-3. `npm run check:content` prüft: Schema, eindeutige ids, Katalog = Dateien, genau ein `___` pro Lücke, keine richtige Antwort unter den Optionen, Fehlersatz ≠ Lösung (mit `why`), keine doppelten Sätze, keine typografischen Apostrophe, Mindestmengen (Ausnahme nur mit Begründung in `minimumExceptions`, Feldname nennen) und was der Lerntyp braucht (compare: `compare` + 2 `choices`; memo: 4 `pairs` + `groups`; rule: 3 Fehlersätze). Läuft auch in `npm test`.
+3. `npm run check:content` prüft: Schema (Grammatik und Vokabel-Pakete), Titel = Katalog, eindeutige ids, Katalog = Dateien, genau ein `___` pro Lücke, keine richtige Antwort unter den Optionen, Fehlersatz ≠ Lösung (mit `why`), keine doppelten Sätze, keine typografischen Apostrophe, Mindestmengen (Ausnahme nur mit Begründung in `minimumExceptions`, Feldname nennen) und was der Lerntyp braucht (compare: `compare` + 2 `choices`; memo: 4 `pairs` + `groups`; rule: 3 Fehlersätze). Bei Vokabel-Paketen zusätzlich: eindeutige Karten-ids und Hauptformen, keine doppelte Form in einer Karte. Läuft auch in `npm test`.
+
+Abdeckung des Leitfadens pro Kapitel: [`GRAMMATIK-ABDECKUNG.md`](GRAMMATIK-ABDECKUNG.md).
+
+Stand Teil 3 – Abschluss:
+
+- **Durchsicht** aller 22 Kapitel gegen den Leitfaden: falsche oder mehrdeutige Aufgaben korrigiert, fehlende Antwortvarianten ergänzt, Sätze, die in zwei Kapiteln vorkamen, ersetzt; Hinweise, die die Lösung verrieten, umformuliert. Geänderte Kapitel haben `version` 2 (die App bietet ein Update an). Themen-ids unverändert.
+- **Browser-Stichproben** (Playwright, Handygröße, hell und dunkel): je ein Thema pro Lerntyp bis „Runde geschafft“, Abschlusstest für alle 22 Kapitel, ein Abschlusstest offline, eine Lernrunde Irregular Verbs.
+- **Zugang** gegen den echten Handler geprüft: Hauptcode 200; Gast 403; falscher/kein Code 401; Gast mit `GRAMMAR_GUEST_ACCESS=true` 200.
+- **Feinschliff:** „Alle Kapitel laden“ zählt auch fehlgeschlagene Kapitel weiter; Fortschrittsbalken und Lade-Buttons haben sprechende Bezeichnungen für Screenreader, „Lade Kapitel …“ wird angesagt.
+- **Irregular Verbs** stehen bewusst nicht im Grammatik-Teil, sondern unter *Englisch → Vokabeln* (Vokabel-Paket).
+
+| Kapitel | Themen | Aufgaben |
+|---|---|---|
+| Nouns | 9 | 165 |
+| Articles | 10 | 194 |
+| Pronouns and Possessives | 7 | 132 |
+| Adjectives and Adverbs | 8 | 156 |
+| Questions and Negatives | 6 | 102 |
+| Present Tenses | 5 | 113 |
+| Past Tenses | 6 | 88 |
+| Present Perfect | 6 | 96 |
+| Future | 6 | 84 |
+| Conditionals | 7 | 98 |
+| Gerund and Infinitive | 8 | 141 |
+| Prepositions | 7 | 147 |
+| Word Order and Relative Clauses | 3 | 51 |
+| Commas | 7 | 85 |
+| Capitalization | 6 | 93 |
+| Spelling, Numbers and Dates | 7 | 128 |
+| Commonly Confused Words | 7 | 151 |
+| *Zusatz:* Passive | 5 | 74 |
+| *Zusatz:* Reported Speech | 4 | 74 |
+| *Zusatz:* Modal Verbs | 4 | 63 |
+| *Zusatz:* Linking Words | 3 | 46 |
+| *Zusatz:* Advanced Structures (C1) | 3 | 44 |
+| **Summe** | **134** | **2325** |
+
+„Aufgaben“ zählt Lücken, Übersetzungen, Fehlersätze, A-oder-B, Satz ordnen, Paare und Gruppen.
+
+Getrennt davon, unter *Englisch → Vokabeln*: **Irregular Verbs** (Vokabel-Paket, 119 Verben).
+
+Stand Teil 2 – fertig: Nouns, Articles, Pronouns and Possessives, Adjectives and Adverbs, Questions and Negatives (Paket 1); Past Tenses, Present Perfect, Future, Conditionals (Paket 2); Gerund and Infinitive, Prepositions, Word Order and Relative Clauses (Paket 3); Capitalization, Spelling, Numbers and Dates, Commonly Confused Words (Paket 4); Irregular Verbs als Vokabel-Paket mit 119 Verben (Paket 5); Zusatzkapitel Passive, Reported Speech, Modal Verbs, Linking Words, Advanced Structures (C1) aus allgemeinem Grammatikwissen, nicht aus dem Leitfaden (Paket 6). Teil 2 ist abgeschlossen.
 
 Stand Teil 1: **Present Tenses** (5 Themen: present simple, present progressive, simple or progressive, state verbs, state or action) und **Commas** (7 Themen, alle `rule` + `strict`; Lücken bewusst ersetzt durch Fehlersätze und A-oder-B).
 

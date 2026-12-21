@@ -17,7 +17,9 @@ import { TargetDateBadge } from './TargetDateBadge';
 import { DeckFormSheet } from './DeckFormSheet';
 import { ImportSheet } from '../io/ImportSheet';
 import { studyPath } from '../study/paths';
-import { languagePath, normalizeLanguageName } from '@/domain/languages';
+import { languagePath, normalizeLanguageName, sameLanguage } from '@/domain/languages';
+import { LIBRARY_LANGUAGE } from '@/domain/library/chapter';
+import { VocabLibrarySection } from '../library/VocabLibrarySection';
 import { useLanguages } from '@/data/languages';
 
 type SortKey = 'created' | 'name' | 'target' | 'due';
@@ -122,6 +124,7 @@ export function DeckListPage({ mode, language }: { mode: Mode; language?: string
         }
       />
       <div className="mx-auto max-w-xl px-4">
+        {mode === 'vocab' && language && sameLanguage(language, LIBRARY_LANGUAGE) && <VocabLibrarySection />}
         {summaries === undefined ? (
           <div className="flex flex-col gap-3 pt-2">
             <Skeleton className="h-11" />

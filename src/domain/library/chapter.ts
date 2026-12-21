@@ -31,7 +31,37 @@ export const libraryChapterSchema = z.object({
   topics: z.array(libraryTopicSchema).min(1),
 });
 
+/**
+ * Vokabel-Pakete der Bibliothek (Katalog-Eintrag mit mode „vocab“), z. B. die
+ * unregelmäßigen Verben. Sie werden zu schreibgeschützten Vokabel-Stapeln.
+ */
+export const VOCAB_LIBRARY_FORMAT = 'explain-it-vocab-library';
+
+const textList = z.array(z.string().trim().min(1)).min(1);
+
+export const libraryVocabCardSchema = z.object({
+  /** Feste id innerhalb des Pakets – nie ändern, sonst geht der Lernstand verloren */
+  id: slug,
+  /** [0] = Hauptform (z. B. „go - went - gone“), weitere = ebenfalls richtig */
+  en: textList,
+  /** Deutsche Bedeutung(en), [0] = Hauptform */
+  de: textList,
+  note: z.string().trim().min(1).optional(),
+  tags: z.array(z.string()).optional(),
+});
+
+export const libraryVocabChapterSchema = z.object({
+  format: z.literal(VOCAB_LIBRARY_FORMAT),
+  id: slug,
+  version: z.number().int().min(1),
+  title: z.string().trim().min(1),
+  language: z.literal(LIBRARY_LANGUAGE),
+  cards: z.array(libraryVocabCardSchema).min(1),
+});
+
 export type LibraryTopic = z.output<typeof libraryTopicSchema>;
+export type LibraryVocabCard = z.output<typeof libraryVocabCardSchema>;
+export type LibraryVocabChapter = z.output<typeof libraryVocabChapterSchema>;
 export type LibraryChapter = z.output<typeof libraryChapterSchema>;
 
 export const catalogEntrySchema = z.object({

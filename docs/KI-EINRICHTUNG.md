@@ -109,6 +109,7 @@ Was Gäste dürfen:
 | Dateien importieren (JSON/CSV), „Prompt kopieren“ | ✓ | ✓ |
 | Assistent: Karten/Themen aus PDF, Fotos oder Text (`/api/assistant/cards`) | ✓ | ✗ |
 | KI-Vorschläge im Kartenformular, „Leere Felder vorschlagen“ (`/api/assistant/suggest`) | ✓ | ✗ |
+| Grammatik-Bibliothek laden (`/api/grammar/*`) | ✓ | ✗ (✓ mit `GRAMMAR_GUEST_ACCESS=true`, siehe [`DEPLOY.md`](DEPLOY.md)) |
 
 Die Sperre gilt **auf dem Server** (Fehler 403 „Der Assistent ist nur mit dem Hauptzugang verfügbar …“), nicht nur in der App. Die KI-Erstellung kann viel kosten; Gäste üben deshalb mit Dateien, die du vorbereitest. In der App sehen Gäste auf der Assistent-Seite einen Hinweis und können den Prompt kopieren, in Claude selbst Dateien erstellen lassen und sie importieren.
 

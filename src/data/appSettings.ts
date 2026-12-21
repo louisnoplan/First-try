@@ -10,6 +10,7 @@ export const APP_SETTINGS: {
   aiGrading: boolean;
   reminderTime: string;
   reminderEndpoint: string;
+  autoLoadedPacks: string[];
 } = {
   /** Abfragen pro Lernrunde */
   sessionSize: 20,
@@ -23,6 +24,8 @@ export const APP_SETTINGS: {
   reminderTime: '19:00',
   /** Push-Endpunkt dieses Geräts, wenn Erinnerungen eingeschaltet sind (leer = aus) */
   reminderEndpoint: '',
+  /** Vokabel-Pakete der Bibliothek, die schon einmal automatisch geladen wurden (danach nie wieder ungefragt) */
+  autoLoadedPacks: [],
 };
 
 export type AppSettingKey = keyof typeof APP_SETTINGS;

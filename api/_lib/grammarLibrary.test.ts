@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ACCESS_CODE_HEADER } from './auth.js';
 import { createGuestCode } from './guestCode.js';
 import { fileLibrary } from './grammarLibrary.js';
+import { GRAMMAR_OWNER_ONLY_MESSAGE } from './grammarAccess.js';
 import { GET } from '../grammar/[name].js';
 
 const MAIN = 'haupt-code-bibliothek';
@@ -27,20 +28,56 @@ describe('GET /api/grammar/*', () => {
     const res = await get('/api/grammar/catalog', MAIN);
     expect(res.status).toBe(200);
     const { chapters } = (await res.json()) as { chapters: { id: string; topicCount: number; version: number; section: string }[] };
-    expect(chapters.map((c) => c.id)).toEqual(['present-tenses', 'commas']);
-    expect(chapters.every((c) => c.topicCount > 0 && c.version >= 1 && c.section === 'course')).toBe(true);
+    expect(chapters.map((c) => c.id)).toEqual(expect.arrayContaining(['present-tenses', 'commas']));
+    expect(chapters.every((c) => c.topicCount > 0 && c.version >= 1)).toBe(true);
 
     const ch = await get('/api/grammar/chapter?id=commas', MAIN);
     expect(ch.status).toBe(200);
     const body = (await ch.json()) as { id: string; topics: unknown[] };
     expect(body.id).toBe('commas');
-    expect(body.topics.length).toBe(chapters[1]!.topicCount);
+    expect(body.topics.length).toBe(chapters.find((c) => c.id === 'commas')!.topicCount);
   });
 
-  it('Gast-Code darf laden', async () => {
+  it('Vokabel-Paket Irregular Verbs: im Katalog als „vocab“, Kartenzahl = Karten im Paket', async () => {
+    const { chapters } = (await (await get('/api/grammar/catalog', MAIN)).json()) as { chapters: { id: string; mode: string; topicCount: number }[] };
+    const entry = chapters.find((c) => c.id === 'irregular-verbs')!;
+    expect(entry.mode).toBe('vocab');
+    const body = (await (await get('/api/grammar/chapter?id=irregular-verbs', MAIN)).json()) as { format: string; cards: { id: string; en: string[] }[] };
+    expect(body.format).toBe('explain-it-vocab-library');
+    expect(body.cards.length).toBe(entry.topicCount);
+    expect(body.cards.find((c) => c.id === 'go')!.en[0]).toBe('go - went - gone');
+  });
+
+  it('Gast-Code: ohne Schalter 403 mit eigener Meldung, mit GRAMMAR_GUEST_ACCESS=true 200', async () => {
     const { code } = await createGuestCode(MAIN);
-    expect((await get('/api/grammar/catalog', code)).status).toBe(200);
-    expect((await get('/api/grammar/chapter?id=present-tenses', code)).status).toBe(200);
+    const prev = process.env.GRAMMAR_GUEST_ACCESS;
+    try {
+      for (const off of [undefined, 'false', '1', '']) {
+        if (off === undefined) delete process.env.GRAMMAR_GUEST_ACCESS;
+        else process.env.GRAMMAR_GUEST_ACCESS = off;
+        for (const path of ['/api/grammar/catalog', '/api/grammar/chapter?id=present-tenses', '/api/grammar/chapter?id=irregular-verbs']) {
+          const res = await get(path, code);
+          expect(res.status, `${path} mit Schalter ${off}`).toBe(403);
+          expect(await res.json()).toEqual({ error: 'forbidden', message: GRAMMAR_OWNER_ONLY_MESSAGE });
+        }
+      }
+      process.env.GRAMMAR_GUEST_ACCESS = 'true';
+      expect((await get('/api/grammar/catalog', code)).status).toBe(200);
+      expect((await get('/api/grammar/chapter?id=present-tenses', code)).status).toBe(200);
+      // Der Schalter hilft nicht bei abgelaufenen oder falschen Codes
+      const { code: expired } = await createGuestCode(MAIN, new Date('2020-01-01T00:00:00Z'));
+      expect((await get('/api/grammar/catalog', expired)).status).toBe(401);
+      expect((await get('/api/grammar/catalog', 'falsch')).status).toBe(401);
+    } finally {
+      if (prev === undefined) delete process.env.GRAMMAR_GUEST_ACCESS;
+      else process.env.GRAMMAR_GUEST_ACCESS = prev;
+    }
+  });
+
+  it('Hauptcode braucht keinen Schalter', async () => {
+    process.env.GRAMMAR_GUEST_ACCESS = 'false';
+    expect((await get('/api/grammar/catalog', MAIN)).status).toBe(200);
+    delete process.env.GRAMMAR_GUEST_ACCESS;
   });
 
   it('abgelaufener Gast-Code, falscher Code und kein Code bekommen 401', async () => {

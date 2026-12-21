@@ -63,7 +63,7 @@ function Shell({ children, onClose, progress, title = 'Abschlusstest' }: { child
         </div>
         {progress !== undefined && (
           <div className="mx-auto max-w-xl px-4 pb-2">
-            <ProgressBar value={progress} total={1} />
+            <ProgressBar value={progress} total={1} label={`Fortschritt: ${Math.round(progress * 100)} %`} />
           </div>
         )}
       </header>

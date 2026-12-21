@@ -120,7 +120,7 @@ export function ChapterPage() {
           <p className="text-sm text-slate-500 dark:text-slate-400">
             {p.secure}/{p.total} sicher · {p.learning} in Arbeit · {p.fresh} neu
           </p>
-          <ProgressBar value={p.secure} secondary={p.learning} total={p.total} className="mt-2 h-2" />
+          <ProgressBar value={p.secure} secondary={p.learning} total={p.total} className="mt-2 h-2" label={`${p.secure} von ${p.total} Themen sicher`} />
           <div className="mt-4 flex flex-col gap-2">
             <Button onClick={() => void navigate(studyPath({ kind: 'deck', deckId: deck.id }))}>
               <Icon name="play" className="size-5" />
