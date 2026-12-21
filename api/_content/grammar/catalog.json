@@ -15,6 +15,13 @@
       "mode": "grammar"
     },
     {
+      "id": "pronouns-and-possessives",
+      "title": "Pronouns and Possessives",
+      "order": 3,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
       "id": "present-tenses",
       "title": "Present Tenses",
       "order": 6,

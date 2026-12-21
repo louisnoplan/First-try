@@ -1,0 +1,1430 @@
+{
+  "format": "explain-it-grammar-library",
+  "id": "pronouns-and-possessives",
+  "version": 1,
+  "title": "Pronouns and Possessives",
+  "language": "Englisch",
+  "topics": [
+    {
+      "id": "pronoun-forms",
+      "learnType": "memo",
+      "name": "Pronoun forms",
+      "use": "Each person has five forms: subject, object, possessive determiner, possessive pronoun and reflexive. Possessive determiners stand before a noun (my laptop), possessive pronouns stand alone (The laptop is mine).",
+      "form": "I - me - my - mine - myself / you - you - your - yours - yourself, yourselves / he - him - his - his - himself / she - her - her - hers - herself / it - it - its - itself / we - us - our - ours - ourselves / they - them - their - theirs - themselves / who - whom - whose",
+      "note": "No possessive form ever takes an apostrophe: its, hers, ours, yours, theirs, whose.",
+      "groups": [
+        {
+          "title": "subject - object",
+          "items": [
+            "I - me",
+            "he - him",
+            "she - her",
+            "we - us",
+            "they - them",
+            "who - whom"
+          ]
+        },
+        {
+          "title": "determiner - pronoun",
+          "items": [
+            "my - mine",
+            "your - yours",
+            "his - his",
+            "her - hers",
+            "our - ours",
+            "their - theirs",
+            "whose - whose"
+          ]
+        },
+        {
+          "title": "reflexive",
+          "items": [
+            "myself",
+            "yourself / yourselves",
+            "himself / herself / itself",
+            "ourselves",
+            "themselves"
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "front": "I (object)",
+          "back": "me"
+        },
+        {
+          "front": "she (possessive pronoun)",
+          "back": "hers"
+        },
+        {
+          "front": "we (reflexive)",
+          "back": "ourselves"
+        },
+        {
+          "front": "they (possessive determiner)",
+          "back": "their"
+        },
+        {
+          "front": "who (object)",
+          "back": "whom"
+        },
+        {
+          "front": "it (possessive determiner)",
+          "back": "its"
+        },
+        {
+          "front": "you, plural (reflexive)",
+          "back": "yourselves"
+        },
+        {
+          "front": "he (object)",
+          "back": "him"
+        },
+        {
+          "front": "we (possessive pronoun)",
+          "back": "ours"
+        },
+        {
+          "front": "they (object)",
+          "back": "them"
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "This is my laptop.",
+          "translation": "Das ist mein Laptop."
+        },
+        {
+          "sentence": "This laptop is mine.",
+          "translation": "Dieser Laptop gehört mir."
+        },
+        {
+          "sentence": "Is this coffee yours or hers?",
+          "translation": "Ist das dein Kaffee oder ihrer?"
+        },
+        {
+          "sentence": "The idea was theirs, not ours.",
+          "translation": "Die Idee war ihre, nicht unsere."
+        },
+        {
+          "sentence": "The company changed its logo.",
+          "translation": "Die Firma hat ihr Logo geändert."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "That desk isn't mine. It's ___.",
+          "answer": [
+            "hers"
+          ],
+          "options": [
+            "her's",
+            "her"
+          ],
+          "hint": "(she)"
+        },
+        {
+          "sentence": "The decision is ___, not ours.",
+          "answer": [
+            "theirs"
+          ],
+          "options": [
+            "their's",
+            "their"
+          ],
+          "hint": "(they)"
+        },
+        {
+          "sentence": "Please send ___ the file.",
+          "answer": [
+            "us"
+          ],
+          "options": [
+            "we",
+            "our"
+          ],
+          "hint": "(we)"
+        },
+        {
+          "sentence": "___ phone is ringing?",
+          "answer": [
+            "Whose"
+          ],
+          "options": [
+            "Who's",
+            "Whom"
+          ],
+          "hint": "(who - possessive)"
+        },
+        {
+          "sentence": "We booked the trip ___.",
+          "answer": [
+            "ourselves"
+          ],
+          "options": [
+            "ourself",
+            "us"
+          ],
+          "hint": "(we - reflexive)"
+        },
+        {
+          "sentence": "The cat hurt ___ paw.",
+          "answer": [
+            "its"
+          ],
+          "options": [
+            "it's",
+            "its'"
+          ],
+          "hint": "(it)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Das ist nicht deiner, das ist meiner.",
+          "answer": [
+            "That is not yours, that is mine.",
+            "That isn't yours, it's mine.",
+            "That's not yours, it's mine.",
+            "It's not yours, it's mine.",
+            "That is not yours, it is mine."
+          ]
+        },
+        {
+          "de": "Die Firma hat ihre Preise gesenkt.",
+          "answer": [
+            "The company has lowered its prices.",
+            "The company lowered its prices.",
+            "The company has cut its prices.",
+            "The company cut its prices.",
+            "The company has reduced its prices.",
+            "The company reduced its prices."
+          ]
+        },
+        {
+          "de": "Kannst du uns helfen?",
+          "answer": [
+            "Can you help us?",
+            "Could you help us?"
+          ]
+        },
+        {
+          "de": "Unsere Ergebnisse sind besser als ihre.",
+          "answer": [
+            "Our results are better than theirs.",
+            "Our results are better than hers."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Is this pen your's?",
+          "correct": [
+            "Is this pen yours?"
+          ],
+          "why": "possessive pronouns: no apostrophe"
+        },
+        {
+          "wrong": "The idea was her's.",
+          "correct": [
+            "The idea was hers."
+          ],
+          "why": "possessive pronouns: no apostrophe"
+        },
+        {
+          "wrong": "The house is our's.",
+          "correct": [
+            "The house is ours."
+          ],
+          "why": "possessive pronouns: no apostrophe"
+        }
+      ]
+    },
+    {
+      "id": "subject-or-object-case",
+      "learnType": "compare",
+      "name": "I or me? Subject or object case",
+      "use": "Subject case (I, he, she, we, they) for the subject of a verb. Object case (me, him, her, us, them) after verbs and prepositions. Mention the other person first and yourself last.",
+      "form": "Test: remove the other person. Renaldo and (she / her) are ... -> She is ... -> she. A copy to Anwar and (I / me) -> a copy to me -> me. as / than: finish the sentence: ... as well as I (do).",
+      "note": "In informal English, me is common after as / than (better than me). For the course test use the full form: than he (does), as well as I (do).",
+      "compare": {
+        "a": {
+          "label": "Subject",
+          "sentence": "Sam and I will present the figures.",
+          "translation": "Sam und ich werden die Zahlen präsentieren."
+        },
+        "b": {
+          "label": "Object",
+          "sentence": "Our boss invited Sam and me.",
+          "translation": "Unsere Chefin hat Sam und mich eingeladen."
+        },
+        "difference": "Remove the other person: I will present -> I. She invited me -> me."
+      },
+      "examples": [
+        {
+          "sentence": "Mary was pleased when Johann and she arrived.",
+          "translation": "Mary freute sich, als Johann und sie ankamen."
+        },
+        {
+          "sentence": "Between you and me, the plan won't work.",
+          "translation": "Unter uns gesagt: Der Plan wird nicht funktionieren."
+        },
+        {
+          "sentence": "She sent the memo to Anwar, Tom and me.",
+          "translation": "Sie hat das Memo an Anwar, Tom und mich geschickt."
+        },
+        {
+          "sentence": "Jill doesn't negotiate as well as I do.",
+          "translation": "Jill verhandelt nicht so gut wie ich."
+        },
+        {
+          "sentence": "This helps you as much as me.",
+          "translation": "Das hilft dir genauso viel wie mir."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Between you and ___, the deal looks risky.",
+          "answer": [
+            "me"
+          ],
+          "options": [
+            "I",
+            "myself"
+          ],
+          "hint": "(I / me)"
+        },
+        {
+          "sentence": "The CFO and ___ will present the figures.",
+          "answer": [
+            "I"
+          ],
+          "options": [
+            "me",
+            "myself"
+          ],
+          "hint": "(I / me)"
+        },
+        {
+          "sentence": "Nobody knows the market better than ___.",
+          "answer": [
+            "he",
+            "he does"
+          ],
+          "options": [
+            "him",
+            "himself"
+          ],
+          "hint": "(he / him - formal, for the course test)"
+        },
+        {
+          "sentence": "The manager spoke to Lisa and ___ after the meeting.",
+          "answer": [
+            "me"
+          ],
+          "options": [
+            "myself",
+            "I"
+          ],
+          "hint": "(me / myself / I)"
+        },
+        {
+          "sentence": "Tina and ___ are the new team leaders.",
+          "answer": [
+            "she"
+          ],
+          "options": [
+            "her",
+            "herself"
+          ],
+          "hint": "(she / her)"
+        },
+        {
+          "sentence": "Could you send a copy to Max and ___?",
+          "answer": [
+            "me"
+          ],
+          "options": [
+            "I",
+            "myself"
+          ],
+          "hint": "(I / me)"
+        },
+        {
+          "sentence": "Let's keep this between ___ and the client.",
+          "answer": [
+            "us"
+          ],
+          "options": [
+            "we",
+            "ourselves"
+          ],
+          "hint": "(we / us)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Mein Kollege und ich arbeiten zusammen.",
+          "answer": [
+            "My colleague and I work together.",
+            "My colleague and I are working together.",
+            "My co-worker and I work together."
+          ]
+        },
+        {
+          "de": "Sie hat uns beide eingeladen.",
+          "answer": [
+            "She invited us both.",
+            "She invited both of us.",
+            "She has invited both of us.",
+            "She has invited us both.",
+            "She's invited both of us."
+          ]
+        },
+        {
+          "de": "Er ist größer als ich.",
+          "answer": [
+            "He is taller than I am.",
+            "He's taller than I am.",
+            "He is taller than I.",
+            "He is taller than me.",
+            "He's taller than me."
+          ]
+        },
+        {
+          "de": "Das bleibt unter uns.",
+          "answer": [
+            "That stays between us.",
+            "This stays between us.",
+            "This is between us.",
+            "That is between us.",
+            "Keep this between us."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Between you and I, the numbers are bad.",
+          "correct": [
+            "Between you and me, the numbers are bad."
+          ],
+          "why": "object case after a preposition"
+        },
+        {
+          "wrong": "Renaldo and her are executives.",
+          "correct": [
+            "Renaldo and she are executives."
+          ],
+          "why": "subject case"
+        },
+        {
+          "wrong": "Me and Sam will present.",
+          "correct": [
+            "Sam and I will present."
+          ],
+          "why": "subject case; yourself last"
+        },
+        {
+          "wrong": "I and Tom wrote the report.",
+          "correct": [
+            "Tom and I wrote the report."
+          ],
+          "why": "yourself last"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "Renaldo and ___ are executives.",
+          "options": [
+            "she",
+            "her"
+          ],
+          "answer": "she",
+          "why": "subject of are -> subject case (She is ...)",
+          "reasons": [
+            "object case: after verbs and prepositions"
+          ]
+        },
+        {
+          "sentence": "The invitation is for you and ___.",
+          "options": [
+            "me",
+            "I"
+          ],
+          "answer": "me",
+          "why": "after the preposition for -> object case",
+          "reasons": [
+            "subject case: subject of a verb"
+          ]
+        },
+        {
+          "sentence": "___ will present the results.",
+          "options": [
+            "Sam and I",
+            "Me and Sam"
+          ],
+          "answer": "Sam and I",
+          "why": "subject case, yourself last",
+          "reasons": [
+            "object case and wrong order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "who-or-whom",
+      "learnType": "compare",
+      "name": "Who or whom?",
+      "use": "who is the subject form, whom the object form. Test: replace with he / him. he = who, him = whom. Directly after a preposition always whom: to whom, with whom, for whom.",
+      "form": "Who called? (he called) / Whom did you call? (you called him) / To whom should I send it?",
+      "note": "whom is formal. In everyday English Who do you trust? is normal and not wrong. For the course test (class exercise) use the formal rule: Whom do you trust with your data?",
+      "compare": {
+        "a": {
+          "label": "Subject: who",
+          "sentence": "Who signed the contract?",
+          "translation": "Wer hat den Vertrag unterschrieben?"
+        },
+        "b": {
+          "label": "Object: whom",
+          "sentence": "Whom did the board choose?",
+          "translation": "Wen hat der Vorstand gewählt?"
+        },
+        "difference": "Answer the question with he or him: He signed it -> who. They chose him -> whom."
+      },
+      "examples": [
+        {
+          "sentence": "Whom do you trust with your data?",
+          "translation": "Wem vertraust du deine Daten an?"
+        },
+        {
+          "sentence": "To whom should I address the letter?",
+          "translation": "An wen soll ich den Brief richten?"
+        },
+        {
+          "sentence": "Who is responsible for the budget?",
+          "translation": "Wer ist für das Budget zuständig?"
+        },
+        {
+          "sentence": "The client with whom we met is from Seoul.",
+          "translation": "Der Kunde, mit dem wir uns getroffen haben, kommt aus Seoul."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "___ should we invite to the negotiation?",
+          "answer": [
+            "Whom"
+          ],
+          "options": [
+            "Who",
+            "Whose"
+          ],
+          "hint": "(who / whom - formal, for the course test)"
+        },
+        {
+          "sentence": "___ is going to lead the project?",
+          "answer": [
+            "Who"
+          ],
+          "options": [
+            "Whom",
+            "Whose"
+          ],
+          "hint": "(who / whom)"
+        },
+        {
+          "sentence": "With ___ did you discuss the offer?",
+          "answer": [
+            "whom"
+          ],
+          "options": [
+            "who",
+            "whose"
+          ],
+          "hint": "(who / whom)"
+        },
+        {
+          "sentence": "___ did you meet at the fair?",
+          "answer": [
+            "Whom"
+          ],
+          "options": [
+            "Who's",
+            "Whose"
+          ],
+          "hint": "(who / whom - formal)"
+        },
+        {
+          "sentence": "The person to ___ I spoke was very helpful.",
+          "answer": [
+            "whom"
+          ],
+          "options": [
+            "who",
+            "which"
+          ],
+          "hint": "(who / whom)"
+        },
+        {
+          "sentence": "___ wrote this report?",
+          "answer": [
+            "Who"
+          ],
+          "options": [
+            "Whom",
+            "Who's"
+          ],
+          "hint": "(who / whom)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Wer hat angerufen?",
+          "answer": [
+            "Who called?",
+            "Who has called?",
+            "Who rang?"
+          ]
+        },
+        {
+          "de": "Wen hast du eingeladen?",
+          "answer": [
+            "Whom did you invite?",
+            "Whom have you invited?",
+            "Who did you invite?",
+            "Who have you invited?"
+          ]
+        },
+        {
+          "de": "Mit wem hast du gesprochen?",
+          "answer": [
+            "With whom did you speak?",
+            "Whom did you speak with?",
+            "Who did you speak to?",
+            "Who did you talk to?",
+            "To whom did you speak?",
+            "Who did you speak with?"
+          ]
+        },
+        {
+          "de": "Für wen ist das?",
+          "answer": [
+            "For whom is this?",
+            "Who is this for?",
+            "Who's this for?",
+            "For whom is that?",
+            "Who is that for?"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Whom is responsible for this?",
+          "correct": [
+            "Who is responsible for this?"
+          ],
+          "why": "subject -> who"
+        },
+        {
+          "wrong": "With who did you negotiate?",
+          "correct": [
+            "With whom did you negotiate?"
+          ],
+          "why": "directly after a preposition -> whom"
+        },
+        {
+          "wrong": "To who should I send the invoice?",
+          "correct": [
+            "To whom should I send the invoice?"
+          ],
+          "why": "directly after a preposition -> whom"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "___ did the CEO promote?",
+          "options": [
+            "Whom",
+            "Who"
+          ],
+          "answer": "Whom",
+          "why": "the CEO promoted him -> object -> whom (formal)",
+          "reasons": [
+            "subject form"
+          ]
+        },
+        {
+          "sentence": "___ called the press?",
+          "options": [
+            "Who",
+            "Whom"
+          ],
+          "answer": "Who",
+          "why": "he called -> subject -> who",
+          "reasons": [
+            "object form"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reflexive-pronouns",
+      "learnType": "rule",
+      "name": "Reflexive pronouns",
+      "use": "Use a reflexive pronoun only when subject and object are the same person, or for emphasis. Never use it as a polite replacement for me.",
+      "form": "same person: She taught herself Spanish. / emphasis: The CEO herself called. / not: to Anwar, Tom and myself -> to Anwar, Tom and me",
+      "examples": [
+        {
+          "sentence": "She taught herself Spanish.",
+          "translation": "Sie hat sich selbst Spanisch beigebracht."
+        },
+        {
+          "sentence": "The CEO herself called the client.",
+          "translation": "Die Chefin selbst hat den Kunden angerufen."
+        },
+        {
+          "sentence": "We enjoyed ourselves at the party.",
+          "translation": "Wir haben uns auf der Party amüsiert."
+        },
+        {
+          "sentence": "Please introduce yourselves.",
+          "translation": "Bitte stellt euch vor."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "He cut ___ while cooking.",
+          "answer": [
+            "himself"
+          ],
+          "options": [
+            "him",
+            "hisself"
+          ],
+          "hint": "(he)"
+        },
+        {
+          "sentence": "Please send the forms to Ms Lee or ___.",
+          "answer": [
+            "me"
+          ],
+          "options": [
+            "myself",
+            "I"
+          ],
+          "hint": "(I / me / myself)"
+        },
+        {
+          "sentence": "The managers ___ admitted the mistake.",
+          "answer": [
+            "themselves"
+          ],
+          "options": [
+            "theirselves",
+            "them"
+          ],
+          "hint": "(emphasis)"
+        },
+        {
+          "sentence": "Did you build the website ___?",
+          "answer": [
+            "yourself",
+            "yourselves"
+          ],
+          "options": [
+            "you",
+            "your"
+          ],
+          "hint": "(you)"
+        },
+        {
+          "sentence": "Contact Mr Ito or ___ if you have questions.",
+          "answer": [
+            "me"
+          ],
+          "options": [
+            "myself",
+            "I"
+          ],
+          "hint": "(I / me / myself)"
+        },
+        {
+          "sentence": "The machine switches ___ off at night.",
+          "answer": [
+            "itself"
+          ],
+          "options": [
+            "it",
+            "its"
+          ],
+          "hint": "(it)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Er hat sich verletzt.",
+          "answer": [
+            "He hurt himself.",
+            "He has hurt himself.",
+            "He's hurt himself.",
+            "He injured himself."
+          ]
+        },
+        {
+          "de": "Ich habe es selbst gemacht.",
+          "answer": [
+            "I did it myself.",
+            "I made it myself.",
+            "I have done it myself.",
+            "I've done it myself."
+          ]
+        },
+        {
+          "de": "Schick es an Anna oder mich.",
+          "answer": [
+            "Send it to Anna or me.",
+            "Send it to Anna or to me."
+          ]
+        },
+        {
+          "de": "Die Chefin selbst hat angerufen.",
+          "answer": [
+            "The boss herself called.",
+            "The boss herself phoned.",
+            "The manager herself called."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Please send the file to Anwar, Tom and myself.",
+          "correct": [
+            "Please send the file to Anwar, Tom and me."
+          ],
+          "why": "reflexive only for the same person"
+        },
+        {
+          "wrong": "My colleague and myself will attend.",
+          "correct": [
+            "My colleague and I will attend."
+          ],
+          "why": "subject case, not reflexive"
+        },
+        {
+          "wrong": "If you have questions, ask Tom or myself.",
+          "correct": [
+            "If you have questions, ask Tom or me."
+          ],
+          "why": "object case, not reflexive"
+        },
+        {
+          "wrong": "They did it theirselves.",
+          "correct": [
+            "They did it themselves."
+          ],
+          "why": "theirselves does not exist"
+        }
+      ]
+    },
+    {
+      "id": "pronoun-agreement",
+      "learnType": "rule",
+      "name": "Pronoun agreement and clear reference",
+      "use": "A pronoun agrees with the noun it refers to (its antecedent) in number and person, and it must point clearly to one antecedent.",
+      "form": "singular: a person, each, everyone, someone, anyone, no one, either, neither -> he or she (or singular they). each of + plural -> its. collective noun as a unit -> it / its. companies -> it / its. neither ... nor: verb agrees with the nearer subject.",
+      "note": "Singular they is widely accepted today - but be consistent: he or she ... he or she, or they ... they. For the course test: a team acting as one unit -> its (their occurs in informal BrE).",
+      "examples": [
+        {
+          "sentence": "Each of the groups will have its meeting here.",
+          "translation": "Jede der Gruppen hat ihr Treffen hier."
+        },
+        {
+          "sentence": "The board decided its next move.",
+          "translation": "Der Vorstand hat seinen nächsten Schritt beschlossen."
+        },
+        {
+          "sentence": "Neither the CEO nor the managers were informed.",
+          "translation": "Weder die Chefin noch die Manager wurden informiert."
+        },
+        {
+          "sentence": "Neither Sue nor he came.",
+          "translation": "Weder Sue noch er kamen."
+        },
+        {
+          "sentence": "Mark-It and its largest investor signed the deal.",
+          "translation": "Mark-It und sein größter Investor haben den Vertrag unterschrieben."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Each of the departments must submit ___ budget by Friday.",
+          "answer": [
+            "its"
+          ],
+          "options": [
+            "their",
+            "it's"
+          ],
+          "hint": "(its / their)"
+        },
+        {
+          "sentence": "The audit team presented ___ findings to the board.",
+          "answer": [
+            "its"
+          ],
+          "options": [
+            "their",
+            "it's"
+          ],
+          "hint": "(its / their - the team as one unit)"
+        },
+        {
+          "sentence": "Neither the manager nor the employees ___ happy with the plan.",
+          "answer": [
+            "were"
+          ],
+          "options": [
+            "was",
+            "is"
+          ],
+          "hint": "(was / were)"
+        },
+        {
+          "sentence": "Neither the employees nor the manager ___ happy with the plan.",
+          "answer": [
+            "was"
+          ],
+          "options": [
+            "were",
+            "are"
+          ],
+          "hint": "(was / were)"
+        },
+        {
+          "sentence": "Our supplier has increased ___ prices.",
+          "answer": [
+            "its"
+          ],
+          "options": [
+            "their",
+            "it's"
+          ],
+          "hint": "(its / their)"
+        },
+        {
+          "sentence": "Everyone should bring ___ own laptop.",
+          "answer": [
+            "his or her",
+            "their"
+          ],
+          "options": [
+            "its",
+            "they"
+          ]
+        }
+      ],
+      "translate": [
+        {
+          "de": "Jede Abteilung hat ihr eigenes Budget.",
+          "answer": [
+            "Each department has its own budget.",
+            "Every department has its own budget."
+          ]
+        },
+        {
+          "de": "Die Firma hat ihren Sitz in Wien.",
+          "answer": [
+            "The company has its headquarters in Vienna.",
+            "The company has its head office in Vienna.",
+            "The company is based in Vienna."
+          ]
+        },
+        {
+          "de": "Weder Tom noch ich wussten es.",
+          "answer": [
+            "Neither Tom nor I knew.",
+            "Neither Tom nor I knew it.",
+            "Neither Tom nor I knew about it."
+          ]
+        },
+        {
+          "de": "Jeder hat seine Meinung.",
+          "answer": [
+            "Everyone has his or her opinion.",
+            "Everyone has their opinion.",
+            "Everyone has their own opinion.",
+            "Everybody has their opinion.",
+            "Everyone has his or her own opinion."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Each group has their meeting on Monday.",
+          "correct": [
+            "Each group has its meeting on Monday."
+          ],
+          "why": "each = singular"
+        },
+        {
+          "wrong": "The team sent us their choice.",
+          "correct": [
+            "The team sent us its choice."
+          ],
+          "why": "team as one unit (course test)"
+        },
+        {
+          "wrong": "A customer should check their invoice before he pays.",
+          "correct": [
+            "A customer should check his or her invoice before he or she pays.",
+            "A customer should check their invoice before they pay."
+          ],
+          "why": "be consistent",
+          "task": "Use a consistent form."
+        },
+        {
+          "wrong": "When the CEO met the manager, he was late.",
+          "correct": [
+            "When the CEO met the manager, the manager was late.",
+            "When the CEO met the manager, the CEO was late."
+          ],
+          "why": "unclear reference: name the person",
+          "task": "Make the reference clear."
+        },
+        {
+          "wrong": "Siemens announced their new strategy yesterday.",
+          "correct": [
+            "Siemens announced its new strategy yesterday."
+          ],
+          "why": "companies are normally it"
+        },
+        {
+          "wrong": "Neither the CEO nor the managers was informed.",
+          "correct": [
+            "Neither the CEO nor the managers were informed."
+          ],
+          "why": "neither ... nor: verb agrees with the nearer subject"
+        }
+      ]
+    },
+    {
+      "id": "possessive-s",
+      "learnType": "form",
+      "name": "Possessive nouns: 's or '?",
+      "use": "The apostrophe shows that something belongs to someone. 's is typical for people, organisations, animals, places and time. For things, use an of-phrase.",
+      "form": "singular + 's: the manager's report / plural in -s + ': the managers' offices / irregular plural + 's: children's, people's / names in -s: Williams's or Williams' / compounds: my brother-in-law's office / joint: Tom and Jerry's company / separate: Tom's and Jerry's cars / time: a day's work, two weeks' notice",
+      "note": "Things: the door of the office, the end of the year (not the office's door). For people and groups 's is more natural: the public's concerns.",
+      "examples": [
+        {
+          "sentence": "The company's profits rose by 8%.",
+          "translation": "Die Gewinne der Firma stiegen um 8 %."
+        },
+        {
+          "sentence": "The shareholders' meeting is in May.",
+          "translation": "Die Hauptversammlung ist im Mai."
+        },
+        {
+          "sentence": "The children's department is on the second floor.",
+          "translation": "Die Kinderabteilung ist im zweiten Stock."
+        },
+        {
+          "sentence": "Tom and Jerry's company has 40 employees.",
+          "translation": "Die Firma von Tom und Jerry hat 40 Mitarbeiter."
+        },
+        {
+          "sentence": "She gave two weeks' notice.",
+          "translation": "Sie hat mit zwei Wochen Frist gekündigt."
+        },
+        {
+          "sentence": "Germany's exports fell last year.",
+          "translation": "Deutschlands Exporte sind letztes Jahr gesunken."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "the ___ policy",
+          "answer": [
+            "company's"
+          ],
+          "options": [
+            "companys",
+            "companies'"
+          ],
+          "hint": "(the policy of the company)"
+        },
+        {
+          "sentence": "the ___ offices",
+          "answer": [
+            "managers'"
+          ],
+          "options": [
+            "managers",
+            "manager's"
+          ],
+          "hint": "(the offices of the managers)"
+        },
+        {
+          "sentence": "the ___ opinions",
+          "answer": [
+            "people's"
+          ],
+          "options": [
+            "peoples'",
+            "peoples"
+          ],
+          "hint": "(the opinions of the people)"
+        },
+        {
+          "sentence": "I need two ___ notice.",
+          "answer": [
+            "weeks'"
+          ],
+          "options": [
+            "weeks",
+            "week's"
+          ],
+          "hint": "(a notice of two weeks)"
+        },
+        {
+          "sentence": "This is my ___ office.",
+          "answer": [
+            "brother-in-law's"
+          ],
+          "options": [
+            "brothers-in-law",
+            "brother's-in-law"
+          ],
+          "hint": "(the office of my brother-in-law)"
+        },
+        {
+          "sentence": "The ___ toilets are on the left.",
+          "answer": [
+            "women's"
+          ],
+          "options": [
+            "womens'",
+            "womens"
+          ],
+          "hint": "(the toilets for women)"
+        },
+        {
+          "sentence": "Anna and ___ flat is near the station.",
+          "answer": [
+            "Ben's"
+          ],
+          "options": [
+            "Bens",
+            "Ben"
+          ],
+          "hint": "(one flat that belongs to both)"
+        },
+        {
+          "sentence": "It was a good ___ work.",
+          "answer": [
+            "day's"
+          ],
+          "options": [
+            "days",
+            "days'"
+          ],
+          "hint": "(the work of one day)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Das ist das Büro meiner Chefin.",
+          "answer": [
+            "That is my boss's office.",
+            "That's my boss's office.",
+            "This is my boss's office.",
+            "That is my boss' office.",
+            "This is my boss' office."
+          ]
+        },
+        {
+          "de": "Die Meinungen der Kunden sind wichtig.",
+          "answer": [
+            "The customers' opinions are important.",
+            "Customers' opinions are important.",
+            "The opinions of the customers are important."
+          ]
+        },
+        {
+          "de": "Der Gewinn der Firma ist gestiegen.",
+          "answer": [
+            "The company's profit has risen.",
+            "The company's profit rose.",
+            "The company's profit has increased.",
+            "The company's profits have risen.",
+            "The company's profit increased."
+          ]
+        },
+        {
+          "de": "Das Spielzeug der Kinder liegt überall.",
+          "answer": [
+            "The children's toys are everywhere.",
+            "The children's toys are lying everywhere."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "the childrens' toys",
+          "correct": [
+            "the children's toys"
+          ],
+          "why": "irregular plural + 's"
+        },
+        {
+          "wrong": "the concerns of the public",
+          "correct": [
+            "the public's concerns"
+          ],
+          "why": "'s for people / groups (more natural)",
+          "task": "Rewrite with 's."
+        },
+        {
+          "wrong": "the office's door",
+          "correct": [
+            "the door of the office"
+          ],
+          "why": "things: of-phrase"
+        },
+        {
+          "wrong": "All the employee's cars are in the garage.",
+          "correct": [
+            "All the employees' cars are in the garage."
+          ],
+          "why": "plural in -s + '"
+        }
+      ]
+    },
+    {
+      "id": "apostrophe-traps",
+      "learnType": "compare",
+      "name": "it's or its? who's or whose? Plurals",
+      "use": "Contractions have an apostrophe (it's = it is / it has). Possessive pronouns never do (its, whose, your, their). Plural forms never take an apostrophe.",
+      "form": "it's = it is / it has; its = belonging to it / who's = who is / who has; whose = belonging to whom / you're = you are; your = belonging to you / they're = they are; their = belonging to them; there = place / there is / plurals: CEOs, PDFs, KPIs, the 1990s",
+      "note": "Test: replace with it is / it has. If the sentence still works, write it's.",
+      "compare": {
+        "a": {
+          "label": "Contraction",
+          "sentence": "It's time to review the budget.",
+          "translation": "Es ist Zeit, das Budget zu prüfen."
+        },
+        "b": {
+          "label": "Possessive",
+          "sentence": "The company announced its results.",
+          "translation": "Die Firma hat ihre Ergebnisse bekannt gegeben."
+        },
+        "difference": "Can you say it is / it has? -> it's. Does it mean belonging to it? -> its."
+      },
+      "examples": [
+        {
+          "sentence": "Whose laptop is this?",
+          "translation": "Wessen Laptop ist das?"
+        },
+        {
+          "sentence": "Who's coming to the meeting?",
+          "translation": "Wer kommt zum Meeting?"
+        },
+        {
+          "sentence": "You're right about your figures.",
+          "translation": "Du hast recht mit deinen Zahlen."
+        },
+        {
+          "sentence": "They're presenting their results over there.",
+          "translation": "Sie präsentieren dort drüben ihre Ergebnisse."
+        },
+        {
+          "sentence": "We hired two new CEOs in the 1990s.",
+          "translation": "Wir haben in den 1990ern zwei neue CEOs eingestellt."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "The company announced ___ results this morning.",
+          "answer": [
+            "its"
+          ],
+          "options": [
+            "it's",
+            "its'"
+          ],
+          "hint": "(its / it's)"
+        },
+        {
+          "sentence": "___ laptop is this? It was left in the meeting room.",
+          "answer": [
+            "Whose"
+          ],
+          "options": [
+            "Who's",
+            "Whos"
+          ],
+          "hint": "(who's / whose)"
+        },
+        {
+          "sentence": "___ been a difficult year for the industry.",
+          "answer": [
+            "It's"
+          ],
+          "options": [
+            "Its",
+            "Its'"
+          ],
+          "hint": "(its / it's)"
+        },
+        {
+          "sentence": "___ in charge of the new project?",
+          "answer": [
+            "Who's"
+          ],
+          "options": [
+            "Whose",
+            "Whos"
+          ],
+          "hint": "(who's / whose)"
+        },
+        {
+          "sentence": "I think ___ late for the train.",
+          "answer": [
+            "they're"
+          ],
+          "options": [
+            "their",
+            "there"
+          ],
+          "hint": "(they're / their / there)"
+        },
+        {
+          "sentence": "Please send me ___ address.",
+          "answer": [
+            "your"
+          ],
+          "options": [
+            "you're",
+            "yours"
+          ],
+          "hint": "(your / you're)"
+        },
+        {
+          "sentence": "We need three new ___ for the dashboard.",
+          "answer": [
+            "KPIs"
+          ],
+          "options": [
+            "KPI's",
+            "KPIs'"
+          ],
+          "hint": "(plural of KPI)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Es ist zu spät.",
+          "answer": [
+            "It's too late.",
+            "It is too late."
+          ]
+        },
+        {
+          "de": "Wessen Idee war das?",
+          "answer": [
+            "Whose idea was that?",
+            "Whose idea was it?"
+          ]
+        },
+        {
+          "de": "Die Firma hat ihren Namen geändert.",
+          "answer": [
+            "The company has changed its name.",
+            "The company changed its name."
+          ]
+        },
+        {
+          "de": "Sie sind dort drüben.",
+          "answer": [
+            "They're over there.",
+            "They are over there."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "The company announced it's results.",
+          "correct": [
+            "The company announced its results."
+          ],
+          "why": "its = belonging to it"
+        },
+        {
+          "wrong": "Our CEO's are attending the summit.",
+          "correct": [
+            "Our CEOs are attending the summit."
+          ],
+          "why": "no apostrophe for plurals"
+        },
+        {
+          "wrong": "The company's CEO's are attending the summit.",
+          "correct": [
+            "The company's CEOs are attending the summit."
+          ],
+          "why": "no apostrophe for plurals"
+        },
+        {
+          "wrong": "Who's car is parked outside?",
+          "correct": [
+            "Whose car is parked outside?"
+          ],
+          "why": "whose = belonging to whom"
+        },
+        {
+          "wrong": "Their going to call us tomorrow.",
+          "correct": [
+            "They're going to call us tomorrow."
+          ],
+          "why": "they're = they are"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "The brand has lost ___ appeal.",
+          "options": [
+            "its",
+            "it's"
+          ],
+          "answer": "its",
+          "why": "belonging to it -> its",
+          "reasons": [
+            "it is / it has -> it's"
+          ]
+        },
+        {
+          "sentence": "___ the person who wrote the email?",
+          "options": [
+            "Who's",
+            "Whose"
+          ],
+          "answer": "Who's",
+          "why": "who is -> who's",
+          "reasons": [
+            "belonging to whom -> whose"
+          ]
+        },
+        {
+          "sentence": "___ going to love the new office.",
+          "options": [
+            "You're",
+            "Your"
+          ],
+          "answer": "You're",
+          "why": "you are -> you're",
+          "reasons": [
+            "belonging to you -> your"
+          ]
+        }
+      ]
+    }
+  ]
+}
