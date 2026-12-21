@@ -1,4 +1,4 @@
-import { catalogFileSchema, libraryChapterSchema } from './chapter';
+import { catalogFileSchema, libraryChapterSchema, libraryVocabChapterSchema } from './chapter';
 import { strictSentence } from '../grammar/tasks';
 
 /**
@@ -98,6 +98,28 @@ export function checkChapter(raw: unknown, fileId: string): string[] {
   return errors;
 }
 
+/** Prüft ein Vokabel-Paket (Katalog-mode „vocab“); `fileId` ist der Dateiname ohne .json. */
+export function checkVocabChapter(raw: unknown, fileId: string): string[] {
+  const parsed = libraryVocabChapterSchema.safeParse(raw);
+  if (!parsed.success) return parsed.error.issues.map((i) => `${fileId}: Schema – ${i.path.join('.')}: ${i.message}`);
+  const errors: string[] = [];
+  const chapter = parsed.data;
+  if (chapter.id !== fileId) errors.push(`${fileId}: id „${chapter.id}“ passt nicht zum Dateinamen`);
+  for (const s of allStrings(raw)) if (TYPOGRAPHIC.test(s)) errors.push(`${fileId}: typografischer Apostroph in „${s}“`);
+  const ids = new Set<string>();
+  const forms = new Map<string, string>();
+  for (const c of chapter.cards) {
+    if (ids.has(c.id)) errors.push(`${fileId}/${c.id}: Karten-id doppelt`);
+    ids.add(c.id);
+    const key = strictSentence(c.en[0]!).toLocaleLowerCase();
+    const prev = forms.get(key);
+    if (prev) errors.push(`${fileId}/${c.id}: Hauptform doppelt (schon in ${prev}): „${c.en[0]}“`);
+    else forms.set(key, c.id);
+    if (new Set(c.en.map((e) => strictSentence(e).toLocaleLowerCase())).size !== c.en.length) errors.push(`${fileId}/${c.id}: Form doppelt in „en“`);
+  }
+  return errors;
+}
+
 /** Prüft Katalog und alle Kapitel-Dateien. `files`: Dateiname ohne .json → Inhalt */
 export function checkContent(catalogRaw: unknown, files: Record<string, unknown>): string[] {
   const errors: string[] = [];
@@ -113,11 +135,9 @@ export function checkContent(catalogRaw: unknown, files: Record<string, unknown>
       errors.push(`catalog: Datei ${e.id}.json fehlt`);
       continue;
     }
-    if (e.mode === 'grammar') {
-      errors.push(...checkChapter(file, e.id));
-      const title = (file as Raw).title;
-      if (title !== e.title) errors.push(`${e.id}: Titel „${String(title)}“ ≠ Katalog „${e.title}“`);
-    }
+    errors.push(...(e.mode === 'grammar' ? checkChapter(file, e.id) : checkVocabChapter(file, e.id)));
+    const title = (file as Raw).title;
+    if (title !== e.title) errors.push(`${e.id}: Titel „${String(title)}“ ≠ Katalog „${e.title}“`);
   }
   for (const id of Object.keys(files)) if (!ids.has(id)) errors.push(`${id}.json steht nicht im Katalog`);
   return errors;

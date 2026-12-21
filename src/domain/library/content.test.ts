@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { checkChapter, checkContent } from './checkContent';
+import { checkChapter, checkContent, checkVocabChapter } from './checkContent';
 
 /** Echte Inhalte aus api/_content/grammar – auch über `npm run check:content` */
 const DIR = join(process.cwd(), 'api', '_content', 'grammar');
@@ -74,5 +74,17 @@ describe('check:content – Regeln', () => {
     expect(checkContent(cat, { c: chapter([topic()]) })).toEqual([]);
     expect(checkContent(cat, {}).join()).toMatch(/fehlt/);
     expect(checkContent(cat, { c: chapter([topic()]), d: chapter([topic()]) }).join()).toMatch(/nicht im Katalog/);
+  });
+  it('Vokabel-Pakete: Schema, Dateiname, doppelte ids und Formen', () => {
+    const pack = (cards: unknown[]) => ({ format: 'explain-it-vocab-library', id: 'v', version: 1, title: 'V', language: 'Englisch', cards });
+    const go = { id: 'go', en: ['go - went - gone'], de: ['gehen'] };
+    expect(checkVocabChapter(pack([go]), 'v')).toEqual([]);
+    expect(checkVocabChapter(pack([go]), 'x').join()).toMatch(/Dateinamen/);
+    expect(checkVocabChapter(pack([go, { ...go }]), 'v').join()).toMatch(/Karten-id doppelt/);
+    expect(checkVocabChapter(pack([go, { ...go, id: 'go2' }]), 'v').join()).toMatch(/Hauptform doppelt/);
+    expect(checkVocabChapter(pack([{ ...go, de: [] }]), 'v').join()).toMatch(/Schema/);
+    const cat = { chapters: [{ id: 'v', title: 'V', order: 18, section: 'course', mode: 'vocab' }] };
+    expect(checkContent(cat, { v: pack([go]) })).toEqual([]);
+    expect(checkContent(cat, { v: { ...pack([go]), title: 'W' } }).join()).toMatch(/Titel/);
   });
 });

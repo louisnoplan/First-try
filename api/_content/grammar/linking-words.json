@@ -1,0 +1,648 @@
+{
+  "format": "explain-it-grammar-library",
+  "id": "linking-words",
+  "version": 1,
+  "title": "Linking Words",
+  "language": "Englisch",
+  "topics": [
+    {
+      "id": "contrast",
+      "learnType": "compare",
+      "name": "although, despite, however",
+      "use": "All of these express a contrast, but they take different structures. although / even though / though + clause. despite / in spite of + noun or -ing. however / nevertheless start a new sentence and are followed by a comma. whereas / while compare two facts.",
+      "form": "although + subject + verb. despite / in spite of + noun / -ing / the fact that. Sentence. However, ... whereas / while + clause (comparison).",
+      "note": "despite never takes of: despite the rain, in spite of the rain. but joins two clauses in one sentence; however usually starts a new one.",
+      "compare": {
+        "a": {
+          "label": "although + clause",
+          "sentence": "Although the train was late, we arrived on time.",
+          "translation": "Obwohl der Zug Verspätung hatte, kamen wir pünktlich an."
+        },
+        "b": {
+          "label": "despite + noun",
+          "sentence": "Despite the delay, we arrived on time.",
+          "translation": "Trotz der Verspätung kamen wir pünktlich an."
+        },
+        "difference": "Is a subject and verb following? -> although. Only a noun or -ing form? -> despite / in spite of."
+      },
+      "examples": [
+        {
+          "sentence": "In spite of the bad weather, the event was a success.",
+          "translation": "Trotz des schlechten Wetters war die Veranstaltung ein Erfolg."
+        },
+        {
+          "sentence": "Sales rose in May. However, profits fell.",
+          "translation": "Der Umsatz stieg im Mai. Die Gewinne sanken jedoch."
+        },
+        {
+          "sentence": "Tom likes coffee, whereas his wife prefers tea.",
+          "translation": "Tom mag Kaffee, während seine Frau lieber Tee trinkt."
+        },
+        {
+          "sentence": "Even though she was ill, she gave the presentation.",
+          "translation": "Obwohl sie krank war, hielt sie die Präsentation."
+        },
+        {
+          "sentence": "Despite having little time, he finished the report.",
+          "translation": "Obwohl er wenig Zeit hatte, stellte er den Bericht fertig."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "___ it was expensive, we bought the tickets.",
+          "answer": [
+            "Although",
+            "Even though",
+            "Though"
+          ],
+          "options": [
+            "Despite",
+            "However"
+          ],
+          "hint": "(obwohl)"
+        },
+        {
+          "sentence": "___ the noise, I managed to sleep.",
+          "answer": [
+            "Despite",
+            "In spite of"
+          ],
+          "options": [
+            "Although",
+            "Despite of"
+          ],
+          "hint": "(trotz)"
+        },
+        {
+          "sentence": "The plan is good. ___, it is too expensive.",
+          "answer": [
+            "However",
+            "Nevertheless"
+          ],
+          "options": [
+            "Although",
+            "Despite"
+          ],
+          "hint": "(jedoch)"
+        },
+        {
+          "sentence": "She is very quiet, ___ her brother talks all the time.",
+          "answer": [
+            "whereas",
+            "while"
+          ],
+          "options": [
+            "despite",
+            "however"
+          ],
+          "hint": "(während, Vergleich)"
+        },
+        {
+          "sentence": "In spite ___ the rain, we went for a walk.",
+          "answer": [
+            "of"
+          ],
+          "options": [
+            "at",
+            "from"
+          ],
+          "hint": "(In spite ...)"
+        },
+        {
+          "sentence": "Despite ___ hard, he failed the exam.",
+          "answer": [
+            "studying"
+          ],
+          "options": [
+            "study",
+            "he studied"
+          ],
+          "hint": "(study)"
+        },
+        {
+          "sentence": "Despite the fact ___ he was tired, he kept working.",
+          "answer": [
+            "that"
+          ],
+          "options": [
+            "which",
+            "of"
+          ],
+          "hint": "(Despite the fact ...)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Obwohl es regnete, spielten wir weiter.",
+          "answer": [
+            "Although it was raining, we kept playing.",
+            "Although it was raining, we continued playing.",
+            "Even though it was raining, we kept playing.",
+            "Although it rained, we kept playing.",
+            "Though it was raining, we kept playing.",
+            "Although it was raining, we continued to play."
+          ]
+        },
+        {
+          "de": "Trotz des Staus kamen wir pünktlich.",
+          "answer": [
+            "Despite the traffic jam, we arrived on time.",
+            "In spite of the traffic jam, we arrived on time.",
+            "Despite the traffic jam, we were on time.",
+            "In spite of the traffic jam, we were on time.",
+            "Despite the traffic, we arrived on time."
+          ]
+        },
+        {
+          "de": "Das Hotel war schön. Es war jedoch sehr laut.",
+          "answer": [
+            "The hotel was nice. However, it was very noisy.",
+            "The hotel was nice. However, it was very loud.",
+            "The hotel was beautiful. However, it was very noisy.",
+            "The hotel was beautiful. However, it was very loud."
+          ]
+        },
+        {
+          "de": "Ich arbeite gern früh, während mein Kollege lieber spät arbeitet.",
+          "answer": [
+            "I like working early, whereas my colleague prefers working late.",
+            "I like working early, while my colleague prefers working late.",
+            "I like to work early, whereas my colleague prefers to work late.",
+            "I like to work early, while my colleague prefers to work late.",
+            "I like working early, whereas my colleague prefers to work late.",
+            "I like to work early, whereas my colleague prefers working late."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Despite of the rain, we played tennis.",
+          "correct": [
+            "Despite the rain, we played tennis.",
+            "In spite of the rain, we played tennis."
+          ],
+          "why": "despite without of"
+        },
+        {
+          "wrong": "Although the bad weather, we went out.",
+          "correct": [
+            "Despite the bad weather, we went out.",
+            "In spite of the bad weather, we went out."
+          ],
+          "why": "noun only -> despite / in spite of"
+        },
+        {
+          "wrong": "Despite it was late, she called me.",
+          "correct": [
+            "Although it was late, she called me.",
+            "Even though it was late, she called me."
+          ],
+          "why": "clause -> although"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "___ the bad reviews, the film was a hit.",
+          "options": [
+            "Despite",
+            "Although"
+          ],
+          "answer": "Despite",
+          "why": "noun only -> despite",
+          "reasons": [
+            "clause -> although"
+          ]
+        },
+        {
+          "sentence": "___ the reviews were bad, the film was a hit.",
+          "options": [
+            "Although",
+            "Despite"
+          ],
+          "answer": "Although",
+          "why": "subject + verb -> although",
+          "reasons": [
+            "noun only -> despite"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reason-result",
+      "learnType": "compare",
+      "name": "because, because of, so, therefore",
+      "use": "because / as / since give a reason and are followed by a clause; because of / due to / owing to are followed by a noun. so, therefore and as a result introduce a result.",
+      "form": "because / as / since + subject + verb. because of / due to + noun. ..., so + clause. Sentence. Therefore, / As a result, ...",
+      "note": "due to is more formal than because of. so (result) is not the same as so that (purpose).",
+      "compare": {
+        "a": {
+          "label": "because + clause",
+          "sentence": "The flight was cancelled because the weather was bad.",
+          "translation": "Der Flug wurde gestrichen, weil das Wetter schlecht war."
+        },
+        "b": {
+          "label": "because of + noun",
+          "sentence": "The flight was cancelled because of the bad weather.",
+          "translation": "Der Flug wurde wegen des schlechten Wetters gestrichen."
+        },
+        "difference": "Subject + verb -> because. Only a noun -> because of / due to."
+      },
+      "examples": [
+        {
+          "sentence": "As it was late, we took a taxi.",
+          "translation": "Da es spät war, nahmen wir ein Taxi."
+        },
+        {
+          "sentence": "The meeting was postponed due to illness.",
+          "translation": "Die Besprechung wurde wegen Krankheit verschoben."
+        },
+        {
+          "sentence": "I was tired, so I went to bed early.",
+          "translation": "Ich war müde, also ging ich früh ins Bett."
+        },
+        {
+          "sentence": "Costs have risen. Therefore, prices will go up.",
+          "translation": "Die Kosten sind gestiegen. Deshalb werden die Preise steigen."
+        },
+        {
+          "sentence": "The roads were icy. As a result, there were many accidents.",
+          "translation": "Die Straßen waren glatt. Infolgedessen gab es viele Unfälle."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "We stayed at home ___ the storm.",
+          "answer": [
+            "because of",
+            "due to",
+            "owing to"
+          ],
+          "options": [
+            "because",
+            "since"
+          ],
+          "hint": "(wegen)"
+        },
+        {
+          "sentence": "We stayed at home ___ it was stormy.",
+          "answer": [
+            "because",
+            "as",
+            "since"
+          ],
+          "options": [
+            "because of",
+            "due to"
+          ],
+          "hint": "(weil)"
+        },
+        {
+          "sentence": "It was raining, ___ we took the bus.",
+          "answer": [
+            "so"
+          ],
+          "options": [
+            "because",
+            "therefore of"
+          ],
+          "hint": "(also)"
+        },
+        {
+          "sentence": "The company lost money. ___, it closed two stores.",
+          "answer": [
+            "Therefore",
+            "As a result",
+            "Consequently"
+          ],
+          "options": [
+            "Because",
+            "Because of"
+          ],
+          "hint": "(deshalb)"
+        },
+        {
+          "sentence": "The delay was due ___ a technical problem.",
+          "answer": [
+            "to"
+          ],
+          "options": [
+            "of",
+            "from"
+          ],
+          "hint": "(due ...)"
+        },
+        {
+          "sentence": "___ he had no ticket, he couldn't get in.",
+          "answer": [
+            "As",
+            "Since",
+            "Because"
+          ],
+          "options": [
+            "Because of",
+            "So"
+          ],
+          "hint": "(da)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Wegen des Streiks fuhren keine Züge.",
+          "answer": [
+            "Because of the strike, there were no trains.",
+            "Due to the strike, there were no trains.",
+            "Because of the strike, no trains were running.",
+            "Due to the strike, no trains were running.",
+            "Owing to the strike, there were no trains."
+          ]
+        },
+        {
+          "de": "Ich rief an, weil ich Hilfe brauchte.",
+          "answer": [
+            "I called because I needed help.",
+            "I phoned because I needed help.",
+            "I rang because I needed help."
+          ]
+        },
+        {
+          "de": "Es war kalt, also blieben wir drinnen.",
+          "answer": [
+            "It was cold, so we stayed inside.",
+            "It was cold, so we stayed indoors.",
+            "It was cold, so we stayed in."
+          ]
+        },
+        {
+          "de": "Die Preise stiegen. Deshalb kauften wir weniger.",
+          "answer": [
+            "Prices rose. Therefore, we bought less.",
+            "Prices went up. Therefore, we bought less.",
+            "Prices rose. As a result, we bought less.",
+            "Prices went up. As a result, we bought less.",
+            "The prices rose. Therefore, we bought less."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "We were late because the traffic.",
+          "correct": [
+            "We were late because of the traffic.",
+            "We were late due to the traffic."
+          ],
+          "why": "noun only -> because of"
+        },
+        {
+          "wrong": "She left early because of she was ill.",
+          "correct": [
+            "She left early because she was ill."
+          ],
+          "why": "clause -> because"
+        },
+        {
+          "wrong": "It was late, because we went home.",
+          "correct": [
+            "It was late, so we went home."
+          ],
+          "why": "result -> so; reason -> because"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "The game was cancelled ___ the snow.",
+          "options": [
+            "because of",
+            "because"
+          ],
+          "answer": "because of",
+          "why": "noun only -> because of",
+          "reasons": [
+            "clause -> because"
+          ]
+        },
+        {
+          "sentence": "I missed the bus, ___ I was late for work.",
+          "options": [
+            "so",
+            "because"
+          ],
+          "answer": "so",
+          "why": "result -> so",
+          "reasons": [
+            "reason -> because"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "purpose-sequence",
+      "learnType": "compare",
+      "name": "to, so that, in order to; first, then, finally",
+      "use": "Purpose: to / in order to + infinitive (same subject), so that + clause (often with can / could / will / would). Sequence: first(ly), then, next, after that, finally. Addition: also, in addition, moreover, as well as.",
+      "form": "to / in order to / so as to + infinitive. so that + subject + can / could / would. not to / in order not to. First, ... Then ... After that, ... Finally, ...",
+      "note": "for + -ing describes the general use of a thing (a knife for cutting), not a person's purpose: I came here to learn, not for learn.",
+      "compare": {
+        "a": {
+          "label": "to + infinitive",
+          "sentence": "I'm saving money to buy a car.",
+          "translation": "Ich spare Geld, um ein Auto zu kaufen."
+        },
+        "b": {
+          "label": "so that + clause",
+          "sentence": "I'm saving money so that my children can study.",
+          "translation": "Ich spare Geld, damit meine Kinder studieren können."
+        },
+        "difference": "Same subject and a simple aim -> to. A new subject or a modal verb -> so that."
+      },
+      "examples": [
+        {
+          "sentence": "She left early in order to catch the train.",
+          "translation": "Sie ging früh, um den Zug zu erwischen."
+        },
+        {
+          "sentence": "Speak slowly so that everyone can understand you.",
+          "translation": "Sprich langsam, damit dich alle verstehen können."
+        },
+        {
+          "sentence": "First, open the app. Then, enter your code.",
+          "translation": "Öffne zuerst die App. Gib dann deinen Code ein."
+        },
+        {
+          "sentence": "Finally, we would like to thank our sponsors.",
+          "translation": "Zum Schluss möchten wir unseren Sponsoren danken."
+        },
+        {
+          "sentence": "In addition, the hotel offers free parking.",
+          "translation": "Außerdem bietet das Hotel kostenlose Parkplätze."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "I went to the shop ___ buy some milk.",
+          "answer": [
+            "to",
+            "in order to"
+          ],
+          "options": [
+            "for",
+            "for to"
+          ],
+          "hint": "(um ... zu)"
+        },
+        {
+          "sentence": "I'll write it down ___ I don't forget.",
+          "answer": [
+            "so that"
+          ],
+          "options": [
+            "to",
+            "for"
+          ],
+          "hint": "(damit)"
+        },
+        {
+          "sentence": "He whispered in order ___ wake the baby.",
+          "answer": [
+            "not to"
+          ],
+          "options": [
+            "to not",
+            "don't"
+          ],
+          "hint": "(um nicht ... zu)"
+        },
+        {
+          "sentence": "___, mix the flour and the sugar. Then add the eggs.",
+          "answer": [
+            "First",
+            "Firstly",
+            "First of all"
+          ],
+          "options": [
+            "Finally",
+            "At last"
+          ],
+          "hint": "(zuerst)"
+        },
+        {
+          "sentence": "The flat is cheap. ___, it is close to the station.",
+          "answer": [
+            "In addition",
+            "Moreover",
+            "Furthermore",
+            "Also"
+          ],
+          "options": [
+            "However",
+            "Therefore"
+          ],
+          "hint": "(außerdem)"
+        },
+        {
+          "sentence": "We arrived early ___ we could get good seats.",
+          "answer": [
+            "so that"
+          ],
+          "options": [
+            "for",
+            "in order to"
+          ],
+          "hint": "(damit)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich lerne Englisch, um im Ausland zu arbeiten.",
+          "answer": [
+            "I'm learning English to work abroad.",
+            "I am learning English to work abroad.",
+            "I'm learning English in order to work abroad.",
+            "I am learning English in order to work abroad.",
+            "I learn English to work abroad.",
+            "I learn English in order to work abroad."
+          ]
+        },
+        {
+          "de": "Ich rufe dich an, damit du Bescheid weißt.",
+          "answer": [
+            "I'll call you so that you know.",
+            "I will call you so that you know.",
+            "I'll call you so you know.",
+            "I'll phone you so that you know.",
+            "I'm calling you so that you know.",
+            "I call you so that you know."
+          ]
+        },
+        {
+          "de": "Zuerst lesen wir den Text.",
+          "answer": [
+            "First, we read the text.",
+            "First we read the text.",
+            "First, we'll read the text.",
+            "First, we will read the text.",
+            "Firstly, we read the text."
+          ]
+        },
+        {
+          "de": "Zum Schluss fassen wir zusammen.",
+          "answer": [
+            "Finally, we summarise.",
+            "Finally, we summarize.",
+            "Finally, we sum up.",
+            "Finally, we'll sum up.",
+            "Finally, we will sum up."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "I came to London for learn English.",
+          "correct": [
+            "I came to London to learn English."
+          ],
+          "why": "purpose -> to + infinitive"
+        },
+        {
+          "wrong": "I'm calling for to ask about the job.",
+          "correct": [
+            "I'm calling to ask about the job."
+          ],
+          "why": "purpose -> to, not for to"
+        },
+        {
+          "wrong": "At last, I'd like to thank you all for coming.",
+          "correct": [
+            "Finally, I'd like to thank you all for coming."
+          ],
+          "why": "last point in a list -> finally (at last = endlich)"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "She is learning English ___ get a better job.",
+          "options": [
+            "to",
+            "for"
+          ],
+          "answer": "to",
+          "why": "purpose of a person -> to + infinitive",
+          "reasons": [
+            "for + noun / -ing: use of a thing"
+          ]
+        },
+        {
+          "sentence": "Turn on the light ___ we can see.",
+          "options": [
+            "so that",
+            "to"
+          ],
+          "answer": "so that",
+          "why": "new subject + can -> so that",
+          "reasons": [
+            "same subject -> to"
+          ]
+        }
+      ]
+    }
+  ]
+}

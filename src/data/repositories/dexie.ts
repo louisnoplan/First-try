@@ -17,7 +17,9 @@ const active = <T extends { deletedAt?: string }>(x: T | undefined): x is T => !
 
 export const DEFAULT_NEW_PER_DAY = 15;
 
-const READ_ONLY = 'Themen aus der Grammatik-Bibliothek sind schreibgeschützt.';
+const READ_ONLY = 'Inhalte aus der Bibliothek sind schreibgeschützt.';
+/** Thema/Karte aus der Bibliothek (Grammatik-Kapitel oder Vokabel-Paket) */
+const fromLibrary = (c: Card): boolean => (c.kind === 'grammar' && !!c.libraryTopicId) || (c.kind === 'vocab' && !!c.libraryCardId);
 /** Eigene Grammatik gibt es nicht mehr – sie kommt aus der Bibliothek (Englisch → Grammatik). */
 export const OWN_GRAMMAR = 'Eigene Grammatik lässt sich nicht mehr anlegen. Die englische Grammatik lädst du unter Englisch → Grammatik.';
 
@@ -150,7 +152,7 @@ export function createCardRepository(db: AppDatabase): CardRepository {
     async update(id, patch) {
       const card = await db.cards.get(id);
       if (!active(card)) throw new Error('Karte nicht gefunden.');
-      if (card.kind === 'grammar' && card.libraryTopicId) throw new Error(READ_ONLY);
+      if (fromLibrary(card)) throw new Error(READ_ONLY);
       validateCard({ ...card, ...patch, kind: card.kind } as Partial<NewCard> & { kind: Card['kind'] });
       const updated = { ...card, ...patch, kind: card.kind, id, updatedAt: nowIso() } as Card;
       await db.cards.put(updated);
@@ -160,8 +162,8 @@ export function createCardRepository(db: AppDatabase): CardRepository {
     async remove(id) {
       const now = nowIso();
       const card = await db.cards.get(id);
-      // Bibliotheks-Themen nur löschen, wenn sie veraltet sind (sonst das ganze Kapitel entfernen)
-      if (card?.kind === 'grammar' && card.libraryTopicId && !card.obsolete) throw new Error(READ_ONLY);
+      // Bibliotheks-Inhalte nur löschen, wenn sie veraltet sind (sonst das ganze Kapitel entfernen)
+      if (card && fromLibrary(card) && !(card.kind !== 'term' && card.obsolete)) throw new Error(READ_ONLY);
       await db.cards.update(id, { deletedAt: now, updatedAt: now });
     },
 

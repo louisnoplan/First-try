@@ -1,0 +1,899 @@
+{
+  "format": "explain-it-grammar-library",
+  "id": "passive",
+  "version": 2,
+  "title": "Passive",
+  "language": "Englisch",
+  "topics": [
+    {
+      "id": "passive-forms",
+      "learnType": "form",
+      "name": "The passive in all tenses",
+      "use": "The passive puts the action or the thing affected in focus, not the person who does it. It is formed with be in the right tense + past participle.",
+      "form": "present simple: is / are made. present progressive: is / are being made. past simple: was / were made. past progressive: was / were being made. present perfect: has / have been made. past perfect: had been made. future: will be made / is going to be made.",
+      "signalWords": [
+        "be + past participle",
+        "is being",
+        "has been",
+        "will be"
+      ],
+      "note": "Only the form of be changes; the past participle stays the same. Irregular participles: see Irregular Verbs.",
+      "examples": [
+        {
+          "sentence": "The invoices are sent every Friday.",
+          "translation": "Die Rechnungen werden jeden Freitag verschickt."
+        },
+        {
+          "sentence": "The office is being renovated at the moment.",
+          "translation": "Das Büro wird gerade renoviert."
+        },
+        {
+          "sentence": "The company was founded in 1985.",
+          "translation": "Die Firma wurde 1985 gegründet."
+        },
+        {
+          "sentence": "The contract has been signed.",
+          "translation": "Der Vertrag ist unterschrieben worden."
+        },
+        {
+          "sentence": "The results will be published next week.",
+          "translation": "Die Ergebnisse werden nächste Woche veröffentlicht."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Our products ___ in Poland.",
+          "answer": [
+            "are made"
+          ],
+          "options": [
+            "are making",
+            "made"
+          ],
+          "hint": "(make, present simple passive)"
+        },
+        {
+          "sentence": "The new bridge ___ right now.",
+          "answer": [
+            "is being built"
+          ],
+          "options": [
+            "is building",
+            "is built"
+          ],
+          "hint": "(build, present progressive passive)"
+        },
+        {
+          "sentence": "The meeting ___ last Monday.",
+          "answer": [
+            "was cancelled",
+            "was canceled"
+          ],
+          "options": [
+            "cancelled",
+            "has cancelled"
+          ],
+          "hint": "(cancel, past simple passive)"
+        },
+        {
+          "sentence": "Three new stores ___ this year.",
+          "answer": [
+            "have been opened"
+          ],
+          "options": [
+            "have opened been",
+            "were being opened"
+          ],
+          "hint": "(open, present perfect passive)"
+        },
+        {
+          "sentence": "The decision ___ before we arrived.",
+          "answer": [
+            "had been made"
+          ],
+          "options": [
+            "had made",
+            "was making"
+          ],
+          "hint": "(make, past perfect passive)"
+        },
+        {
+          "sentence": "The winner ___ tomorrow.",
+          "answer": [
+            "will be announced"
+          ],
+          "options": [
+            "will announce",
+            "will announced"
+          ],
+          "hint": "(announce, future passive)"
+        },
+        {
+          "sentence": "When I called, the system ___.",
+          "answer": [
+            "was being updated"
+          ],
+          "options": [
+            "was updating",
+            "has been updated"
+          ],
+          "hint": "(update, past progressive passive)"
+        },
+        {
+          "sentence": "English ___ all over the world.",
+          "answer": [
+            "is spoken"
+          ],
+          "options": [
+            "is speaking",
+            "speaks"
+          ],
+          "hint": "(speak, present simple passive)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Das Auto wird gerade repariert.",
+          "answer": [
+            "The car is being repaired.",
+            "The car is being repaired at the moment.",
+            "The car is being fixed."
+          ]
+        },
+        {
+          "de": "Die Firma wurde 2010 verkauft.",
+          "answer": [
+            "The company was sold in 2010.",
+            "The firm was sold in 2010."
+          ]
+        },
+        {
+          "de": "Der Bericht ist schon geschrieben worden.",
+          "answer": [
+            "The report has already been written.",
+            "The report has been written already."
+          ]
+        },
+        {
+          "de": "Die Preise werden erhöht.",
+          "answer": [
+            "Prices are being raised.",
+            "The prices are being raised.",
+            "Prices will be raised.",
+            "The prices will be raised.",
+            "Prices are going to be raised.",
+            "Prices are raised."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "The house was build in 1990.",
+          "correct": [
+            "The house was built in 1990."
+          ],
+          "why": "past participle: built"
+        },
+        {
+          "wrong": "The new software is install next week.",
+          "correct": [
+            "The new software will be installed next week.",
+            "The new software is being installed next week.",
+            "The new software is going to be installed next week."
+          ],
+          "why": "future passive: will be + past participle"
+        },
+        {
+          "wrong": "The documents have been send yesterday.",
+          "correct": [
+            "The documents were sent yesterday."
+          ],
+          "why": "yesterday -> past simple; participle sent"
+        },
+        {
+          "wrong": "The road is repairing at the moment.",
+          "correct": [
+            "The road is being repaired at the moment."
+          ],
+          "why": "progressive passive: is being + past participle"
+        }
+      ]
+    },
+    {
+      "id": "active-or-passive",
+      "learnType": "compare",
+      "name": "Active or passive?",
+      "use": "Use the passive when the action or result is more important than the person who does it, when the doer is unknown or obvious, or in formal and technical texts. Add by + agent only if the doer is important.",
+      "form": "active: subject does the action (Our team tested the app). passive: the object becomes the subject (The app was tested by our team). Only verbs with an object can be passive.",
+      "note": "German passive with man or werden: Man hat mir gesagt = I was told. Verbs without an object (arrive, happen, die) have no passive: The accident happened (not was happened).",
+      "compare": {
+        "a": {
+          "label": "Active: focus on the doer",
+          "sentence": "Our engineers developed the new engine.",
+          "translation": "Unsere Ingenieure haben den neuen Motor entwickelt."
+        },
+        "b": {
+          "label": "Passive: focus on the result",
+          "sentence": "The new engine was developed in Munich.",
+          "translation": "Der neue Motor wurde in München entwickelt."
+        },
+        "difference": "Who did it is important -> active. What happened or the result is important, or the doer is unknown -> passive (by + doer only if useful)."
+      },
+      "examples": [
+        {
+          "sentence": "My bike was stolen last night.",
+          "translation": "Mein Fahrrad wurde letzte Nacht gestohlen."
+        },
+        {
+          "sentence": "I was told that the meeting was cancelled.",
+          "translation": "Man hat mir gesagt, dass das Meeting abgesagt wurde."
+        },
+        {
+          "sentence": "The novel was written by a former banker.",
+          "translation": "Der Roman wurde von einem ehemaligen Banker geschrieben."
+        },
+        {
+          "sentence": "Something strange happened at the meeting.",
+          "translation": "Beim Meeting ist etwas Seltsames passiert."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "The samples ___ by an external lab.",
+          "answer": [
+            "were analysed",
+            "were analyzed"
+          ],
+          "options": [
+            "analysed",
+            "were analysing"
+          ],
+          "hint": "(analyse, past)"
+        },
+        {
+          "sentence": "Our CEO ___ the new strategy yesterday.",
+          "answer": [
+            "presented"
+          ],
+          "options": [
+            "was presented",
+            "has been presented"
+          ],
+          "hint": "(present, past)"
+        },
+        {
+          "sentence": "I ___ a new job last week.",
+          "answer": [
+            "was offered"
+          ],
+          "options": [
+            "offered",
+            "was offering"
+          ],
+          "hint": "(offer, past - man hat mir ... angeboten)"
+        },
+        {
+          "sentence": "The accident ___ on the motorway.",
+          "answer": [
+            "happened"
+          ],
+          "options": [
+            "was happened",
+            "has been happened"
+          ],
+          "hint": "(happen, past)"
+        },
+        {
+          "sentence": "Visitors ___ to wear a helmet.",
+          "answer": [
+            "are asked"
+          ],
+          "options": [
+            "ask",
+            "are asking"
+          ],
+          "hint": "(ask, present - Besucher werden gebeten)"
+        },
+        {
+          "sentence": "We ___ about the delay.",
+          "answer": [
+            "weren't informed"
+          ],
+          "options": [
+            "didn't inform",
+            "weren't informing"
+          ],
+          "hint": "(not inform, past - man hat uns nicht informiert)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Man hat uns eingeladen.",
+          "answer": [
+            "We were invited.",
+            "We have been invited.",
+            "We've been invited."
+          ]
+        },
+        {
+          "de": "Hier wird Englisch gesprochen.",
+          "answer": [
+            "English is spoken here."
+          ]
+        },
+        {
+          "de": "Das Bild wurde von einem Kind gemalt.",
+          "answer": [
+            "The picture was painted by a child.",
+            "The painting was painted by a child."
+          ]
+        },
+        {
+          "de": "Was ist mit deinem Auto passiert?",
+          "answer": [
+            "What happened to your car?",
+            "What has happened to your car?",
+            "What's happened to your car?"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "The meeting was happened yesterday.",
+          "correct": [
+            "The meeting happened yesterday."
+          ],
+          "why": "happen has no passive"
+        },
+        {
+          "wrong": "I was said that the price will rise.",
+          "correct": [
+            "I was told that the price will rise."
+          ],
+          "why": "tell + person -> I was told"
+        },
+        {
+          "wrong": "The letter was written from my manager.",
+          "correct": [
+            "The letter was written by my manager."
+          ],
+          "why": "agent: by"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "___ in this restaurant.",
+          "options": [
+            "Smoking is not allowed",
+            "Smoking does not allow"
+          ],
+          "answer": "Smoking is not allowed",
+          "why": "the rule is the focus, no doer -> passive",
+          "reasons": [
+            "the doer is the subject -> active"
+          ]
+        },
+        {
+          "sentence": "The bus ___ late.",
+          "options": [
+            "arrived",
+            "was arrived"
+          ],
+          "answer": "arrived",
+          "why": "arrive has no object -> no passive",
+          "reasons": [
+            "verbs with an object can be passive"
+          ]
+        },
+        {
+          "sentence": "Which sounds natural in a report?",
+          "options": [
+            "The survey was carried out in May.",
+            "Somebody carried out the survey in May."
+          ],
+          "answer": "The survey was carried out in May.",
+          "why": "doer unimportant, formal text -> passive",
+          "reasons": [
+            "doer important -> active"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "passive-with-modals",
+      "learnType": "form",
+      "name": "Passive with modal verbs",
+      "use": "After a modal verb, the passive is be + past participle; for the past it is have been + past participle.",
+      "form": "modal + be + past participle: must be signed, can be done, should be checked, may be delayed. modal + have been + past participle (past): should have been sent, could have been avoided, must have been lost.",
+      "note": "Also after going to, have to, need to: needs to be repaired, has to be paid.",
+      "examples": [
+        {
+          "sentence": "The form must be signed by both parties.",
+          "translation": "Das Formular muss von beiden Parteien unterschrieben werden."
+        },
+        {
+          "sentence": "This problem can be solved quickly.",
+          "translation": "Dieses Problem kann schnell gelöst werden."
+        },
+        {
+          "sentence": "The invoice should have been paid last week.",
+          "translation": "Die Rechnung hätte letzte Woche bezahlt werden sollen."
+        },
+        {
+          "sentence": "The accident could have been avoided.",
+          "translation": "Der Unfall hätte vermieden werden können."
+        },
+        {
+          "sentence": "The printer needs to be repaired.",
+          "translation": "Der Drucker muss repariert werden."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "All passwords must ___ every three months.",
+          "answer": [
+            "be changed"
+          ],
+          "options": [
+            "changed",
+            "being changed"
+          ],
+          "hint": "(change)"
+        },
+        {
+          "sentence": "The flight may ___ because of the storm.",
+          "answer": [
+            "be delayed"
+          ],
+          "options": [
+            "delayed",
+            "delay"
+          ],
+          "hint": "(delay)"
+        },
+        {
+          "sentence": "The files should ___ before the meeting - now it's too late.",
+          "answer": [
+            "have been sent"
+          ],
+          "options": [
+            "be sent",
+            "had been sent"
+          ],
+          "hint": "(send, past)"
+        },
+        {
+          "sentence": "This mistake could ___ easily.",
+          "answer": [
+            "have been avoided"
+          ],
+          "options": [
+            "be avoid",
+            "avoided"
+          ],
+          "hint": "(avoid, past)"
+        },
+        {
+          "sentence": "Tickets can ___ online.",
+          "answer": [
+            "be bought"
+          ],
+          "options": [
+            "buy",
+            "be buyed"
+          ],
+          "hint": "(buy)"
+        },
+        {
+          "sentence": "The rent has to ___ by the 3rd of each month.",
+          "answer": [
+            "be paid"
+          ],
+          "options": [
+            "pay",
+            "been paid"
+          ],
+          "hint": "(pay)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Das muss heute erledigt werden.",
+          "answer": [
+            "This must be done today.",
+            "That must be done today.",
+            "This has to be done today.",
+            "That has to be done today.",
+            "It must be done today.",
+            "It has to be done today."
+          ]
+        },
+        {
+          "de": "Der Vertrag kann gekündigt werden.",
+          "answer": [
+            "The contract can be terminated.",
+            "The contract can be cancelled.",
+            "The contract can be canceled."
+          ]
+        },
+        {
+          "de": "Das hätte früher gesagt werden sollen.",
+          "answer": [
+            "That should have been said earlier.",
+            "This should have been said earlier.",
+            "It should have been said earlier."
+          ]
+        },
+        {
+          "de": "Die Daten müssen geprüft werden.",
+          "answer": [
+            "The data must be checked.",
+            "The data has to be checked.",
+            "The data needs to be checked.",
+            "The data have to be checked."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "The report must finished by Friday.",
+          "correct": [
+            "The report must be finished by Friday."
+          ],
+          "why": "modal + be + past participle"
+        },
+        {
+          "wrong": "This can be do online.",
+          "correct": [
+            "This can be done online."
+          ],
+          "why": "past participle: done"
+        },
+        {
+          "wrong": "The goods should have be delivered yesterday.",
+          "correct": [
+            "The goods should have been delivered yesterday."
+          ],
+          "why": "past: have been + past participle"
+        }
+      ]
+    },
+    {
+      "id": "it-is-said-that",
+      "learnType": "form",
+      "name": "It is said that ... / He is said to ...",
+      "use": "With reporting verbs (say, believe, expect, think, know, report, consider) the passive reports general opinions without naming who holds them - typical of news and formal texts.",
+      "form": "It + passive + that-clause: It is said that the CEO will resign. Subject + passive + to-infinitive: The CEO is said to be ill. Past: The company is believed to have lost millions (to have + past participle).",
+      "note": "German: Man sagt, dass ... / Er soll krank sein. -> He is said to be ill.",
+      "examples": [
+        {
+          "sentence": "It is said that the company is for sale.",
+          "translation": "Man sagt, die Firma steht zum Verkauf."
+        },
+        {
+          "sentence": "The company is said to be for sale.",
+          "translation": "Die Firma soll zum Verkauf stehen."
+        },
+        {
+          "sentence": "It is expected that prices will fall.",
+          "translation": "Es wird erwartet, dass die Preise fallen."
+        },
+        {
+          "sentence": "The thieves are believed to have left the country.",
+          "translation": "Man glaubt, dass die Diebe das Land verlassen haben."
+        },
+        {
+          "sentence": "She is considered to be an expert.",
+          "translation": "Sie gilt als Expertin."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "It ___ that the merger will create 500 jobs.",
+          "answer": [
+            "is expected"
+          ],
+          "options": [
+            "expects",
+            "is expecting"
+          ],
+          "hint": "(expect)"
+        },
+        {
+          "sentence": "The new model is said ___ very fast.",
+          "answer": [
+            "to be"
+          ],
+          "options": [
+            "being",
+            "be"
+          ],
+          "hint": "(be)"
+        },
+        {
+          "sentence": "The CEO is believed ___ the company last year.",
+          "answer": [
+            "to have left"
+          ],
+          "options": [
+            "to leave",
+            "having left"
+          ],
+          "hint": "(leave, past)"
+        },
+        {
+          "sentence": "It ___ that the fire started in the kitchen.",
+          "answer": [
+            "is thought"
+          ],
+          "options": [
+            "thinks",
+            "is thinking"
+          ],
+          "hint": "(think)"
+        },
+        {
+          "sentence": "He is known ___ a very tough negotiator.",
+          "answer": [
+            "to be"
+          ],
+          "options": [
+            "being",
+            "that he is"
+          ],
+          "hint": "(be)"
+        },
+        {
+          "sentence": "The bank ___ to have lost two billion euros.",
+          "answer": [
+            "is reported"
+          ],
+          "options": [
+            "reports",
+            "is reporting"
+          ],
+          "hint": "(report)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Er soll sehr reich sein.",
+          "answer": [
+            "He is said to be very rich.",
+            "He's said to be very rich.",
+            "It is said that he is very rich."
+          ]
+        },
+        {
+          "de": "Man erwartet, dass der Umsatz steigt.",
+          "answer": [
+            "It is expected that sales will rise.",
+            "It is expected that sales will increase.",
+            "Sales are expected to rise.",
+            "Sales are expected to increase."
+          ]
+        },
+        {
+          "de": "Die Firma soll Millionen verloren haben.",
+          "answer": [
+            "The company is said to have lost millions.",
+            "The company is believed to have lost millions.",
+            "The company is reported to have lost millions."
+          ]
+        },
+        {
+          "de": "Sie gilt als die beste Anwältin der Stadt.",
+          "answer": [
+            "She is considered to be the best lawyer in the city.",
+            "She is considered the best lawyer in the city.",
+            "She is considered to be the best lawyer in town.",
+            "She is considered the best lawyer in town."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "The CEO is said that he will resign.",
+          "correct": [
+            "The CEO is said to be going to resign.",
+            "It is said that the CEO will resign."
+          ],
+          "why": "subject + is said + to-infinitive, or It is said that"
+        },
+        {
+          "wrong": "It is believed the thieves to have escaped.",
+          "correct": [
+            "The thieves are believed to have escaped.",
+            "It is believed that the thieves have escaped.",
+            "It is believed that the thieves escaped."
+          ],
+          "why": "It ... that + clause, or subject ... to-infinitive"
+        },
+        {
+          "wrong": "The company is reported to lose money last year.",
+          "correct": [
+            "The company is reported to have lost money last year."
+          ],
+          "why": "past: to have + past participle"
+        }
+      ]
+    },
+    {
+      "id": "have-something-done",
+      "learnType": "form",
+      "name": "have / get something done",
+      "use": "Use have / get + object + past participle when someone else does a service for you.",
+      "form": "have + object + past participle: I had my car repaired. We are having the office painted. get (more informal): I need to get my hair cut. Also for bad experiences: She had her phone stolen.",
+      "note": "Word order: object before the past participle. I had repaired my car = I did it myself.",
+      "examples": [
+        {
+          "sentence": "We had the windows cleaned last week.",
+          "translation": "Wir haben letzte Woche die Fenster putzen lassen."
+        },
+        {
+          "sentence": "I'm having my laptop repaired.",
+          "translation": "Ich lasse gerade meinen Laptop reparieren."
+        },
+        {
+          "sentence": "You should get your eyes tested.",
+          "translation": "Du solltest deine Augen testen lassen."
+        },
+        {
+          "sentence": "He had his wallet stolen on the train.",
+          "translation": "Ihm wurde im Zug die Brieftasche gestohlen."
+        },
+        {
+          "sentence": "We will have the documents translated.",
+          "translation": "Wir werden die Dokumente übersetzen lassen."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "I need to ___ my car serviced.",
+          "answer": [
+            "have",
+            "get"
+          ],
+          "options": [
+            "make",
+            "let"
+          ],
+          "hint": "(lassen)"
+        },
+        {
+          "sentence": "We had ___ installed last month.",
+          "answer": [
+            "a new kitchen"
+          ],
+          "options": [
+            "installed a new kitchen",
+            "a new kitchen to"
+          ],
+          "hint": "(object before the participle)"
+        },
+        {
+          "sentence": "She is having her flat ___.",
+          "answer": [
+            "painted"
+          ],
+          "options": [
+            "paint",
+            "to paint"
+          ],
+          "hint": "(paint)"
+        },
+        {
+          "sentence": "Where did you get your hair ___?",
+          "answer": [
+            "cut"
+          ],
+          "options": [
+            "cutted",
+            "to cut"
+          ],
+          "hint": "(cut)"
+        },
+        {
+          "sentence": "We're going to have the contract ___ by a lawyer.",
+          "answer": [
+            "checked"
+          ],
+          "options": [
+            "check",
+            "checking"
+          ],
+          "hint": "(check)"
+        },
+        {
+          "sentence": "He had his bike ___ last night.",
+          "answer": [
+            "stolen"
+          ],
+          "options": [
+            "stole",
+            "steal"
+          ],
+          "hint": "(steal - a bad experience)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich lasse mir die Haare schneiden.",
+          "answer": [
+            "I'm having my hair cut.",
+            "I am having my hair cut.",
+            "I'm getting my hair cut.",
+            "I am getting my hair cut.",
+            "I have my hair cut.",
+            "I get my hair cut."
+          ]
+        },
+        {
+          "de": "Wir haben das Dach reparieren lassen.",
+          "answer": [
+            "We had the roof repaired.",
+            "We have had the roof repaired.",
+            "We've had the roof repaired.",
+            "We got the roof repaired."
+          ]
+        },
+        {
+          "de": "Du solltest das prüfen lassen.",
+          "answer": [
+            "You should have that checked.",
+            "You should get that checked.",
+            "You should have it checked.",
+            "You should get it checked."
+          ]
+        },
+        {
+          "de": "Sie lässt die Präsentation übersetzen.",
+          "answer": [
+            "She is having the presentation translated.",
+            "She's having the presentation translated.",
+            "She is getting the presentation translated.",
+            "She has the presentation translated."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "I had repaired my car at the garage.",
+          "correct": [
+            "I had my car repaired at the garage."
+          ],
+          "why": "object before the past participle"
+        },
+        {
+          "wrong": "We let paint the office.",
+          "correct": [
+            "We had the office painted.",
+            "We got the office painted."
+          ],
+          "why": "lassen (service) = have / get + object + past participle"
+        },
+        {
+          "wrong": "She is having her nails do.",
+          "correct": [
+            "She is having her nails done."
+          ],
+          "why": "past participle: done"
+        }
+      ],
+      "order": [
+        {
+          "sentence": "We had our office redesigned last year.",
+          "de": "Wir haben letztes Jahr unser Büro neu gestalten lassen."
+        },
+        {
+          "sentence": "I am getting my phone repaired.",
+          "de": "Ich lasse mein Handy reparieren."
+        },
+        {
+          "sentence": "She had her passport stolen in Rome.",
+          "de": "Ihr wurde in Rom der Pass gestohlen."
+        }
+      ]
+    }
+  ]
+}

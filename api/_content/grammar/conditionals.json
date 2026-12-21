@@ -1,0 +1,1177 @@
+{
+  "format": "explain-it-grammar-library",
+  "id": "conditionals",
+  "version": 2,
+  "title": "Conditionals",
+  "language": "Englisch",
+  "topics": [
+    {
+      "id": "first-conditional",
+      "learnType": "form",
+      "name": "First conditional: realistic future",
+      "use": "Use the first conditional for what you can realistically imagine for the future - what you think is possible or likely.",
+      "form": "If + present simple, ... will + infinitive. No will in the if-clause. The main clause can also have a modal (can, may, should) or an imperative.",
+      "note": "German often uses the same form in both parts. English never uses will or would in the if-clause. Memory aid: 1st - If I swim, I will be trim. 2nd - If I swam just like an ace, I would come first in every race. 3rd - If I had swum a little more, I would have made it back to shore.",
+      "examples": [
+        {
+          "sentence": "If I work full-time next month, I'll earn more money.",
+          "translation": "Wenn ich nächsten Monat Vollzeit arbeite, verdiene ich mehr Geld."
+        },
+        {
+          "sentence": "If he doesn't try harder, he won't get promoted.",
+          "translation": "Wenn er sich nicht mehr anstrengt, wird er nicht befördert."
+        },
+        {
+          "sentence": "We will succeed only if we work as a team.",
+          "translation": "Wir haben nur Erfolg, wenn wir als Team arbeiten."
+        },
+        {
+          "sentence": "If you see him, tell him to call me.",
+          "translation": "Wenn du ihn siehst, sag ihm, er soll mich anrufen."
+        },
+        {
+          "sentence": "If the price is right, we may buy two machines.",
+          "translation": "Wenn der Preis stimmt, kaufen wir vielleicht zwei Maschinen."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "If it ___ tomorrow, we'll stay inside.",
+          "answer": [
+            "rains"
+          ],
+          "options": [
+            "will rain",
+            "would rain"
+          ],
+          "hint": "(rain)"
+        },
+        {
+          "sentence": "If they lower the price, we ___ the contract.",
+          "answer": [
+            "will sign",
+            "'ll sign"
+          ],
+          "options": [
+            "sign",
+            "would sign"
+          ],
+          "hint": "(sign)"
+        },
+        {
+          "sentence": "If you ___ any questions, call me.",
+          "answer": [
+            "have"
+          ],
+          "options": [
+            "will have",
+            "had"
+          ],
+          "hint": "(have)"
+        },
+        {
+          "sentence": "She ___ the train if she doesn't leave now.",
+          "answer": [
+            "will miss",
+            "'ll miss"
+          ],
+          "options": [
+            "misses",
+            "would miss"
+          ],
+          "hint": "(miss)"
+        },
+        {
+          "sentence": "If we ___ more staff, we won't finish on time.",
+          "answer": [
+            "don't get",
+            "do not get"
+          ],
+          "options": [
+            "won't get",
+            "didn't get"
+          ],
+          "hint": "(not get)"
+        },
+        {
+          "sentence": "What will you do if they ___ your offer?",
+          "answer": [
+            "reject"
+          ],
+          "options": [
+            "will reject",
+            "would reject"
+          ],
+          "hint": "(reject)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Wenn es regnet, bleiben wir drinnen.",
+          "answer": [
+            "If it rains, we'll stay inside.",
+            "If it rains, we will stay inside.",
+            "If it rains, we'll stay indoors.",
+            "If it rains, we will stay indoors."
+          ]
+        },
+        {
+          "de": "Wenn du Zeit hast, ruf mich an.",
+          "answer": [
+            "If you have time, call me.",
+            "If you have time, give me a call.",
+            "If you have time, phone me."
+          ]
+        },
+        {
+          "de": "Wenn wir uns beeilen, schaffen wir es.",
+          "answer": [
+            "If we hurry, we'll make it.",
+            "If we hurry, we will make it."
+          ]
+        },
+        {
+          "de": "Wenn sie nicht zahlen, liefern wir nicht.",
+          "answer": [
+            "If they don't pay, we won't deliver.",
+            "If they do not pay, we will not deliver.",
+            "If they don't pay, we will not deliver."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "If it will rain, we'll stay inside.",
+          "correct": [
+            "If it rains, we'll stay inside."
+          ],
+          "why": "no will in the if-clause"
+        },
+        {
+          "wrong": "If you will need help, call me.",
+          "correct": [
+            "If you need help, call me."
+          ],
+          "why": "no will in the if-clause"
+        },
+        {
+          "wrong": "If she calls, I tell her the news.",
+          "correct": [
+            "If she calls, I'll tell her the news."
+          ],
+          "why": "main clause: will + infinitive"
+        }
+      ]
+    },
+    {
+      "id": "second-conditional",
+      "learnType": "form",
+      "name": "Second conditional: imagined present or future",
+      "use": "Use the second conditional to imagine a different present or future, even if you think it is unlikely or impossible.",
+      "form": "If + past simple, ... would + infinitive (also could, might). With be: were for all persons is more formal and correct (If I were you ...); was is common in informal speech.",
+      "note": "German: Wir würden es schaffen, wenn wir uns mehr Mühe geben würden. English: We would achieve it if we tried harder. No would in the if-clause.",
+      "examples": [
+        {
+          "sentence": "If I had the time, I would go to the meeting.",
+          "translation": "Wenn ich Zeit hätte, würde ich zum Meeting gehen."
+        },
+        {
+          "sentence": "If he didn't like his job, he would quit tomorrow.",
+          "translation": "Wenn ihm sein Job nicht gefiele, würde er morgen kündigen."
+        },
+        {
+          "sentence": "Our customers would be angry if they knew this.",
+          "translation": "Unsere Kunden wären verärgert, wenn sie das wüssten."
+        },
+        {
+          "sentence": "If I were you, I would accept the offer.",
+          "translation": "An deiner Stelle würde ich das Angebot annehmen."
+        },
+        {
+          "sentence": "If she were CEO, everything would change.",
+          "translation": "Wenn sie CEO wäre, würde sich alles ändern."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "If I ___ more money, I would buy a flat.",
+          "answer": [
+            "had"
+          ],
+          "options": [
+            "would have",
+            "have"
+          ],
+          "hint": "(have)"
+        },
+        {
+          "sentence": "If I ___ you, I would talk to HR.",
+          "answer": [
+            "were"
+          ],
+          "options": [
+            "would be",
+            "am"
+          ],
+          "hint": "(be - formal)"
+        },
+        {
+          "sentence": "We ___ more if we had a bigger shop.",
+          "answer": [
+            "would sell",
+            "'d sell"
+          ],
+          "options": [
+            "will sell",
+            "sold"
+          ],
+          "hint": "(sell)"
+        },
+        {
+          "sentence": "If he ___ harder, he would get better results.",
+          "answer": [
+            "worked"
+          ],
+          "options": [
+            "would work",
+            "works"
+          ],
+          "hint": "(work)"
+        },
+        {
+          "sentence": "What would you do if you ___ the lottery?",
+          "answer": [
+            "won"
+          ],
+          "options": [
+            "would win",
+            "win"
+          ],
+          "hint": "(win)"
+        },
+        {
+          "sentence": "If she spoke Japanese, she ___ apply for the job in Tokyo.",
+          "answer": [
+            "could",
+            "would",
+            "might"
+          ],
+          "options": [
+            "can",
+            "will"
+          ],
+          "hint": "(could / would / might)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Wenn ich Zeit hätte, würde ich kommen.",
+          "answer": [
+            "If I had time, I would come.",
+            "If I had time, I'd come.",
+            "If I had the time, I would come.",
+            "If I had the time, I'd come."
+          ]
+        },
+        {
+          "de": "An deiner Stelle würde ich warten.",
+          "answer": [
+            "If I were you, I would wait.",
+            "If I were you, I'd wait.",
+            "If I was you, I would wait."
+          ]
+        },
+        {
+          "de": "Wir würden es schaffen, wenn wir uns mehr anstrengen würden.",
+          "answer": [
+            "We would manage it if we tried harder.",
+            "We would make it if we tried harder.",
+            "We would achieve it if we tried harder.",
+            "We'd manage it if we tried harder.",
+            "We'd make it if we tried harder."
+          ]
+        },
+        {
+          "de": "Was würdest du tun, wenn du Chefin wärst?",
+          "answer": [
+            "What would you do if you were the boss?",
+            "What would you do if you were boss?",
+            "What would you do if you were the manager?"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "We would achieve it if we would try harder.",
+          "correct": [
+            "We would achieve it if we tried harder."
+          ],
+          "why": "no would in the if-clause"
+        },
+        {
+          "wrong": "If I would be you, I would wait.",
+          "correct": [
+            "If I were you, I would wait."
+          ],
+          "why": "were for all persons (formal)"
+        },
+        {
+          "wrong": "If I had more time, I will learn Chinese.",
+          "correct": [
+            "If I had more time, I would learn Chinese."
+          ],
+          "why": "2nd: would + infinitive"
+        },
+        {
+          "wrong": "If she knows the answer, she would tell us.",
+          "correct": [
+            "If she knew the answer, she would tell us."
+          ],
+          "why": "2nd: if + past simple"
+        }
+      ]
+    },
+    {
+      "id": "first-or-second-conditional",
+      "learnType": "compare",
+      "name": "Realistic or imagined? First or second conditional",
+      "use": "The choice shows what you think: first conditional = realistic, possible or likely. Second conditional = unlikely or impossible, imagined.",
+      "form": "1st: If + present, will ... / 2nd: If + past, would ...",
+      "compare": {
+        "a": {
+          "label": "Realistic (1st)",
+          "sentence": "If we win the contract, we'll hire ten people.",
+          "translation": "Wenn wir den Auftrag bekommen, stellen wir zehn Leute ein."
+        },
+        "b": {
+          "label": "Imagined / unlikely (2nd)",
+          "sentence": "If we won the contract, we would hire ten people.",
+          "translation": "Wenn wir den Auftrag bekämen, würden wir zehn Leute einstellen."
+        },
+        "difference": "Do you think it can really happen? -> 1st conditional. Is it unlikely, a dream or against the facts? -> 2nd conditional."
+      },
+      "examples": [
+        {
+          "sentence": "If I pass the exam, I'll celebrate.",
+          "translation": "Wenn ich die Prüfung bestehe, feiere ich."
+        },
+        {
+          "sentence": "If I were taller, I would play basketball.",
+          "translation": "Wenn ich größer wäre, würde ich Basketball spielen."
+        },
+        {
+          "sentence": "If the weather is nice, we'll eat outside.",
+          "translation": "Wenn das Wetter schön ist, essen wir draußen."
+        },
+        {
+          "sentence": "If I lived in Spain, I would speak better Spanish.",
+          "translation": "Wenn ich in Spanien wohnen würde, würde ich besser Spanisch sprechen."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "If I ___ a million euros, I would travel the world.",
+          "answer": [
+            "had"
+          ],
+          "options": [
+            "have",
+            "would have"
+          ],
+          "hint": "(have - imagined)"
+        },
+        {
+          "sentence": "If the train is on time, we ___ at six.",
+          "answer": [
+            "will arrive",
+            "'ll arrive"
+          ],
+          "options": [
+            "would arrive",
+            "arrive"
+          ],
+          "hint": "(arrive - realistic)"
+        },
+        {
+          "sentence": "If I ___ the boss, I would change the rules.",
+          "answer": [
+            "were"
+          ],
+          "options": [
+            "am",
+            "will be"
+          ],
+          "hint": "(be - imagined, formal)"
+        },
+        {
+          "sentence": "If you ___ the report today, I can check it tomorrow.",
+          "answer": [
+            "finish"
+          ],
+          "options": [
+            "finished",
+            "would finish"
+          ],
+          "hint": "(finish - realistic)"
+        },
+        {
+          "sentence": "If people ___ on Mars, they would need oxygen.",
+          "answer": [
+            "lived"
+          ],
+          "options": [
+            "live",
+            "would live"
+          ],
+          "hint": "(live - imagined)"
+        },
+        {
+          "sentence": "If she calls back, I ___ you.",
+          "answer": [
+            "will tell",
+            "'ll tell"
+          ],
+          "options": [
+            "would tell",
+            "tell"
+          ],
+          "hint": "(tell - realistic)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Wenn ich reich wäre, würde ich nicht arbeiten.",
+          "answer": [
+            "If I were rich, I wouldn't work.",
+            "If I were rich, I would not work.",
+            "If I was rich, I wouldn't work."
+          ]
+        },
+        {
+          "de": "Wenn ich reich werde, kaufe ich ein Boot.",
+          "answer": [
+            "If I get rich, I'll buy a boat.",
+            "If I become rich, I will buy a boat.",
+            "If I get rich, I will buy a boat.",
+            "If I become rich, I'll buy a boat."
+          ]
+        },
+        {
+          "de": "Wenn er anruft, sage ich es dir.",
+          "answer": [
+            "If he calls, I'll tell you.",
+            "If he calls, I will tell you.",
+            "If he phones, I'll tell you."
+          ]
+        },
+        {
+          "de": "Wenn ich du wäre, würde ich gehen.",
+          "answer": [
+            "If I were you, I would go.",
+            "If I were you, I'd go.",
+            "If I were you, I would leave.",
+            "If I were you, I'd leave."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "If I would have a car, I would drive to work.",
+          "correct": [
+            "If I had a car, I would drive to work."
+          ],
+          "why": "no would in the if-clause"
+        },
+        {
+          "wrong": "If we will finish early, we'll go home.",
+          "correct": [
+            "If we finish early, we'll go home."
+          ],
+          "why": "no will in the if-clause"
+        },
+        {
+          "wrong": "If I won the lottery, I will buy a house.",
+          "correct": [
+            "If I won the lottery, I would buy a house."
+          ],
+          "why": "2nd: would in the main clause"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "If I ___ a bird, I would fly to Rome.",
+          "options": [
+            "were",
+            "am"
+          ],
+          "answer": "were",
+          "why": "impossible -> 2nd conditional",
+          "reasons": [
+            "realistic -> 1st conditional"
+          ]
+        },
+        {
+          "sentence": "If you study hard, you ___ the exam.",
+          "options": [
+            "will pass",
+            "would pass"
+          ],
+          "answer": "will pass",
+          "why": "realistic -> 1st conditional: will",
+          "reasons": [
+            "imagined -> 2nd conditional: would"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "third-conditional",
+      "learnType": "form",
+      "name": "Third conditional: imagined past",
+      "use": "Use the third conditional to imagine a different past: something that did not happen and cannot be changed now (regret, criticism, relief).",
+      "form": "If + had + past participle, ... would have + past participle (also could have, might have).",
+      "examples": [
+        {
+          "sentence": "If I had known this earlier, I would have told you.",
+          "translation": "Wenn ich das früher gewusst hätte, hätte ich es dir gesagt."
+        },
+        {
+          "sentence": "We would have succeeded last year if we had worked as a team.",
+          "translation": "Wir hätten letztes Jahr Erfolg gehabt, wenn wir als Team gearbeitet hätten."
+        },
+        {
+          "sentence": "If the train hadn't been late, I wouldn't have missed the interview.",
+          "translation": "Wenn der Zug nicht verspätet gewesen wäre, hätte ich das Vorstellungsgespräch nicht verpasst."
+        },
+        {
+          "sentence": "She could have won if she had trained more.",
+          "translation": "Sie hätte gewinnen können, wenn sie mehr trainiert hätte."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "If we ___ earlier, we would have caught the train.",
+          "answer": [
+            "had left"
+          ],
+          "options": [
+            "would have left",
+            "left"
+          ],
+          "hint": "(leave)"
+        },
+        {
+          "sentence": "If you had asked me, I ___ you.",
+          "answer": [
+            "would have helped",
+            "'d have helped"
+          ],
+          "options": [
+            "would help",
+            "had helped"
+          ],
+          "hint": "(help)"
+        },
+        {
+          "sentence": "If she ___ the email, she would have known about the meeting.",
+          "answer": [
+            "had read"
+          ],
+          "options": [
+            "would have read",
+            "read"
+          ],
+          "hint": "(read)"
+        },
+        {
+          "sentence": "We ___ the deal if we hadn't lowered the price.",
+          "answer": [
+            "wouldn't have got",
+            "would not have got",
+            "wouldn't have gotten",
+            "would not have gotten"
+          ],
+          "options": [
+            "didn't get",
+            "wouldn't get"
+          ],
+          "hint": "(not get)"
+        },
+        {
+          "sentence": "If I ___ about the strike, I would have taken the car.",
+          "answer": [
+            "had known"
+          ],
+          "options": [
+            "would have known",
+            "knew"
+          ],
+          "hint": "(know)"
+        },
+        {
+          "sentence": "If it hadn't rained, the event ___ a success.",
+          "answer": [
+            "would have been",
+            "might have been",
+            "could have been"
+          ],
+          "options": [
+            "would be",
+            "had been"
+          ],
+          "hint": "(be)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Wenn ich das gewusst hätte, wäre ich gekommen.",
+          "answer": [
+            "If I had known that, I would have come.",
+            "If I'd known that, I would have come.",
+            "If I had known that, I'd have come.",
+            "If I had known, I would have come."
+          ]
+        },
+        {
+          "de": "Wenn du gefragt hättest, hätte ich dir geholfen.",
+          "answer": [
+            "If you had asked, I would have helped you.",
+            "If you'd asked, I would have helped you.",
+            "If you had asked, I'd have helped you.",
+            "If you had asked me, I would have helped you."
+          ]
+        },
+        {
+          "de": "Wir hätten gewonnen, wenn wir besser gespielt hätten.",
+          "answer": [
+            "We would have won if we had played better.",
+            "We'd have won if we'd played better.",
+            "We would have won if we'd played better."
+          ]
+        },
+        {
+          "de": "Wenn sie nicht krank gewesen wäre, wäre sie gekommen.",
+          "answer": [
+            "If she hadn't been ill, she would have come.",
+            "If she had not been ill, she would have come.",
+            "If she hadn't been sick, she would have come."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "If I would have known, I would have told you.",
+          "correct": [
+            "If I had known, I would have told you."
+          ],
+          "why": "3rd: had + past participle"
+        },
+        {
+          "wrong": "If we had left earlier, we would catch the train.",
+          "correct": [
+            "If we had left earlier, we would have caught the train."
+          ],
+          "why": "3rd: would have + past participle"
+        },
+        {
+          "wrong": "If she had studied, she would have pass.",
+          "correct": [
+            "If she had studied, she would have passed."
+          ],
+          "why": "would have + past participle"
+        }
+      ]
+    },
+    {
+      "id": "zero-and-mixed-conditionals",
+      "learnType": "form",
+      "name": "Zero and mixed conditionals",
+      "use": "Zero conditional: facts and rules that are always true (same tense in both parts). Mixed conditional: a past condition with a present result, or a present condition with a past result.",
+      "form": "zero: If / When + present simple, ... present simple / mixed (past -> present): If + had + past participle, ... would + infinitive / mixed (present -> past): If + past simple, ... would have + past participle",
+      "examples": [
+        {
+          "sentence": "If demand rises, prices go up.",
+          "translation": "Wenn die Nachfrage steigt, steigen die Preise."
+        },
+        {
+          "sentence": "When you heat ice, it melts.",
+          "translation": "Wenn man Eis erhitzt, schmilzt es."
+        },
+        {
+          "sentence": "If I had studied finance, I would work in a bank now.",
+          "translation": "Wenn ich Finanzen studiert hätte, würde ich jetzt in einer Bank arbeiten."
+        },
+        {
+          "sentence": "If we had invested in 2020, we would be rich now.",
+          "translation": "Wenn wir 2020 investiert hätten, wären wir jetzt reich."
+        },
+        {
+          "sentence": "If he were more careful, he wouldn't have made that mistake.",
+          "translation": "Wenn er sorgfältiger wäre, hätte er den Fehler nicht gemacht."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "If you mix red and blue, you ___ purple.",
+          "answer": [
+            "get"
+          ],
+          "options": [
+            "got",
+            "would get"
+          ],
+          "hint": "(get - always true)"
+        },
+        {
+          "sentence": "When interest rates fall, people ___ more money.",
+          "answer": [
+            "borrow"
+          ],
+          "options": [
+            "would borrow",
+            "borrowed"
+          ],
+          "hint": "(borrow - general rule)"
+        },
+        {
+          "sentence": "If I had taken the job in Zurich, I ___ in Switzerland now.",
+          "answer": [
+            "would live",
+            "would be living",
+            "'d live"
+          ],
+          "options": [
+            "would have lived",
+            "will live"
+          ],
+          "hint": "(live - present result)"
+        },
+        {
+          "sentence": "If she ___ the train, she would be here now.",
+          "answer": [
+            "hadn't missed"
+          ],
+          "options": [
+            "didn't miss",
+            "wouldn't miss"
+          ],
+          "hint": "(not miss - past condition)"
+        },
+        {
+          "sentence": "If he spoke English better, he ___ the job last year.",
+          "answer": [
+            "would have got",
+            "would have gotten"
+          ],
+          "options": [
+            "would get",
+            "had got"
+          ],
+          "hint": "(get - past result)"
+        },
+        {
+          "sentence": "If you don't water plants, they ___.",
+          "answer": [
+            "die"
+          ],
+          "options": [
+            "died",
+            "would die"
+          ],
+          "hint": "(die - always true)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Wenn man Wasser erhitzt, kocht es.",
+          "answer": [
+            "If you heat water, it boils.",
+            "When you heat water, it boils."
+          ]
+        },
+        {
+          "de": "Wenn ich gestern nicht so lange gearbeitet hätte, wäre ich jetzt nicht so müde.",
+          "answer": [
+            "If I hadn't worked so long yesterday, I wouldn't be so tired now.",
+            "If I had not worked so long yesterday, I would not be so tired now.",
+            "If I hadn't worked so late yesterday, I wouldn't be so tired now."
+          ]
+        },
+        {
+          "de": "Wenn die Preise steigen, kaufen die Leute weniger.",
+          "answer": [
+            "If prices rise, people buy less.",
+            "When prices rise, people buy less.",
+            "If prices go up, people buy less.",
+            "When prices go up, people buy less."
+          ]
+        },
+        {
+          "de": "Wenn wir damals gespart hätten, hätten wir jetzt mehr Geld.",
+          "answer": [
+            "If we had saved back then, we would have more money now.",
+            "If we had saved then, we would have more money now.",
+            "If we'd saved then, we'd have more money now."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "If I had studied law, I would have been a lawyer now.",
+          "correct": [
+            "If I had studied law, I would be a lawyer now."
+          ],
+          "why": "past condition -> present result: would + infinitive"
+        },
+        {
+          "wrong": "When you heat ice, it would melt.",
+          "correct": [
+            "When you heat ice, it melts."
+          ],
+          "why": "zero conditional: present simple in both parts"
+        },
+        {
+          "wrong": "If we invested in 2020, we would be rich now.",
+          "correct": [
+            "If we had invested in 2020, we would be rich now."
+          ],
+          "why": "past condition: had + past participle"
+        }
+      ]
+    },
+    {
+      "id": "alternatives-to-if",
+      "learnType": "form",
+      "name": "unless, as long as, in case, I wish",
+      "use": "Other words can introduce a condition: unless (= if ... not), as long as / provided (that) (= only if), in case (= as a precaution, not = if), I wish / If only (regret), should / were to (formal, less likely).",
+      "form": "unless + present (no extra not) / as long as / provided (that) + present / in case + present / I wish / If only + past simple (present regret) / I wish / If only + past perfect (past regret) / Should you ... (formal)",
+      "examples": [
+        {
+          "sentence": "We won't sign unless they lower the price.",
+          "translation": "Wir unterschreiben nicht, wenn sie den Preis nicht senken."
+        },
+        {
+          "sentence": "You can work from home as long as you're available by phone.",
+          "translation": "Du kannst von zu Hause arbeiten, solange du telefonisch erreichbar bist."
+        },
+        {
+          "sentence": "Take some cash in case the card machine doesn't work.",
+          "translation": "Nimm Bargeld mit, falls das Kartenlesegerät nicht funktioniert."
+        },
+        {
+          "sentence": "I wish I had more time.",
+          "translation": "Ich wünschte, ich hätte mehr Zeit."
+        },
+        {
+          "sentence": "If only we had signed earlier!",
+          "translation": "Hätten wir doch nur früher unterschrieben!"
+        },
+        {
+          "sentence": "Should you have any questions, please contact me.",
+          "translation": "Sollten Sie Fragen haben, wenden Sie sich bitte an mich."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "We'll stop delivery ___ they pay.",
+          "answer": [
+            "unless"
+          ],
+          "options": [
+            "if",
+            "in case"
+          ],
+          "hint": "(= if they don't pay)"
+        },
+        {
+          "sentence": "You can borrow my car ___ you bring it back tonight.",
+          "answer": [
+            "as long as",
+            "provided",
+            "provided that"
+          ],
+          "options": [
+            "unless",
+            "in case"
+          ],
+          "hint": "(= only if)"
+        },
+        {
+          "sentence": "Save the file twice ___ the computer crashes.",
+          "answer": [
+            "in case"
+          ],
+          "options": [
+            "unless",
+            "if only"
+          ],
+          "hint": "(as a precaution)"
+        },
+        {
+          "sentence": "I wish I ___ more languages.",
+          "answer": [
+            "spoke"
+          ],
+          "options": [
+            "speak",
+            "would speak"
+          ],
+          "hint": "(speak - regret now)"
+        },
+        {
+          "sentence": "If only I ___ that email!",
+          "answer": [
+            "hadn't sent"
+          ],
+          "options": [
+            "didn't send",
+            "wouldn't send"
+          ],
+          "hint": "(not send - regret about the past)"
+        },
+        {
+          "sentence": "___ you need further information, please let us know.",
+          "answer": [
+            "Should"
+          ],
+          "options": [
+            "Would",
+            "Unless"
+          ],
+          "hint": "(formal)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Wir kommen nicht, wenn du uns nicht einlädst.",
+          "answer": [
+            "We won't come unless you invite us.",
+            "We will not come unless you invite us.",
+            "We won't come if you don't invite us."
+          ]
+        },
+        {
+          "de": "Ich wünschte, ich wäre im Urlaub.",
+          "answer": [
+            "I wish I were on holiday.",
+            "I wish I was on holiday.",
+            "I wish I were on vacation.",
+            "I wish I was on vacation."
+          ]
+        },
+        {
+          "de": "Nimm deinen Laptop mit, falls du ihn brauchst.",
+          "answer": [
+            "Take your laptop in case you need it.",
+            "Take your laptop with you in case you need it.",
+            "Bring your laptop in case you need it."
+          ]
+        },
+        {
+          "de": "Du kannst bleiben, solange du ruhig bist.",
+          "answer": [
+            "You can stay as long as you're quiet.",
+            "You can stay as long as you are quiet.",
+            "You can stay provided you're quiet."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Unless they don't pay, we'll stop delivery.",
+          "correct": [
+            "Unless they pay, we'll stop delivery."
+          ],
+          "why": "unless already means if not"
+        },
+        {
+          "wrong": "I wish I have a bigger office.",
+          "correct": [
+            "I wish I had a bigger office."
+          ],
+          "why": "I wish + past simple"
+        },
+        {
+          "wrong": "Take a jacket if it gets cold later, just as a precaution.",
+          "correct": [
+            "Take a jacket in case it gets cold later, just as a precaution."
+          ],
+          "why": "precaution -> in case"
+        }
+      ]
+    },
+    {
+      "id": "conditional-word-order-and-commas",
+      "learnType": "rule",
+      "name": "If-clause first or second: commas and tenses",
+      "use": "Use a comma when the if-clause comes first, no comma when it follows the main clause. Never use the same tense in both parts (except zero conditional) and never will / would in the if-clause.",
+      "form": "If ..., main clause. / Main clause if ... (no comma)",
+      "examples": [
+        {
+          "sentence": "If you didn't interrupt me, I would get more work done.",
+          "translation": "Wenn du mich nicht unterbrechen würdest, würde ich mehr schaffen."
+        },
+        {
+          "sentence": "I would get more work done if you didn't interrupt me.",
+          "translation": "Ich würde mehr schaffen, wenn du mich nicht unterbrechen würdest."
+        },
+        {
+          "sentence": "If they agree, we'll close the deal.",
+          "translation": "Wenn sie zustimmen, schließen wir den Deal ab."
+        },
+        {
+          "sentence": "We'll sign the contract if the bank agrees.",
+          "translation": "Wir unterschreiben den Vertrag, wenn die Bank zustimmt."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "We'll close the deal ___ they agree.",
+          "answer": [
+            "if"
+          ],
+          "options": [
+            ", if",
+            "if,"
+          ],
+          "hint": "(comma or no comma?)"
+        },
+        {
+          "sentence": "If they ___, we'll close the deal.",
+          "answer": [
+            "agree"
+          ],
+          "options": [
+            "will agree",
+            "would agree"
+          ],
+          "hint": "(agree)"
+        },
+        {
+          "sentence": "I would help you if I ___ time.",
+          "answer": [
+            "had"
+          ],
+          "options": [
+            "would have",
+            "have"
+          ],
+          "hint": "(have)"
+        },
+        {
+          "sentence": "Call me ___ you need anything.",
+          "answer": [
+            "if"
+          ],
+          "options": [
+            ", if",
+            "if,"
+          ],
+          "hint": "(comma or no comma?)"
+        },
+        {
+          "sentence": "I ___ you a lift if my car weren't in the garage.",
+          "answer": [
+            "would give",
+            "could give",
+            "'d give"
+          ],
+          "options": [
+            "will give",
+            "gave"
+          ],
+          "hint": "(give)"
+        },
+        {
+          "sentence": "If he ___ harder, he would pass.",
+          "answer": [
+            "studied"
+          ],
+          "options": [
+            "would study",
+            "studies"
+          ],
+          "hint": "(study)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Wir schließen ab, wenn sie zustimmen.",
+          "answer": [
+            "We'll close the deal if they agree.",
+            "We will close the deal if they agree.",
+            "We'll sign if they agree.",
+            "We will sign if they agree."
+          ]
+        },
+        {
+          "de": "Wenn sie zustimmen, schließen wir ab.",
+          "answer": [
+            "If they agree, we'll close the deal.",
+            "If they agree, we will close the deal.",
+            "If they agree, we'll sign.",
+            "If they agree, we will sign."
+          ]
+        },
+        {
+          "de": "Ich würde kommen, wenn ich könnte.",
+          "answer": [
+            "I would come if I could.",
+            "I'd come if I could."
+          ]
+        },
+        {
+          "de": "Wenn ich könnte, würde ich kommen.",
+          "answer": [
+            "If I could, I would come.",
+            "If I could, I'd come."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "I'll send you the slides, if I have time.",
+          "correct": [
+            "I'll send you the slides if I have time."
+          ],
+          "why": "no comma when the if-clause comes second"
+        },
+        {
+          "wrong": "If you need help call me.",
+          "correct": [
+            "If you need help, call me."
+          ],
+          "why": "comma when the if-clause comes first"
+        },
+        {
+          "wrong": "I would buy it, if it were cheaper.",
+          "correct": [
+            "I would buy it if it were cheaper."
+          ],
+          "why": "no comma when the if-clause comes second"
+        },
+        {
+          "wrong": "If I would know the answer, I would tell you.",
+          "correct": [
+            "If I knew the answer, I would tell you."
+          ],
+          "why": "never would in the if-clause"
+        }
+      ],
+      "order": [
+        {
+          "sentence": "If the price is right, we will order more.",
+          "de": "Wenn der Preis stimmt, bestellen wir mehr."
+        },
+        {
+          "sentence": "We will order more if the price is right.",
+          "de": "Wir bestellen mehr, wenn der Preis stimmt."
+        },
+        {
+          "sentence": "I would call her if I had her number.",
+          "de": "Ich würde sie anrufen, wenn ich ihre Nummer hätte."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1643 @@
+{
+  "format": "explain-it-grammar-library",
+  "id": "adjectives-and-adverbs",
+  "version": 2,
+  "title": "Adjectives and Adverbs",
+  "language": "Englisch",
+  "topics": [
+    {
+      "id": "adjective-or-adverb",
+      "learnType": "compare",
+      "name": "Adjective or adverb?",
+      "use": "An adjective describes a noun or pronoun. An adverb describes a verb, an adjective, another adverb or a whole sentence. After linking verbs (be, seem, appear, become, get, grow, keep, stay, remain, feel, look, sound, smell, taste) use an adjective.",
+      "form": "adjective: She is a careful planner. / The coffee tastes good. adverb: She plans carefully. / It was amazingly good.",
+      "signalWords": [
+        "linking verbs + adjective: be, seem, appear, become, get, grow, keep, stay, remain, feel, look, sound, smell, taste"
+      ],
+      "note": "German often uses the same word for both (langsam). In English most adverbs end in -ly. Some linking verbs can also describe an action: She looked angry (appearance) / She looked angrily at the figures (action).",
+      "compare": {
+        "a": {
+          "label": "Adjective (describes a noun / after a linking verb)",
+          "sentence": "Our subsidiaries remain profitable.",
+          "translation": "Unsere Tochterfirmen bleiben profitabel."
+        },
+        "b": {
+          "label": "Adverb (describes a verb or an adjective)",
+          "sentence": "Our sales grew surprisingly strongly.",
+          "translation": "Unser Umsatz wuchs überraschend stark."
+        },
+        "difference": "Ask what the word describes: a thing or a state -> adjective; an action, an adjective or an adverb -> adverb."
+      },
+      "examples": [
+        {
+          "sentence": "Work hard but move slowly.",
+          "translation": "Arbeite hart, aber beweg dich langsam."
+        },
+        {
+          "sentence": "The proposal did not seem exciting.",
+          "translation": "Der Vorschlag schien nicht spannend."
+        },
+        {
+          "sentence": "Just keep calm and stay healthy.",
+          "translation": "Bleib einfach ruhig und gesund."
+        },
+        {
+          "sentence": "This soup may smell strange, but it tastes good.",
+          "translation": "Diese Suppe riecht vielleicht seltsam, aber sie schmeckt gut."
+        },
+        {
+          "sentence": "Her plan was surprisingly simple.",
+          "translation": "Ihr Plan war überraschend einfach."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "The new manager speaks ___.",
+          "answer": [
+            "quietly"
+          ],
+          "options": [
+            "quiet",
+            "quieter"
+          ],
+          "hint": "(quiet)"
+        },
+        {
+          "sentence": "That sounds ___ - let's do it.",
+          "answer": [
+            "great"
+          ],
+          "options": [
+            "greatly",
+            "greater"
+          ],
+          "hint": "(great)"
+        },
+        {
+          "sentence": "The figures look ___.",
+          "answer": [
+            "good"
+          ],
+          "options": [
+            "well",
+            "goodly"
+          ],
+          "hint": "(good / well - appearance)"
+        },
+        {
+          "sentence": "She looked ___ at the report and said nothing.",
+          "answer": [
+            "angrily"
+          ],
+          "options": [
+            "angry",
+            "anger"
+          ],
+          "hint": "(angry - the action of looking)"
+        },
+        {
+          "sentence": "Prices rose ___ last month.",
+          "answer": [
+            "sharply"
+          ],
+          "options": [
+            "sharp",
+            "sharper"
+          ],
+          "hint": "(sharp)"
+        },
+        {
+          "sentence": "I feel ___ about the mistake.",
+          "answer": [
+            "bad"
+          ],
+          "options": [
+            "badly",
+            "worse"
+          ],
+          "hint": "(bad / badly)"
+        },
+        {
+          "sentence": "This is a ___ British attitude.",
+          "answer": [
+            "typically"
+          ],
+          "options": [
+            "typical",
+            "typicaly"
+          ],
+          "hint": "(typical)"
+        },
+        {
+          "sentence": "She speaks ___ good Spanish.",
+          "answer": [
+            "really"
+          ],
+          "options": [
+            "real",
+            "realy"
+          ],
+          "hint": "(real)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Sie arbeitet sehr langsam.",
+          "answer": [
+            "She works very slowly."
+          ]
+        },
+        {
+          "de": "Das klingt interessant.",
+          "answer": [
+            "That sounds interesting.",
+            "It sounds interesting.",
+            "This sounds interesting."
+          ]
+        },
+        {
+          "de": "Er hat das Problem schnell gelöst.",
+          "answer": [
+            "He solved the problem quickly.",
+            "He has solved the problem quickly.",
+            "He solved the problem fast.",
+            "He quickly solved the problem."
+          ]
+        },
+        {
+          "de": "Der Bericht war überraschend kurz.",
+          "answer": [
+            "The report was surprisingly short."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Please move slow in the warehouse.",
+          "correct": [
+            "Please move slowly in the warehouse."
+          ],
+          "why": "verb -> adverb"
+        },
+        {
+          "wrong": "Is this typical German?",
+          "correct": [
+            "Is this typically German?"
+          ],
+          "why": "adverb before an adjective"
+        },
+        {
+          "wrong": "The coffee tastes well.",
+          "correct": [
+            "The coffee tastes good."
+          ],
+          "why": "linking verb -> adjective"
+        },
+        {
+          "wrong": "I feel badly about it.",
+          "correct": [
+            "I feel bad about it."
+          ],
+          "why": "linking verb -> adjective"
+        },
+        {
+          "wrong": "She speaks real good Spanish.",
+          "correct": [
+            "She speaks really good Spanish."
+          ],
+          "why": "adverb before an adjective"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "The coffee tastes ___.",
+          "options": [
+            "good",
+            "well"
+          ],
+          "answer": "good",
+          "why": "taste is a linking verb -> adjective",
+          "reasons": [
+            "adverb: describes an action"
+          ]
+        },
+        {
+          "sentence": "He drives ___.",
+          "options": [
+            "careful",
+            "carefully"
+          ],
+          "answer": "carefully",
+          "why": "drive is an action -> adverb",
+          "reasons": [
+            "adjective: describes a noun or a state"
+          ]
+        },
+        {
+          "sentence": "The results were ___ good.",
+          "options": [
+            "amazingly",
+            "amazing"
+          ],
+          "answer": "amazingly",
+          "why": "describes the adjective good -> adverb",
+          "reasons": [
+            "adjective: describes a noun"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adverb-forms",
+      "learnType": "form",
+      "name": "Forming adverbs; good and well",
+      "use": "Most adverbs are adjective + -ly. Some spelling rules apply. good is an adjective, well is the adverb.",
+      "form": "+ -ly: slow -> slowly / -le: drop -e: simple -> simply, probable -> probably / consonant + -y -> -ily: easy -> easily / -ic -> -ically: strategic -> strategically (but public -> publicly) / true, due, whole -> truly, duly, wholly / adjectives in -ly (friendly, likely, costly, timely) have no adverb: in a friendly way",
+      "note": "well can also be an adjective meaning healthy: I'm not well.",
+      "exceptions": [
+        "public -> publicly (not publically)",
+        "friendly, likely, lonely, costly, timely: no adverb form - use in a friendly way, in a timely manner"
+      ],
+      "examples": [
+        {
+          "sentence": "Her Spanish is good. She speaks it really well.",
+          "translation": "Ihr Spanisch ist gut. Sie spricht es wirklich gut."
+        },
+        {
+          "sentence": "We will probably win the contract.",
+          "translation": "Wir werden den Auftrag wahrscheinlich bekommen."
+        },
+        {
+          "sentence": "The plan was dramatically changed.",
+          "translation": "Der Plan wurde drastisch geändert."
+        },
+        {
+          "sentence": "She answered in a friendly way.",
+          "translation": "Sie antwortete freundlich."
+        },
+        {
+          "sentence": "I'm truly sorry.",
+          "translation": "Es tut mir wirklich leid."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "The team handled the crisis very ___.",
+          "answer": [
+            "well"
+          ],
+          "options": [
+            "good",
+            "goodly"
+          ],
+          "hint": "(good)"
+        },
+        {
+          "sentence": "She passed the test ___.",
+          "answer": [
+            "easily"
+          ],
+          "options": [
+            "easyly",
+            "easy"
+          ],
+          "hint": "(easy)"
+        },
+        {
+          "sentence": "We need to think ___.",
+          "answer": [
+            "strategically"
+          ],
+          "options": [
+            "strategicly",
+            "strategical"
+          ],
+          "hint": "(strategic)"
+        },
+        {
+          "sentence": "The results were ___ announced.",
+          "answer": [
+            "publicly"
+          ],
+          "options": [
+            "publically",
+            "public"
+          ],
+          "hint": "(public)"
+        },
+        {
+          "sentence": "The project was ___ successful.",
+          "answer": [
+            "remarkably"
+          ],
+          "options": [
+            "remarkablely",
+            "remarkable"
+          ],
+          "hint": "(remarkable)"
+        },
+        {
+          "sentence": "Please reply ___.",
+          "answer": [
+            "in a timely manner",
+            "in a timely way",
+            "on time",
+            "promptly"
+          ],
+          "options": [
+            "timelily",
+            "timely"
+          ],
+          "hint": "(timely)"
+        },
+        {
+          "sentence": "I ___ agree with you.",
+          "answer": [
+            "wholly"
+          ],
+          "options": [
+            "wholely",
+            "whole"
+          ],
+          "hint": "(whole)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Sie spricht gut Englisch.",
+          "answer": [
+            "She speaks English well.",
+            "She speaks good English."
+          ]
+        },
+        {
+          "de": "Er hat es einfach erklärt.",
+          "answer": [
+            "He explained it simply.",
+            "He has explained it simply.",
+            "He explained it in a simple way."
+          ]
+        },
+        {
+          "de": "Es geht mir nicht gut.",
+          "answer": [
+            "I'm not well.",
+            "I am not well.",
+            "I'm not feeling well.",
+            "I am not feeling well.",
+            "I don't feel well.",
+            "I do not feel well."
+          ]
+        },
+        {
+          "de": "Sie lächelte freundlich.",
+          "answer": [
+            "She smiled in a friendly way.",
+            "She smiled in a friendly manner."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "She speaks English very good.",
+          "correct": [
+            "She speaks English very well."
+          ],
+          "why": "good = adjective, well = adverb"
+        },
+        {
+          "wrong": "The meeting went good.",
+          "correct": [
+            "The meeting went well."
+          ],
+          "why": "go is an action -> well"
+        },
+        {
+          "wrong": "He answered friendlily.",
+          "correct": [
+            "He answered in a friendly way."
+          ],
+          "why": "friendly has no adverb form"
+        },
+        {
+          "wrong": "The data was published publically.",
+          "correct": [
+            "The data was published publicly."
+          ],
+          "why": "public -> publicly"
+        }
+      ]
+    },
+    {
+      "id": "hard-or-hardly",
+      "learnType": "memo",
+      "name": "Hard or hardly? Same form, different meaning",
+      "use": "Some adverbs have the same form as the adjective: early, late, fast, hard, long, short, daily, weekly, monthly, yearly. Some of them also have an -ly form with a different meaning.",
+      "form": "hard (with effort) / hardly (kaum) - late (not on time) / lately (in letzter Zeit) - short (suddenly) / shortly (in Kürze) - near (close) / nearly (fast) - high (to a high level) / highly (sehr) - most / mostly (meistens)",
+      "groups": [
+        {
+          "title": "same form as the adjective",
+          "items": [
+            "early",
+            "late",
+            "fast",
+            "hard",
+            "long",
+            "short",
+            "daily, weekly, monthly, yearly"
+          ]
+        },
+        {
+          "title": "-ly form with another meaning",
+          "items": [
+            "hardly = kaum",
+            "lately = in letzter Zeit",
+            "shortly = in Kürze",
+            "nearly = fast, beinahe",
+            "highly = sehr",
+            "mostly = meistens, größtenteils"
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "front": "kaum",
+          "back": "hardly"
+        },
+        {
+          "front": "hart (arbeiten)",
+          "back": "hard"
+        },
+        {
+          "front": "in letzter Zeit",
+          "back": "lately"
+        },
+        {
+          "front": "spät (ankommen)",
+          "back": "late"
+        },
+        {
+          "front": "in Kürze",
+          "back": "shortly"
+        },
+        {
+          "front": "fast, beinahe",
+          "back": "nearly"
+        },
+        {
+          "front": "sehr (empfohlen)",
+          "back": "highly"
+        },
+        {
+          "front": "meistens, größtenteils",
+          "back": "mostly"
+        },
+        {
+          "front": "schnell (sprechen)",
+          "back": "fast"
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Some people hardly work.",
+          "translation": "Manche Leute arbeiten kaum."
+        },
+        {
+          "sentence": "Have you seen him lately?",
+          "translation": "Hast du ihn in letzter Zeit gesehen?"
+        },
+        {
+          "sentence": "We will address this problem shortly.",
+          "translation": "Wir kümmern uns in Kürze um dieses Problem."
+        },
+        {
+          "sentence": "We nearly lost the client.",
+          "translation": "Wir hätten den Kunden fast verloren."
+        },
+        {
+          "sentence": "The hotel is highly recommended.",
+          "translation": "Das Hotel ist sehr zu empfehlen."
+        },
+        {
+          "sentence": "Our clients are mostly SMEs.",
+          "translation": "Unsere Kunden sind größtenteils KMU."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "He works ___ and often stays late.",
+          "answer": [
+            "hard"
+          ],
+          "options": [
+            "hardly",
+            "hardy"
+          ],
+          "hint": "(= with effort)"
+        },
+        {
+          "sentence": "I can ___ hear you - the line is bad.",
+          "answer": [
+            "hardly"
+          ],
+          "options": [
+            "hard",
+            "hardy"
+          ],
+          "hint": "(= kaum)"
+        },
+        {
+          "sentence": "The train arrived ___.",
+          "answer": [
+            "late"
+          ],
+          "options": [
+            "lately",
+            "later"
+          ],
+          "hint": "(= not on time)"
+        },
+        {
+          "sentence": "Have you been busy ___?",
+          "answer": [
+            "lately"
+          ],
+          "options": [
+            "late",
+            "latest"
+          ],
+          "hint": "(= in letzter Zeit)"
+        },
+        {
+          "sentence": "The CEO will join us ___.",
+          "answer": [
+            "shortly"
+          ],
+          "options": [
+            "short",
+            "shorter"
+          ],
+          "hint": "(= in Kürze)"
+        },
+        {
+          "sentence": "It's a ___ profitable business.",
+          "answer": [
+            "highly"
+          ],
+          "options": [
+            "high",
+            "higher"
+          ],
+          "hint": "(= sehr)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich habe kaum geschlafen.",
+          "answer": [
+            "I hardly slept.",
+            "I have hardly slept.",
+            "I've hardly slept.",
+            "I barely slept."
+          ]
+        },
+        {
+          "de": "Wir sind fast fertig.",
+          "answer": [
+            "We are nearly finished.",
+            "We're nearly finished.",
+            "We are nearly done.",
+            "We're nearly done.",
+            "We are almost finished.",
+            "We're almost done.",
+            "We are almost done.",
+            "We're almost finished."
+          ]
+        },
+        {
+          "de": "Er arbeitet hart.",
+          "answer": [
+            "He works hard."
+          ]
+        },
+        {
+          "de": "Das Produkt ist sehr empfehlenswert.",
+          "answer": [
+            "The product is highly recommended.",
+            "This product is highly recommended."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "He works hardly to finish the project.",
+          "correct": [
+            "He works hard to finish the project."
+          ],
+          "why": "hardly = kaum"
+        },
+        {
+          "wrong": "I haven't seen her late.",
+          "correct": [
+            "I haven't seen her lately."
+          ],
+          "why": "lately = in letzter Zeit"
+        },
+        {
+          "wrong": "The meeting will start short.",
+          "correct": [
+            "The meeting will start shortly."
+          ],
+          "why": "shortly = in Kürze"
+        }
+      ]
+    },
+    {
+      "id": "negative-prefixes",
+      "learnType": "memo",
+      "name": "Negative prefixes and -ful",
+      "use": "English negative adjectives do not always use un-. Learn the common ones. Adjectives ending in -ful have only one l.",
+      "form": "im- (often before p, m, b): impolite, impatient, immoral / ir- (before r): irregular, irresponsible / il- (before l): illogical, illegible / in-: inaccurate, incomplete, independent / dis-: dishonest, disloyal, dissatisfied / non-: nonsensical / -ful: successful, useful, harmful",
+      "note": "The im- / ir- / il- rule is only a tendency: unpopular, unlimited.",
+      "groups": [
+        {
+          "title": "im- / ir- / il-",
+          "items": [
+            "imprecise",
+            "immoral",
+            "impatient",
+            "impolite",
+            "impractical",
+            "irregular",
+            "irresponsible",
+            "illogical",
+            "illegible"
+          ]
+        },
+        {
+          "title": "in- / dis- / non-",
+          "items": [
+            "independent",
+            "inaccurate",
+            "incomplete",
+            "incapable",
+            "inappropriate",
+            "dishonest",
+            "disloyal",
+            "dissatisfied",
+            "nonsensical"
+          ]
+        },
+        {
+          "title": "-ful (one l)",
+          "items": [
+            "successful",
+            "useful",
+            "beautiful",
+            "meaningful",
+            "harmful"
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "front": "unhöflich",
+          "back": "impolite"
+        },
+        {
+          "front": "ungeduldig",
+          "back": "impatient"
+        },
+        {
+          "front": "unregelmäßig",
+          "back": "irregular"
+        },
+        {
+          "front": "unverantwortlich",
+          "back": "irresponsible"
+        },
+        {
+          "front": "unlogisch",
+          "back": "illogical"
+        },
+        {
+          "front": "unabhängig",
+          "back": "independent"
+        },
+        {
+          "front": "ungenau",
+          "back": "inaccurate"
+        },
+        {
+          "front": "unvollständig",
+          "back": "incomplete"
+        },
+        {
+          "front": "unehrlich",
+          "back": "dishonest"
+        },
+        {
+          "front": "unzufrieden",
+          "back": "dissatisfied"
+        },
+        {
+          "front": "unangemessen",
+          "back": "inappropriate"
+        },
+        {
+          "front": "unleserlich",
+          "back": "illegible"
+        },
+        {
+          "front": "unsinnig",
+          "back": "nonsensical"
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "Her handwriting is illegible.",
+          "translation": "Ihre Handschrift ist unleserlich."
+        },
+        {
+          "sentence": "The data is incomplete.",
+          "translation": "Die Daten sind unvollständig."
+        },
+        {
+          "sentence": "Many customers were dissatisfied.",
+          "translation": "Viele Kunden waren unzufrieden."
+        },
+        {
+          "sentence": "It was a successful year.",
+          "translation": "Es war ein erfolgreiches Jahr."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Don't be so ___ - the results will come.",
+          "answer": [
+            "impatient"
+          ],
+          "options": [
+            "unpatient",
+            "inpatient"
+          ],
+          "hint": "(not patient)"
+        },
+        {
+          "sentence": "That argument is completely ___.",
+          "answer": [
+            "illogical"
+          ],
+          "options": [
+            "unlogical",
+            "inlogical"
+          ],
+          "hint": "(not logical)"
+        },
+        {
+          "sentence": "It was ___ to leave the door open.",
+          "answer": [
+            "irresponsible"
+          ],
+          "options": [
+            "unresponsible",
+            "inresponsible"
+          ],
+          "hint": "(not responsible)"
+        },
+        {
+          "sentence": "Your figures are ___.",
+          "answer": [
+            "inaccurate"
+          ],
+          "options": [
+            "unaccurate",
+            "imaccurate"
+          ],
+          "hint": "(not accurate)"
+        },
+        {
+          "sentence": "He was fired for being ___.",
+          "answer": [
+            "dishonest"
+          ],
+          "options": [
+            "unhonest",
+            "inhonest"
+          ],
+          "hint": "(not honest)"
+        },
+        {
+          "sentence": "This tool is really ___.",
+          "answer": [
+            "useful"
+          ],
+          "options": [
+            "usefull",
+            "usefulle"
+          ],
+          "hint": "(use + -ful)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Das ist unhöflich.",
+          "answer": [
+            "That is impolite.",
+            "That's impolite.",
+            "This is impolite.",
+            "That is rude.",
+            "That's rude."
+          ]
+        },
+        {
+          "de": "Die Liste ist unvollständig.",
+          "answer": [
+            "The list is incomplete."
+          ]
+        },
+        {
+          "de": "Sie ist finanziell unabhängig.",
+          "answer": [
+            "She is financially independent.",
+            "She's financially independent."
+          ]
+        },
+        {
+          "de": "Das Projekt war erfolgreich.",
+          "answer": [
+            "The project was successful.",
+            "The project has been successful."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "It was a very successfull year.",
+          "correct": [
+            "It was a very successful year."
+          ],
+          "why": "-ful has one l"
+        },
+        {
+          "wrong": "This is very unpolite.",
+          "correct": [
+            "This is very impolite."
+          ],
+          "why": "negative prefix im-"
+        },
+        {
+          "wrong": "His argument was unlogical.",
+          "correct": [
+            "His argument was illogical."
+          ],
+          "why": "negative prefix il-"
+        },
+        {
+          "wrong": "That was unresponsible.",
+          "correct": [
+            "That was irresponsible."
+          ],
+          "why": "negative prefix ir-"
+        },
+        {
+          "wrong": "The app is very usefull.",
+          "correct": [
+            "The app is very useful."
+          ],
+          "why": "-ful has one l"
+        }
+      ]
+    },
+    {
+      "id": "adverb-position",
+      "learnType": "rule",
+      "name": "Where does the adverb go?",
+      "use": "Adverbs often stand before the word they describe. A sentence adverb at the front comments on the whole sentence. Frequency adverbs go before the main verb but after be and after the first auxiliary. Adverbs of manner go after the verb and its object - never between verb and object.",
+      "form": "He occasionally missed our meetings. / Surprisingly, sales grew. / She is always on time. / We have never lost a client. / She speaks English well (not speaks well English).",
+      "examples": [
+        {
+          "sentence": "He occasionally missed our meetings.",
+          "translation": "Er hat gelegentlich unsere Meetings verpasst."
+        },
+        {
+          "sentence": "Surprisingly, our sales grew strongly.",
+          "translation": "Überraschenderweise ist unser Umsatz stark gewachsen."
+        },
+        {
+          "sentence": "She is always on time.",
+          "translation": "Sie ist immer pünktlich."
+        },
+        {
+          "sentence": "We have never lost a client.",
+          "translation": "Wir haben noch nie einen Kunden verloren."
+        },
+        {
+          "sentence": "He explained the plan clearly.",
+          "translation": "Er hat den Plan klar erklärt."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "We ___ meet on Fridays.",
+          "answer": [
+            "usually"
+          ],
+          "options": [
+            "usual",
+            "usualy"
+          ],
+          "hint": "(usual)"
+        },
+        {
+          "sentence": "She has ___ been late.",
+          "answer": [
+            "never"
+          ],
+          "options": [
+            "ever",
+            "not"
+          ],
+          "hint": "(nie)"
+        },
+        {
+          "sentence": "He is ___ busy on Mondays.",
+          "answer": [
+            "always"
+          ],
+          "options": [
+            "allways",
+            "all way"
+          ],
+          "hint": "(immer)"
+        },
+        {
+          "sentence": "___, the deal fell through.",
+          "answer": [
+            "Unfortunately"
+          ],
+          "options": [
+            "Unfortunate",
+            "Unfortunatly"
+          ],
+          "hint": "(unfortunate)"
+        },
+        {
+          "sentence": "She does her job very ___.",
+          "answer": [
+            "well"
+          ],
+          "options": [
+            "good",
+            "goodly"
+          ],
+          "hint": "(good)"
+        },
+        {
+          "sentence": "They have ___ visited our plant in Asia.",
+          "answer": [
+            "often"
+          ],
+          "options": [
+            "oftenly",
+            "oft"
+          ],
+          "hint": "(oft)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Er kommt oft zu spät.",
+          "answer": [
+            "He is often late.",
+            "He's often late.",
+            "He often comes late.",
+            "He often arrives late."
+          ]
+        },
+        {
+          "de": "Wir haben das Problem schnell gelöst.",
+          "answer": [
+            "We solved the problem quickly.",
+            "We have solved the problem quickly.",
+            "We quickly solved the problem.",
+            "We've solved the problem quickly."
+          ]
+        },
+        {
+          "de": "Sie war noch nie in Japan.",
+          "answer": [
+            "She has never been to Japan.",
+            "She's never been to Japan."
+          ]
+        },
+        {
+          "de": "Leider ist der Zug ausgefallen.",
+          "answer": [
+            "Unfortunately, the train was cancelled.",
+            "Unfortunately, the train was canceled.",
+            "Unfortunately the train was cancelled.",
+            "Unfortunately the train was canceled.",
+            "Unfortunately, the train has been cancelled."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "She speaks well English.",
+          "correct": [
+            "She speaks English well."
+          ],
+          "why": "no adverb between verb and object"
+        },
+        {
+          "wrong": "We visit often our clients.",
+          "correct": [
+            "We often visit our clients."
+          ],
+          "why": "frequency adverb before the main verb"
+        },
+        {
+          "wrong": "He always is late.",
+          "correct": [
+            "He is always late."
+          ],
+          "why": "frequency adverb after be"
+        },
+        {
+          "wrong": "I have been never to Rome.",
+          "correct": [
+            "I have never been to Rome."
+          ],
+          "why": "after the first auxiliary"
+        }
+      ],
+      "order": [
+        {
+          "sentence": "She speaks English very well.",
+          "de": "Sie spricht sehr gut Englisch."
+        },
+        {
+          "sentence": "We have never had a complaint.",
+          "de": "Wir hatten noch nie eine Beschwerde."
+        },
+        {
+          "sentence": "He is always on time.",
+          "de": "Er ist immer pünktlich."
+        },
+        {
+          "sentence": "I usually take the train to work.",
+          "de": "Ich fahre normalerweise mit dem Zug zur Arbeit."
+        }
+      ]
+    },
+    {
+      "id": "comparison-forms",
+      "learnType": "form",
+      "name": "Comparatives and superlatives: forms",
+      "use": "Short adjectives add -er / -est. Long adjectives and -ly adverbs use more / most. Some forms are irregular.",
+      "form": "one syllable: cheap - cheaper - the cheapest / -e: large - larger - the largest / one vowel + one consonant: big - bigger - the biggest / -y: easy - easier - the easiest / two or more syllables: more / the most expensive / -ly adverbs: more quickly / irregular: good, well - better - best; bad, badly - worse - worst; far - further / farther - furthest; much, many - more - most; little - less - least",
+      "note": "Some two-syllable adjectives allow both forms: simpler / more simple (common, narrow, quiet, clever). Compound adjectives compare the first part: well-trained -> better-trained, hard-working -> harder-working; otherwise more: more worry-free. badly off -> worse off. few -> fewer, little -> less.",
+      "examples": [
+        {
+          "sentence": "This is the cheapest offer.",
+          "translation": "Das ist das günstigste Angebot."
+        },
+        {
+          "sentence": "Our new office is bigger.",
+          "translation": "Unser neues Büro ist größer."
+        },
+        {
+          "sentence": "We need better-trained staff.",
+          "translation": "Wir brauchen besser ausgebildetes Personal."
+        },
+        {
+          "sentence": "Our department is not worse off than others.",
+          "translation": "Unserer Abteilung geht es nicht schlechter als anderen."
+        },
+        {
+          "sentence": "We have to monitor costs more closely.",
+          "translation": "Wir müssen die Kosten genauer beobachten."
+        },
+        {
+          "sentence": "More importantly, the client is happy.",
+          "translation": "Wichtiger noch: Der Kunde ist zufrieden."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "This is the ___ project we have ever done.",
+          "answer": [
+            "biggest"
+          ],
+          "options": [
+            "bigest",
+            "most big"
+          ],
+          "hint": "(big)"
+        },
+        {
+          "sentence": "The second test was ___ than the first.",
+          "answer": [
+            "easier"
+          ],
+          "options": [
+            "easyer",
+            "more easy"
+          ],
+          "hint": "(easy)"
+        },
+        {
+          "sentence": "This model is ___ than the old one.",
+          "answer": [
+            "more expensive"
+          ],
+          "options": [
+            "expensiver",
+            "most expensive"
+          ],
+          "hint": "(expensive)"
+        },
+        {
+          "sentence": "Sales were ___ than last year.",
+          "answer": [
+            "worse"
+          ],
+          "options": [
+            "badder",
+            "worst"
+          ],
+          "hint": "(bad)"
+        },
+        {
+          "sentence": "She is the ___ colleague in the team.",
+          "answer": [
+            "hardest-working"
+          ],
+          "options": [
+            "most hard-working",
+            "hard-workingest"
+          ],
+          "hint": "(hard-working)"
+        },
+        {
+          "sentence": "Please drive ___.",
+          "answer": [
+            "more carefully"
+          ],
+          "options": [
+            "carefuller",
+            "more careful"
+          ],
+          "hint": "(carefully - comparative)"
+        },
+        {
+          "sentence": "We need ___ staff and less money.",
+          "answer": [
+            "fewer"
+          ],
+          "options": [
+            "less",
+            "few"
+          ],
+          "hint": "(few - comparative)"
+        },
+        {
+          "sentence": "Which is the ___ way to the airport?",
+          "answer": [
+            "fastest"
+          ],
+          "options": [
+            "most fast",
+            "fastes"
+          ],
+          "hint": "(fast)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Das ist der schnellste Weg.",
+          "answer": [
+            "That is the fastest way.",
+            "That's the fastest way.",
+            "This is the fastest way.",
+            "That is the quickest way.",
+            "That's the quickest way.",
+            "This is the quickest way.",
+            "That is the fastest route.",
+            "That's the fastest route.",
+            "That is the quickest route.",
+            "That's the quickest route."
+          ]
+        },
+        {
+          "de": "Unser Produkt ist billiger.",
+          "answer": [
+            "Our product is cheaper.",
+            "Our product is less expensive."
+          ]
+        },
+        {
+          "de": "Sie arbeitet schneller als ich.",
+          "answer": [
+            "She works faster than I do.",
+            "She works more quickly than I do.",
+            "She works faster than me.",
+            "She works more quickly than me."
+          ]
+        },
+        {
+          "de": "Das war das schlimmste Jahr.",
+          "answer": [
+            "That was the worst year.",
+            "It was the worst year.",
+            "This was the worst year."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "This one is more cheaper.",
+          "correct": [
+            "This one is cheaper."
+          ],
+          "why": "no double comparison"
+        },
+        {
+          "wrong": "It was the most cheapest flight.",
+          "correct": [
+            "It was the cheapest flight."
+          ],
+          "why": "no double comparison"
+        },
+        {
+          "wrong": "We need more well-trained people.",
+          "correct": [
+            "We need better-trained people."
+          ],
+          "why": "compound adjective: compare the first part"
+        },
+        {
+          "wrong": "The second offer is gooder.",
+          "correct": [
+            "The second offer is better."
+          ],
+          "why": "good - better - best"
+        }
+      ]
+    },
+    {
+      "id": "comparison-structures",
+      "learnType": "form",
+      "name": "Comparison structures",
+      "use": "Compare with than; say equal with as ... as. Strengthen with much / far / a lot, show parallel change with the ... the ..., continuing change with comparative and comparative.",
+      "form": "as + adj. + as (equal) / not as (so) + adj. + as (less) / comparative + than / less, the least + adj. / The sooner, the better / higher and higher, more and more difficult / much, far, a lot + comparative (not very) / not nearly / nowhere near as ... as",
+      "examples": [
+        {
+          "sentence": "Our product is as reliable as theirs.",
+          "translation": "Unser Produkt ist so zuverlässig wie ihres."
+        },
+        {
+          "sentence": "This year was not as profitable as last year.",
+          "translation": "Dieses Jahr war nicht so profitabel wie letztes Jahr."
+        },
+        {
+          "sentence": "Prices are higher than expected.",
+          "translation": "Die Preise sind höher als erwartet."
+        },
+        {
+          "sentence": "The sooner we start, the better.",
+          "translation": "Je früher wir anfangen, desto besser."
+        },
+        {
+          "sentence": "Costs are getting higher and higher.",
+          "translation": "Die Kosten werden immer höher."
+        },
+        {
+          "sentence": "This offer is much better.",
+          "translation": "Dieses Angebot ist viel besser."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Our results are better ___ last year.",
+          "answer": [
+            "than"
+          ],
+          "options": [
+            "then",
+            "as"
+          ],
+          "hint": "(als)"
+        },
+        {
+          "sentence": "The new model is ___ fast as the old one.",
+          "answer": [
+            "as"
+          ],
+          "options": [
+            "so",
+            "than"
+          ],
+          "hint": "(so ... wie)"
+        },
+        {
+          "sentence": "This offer is ___ cheaper than the first one.",
+          "answer": [
+            "much",
+            "far",
+            "a lot"
+          ],
+          "options": [
+            "very",
+            "more"
+          ],
+          "hint": "(viel)"
+        },
+        {
+          "sentence": "The ___ you practise, the better you get.",
+          "answer": [
+            "more"
+          ],
+          "options": [
+            "most",
+            "much"
+          ],
+          "hint": "(viel - comparative)"
+        },
+        {
+          "sentence": "It is getting more ___ more difficult to find staff.",
+          "answer": [
+            "and"
+          ],
+          "options": [
+            "or",
+            "than"
+          ],
+          "hint": "(immer schwieriger)"
+        },
+        {
+          "sentence": "This is the ___ expensive option.",
+          "answer": [
+            "least"
+          ],
+          "options": [
+            "less",
+            "lesser"
+          ],
+          "hint": "(lowest degree)"
+        },
+        {
+          "sentence": "Winning is not nearly as important ___ fair play.",
+          "answer": [
+            "as"
+          ],
+          "options": [
+            "than",
+            "like"
+          ],
+          "hint": "(so ... wie)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Es ist teurer als erwartet.",
+          "answer": [
+            "It is more expensive than expected.",
+            "It's more expensive than expected.",
+            "It is more expensive than we expected.",
+            "It's more expensive than we expected."
+          ]
+        },
+        {
+          "de": "Je mehr, desto besser.",
+          "answer": [
+            "The more, the better."
+          ]
+        },
+        {
+          "de": "Sie ist genauso erfahren wie er.",
+          "answer": [
+            "She is as experienced as he is.",
+            "She's as experienced as he is.",
+            "She is just as experienced as he is.",
+            "She's just as experienced as him.",
+            "She is as experienced as him.",
+            "She is just as experienced as him."
+          ]
+        },
+        {
+          "de": "Die Preise steigen immer weiter.",
+          "answer": [
+            "Prices are rising higher and higher.",
+            "Prices keep rising.",
+            "Prices keep going up.",
+            "Prices are getting higher and higher.",
+            "Prices continue to rise."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Our product is better as theirs.",
+          "correct": [
+            "Our product is better than theirs."
+          ],
+          "why": "comparative + than"
+        },
+        {
+          "wrong": "The new office is bigger then the old one.",
+          "correct": [
+            "The new office is bigger than the old one."
+          ],
+          "why": "comparative + than"
+        },
+        {
+          "wrong": "This offer is very better.",
+          "correct": [
+            "This offer is much better.",
+            "This offer is far better.",
+            "This offer is a lot better."
+          ],
+          "why": "much / far / a lot + comparative"
+        },
+        {
+          "wrong": "Prices are higher as expected.",
+          "correct": [
+            "Prices are higher than expected."
+          ],
+          "why": "comparative + than"
+        }
+      ]
+    },
+    {
+      "id": "adjective-order",
+      "learnType": "rule",
+      "name": "Order of adjectives",
+      "use": "When several adjectives stand before a noun, they usually follow a fixed order.",
+      "form": "opinion - size - age - shape - colour - origin - material - purpose + noun",
+      "note": "Adjectives from different groups take no comma between them (see the commas chapter).",
+      "examples": [
+        {
+          "sentence": "It's a beautiful old building.",
+          "translation": "Es ist ein schönes altes Gebäude."
+        },
+        {
+          "sentence": "She works at a big old wooden desk.",
+          "translation": "Sie arbeitet an einem großen alten Holzschreibtisch."
+        },
+        {
+          "sentence": "He founded an innovative German software company.",
+          "translation": "Er hat eine innovative deutsche Softwarefirma gegründet."
+        },
+        {
+          "sentence": "She carried a small black leather briefcase.",
+          "translation": "Sie trug eine kleine schwarze Lederaktentasche."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "She has a ___ handbag.",
+          "answer": [
+            "small black leather"
+          ],
+          "options": [
+            "black small leather",
+            "leather small black"
+          ],
+          "hint": "(black / leather / small)"
+        },
+        {
+          "sentence": "We bought a ___ table.",
+          "answer": [
+            "big old wooden"
+          ],
+          "options": [
+            "old big wooden",
+            "wooden big old"
+          ],
+          "hint": "(old / wooden / big)"
+        },
+        {
+          "sentence": "It's a ___ office.",
+          "answer": [
+            "beautiful new"
+          ],
+          "options": [
+            "new beautiful"
+          ],
+          "hint": "(new / beautiful)"
+        },
+        {
+          "sentence": "He drives an ___ car.",
+          "answer": [
+            "old German"
+          ],
+          "options": [
+            "German old"
+          ],
+          "hint": "(German / old)"
+        },
+        {
+          "sentence": "She wore a ___ dress.",
+          "answer": [
+            "lovely red silk"
+          ],
+          "options": [
+            "red lovely silk",
+            "silk red lovely"
+          ],
+          "hint": "(silk / red / lovely)"
+        },
+        {
+          "sentence": "I need a ___ bag.",
+          "answer": [
+            "new sports"
+          ],
+          "options": [
+            "sports new"
+          ],
+          "hint": "(sports / new)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Das ist ein schönes altes Haus.",
+          "answer": [
+            "That is a beautiful old house.",
+            "That's a beautiful old house.",
+            "This is a beautiful old house.",
+            "That's a nice old house.",
+            "That is a nice old house.",
+            "That's a lovely old house."
+          ]
+        },
+        {
+          "de": "Sie hat ein kleines rotes Auto.",
+          "answer": [
+            "She has a small red car.",
+            "She's got a small red car.",
+            "She has a little red car."
+          ]
+        },
+        {
+          "de": "Wir suchen einen großen runden Tisch.",
+          "answer": [
+            "We are looking for a large round table.",
+            "We're looking for a large round table.",
+            "We are looking for a big round table.",
+            "We're looking for a big round table."
+          ]
+        },
+        {
+          "de": "Er hat eine teure Schweizer Uhr.",
+          "answer": [
+            "He has an expensive Swiss watch.",
+            "He's got an expensive Swiss watch."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "She bought a leather black small bag.",
+          "correct": [
+            "She bought a small black leather bag."
+          ],
+          "why": "size - colour - material"
+        },
+        {
+          "wrong": "It's an old beautiful building.",
+          "correct": [
+            "It's a beautiful old building."
+          ],
+          "why": "opinion - age"
+        },
+        {
+          "wrong": "They own a German old company.",
+          "correct": [
+            "They own an old German company."
+          ],
+          "why": "age - origin"
+        }
+      ],
+      "order": [
+        {
+          "sentence": "We rented a lovely small Italian restaurant.",
+          "de": "Wir haben ein schönes kleines italienisches Restaurant gemietet."
+        },
+        {
+          "sentence": "He bought an expensive new black car.",
+          "de": "Er hat ein teures neues schwarzes Auto gekauft."
+        },
+        {
+          "sentence": "They have a large round glass table.",
+          "de": "Sie haben einen großen runden Glastisch."
+        },
+        {
+          "sentence": "She has a nice big blue umbrella.",
+          "de": "Es war eine lange, langweilige Geschäftsbesprechung."
+        }
+      ]
+    }
+  ]
+}

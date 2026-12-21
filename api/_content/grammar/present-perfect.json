@@ -1,0 +1,1199 @@
+{
+  "format": "explain-it-grammar-library",
+  "id": "present-perfect",
+  "version": 1,
+  "title": "Present Perfect",
+  "language": "Englisch",
+  "topics": [
+    {
+      "id": "present-perfect-form",
+      "learnType": "form",
+      "name": "Present perfect: forms",
+      "use": "The present perfect links the past with the present. Simple: have / has + past participle. Progressive: have / has been + -ing.",
+      "form": "simple: We have received it. / She has left. / We haven't received it. / Has she left? progressive: We have been working. / She hasn't been working. / Has she been working?",
+      "note": "Watch the helper verb: He did not have time yesterday (finished time) / He has not had time this week (still running).",
+      "examples": [
+        {
+          "sentence": "We have received your order.",
+          "translation": "Wir haben Ihre Bestellung erhalten."
+        },
+        {
+          "sentence": "She hasn't left yet.",
+          "translation": "Sie ist noch nicht gegangen."
+        },
+        {
+          "sentence": "Has the parcel arrived?",
+          "translation": "Ist das Paket angekommen?"
+        },
+        {
+          "sentence": "They have been working on the app since March.",
+          "translation": "Sie arbeiten seit März an der App."
+        },
+        {
+          "sentence": "He has not had time this week.",
+          "translation": "Er hatte diese Woche keine Zeit."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Has she ___ the deal?",
+          "answer": [
+            "signed"
+          ],
+          "options": [
+            "sign",
+            "signing"
+          ],
+          "hint": "(sign)"
+        },
+        {
+          "sentence": "She ___ not signed the contract.",
+          "answer": [
+            "has"
+          ],
+          "options": [
+            "have",
+            "is"
+          ],
+          "hint": "(have / has)"
+        },
+        {
+          "sentence": "We have ___ waiting for an hour.",
+          "answer": [
+            "been"
+          ],
+          "options": [
+            "be",
+            "being"
+          ],
+          "hint": "(be)"
+        },
+        {
+          "sentence": "The company ___ launched the new product yet.",
+          "answer": [
+            "hasn't",
+            "has not"
+          ],
+          "options": [
+            "didn't",
+            "hasn't been"
+          ],
+          "hint": "(not launch)"
+        },
+        {
+          "sentence": "I ___ time to read your report this week.",
+          "answer": [
+            "haven't had",
+            "have not had"
+          ],
+          "options": [
+            "didn't have",
+            "haven't have"
+          ],
+          "hint": "(not have)"
+        },
+        {
+          "sentence": "I ___ time to read your report yesterday.",
+          "answer": [
+            "didn't have",
+            "did not have"
+          ],
+          "options": [
+            "haven't had",
+            "hadn't"
+          ],
+          "hint": "(not have)"
+        },
+        {
+          "sentence": "___ you ever been to Seoul?",
+          "answer": [
+            "Have"
+          ],
+          "options": [
+            "Did",
+            "Were"
+          ]
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich habe die E-Mail schon geschickt.",
+          "answer": [
+            "I have already sent the email.",
+            "I've already sent the email.",
+            "I have already sent the e-mail.",
+            "I've already sent the e-mail."
+          ]
+        },
+        {
+          "de": "Hat sie angerufen?",
+          "answer": [
+            "Has she called?",
+            "Has she phoned?",
+            "Did she call?"
+          ]
+        },
+        {
+          "de": "Wir haben es noch nicht bekommen.",
+          "answer": [
+            "We haven't received it yet.",
+            "We have not received it yet.",
+            "We haven't got it yet.",
+            "We haven't gotten it yet."
+          ]
+        },
+        {
+          "de": "Er hatte diese Woche keine Zeit.",
+          "answer": [
+            "He hasn't had time this week.",
+            "He has not had time this week.",
+            "He hasn't had any time this week."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Has she sign the deal?",
+          "correct": [
+            "Has she signed the deal?"
+          ],
+          "why": "has + past participle"
+        },
+        {
+          "wrong": "She have not signed.",
+          "correct": [
+            "She has not signed."
+          ],
+          "why": "has with he / she / it"
+        },
+        {
+          "wrong": "She has working here for years.",
+          "correct": [
+            "She has been working here for years.",
+            "She has worked here for years."
+          ],
+          "why": "progressive: has been + -ing"
+        },
+        {
+          "wrong": "We don't receive it yet.",
+          "correct": [
+            "We have not received it yet."
+          ],
+          "why": "yet -> present perfect"
+        }
+      ]
+    },
+    {
+      "id": "done-deals",
+      "learnType": "form",
+      "name": "Done deals: past action, relevant now",
+      "use": "Use the present perfect for an action completed at an unspecific time in the past that is still relevant now - an experience, an accomplishment, a setback or a result. Nobody cares when exactly it happened.",
+      "form": "have / has + past participle, no finished time",
+      "signalWords": [
+        "already (schon)",
+        "just (gerade eben)",
+        "so far / up to now (bis jetzt)",
+        "not ... yet (noch nicht)",
+        "always (schon immer)",
+        "ever (schon je)",
+        "never (noch nie)",
+        "in the last few days / over the past ...",
+        "recently / lately (in letzter Zeit)",
+        "this week / year (still running)"
+      ],
+      "examples": [
+        {
+          "sentence": "Have you heard the news?",
+          "translation": "Hast du die Neuigkeiten gehört?"
+        },
+        {
+          "sentence": "We have opened two new branches. Business is going well.",
+          "translation": "Wir haben zwei neue Filialen eröffnet. Das Geschäft läuft gut."
+        },
+        {
+          "sentence": "The client hasn't paid the invoice. What now?",
+          "translation": "Der Kunde hat die Rechnung nicht bezahlt. Was jetzt?"
+        },
+        {
+          "sentence": "I have just sent you the file.",
+          "translation": "Ich habe dir gerade die Datei geschickt."
+        },
+        {
+          "sentence": "She has always wanted to work abroad.",
+          "translation": "Sie wollte schon immer im Ausland arbeiten."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Our competitors ___ their prices.",
+          "answer": [
+            "have already lowered"
+          ],
+          "options": [
+            "already lowered",
+            "have already lowering"
+          ],
+          "hint": "(already / lower)"
+        },
+        {
+          "sentence": "We ___ any results from the campaign so far.",
+          "answer": [
+            "haven't seen",
+            "have not seen"
+          ],
+          "options": [
+            "didn't see",
+            "don't see"
+          ],
+          "hint": "(not see)"
+        },
+        {
+          "sentence": "I ___ the report - here it is.",
+          "answer": [
+            "have just finished"
+          ],
+          "options": [
+            "just finished",
+            "have just finish"
+          ],
+          "hint": "(just / finish)"
+        },
+        {
+          "sentence": "My boss ___ to the new budget yet.",
+          "answer": [
+            "hasn't agreed",
+            "has not agreed"
+          ],
+          "options": [
+            "didn't agree",
+            "doesn't agree"
+          ],
+          "hint": "(not agree)"
+        },
+        {
+          "sentence": "She ___ to Japan - she would love to go.",
+          "answer": [
+            "has never been"
+          ],
+          "options": [
+            "never was",
+            "has never gone"
+          ],
+          "hint": "(never / be)"
+        },
+        {
+          "sentence": "Sales ___ by 10% - we're very happy.",
+          "answer": [
+            "have risen"
+          ],
+          "options": [
+            "rose",
+            "have rose"
+          ],
+          "hint": "(rise - result now)"
+        },
+        {
+          "sentence": "___ he called you recently?",
+          "answer": [
+            "Has"
+          ],
+          "options": [
+            "Did",
+            "Is"
+          ]
+        }
+      ],
+      "translate": [
+        {
+          "de": "Hast du schon mal einen Kunden verloren?",
+          "answer": [
+            "Have you ever lost a client?",
+            "Have you ever lost a customer?"
+          ]
+        },
+        {
+          "de": "Ich habe gerade gegessen.",
+          "answer": [
+            "I have just eaten.",
+            "I've just eaten.",
+            "I just ate."
+          ]
+        },
+        {
+          "de": "Bis jetzt haben wir nichts gehört.",
+          "answer": [
+            "So far we haven't heard anything.",
+            "So far, we haven't heard anything.",
+            "We haven't heard anything so far.",
+            "Up to now we haven't heard anything.",
+            "We haven't heard anything up to now.",
+            "So far we have heard nothing."
+          ]
+        },
+        {
+          "de": "Sie war noch nie in Kanada.",
+          "answer": [
+            "She has never been to Canada.",
+            "She's never been to Canada."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Did you ever see the Northern Lights?",
+          "correct": [
+            "Have you ever seen the Northern Lights?"
+          ],
+          "why": "ever (experience) -> present perfect",
+          "task": "Ask about life experience."
+        },
+        {
+          "wrong": "I just have sent the report.",
+          "correct": [
+            "I have just sent the report."
+          ],
+          "why": "just after have"
+        },
+        {
+          "wrong": "The client didn't pay yet.",
+          "correct": [
+            "The client hasn't paid yet."
+          ],
+          "why": "not ... yet -> present perfect"
+        },
+        {
+          "wrong": "We already have lowered our prices.",
+          "correct": [
+            "We have already lowered our prices."
+          ],
+          "why": "already after have"
+        }
+      ]
+    },
+    {
+      "id": "past-simple-or-present-perfect",
+      "learnType": "compare",
+      "name": "Past simple or present perfect?",
+      "use": "Quick test: Is there a finished time in the past (named or clearly meant)? -> past simple. No finished time, but the result or experience matters now, or the period is still running? -> present perfect. You report when something happened (past simple), but you mention that something has happened (present perfect).",
+      "form": "past simple: ago, last ..., yesterday, the other day, in 2022, When ...? / present perfect: already, just, yet, so far, ever, never, recently, since, for, this week (still running)",
+      "note": "The German tense (Perfekt or Präteritum) does not matter: Ich habe ihn gestern gesehen = I saw him yesterday. Trouble spots: ever question -> present perfect, answer with a time -> past simple. Headline first (present perfect), details second (past simple). Dead people and finished careers: past simple. today / this morning: both are often possible.",
+      "compare": {
+        "a": {
+          "label": "Finished time -> past simple",
+          "sentence": "We signed the contract last week.",
+          "translation": "Wir haben den Vertrag letzte Woche unterschrieben."
+        },
+        "b": {
+          "label": "No time, relevant now -> present perfect",
+          "sentence": "We have signed the contract. We can start.",
+          "translation": "Wir haben den Vertrag unterschrieben. Wir können anfangen."
+        },
+        "difference": "Can you name or think of a finished time? -> past simple. Is it about the result now, an experience or a period that is still running? -> present perfect."
+      },
+      "examples": [
+        {
+          "sentence": "Have you ever lost a client? - Yes, I lost one in 2022.",
+          "translation": "Hast du schon einmal einen Kunden verloren? - Ja, 2022 habe ich einen verloren."
+        },
+        {
+          "sentence": "Since the merger, sales have grown.",
+          "translation": "Seit der Fusion ist der Umsatz gestiegen."
+        },
+        {
+          "sentence": "She has worked for three banks over the years.",
+          "translation": "Sie hat im Laufe der Jahre für drei Banken gearbeitet."
+        },
+        {
+          "sentence": "She worked for three banks until 2019.",
+          "translation": "Sie hat bis 2019 für drei Banken gearbeitet."
+        },
+        {
+          "sentence": "The company has lost its biggest client. It cancelled the contract last Friday.",
+          "translation": "Die Firma hat ihren größten Kunden verloren. Er hat den Vertrag letzten Freitag gekündigt."
+        },
+        {
+          "sentence": "Steve Jobs founded three companies.",
+          "translation": "Steve Jobs hat drei Firmen gegründet."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "I ___ her last week.",
+          "answer": [
+            "saw"
+          ],
+          "options": [
+            "have seen",
+            "see"
+          ],
+          "hint": "(see)"
+        },
+        {
+          "sentence": "I ___ her - she's in the kitchen.",
+          "answer": [
+            "have just seen"
+          ],
+          "options": [
+            "just saw",
+            "saw just"
+          ],
+          "hint": "(just / see - BrE)"
+        },
+        {
+          "sentence": "We ___ in Lisbon in 2021.",
+          "answer": [
+            "met"
+          ],
+          "options": [
+            "have met",
+            "meet"
+          ],
+          "hint": "(meet)"
+        },
+        {
+          "sentence": "Our sales ___ since the merger.",
+          "answer": [
+            "have grown",
+            "have been growing"
+          ],
+          "options": [
+            "grew",
+            "are growing"
+          ],
+          "hint": "(grow)"
+        },
+        {
+          "sentence": "The firm has lost an important client. The client ___ the contract on Monday.",
+          "answer": [
+            "cancelled"
+          ],
+          "options": [
+            "has cancelled",
+            "cancels"
+          ],
+          "hint": "(cancel - detail)"
+        },
+        {
+          "sentence": "Einstein ___ the theory of relativity.",
+          "answer": [
+            "developed"
+          ],
+          "options": [
+            "has developed",
+            "develops"
+          ],
+          "hint": "(develop)"
+        },
+        {
+          "sentence": "Have you ever been to India? - Yes, I ___ there in 2019.",
+          "answer": [
+            "went",
+            "was"
+          ],
+          "options": [
+            "have gone",
+            "have been"
+          ],
+          "hint": "(go / be)"
+        },
+        {
+          "sentence": "She ___ for four companies in her career so far.",
+          "answer": [
+            "has worked"
+          ],
+          "options": [
+            "worked",
+            "works"
+          ],
+          "hint": "(work - career still running)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich habe ihn gestern gesehen.",
+          "answer": [
+            "I saw him yesterday."
+          ]
+        },
+        {
+          "de": "Hast du den Bericht schon gelesen?",
+          "answer": [
+            "Have you read the report yet?",
+            "Have you already read the report?",
+            "Did you read the report yet?",
+            "Did you already read the report?"
+          ]
+        },
+        {
+          "de": "Wir haben 2020 angefangen.",
+          "answer": [
+            "We started in 2020.",
+            "We began in 2020."
+          ]
+        },
+        {
+          "de": "Die Firma hat einen neuen Chef. Er hat am Montag angefangen.",
+          "answer": [
+            "The company has a new boss. He started on Monday.",
+            "The company has a new CEO. He started on Monday.",
+            "The company has got a new boss. He started on Monday."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "I have seen her last week.",
+          "correct": [
+            "I saw her last week."
+          ],
+          "why": "finished time -> past simple"
+        },
+        {
+          "wrong": "Shakespeare has written many plays.",
+          "correct": [
+            "Shakespeare wrote many plays."
+          ],
+          "why": "dead people -> past simple"
+        },
+        {
+          "wrong": "Yesterday I have called the bank.",
+          "correct": [
+            "Yesterday I called the bank."
+          ],
+          "why": "finished time -> past simple"
+        },
+        {
+          "wrong": "When have you started your job?",
+          "correct": [
+            "When did you start your job?"
+          ],
+          "why": "When ...? -> past simple"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "We ___ the deal two days ago.",
+          "options": [
+            "closed",
+            "have closed"
+          ],
+          "answer": "closed",
+          "why": "two days ago = finished time -> past simple",
+          "reasons": [
+            "no finished time, relevant now -> present perfect"
+          ]
+        },
+        {
+          "sentence": "___ the new manager yet?",
+          "options": [
+            "Have you met",
+            "Did you meet"
+          ],
+          "answer": "Have you met",
+          "why": "yet, no finished time -> present perfect",
+          "reasons": [
+            "finished time -> past simple"
+          ]
+        },
+        {
+          "sentence": "Look! Somebody ___ my car.",
+          "options": [
+            "has scratched",
+            "scratched"
+          ],
+          "answer": "has scratched",
+          "why": "result visible now, no time -> present perfect",
+          "reasons": [
+            "finished time -> past simple"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "since-or-for",
+      "learnType": "compare",
+      "name": "Since or for? Seit wann? Wie lange?",
+      "use": "German seit has two English partners: since + a point in time, for + a period of time. Both need the present perfect when the situation is not finished.",
+      "form": "since + point: since May, since 2019, since last year, since we last met / for + period: for three months, for ages, for a long time / Since when ...? / How long ...? / all day, all week, all my life",
+      "note": "The course translates Seit wann ...? as Since when ...? (Since when have you known Craig?). How long ...? is also very common.",
+      "compare": {
+        "a": {
+          "label": "since + point in time",
+          "sentence": "We have had this car since 2022.",
+          "translation": "Wir haben dieses Auto seit 2022."
+        },
+        "b": {
+          "label": "for + period of time",
+          "sentence": "We have had this car for three years.",
+          "translation": "Wir haben dieses Auto seit drei Jahren."
+        },
+        "difference": "Can you answer When did it start? (May, 2019, Monday) -> since. Can you answer How long? (three weeks, ages) -> for."
+      },
+      "examples": [
+        {
+          "sentence": "I have lived here since 2018.",
+          "translation": "Ich wohne seit 2018 hier."
+        },
+        {
+          "sentence": "She has been our client for ten years.",
+          "translation": "Sie ist seit zehn Jahren unsere Kundin."
+        },
+        {
+          "sentence": "Since when have you known her?",
+          "translation": "Seit wann kennst du sie?"
+        },
+        {
+          "sentence": "How long have you had your company car?",
+          "translation": "Wie lange hast du schon deinen Firmenwagen?"
+        },
+        {
+          "sentence": "I've been on the phone all morning.",
+          "translation": "Ich telefoniere schon den ganzen Vormittag."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "We have worked with this supplier ___ 2019.",
+          "answer": [
+            "since"
+          ],
+          "options": [
+            "for",
+            "from"
+          ],
+          "hint": "(since / for)"
+        },
+        {
+          "sentence": "She has been in the meeting ___ three hours.",
+          "answer": [
+            "for"
+          ],
+          "options": [
+            "since",
+            "during"
+          ],
+          "hint": "(since / for)"
+        },
+        {
+          "sentence": "I haven't seen him ___ ages.",
+          "answer": [
+            "for"
+          ],
+          "options": [
+            "since",
+            "from"
+          ],
+          "hint": "(since / for)"
+        },
+        {
+          "sentence": "They have lived in Graz ___ they got married.",
+          "answer": [
+            "since"
+          ],
+          "options": [
+            "for",
+            "from"
+          ],
+          "hint": "(since / for)"
+        },
+        {
+          "sentence": "How long ___ you known the client?",
+          "answer": [
+            "have"
+          ],
+          "options": [
+            "do",
+            "are"
+          ]
+        },
+        {
+          "sentence": "We haven't had a project manager ___ last month.",
+          "answer": [
+            "since"
+          ],
+          "options": [
+            "for",
+            "from"
+          ],
+          "hint": "(since / for)"
+        },
+        {
+          "sentence": "This deadlock ___ for three weeks now.",
+          "answer": [
+            "has lasted",
+            "has been lasting"
+          ],
+          "options": [
+            "lasts",
+            "is lasting"
+          ],
+          "hint": "(last)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich kenne sie seit fünf Jahren.",
+          "answer": [
+            "I have known her for five years.",
+            "I've known her for five years."
+          ]
+        },
+        {
+          "de": "Seit wann wohnst du hier?",
+          "answer": [
+            "Since when have you lived here?",
+            "How long have you lived here?",
+            "How long have you been living here?",
+            "Since when have you been living here?"
+          ]
+        },
+        {
+          "de": "Er ist seit Montag krank.",
+          "answer": [
+            "He has been ill since Monday.",
+            "He's been ill since Monday.",
+            "He has been sick since Monday.",
+            "He's been sick since Monday."
+          ]
+        },
+        {
+          "de": "Wir warten schon lange.",
+          "answer": [
+            "We have been waiting for a long time.",
+            "We've been waiting for a long time.",
+            "We have waited for a long time.",
+            "We've been waiting a long time.",
+            "We have been waiting a long time."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "I work here since three weeks.",
+          "correct": [
+            "I have worked here for three weeks.",
+            "I have been working here for three weeks."
+          ],
+          "why": "for + period, since + point in time"
+        },
+        {
+          "wrong": "We are friends since 2015.",
+          "correct": [
+            "We have been friends since 2015."
+          ],
+          "why": "since -> present perfect"
+        },
+        {
+          "wrong": "This deadlock lasts for three weeks now.",
+          "correct": [
+            "This deadlock has lasted for three weeks now.",
+            "This deadlock has been lasting for three weeks now."
+          ],
+          "why": "unfinished period"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "I've been waiting ___ twenty minutes.",
+          "options": [
+            "for",
+            "since"
+          ],
+          "answer": "for",
+          "why": "twenty minutes = period -> for",
+          "reasons": [
+            "point in time -> since"
+          ]
+        },
+        {
+          "sentence": "She has worked here ___ January.",
+          "options": [
+            "since",
+            "for"
+          ],
+          "answer": "since",
+          "why": "January = point in time -> since",
+          "reasons": [
+            "period -> for"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unfinished-business",
+      "learnType": "form",
+      "name": "Unfinished business: German Präsens + seit",
+      "use": "German uses the present tense + seit for something that began in the past and is not finished. English must use the present perfect. State verbs take the simple form, action verbs usually the progressive.",
+      "form": "state verb (be, have, know, own ...): have / has + past participle / action verb (continuing): have / has been + -ing",
+      "note": "Translate the German Präsens as present perfect when the situation has not finished: Ich kenne ihn seit Jahren = I have known him for years.",
+      "examples": [
+        {
+          "sentence": "I have known him for a long time.",
+          "translation": "Ich kenne ihn schon lange."
+        },
+        {
+          "sentence": "The company has owned this building for five years.",
+          "translation": "Die Firma besitzt dieses Gebäude seit fünf Jahren."
+        },
+        {
+          "sentence": "We have been negotiating since eight in the morning.",
+          "translation": "Wir verhandeln seit acht Uhr morgens."
+        },
+        {
+          "sentence": "How long have you been here?",
+          "translation": "Wie lange bist du schon hier?"
+        },
+        {
+          "sentence": "We have been restructuring our teams since the start of the year.",
+          "translation": "Wir strukturieren unsere Teams seit Jahresbeginn um."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "We ___ with this supplier since 2019.",
+          "answer": [
+            "have been working",
+            "have worked"
+          ],
+          "options": [
+            "are working",
+            "work"
+          ],
+          "hint": "(work - focus on duration)"
+        },
+        {
+          "sentence": "Prices ___ steadily over the last five years.",
+          "answer": [
+            "have been rising",
+            "have risen"
+          ],
+          "options": [
+            "are rising",
+            "rose"
+          ],
+          "hint": "(rise - focus on duration)"
+        },
+        {
+          "sentence": "How long ___ the client?",
+          "answer": [
+            "have you known"
+          ],
+          "options": [
+            "do you know",
+            "have you been knowing"
+          ],
+          "hint": "(you / know)"
+        },
+        {
+          "sentence": "She ___ for this company since 2020.",
+          "answer": [
+            "has worked",
+            "has been working"
+          ],
+          "options": [
+            "works",
+            "is working"
+          ],
+          "hint": "(work)"
+        },
+        {
+          "sentence": "I ___ this phone for three years.",
+          "answer": [
+            "have had"
+          ],
+          "options": [
+            "have been having",
+            "have"
+          ],
+          "hint": "(have - possess)"
+        },
+        {
+          "sentence": "Our IT team ___ with server problems for the past few days.",
+          "answer": [
+            "has been dealing",
+            "has dealt"
+          ],
+          "options": [
+            "is dealing",
+            "deals"
+          ],
+          "hint": "(deal)"
+        },
+        {
+          "sentence": "We ___ our own legal department for a year now.",
+          "answer": [
+            "have had"
+          ],
+          "options": [
+            "have been having",
+            "have"
+          ],
+          "hint": "(have - possess)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich kenne ihn seit Jahren.",
+          "answer": [
+            "I have known him for years.",
+            "I've known him for years."
+          ]
+        },
+        {
+          "de": "Wir arbeiten seit Mai zusammen.",
+          "answer": [
+            "We have been working together since May.",
+            "We've been working together since May.",
+            "We have worked together since May.",
+            "We've worked together since May."
+          ]
+        },
+        {
+          "de": "Wie lange wartest du schon?",
+          "answer": [
+            "How long have you been waiting?"
+          ]
+        },
+        {
+          "de": "Sie wohnt seit 2019 in Wien.",
+          "answer": [
+            "She has lived in Vienna since 2019.",
+            "She has been living in Vienna since 2019.",
+            "She's lived in Vienna since 2019.",
+            "She's been living in Vienna since 2019."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "I know him for a long time.",
+          "correct": [
+            "I have known him for a long time."
+          ],
+          "why": "unfinished -> present perfect"
+        },
+        {
+          "wrong": "We're working together since May.",
+          "correct": [
+            "We have been working together since May."
+          ],
+          "why": "since -> present perfect"
+        },
+        {
+          "wrong": "Sales are increasing since January.",
+          "correct": [
+            "Sales have been increasing since January."
+          ],
+          "why": "since -> present perfect progressive"
+        },
+        {
+          "wrong": "She works for this company since 2020.",
+          "correct": [
+            "She has worked for this company since 2020.",
+            "She has been working for this company since 2020."
+          ],
+          "why": "since -> present perfect"
+        }
+      ]
+    },
+    {
+      "id": "perfect-simple-or-progressive",
+      "learnType": "compare",
+      "name": "Present perfect simple or progressive?",
+      "use": "Simple: focus on the result, completion, how much / how many. Progressive: focus on duration, the activity in progress, something temporary, or a recent activity with a visible result. State verbs are always simple.",
+      "form": "simple: have / has + past participle / progressive: have / has been + -ing",
+      "note": "With work, live, study and teach both forms are possible with little difference: She has worked / has been working here since 2020.",
+      "compare": {
+        "a": {
+          "label": "Result: how much / how many",
+          "sentence": "We have written five reports.",
+          "translation": "Wir haben fünf Berichte geschrieben."
+        },
+        "b": {
+          "label": "Duration: activity",
+          "sentence": "We have been writing reports all week.",
+          "translation": "Wir schreiben schon die ganze Woche Berichte."
+        },
+        "difference": "Count or result? -> simple. How long, still going on, or why someone looks tired? -> progressive. State verb? -> always simple."
+      },
+      "examples": [
+        {
+          "sentence": "Sales have risen by 10 percent.",
+          "translation": "Der Umsatz ist um 10 Prozent gestiegen."
+        },
+        {
+          "sentence": "Sales have been rising since January.",
+          "translation": "Der Umsatz steigt seit Januar."
+        },
+        {
+          "sentence": "The team has been working all night. They look exhausted.",
+          "translation": "Das Team hat die ganze Nacht gearbeitet. Sie sehen erschöpft aus."
+        },
+        {
+          "sentence": "I have read three chapters today.",
+          "translation": "Ich habe heute drei Kapitel gelesen."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "I ___ ten emails this morning.",
+          "answer": [
+            "have answered"
+          ],
+          "options": [
+            "have been answering",
+            "answer"
+          ],
+          "hint": "(answer - how many)"
+        },
+        {
+          "sentence": "I ___ emails all morning - I need a break.",
+          "answer": [
+            "have been answering"
+          ],
+          "options": [
+            "have answered",
+            "answer"
+          ],
+          "hint": "(answer - duration)"
+        },
+        {
+          "sentence": "Your eyes are red. ___ you been crying?",
+          "answer": [
+            "Have"
+          ],
+          "options": [
+            "Did",
+            "Are"
+          ]
+        },
+        {
+          "sentence": "We ___ our own in-house team for six months.",
+          "answer": [
+            "have had"
+          ],
+          "options": [
+            "have been having",
+            "are having"
+          ],
+          "hint": "(have - state)"
+        },
+        {
+          "sentence": "The price of oil ___ by 15% this year.",
+          "answer": [
+            "has risen"
+          ],
+          "options": [
+            "has been rising",
+            "rises"
+          ],
+          "hint": "(rise - result)"
+        },
+        {
+          "sentence": "Digital threats ___ rapidly this year.",
+          "answer": [
+            "have been increasing",
+            "are increasing"
+          ],
+          "options": [
+            "increase",
+            "were increasing"
+          ],
+          "hint": "(increase - ongoing trend)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich habe drei Berichte geschrieben.",
+          "answer": [
+            "I have written three reports.",
+            "I've written three reports."
+          ]
+        },
+        {
+          "de": "Ich schreibe schon den ganzen Tag Berichte.",
+          "answer": [
+            "I have been writing reports all day.",
+            "I've been writing reports all day."
+          ]
+        },
+        {
+          "de": "Es regnet seit Stunden.",
+          "answer": [
+            "It has been raining for hours.",
+            "It's been raining for hours."
+          ]
+        },
+        {
+          "de": "Wir haben das Problem gelöst.",
+          "answer": [
+            "We have solved the problem.",
+            "We've solved the problem.",
+            "We solved the problem."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "We have been having our own division for six months.",
+          "correct": [
+            "We have had our own division for six months."
+          ],
+          "why": "state verb -> simple"
+        },
+        {
+          "wrong": "I have been writing five emails today.",
+          "correct": [
+            "I have written five emails today."
+          ],
+          "why": "how many -> simple"
+        },
+        {
+          "wrong": "She has been knowing him since school.",
+          "correct": [
+            "She has known him since school."
+          ],
+          "why": "state verb -> simple"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "We ___ the problem. Everything works again.",
+          "options": [
+            "have fixed",
+            "have been fixing"
+          ],
+          "answer": "have fixed",
+          "why": "completion / result -> simple",
+          "reasons": [
+            "activity / duration -> progressive"
+          ]
+        },
+        {
+          "sentence": "You look tired. ___ hard?",
+          "options": [
+            "Have you been working",
+            "Have you worked"
+          ],
+          "answer": "Have you been working",
+          "why": "recent activity with a visible result -> progressive",
+          "reasons": [
+            "result / how much -> simple"
+          ]
+        },
+        {
+          "sentence": "I ___ her for years.",
+          "options": [
+            "have known",
+            "have been knowing"
+          ],
+          "answer": "have known",
+          "why": "state verb -> always simple",
+          "reasons": [
+            "action verb -> progressive possible"
+          ]
+        }
+      ]
+    }
+  ]
+}
