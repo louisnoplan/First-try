@@ -1,0 +1,1551 @@
+{
+  "format": "explain-it-grammar-library",
+  "id": "prepositions",
+  "version": 1,
+  "title": "Prepositions",
+  "language": "Englisch",
+  "topics": [
+    {
+      "id": "verbs-with-prepositions",
+      "learnType": "memo",
+      "name": "The verb decides the preposition",
+      "use": "Many verbs take a fixed preposition. Learn them together as one chunk. After a preposition, a verb takes the -ing form.",
+      "form": "with: deal with, sympathize with, agree / disagree with. on: concentrate on, insist on, rely on. from: profit from, suffer from, protect from. to: consent to, object to, refer to. in: take part in, believe in, succeed in. of: take care of, approve of, remind of. Preposition + verb-ing: succeed in closing, insist on seeing, object to working.",
+      "note": "sympathize (AmE / also BrE) = sympathise (BrE).",
+      "groups": [
+        {
+          "title": "with",
+          "items": [
+            "deal with",
+            "sympathize with",
+            "agree with",
+            "disagree with"
+          ]
+        },
+        {
+          "title": "on",
+          "items": [
+            "concentrate on",
+            "insist on",
+            "rely on"
+          ]
+        },
+        {
+          "title": "from",
+          "items": [
+            "profit from",
+            "suffer from",
+            "protect from"
+          ]
+        },
+        {
+          "title": "to",
+          "items": [
+            "consent to",
+            "object to",
+            "refer to"
+          ]
+        },
+        {
+          "title": "in",
+          "items": [
+            "take part in",
+            "believe in",
+            "succeed in"
+          ]
+        },
+        {
+          "title": "of",
+          "items": [
+            "take care of",
+            "approve of",
+            "remind of"
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "front": "sich verlassen auf",
+          "back": "rely on"
+        },
+        {
+          "front": "leiden unter",
+          "back": "suffer from"
+        },
+        {
+          "front": "sich beziehen auf",
+          "back": "refer to"
+        },
+        {
+          "front": "teilnehmen an",
+          "back": "take part in"
+        },
+        {
+          "front": "sich kümmern um",
+          "back": "take care of"
+        },
+        {
+          "front": "bestehen auf",
+          "back": "insist on"
+        },
+        {
+          "front": "profitieren von",
+          "back": "profit from"
+        },
+        {
+          "front": "sich konzentrieren auf",
+          "back": "concentrate on"
+        },
+        {
+          "front": "einwilligen in",
+          "back": "consent to"
+        },
+        {
+          "front": "etwas gutheißen",
+          "back": "approve of"
+        },
+        {
+          "front": "Erfolg haben bei",
+          "back": "succeed in"
+        },
+        {
+          "front": "sich befassen mit",
+          "back": "deal with"
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "We need to deal with this complaint today.",
+          "translation": "Wir müssen uns heute um diese Beschwerde kümmern."
+        },
+        {
+          "sentence": "You can always rely on our team.",
+          "translation": "Sie können sich immer auf unser Team verlassen."
+        },
+        {
+          "sentence": "Many small firms suffer from high energy prices.",
+          "translation": "Viele kleine Firmen leiden unter hohen Energiepreisen."
+        },
+        {
+          "sentence": "She succeeded in closing the deal.",
+          "translation": "Es gelang ihr, den Deal abzuschließen."
+        },
+        {
+          "sentence": "The board did not approve of the merger.",
+          "translation": "Der Vorstand war mit der Fusion nicht einverstanden."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "I'm writing with reference ___ your letter of 3 May.",
+          "answer": [
+            "to"
+          ],
+          "options": [
+            "on",
+            "at"
+          ],
+          "hint": "(refer ...)"
+        },
+        {
+          "sentence": "Who will take care ___ the new interns?",
+          "answer": [
+            "of"
+          ],
+          "options": [
+            "about",
+            "for"
+          ]
+        },
+        {
+          "sentence": "Our customers profit ___ lower prices.",
+          "answer": [
+            "from"
+          ],
+          "options": [
+            "of",
+            "by"
+          ]
+        },
+        {
+          "sentence": "Please concentrate ___ the main points.",
+          "answer": [
+            "on"
+          ],
+          "options": [
+            "at",
+            "to"
+          ]
+        },
+        {
+          "sentence": "Several employees objected ___ working on Sundays.",
+          "answer": [
+            "to"
+          ],
+          "options": [
+            "against",
+            "on"
+          ]
+        },
+        {
+          "sentence": "He insisted ___ seeing the manager.",
+          "answer": [
+            "on"
+          ],
+          "options": [
+            "to",
+            "at"
+          ]
+        },
+        {
+          "sentence": "We took part ___ a trade fair in Dubai.",
+          "answer": [
+            "in"
+          ],
+          "options": [
+            "at",
+            "on"
+          ]
+        },
+        {
+          "sentence": "You remind me ___ my old boss.",
+          "answer": [
+            "of"
+          ],
+          "options": [
+            "at",
+            "on"
+          ]
+        }
+      ],
+      "translate": [
+        {
+          "de": "Wir können uns auf sie verlassen.",
+          "answer": [
+            "We can rely on her.",
+            "We can rely on them.",
+            "We can count on her.",
+            "We can count on them.",
+            "We can depend on her.",
+            "We can depend on them."
+          ]
+        },
+        {
+          "de": "Ich bin mit dir nicht einverstanden.",
+          "answer": [
+            "I don't agree with you.",
+            "I do not agree with you.",
+            "I disagree with you."
+          ]
+        },
+        {
+          "de": "Sie hat an dem Workshop teilgenommen.",
+          "answer": [
+            "She took part in the workshop.",
+            "She has taken part in the workshop.",
+            "She participated in the workshop.",
+            "She attended the workshop."
+          ]
+        },
+        {
+          "de": "Er hat es geschafft, den Kunden zu überzeugen.",
+          "answer": [
+            "He succeeded in convincing the client.",
+            "He succeeded in persuading the client.",
+            "He managed to convince the client.",
+            "He managed to persuade the client.",
+            "He succeeded in convincing the customer."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "We have to deal about this problem.",
+          "correct": [
+            "We have to deal with this problem."
+          ],
+          "why": "deal with"
+        },
+        {
+          "wrong": "She succeeded to close the deal.",
+          "correct": [
+            "She succeeded in closing the deal."
+          ],
+          "why": "succeed in + -ing"
+        },
+        {
+          "wrong": "He insisted to see the contract.",
+          "correct": [
+            "He insisted on seeing the contract."
+          ],
+          "why": "insist on + -ing"
+        },
+        {
+          "wrong": "We object against the new rules.",
+          "correct": [
+            "We object to the new rules."
+          ],
+          "why": "object to"
+        }
+      ]
+    },
+    {
+      "id": "german-english-prepositions",
+      "learnType": "memo",
+      "name": "English and German prepositions differ",
+      "use": "Many English prepositions do not match the German ones word for word, and some English verbs take no preposition at all.",
+      "form": "interested in, good at, depend on, proud of, thank you for your e-mail of ..., specialized in, congratulate on, on social media, typical of, reach sb at / on (BrE) + number, look forward to + -ing, upload to a folder, work on a project at SAP. No preposition: discuss sth, answer sth (or reply to sth), handle sth (or deal with sth).",
+      "note": "discuss is never followed by about. reach sb on 0641-12345 is BrE; at is also used.",
+      "groups": [
+        {
+          "title": "different preposition",
+          "items": [
+            "interested in",
+            "good at",
+            "depend on",
+            "proud of",
+            "specialized in",
+            "congratulate on",
+            "typical of",
+            "on social media",
+            "look forward to + -ing",
+            "upload to",
+            "work on a project at SAP",
+            "your e-mail of 3 May"
+          ]
+        },
+        {
+          "title": "no preposition",
+          "items": [
+            "discuss sth",
+            "answer sth",
+            "handle sth"
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "front": "interessiert an",
+          "back": "interested in"
+        },
+        {
+          "front": "gut in",
+          "back": "good at"
+        },
+        {
+          "front": "abhängen von",
+          "back": "depend on"
+        },
+        {
+          "front": "stolz auf",
+          "back": "proud of"
+        },
+        {
+          "front": "gratulieren zu",
+          "back": "congratulate on"
+        },
+        {
+          "front": "typisch für",
+          "back": "typical of"
+        },
+        {
+          "front": "spezialisiert auf",
+          "back": "specialized in"
+        },
+        {
+          "front": "sich freuen auf",
+          "back": "look forward to + -ing"
+        },
+        {
+          "front": "diskutieren über",
+          "back": "discuss (no preposition)"
+        },
+        {
+          "front": "antworten auf",
+          "back": "reply to / answer"
+        },
+        {
+          "front": "in den sozialen Medien",
+          "back": "on social media"
+        },
+        {
+          "front": "bei SAP arbeiten",
+          "back": "work at SAP"
+        }
+      ],
+      "examples": [
+        {
+          "sentence": "We discussed the budget.",
+          "translation": "Wir haben über das Budget diskutiert."
+        },
+        {
+          "sentence": "Please answer my e-mail.",
+          "translation": "Bitte beantworte meine E-Mail."
+        },
+        {
+          "sentence": "She is very good at negotiating, and we are proud of her.",
+          "translation": "Sie ist sehr gut im Verhandeln, und wir sind stolz auf sie."
+        },
+        {
+          "sentence": "Thank you for your e-mail of 12 March.",
+          "translation": "Danke für Ihre E-Mail vom 12. März."
+        },
+        {
+          "sentence": "I look forward to hearing from you.",
+          "translation": "Ich freue mich darauf, von Ihnen zu hören."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "I'm very interested ___ the position.",
+          "answer": [
+            "in"
+          ],
+          "options": [
+            "for",
+            "on"
+          ]
+        },
+        {
+          "sentence": "Whether we expand depends ___ the figures.",
+          "answer": [
+            "on"
+          ],
+          "options": [
+            "from",
+            "of"
+          ]
+        },
+        {
+          "sentence": "Long lunch breaks are typical ___ Spain.",
+          "answer": [
+            "of"
+          ],
+          "options": [
+            "for",
+            "to"
+          ]
+        },
+        {
+          "sentence": "Let me congratulate you ___ your new job.",
+          "answer": [
+            "on"
+          ],
+          "options": [
+            "to",
+            "for"
+          ]
+        },
+        {
+          "sentence": "We are very active ___ social media.",
+          "answer": [
+            "on"
+          ],
+          "options": [
+            "in",
+            "at"
+          ]
+        },
+        {
+          "sentence": "Our firm is specialized ___ tax law.",
+          "answer": [
+            "in"
+          ],
+          "options": [
+            "on",
+            "at"
+          ]
+        },
+        {
+          "sentence": "We will discuss ___ the offer tomorrow.",
+          "answer": [
+            "Ø"
+          ],
+          "options": [
+            "about",
+            "over"
+          ],
+          "hint": "(preposition or Ø)"
+        },
+        {
+          "sentence": "Please upload the file ___ the shared folder.",
+          "answer": [
+            "to"
+          ],
+          "options": [
+            "in",
+            "into"
+          ],
+          "hint": "(in einen Ordner)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich interessiere mich für Marketing.",
+          "answer": [
+            "I am interested in marketing.",
+            "I'm interested in marketing."
+          ]
+        },
+        {
+          "de": "Es hängt vom Preis ab.",
+          "answer": [
+            "It depends on the price."
+          ]
+        },
+        {
+          "de": "Wir sind stolz auf unser Team.",
+          "answer": [
+            "We are proud of our team.",
+            "We're proud of our team."
+          ]
+        },
+        {
+          "de": "Ich freue mich darauf, Sie zu treffen.",
+          "answer": [
+            "I look forward to meeting you.",
+            "I am looking forward to meeting you.",
+            "I'm looking forward to meeting you.",
+            "I look forward to seeing you.",
+            "I'm looking forward to seeing you."
+          ]
+        },
+        {
+          "de": "Wir haben das Problem besprochen.",
+          "answer": [
+            "We discussed the problem.",
+            "We have discussed the problem.",
+            "We've discussed the problem."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "We discussed about the budget.",
+          "correct": [
+            "We discussed the budget."
+          ],
+          "why": "discuss + direct object"
+        },
+        {
+          "wrong": "I'm interested for this job.",
+          "correct": [
+            "I'm interested in this job."
+          ],
+          "why": "interested in"
+        },
+        {
+          "wrong": "It depends from the price.",
+          "correct": [
+            "It depends on the price."
+          ],
+          "why": "depend on"
+        },
+        {
+          "wrong": "Being on time is typical for Germans.",
+          "correct": [
+            "Being on time is typical of Germans."
+          ],
+          "why": "typical of"
+        },
+        {
+          "wrong": "Congratulations to your promotion!",
+          "correct": [
+            "Congratulations on your promotion!"
+          ],
+          "why": "congratulate on"
+        },
+        {
+          "wrong": "I saw the ad in social media.",
+          "correct": [
+            "I saw the ad on social media."
+          ],
+          "why": "media and internet -> on"
+        },
+        {
+          "wrong": "I am working by SAP.",
+          "correct": [
+            "I am working at SAP."
+          ],
+          "why": "bei + company -> at"
+        }
+      ]
+    },
+    {
+      "id": "prepositions-of-time",
+      "learnType": "form",
+      "name": "Time: at, on, in",
+      "use": "at for clock times, holidays and certain periods; on for days and dates; in for months, seasons, years, longer periods and parts of the day.",
+      "form": "at 10:30, at noon, at Christmas, at lunchtime, at night, at the weekend (BrE). on Monday, on 16 June, on my birthday, on Friday morning. in March, in summer, in 2024, in the 1990s, in the fourth quarter, in the afternoon.",
+      "signalWords": [
+        "at + clock time",
+        "on + day / date",
+        "in + month / year / season / part of the day"
+      ],
+      "note": "on Friday morning (a specific day) but in the morning. AmE: on the weekend.",
+      "examples": [
+        {
+          "sentence": "Our sales were strong in the third quarter.",
+          "translation": "Unser Umsatz war im dritten Quartal stark."
+        },
+        {
+          "sentence": "The call is at 2:30.",
+          "translation": "Der Anruf ist um 14:30 Uhr."
+        },
+        {
+          "sentence": "The office is closed on 24 December.",
+          "translation": "Das Büro ist am 24. Dezember geschlossen."
+        },
+        {
+          "sentence": "Prices usually rise in autumn.",
+          "translation": "Die Preise steigen meistens im Herbst."
+        },
+        {
+          "sentence": "I'll see you on Thursday afternoon.",
+          "translation": "Wir sehen uns am Donnerstagnachmittag."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "The workshop starts ___ 9:15.",
+          "answer": [
+            "at"
+          ],
+          "options": [
+            "on",
+            "in"
+          ]
+        },
+        {
+          "sentence": "Our company was founded ___ 1998.",
+          "answer": [
+            "in"
+          ],
+          "options": [
+            "at",
+            "on"
+          ]
+        },
+        {
+          "sentence": "We'll meet ___ Wednesday.",
+          "answer": [
+            "on"
+          ],
+          "options": [
+            "at",
+            "in"
+          ]
+        },
+        {
+          "sentence": "Many shops are closed ___ Christmas.",
+          "answer": [
+            "at"
+          ],
+          "options": [
+            "on",
+            "in"
+          ],
+          "hint": "(the holiday period)"
+        },
+        {
+          "sentence": "I prefer to work ___ the morning.",
+          "answer": [
+            "in"
+          ],
+          "options": [
+            "at",
+            "on"
+          ]
+        },
+        {
+          "sentence": "Her birthday is ___ 3 October.",
+          "answer": [
+            "on"
+          ],
+          "options": [
+            "at",
+            "in"
+          ]
+        },
+        {
+          "sentence": "I usually have lunch ___ noon.",
+          "answer": [
+            "at"
+          ],
+          "options": [
+            "on",
+            "in"
+          ]
+        },
+        {
+          "sentence": "The plant was built ___ the 1970s.",
+          "answer": [
+            "in"
+          ],
+          "options": [
+            "at",
+            "on"
+          ]
+        }
+      ],
+      "translate": [
+        {
+          "de": "Wir treffen uns am Montag um neun.",
+          "answer": [
+            "We are meeting on Monday at nine.",
+            "We're meeting on Monday at nine.",
+            "We meet on Monday at nine.",
+            "We'll meet on Monday at nine.",
+            "We will meet on Monday at nine.",
+            "We're meeting at nine on Monday.",
+            "We are meeting at nine on Monday."
+          ]
+        },
+        {
+          "de": "Im Sommer arbeite ich weniger.",
+          "answer": [
+            "In summer I work less.",
+            "In summer, I work less.",
+            "I work less in summer.",
+            "I work less in the summer.",
+            "In the summer I work less.",
+            "In the summer, I work less."
+          ]
+        },
+        {
+          "de": "Am Wochenende bin ich zu Hause.",
+          "answer": [
+            "At the weekend I am at home.",
+            "At the weekend I'm at home.",
+            "I'm at home at the weekend.",
+            "I am at home at the weekend.",
+            "I'm at home on the weekend.",
+            "On the weekend I'm at home.",
+            "At the weekend, I'm at home."
+          ]
+        },
+        {
+          "de": "Die Firma wurde 2010 gegründet.",
+          "answer": [
+            "The company was founded in 2010.",
+            "The firm was founded in 2010.",
+            "The company was established in 2010."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "See you in Monday.",
+          "correct": [
+            "See you on Monday."
+          ],
+          "why": "days -> on"
+        },
+        {
+          "wrong": "The meeting is on 10 o'clock.",
+          "correct": [
+            "The meeting is at 10 o'clock."
+          ],
+          "why": "clock times -> at"
+        },
+        {
+          "wrong": "We launched the product at 2023.",
+          "correct": [
+            "We launched the product in 2023."
+          ],
+          "why": "years -> in"
+        },
+        {
+          "wrong": "I work best at the afternoon.",
+          "correct": [
+            "I work best in the afternoon."
+          ],
+          "why": "parts of the day -> in"
+        }
+      ]
+    },
+    {
+      "id": "by-until-since-for-during",
+      "learnType": "compare",
+      "name": "by or until? since, for or during?",
+      "use": "by = a deadline (no later than). until = a situation continues up to a point and then stops. since = the starting point, for = the length of a period (both usually with the present perfect). during = within a period when something else happened.",
+      "form": "by Monday (bis spätestens Montag). until six (bis sechs, die ganze Zeit). since yesterday, since 2019. for two weeks, for ten years. during the meeting.",
+      "note": "German bis: deadline -> by, duration -> until. German seit: point in time -> since, period -> for.",
+      "compare": {
+        "a": {
+          "label": "Deadline: by",
+          "sentence": "The report must be done by Monday.",
+          "translation": "Der Bericht muss bis Montag fertig sein."
+        },
+        "b": {
+          "label": "Duration: until",
+          "sentence": "We will wait until you've finished.",
+          "translation": "Wir warten, bis du fertig bist."
+        },
+        "difference": "Is something finished at the latest at that point? -> by. Does a situation continue up to that point? -> until."
+      },
+      "examples": [
+        {
+          "sentence": "He promised to return it by Wednesday.",
+          "translation": "Er hat versprochen, es bis Mittwoch zurückzugeben."
+        },
+        {
+          "sentence": "Today we will work until six o'clock.",
+          "translation": "Heute arbeiten wir bis sechs Uhr."
+        },
+        {
+          "sentence": "She has been on leave since Monday.",
+          "translation": "Sie ist seit Montag im Urlaub."
+        },
+        {
+          "sentence": "I've been in Rome for ten days now.",
+          "translation": "Ich bin jetzt seit zehn Tagen in Rom."
+        },
+        {
+          "sentence": "Someone called during the presentation.",
+          "translation": "Während der Präsentation hat jemand angerufen."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Please send me the invoice ___ Friday at the latest.",
+          "answer": [
+            "by"
+          ],
+          "options": [
+            "until",
+            "since"
+          ],
+          "hint": "(by / until)"
+        },
+        {
+          "sentence": "The shop is open ___ 8 p.m.",
+          "answer": [
+            "until"
+          ],
+          "options": [
+            "by",
+            "since"
+          ],
+          "hint": "(by / until)"
+        },
+        {
+          "sentence": "We have known them ___ 2015.",
+          "answer": [
+            "since"
+          ],
+          "options": [
+            "for",
+            "during"
+          ],
+          "hint": "(since / for)"
+        },
+        {
+          "sentence": "He has worked here ___ six months.",
+          "answer": [
+            "for"
+          ],
+          "options": [
+            "since",
+            "during"
+          ],
+          "hint": "(since / for)"
+        },
+        {
+          "sentence": "My phone rang twice ___ the interview.",
+          "answer": [
+            "during"
+          ],
+          "options": [
+            "for",
+            "since"
+          ],
+          "hint": "(for / during)"
+        },
+        {
+          "sentence": "Keep trying ___ it works.",
+          "answer": [
+            "until"
+          ],
+          "options": [
+            "by",
+            "during"
+          ],
+          "hint": "(by / until)"
+        },
+        {
+          "sentence": "We'll be at the hotel ___ 11 o'clock.",
+          "answer": [
+            "by"
+          ],
+          "options": [
+            "until",
+            "since"
+          ],
+          "hint": "(bis spätestens)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich brauche die Zahlen bis Montag.",
+          "answer": [
+            "I need the figures by Monday.",
+            "I need the numbers by Monday."
+          ]
+        },
+        {
+          "de": "Wir arbeiten bis sechs.",
+          "answer": [
+            "We work until six.",
+            "We are working until six.",
+            "We're working until six.",
+            "We work till six.",
+            "We'll work until six.",
+            "We will work until six."
+          ]
+        },
+        {
+          "de": "Ich wohne seit 2020 hier.",
+          "answer": [
+            "I have lived here since 2020.",
+            "I've lived here since 2020.",
+            "I have been living here since 2020.",
+            "I've been living here since 2020."
+          ]
+        },
+        {
+          "de": "Er ist seit zwei Wochen krank.",
+          "answer": [
+            "He has been ill for two weeks.",
+            "He's been ill for two weeks.",
+            "He has been sick for two weeks.",
+            "He's been sick for two weeks."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "The report must be done until Monday.",
+          "correct": [
+            "The report must be done by Monday."
+          ],
+          "why": "deadline -> by"
+        },
+        {
+          "wrong": "I live here since two years.",
+          "correct": [
+            "I have lived here for two years.",
+            "I've lived here for two years.",
+            "I have been living here for two years.",
+            "I've been living here for two years."
+          ],
+          "why": "period -> for (+ present perfect)"
+        },
+        {
+          "wrong": "I fell asleep for the presentation.",
+          "correct": [
+            "I fell asleep during the presentation."
+          ],
+          "why": "within a period -> during"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "The project must be finished ___ June.",
+          "options": [
+            "by",
+            "until"
+          ],
+          "answer": "by",
+          "why": "deadline -> by",
+          "reasons": [
+            "duration -> until"
+          ]
+        },
+        {
+          "sentence": "I'll stay in the office ___ the client calls.",
+          "options": [
+            "until",
+            "by"
+          ],
+          "answer": "until",
+          "why": "the situation continues up to that point -> until",
+          "reasons": [
+            "deadline -> by"
+          ]
+        },
+        {
+          "sentence": "She has lived in Munich ___ three years.",
+          "options": [
+            "for",
+            "since"
+          ],
+          "answer": "for",
+          "why": "a period -> for",
+          "reasons": [
+            "a starting point -> since"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ago-before-in-front-of",
+      "learnType": "compare",
+      "name": "German vor: ago, before or in front of?",
+      "use": "German vor has three English translations: ago (time, after a period), before (time, before an event) and in front of (place).",
+      "form": "period + ago: three years ago. before + event / time: before work, before that. in front of + place: in front of the building.",
+      "compare": {
+        "a": {
+          "label": "vor + Zeitraum",
+          "sentence": "That was three years ago.",
+          "translation": "Das war vor drei Jahren."
+        },
+        "b": {
+          "label": "vor + Ereignis",
+          "sentence": "We had breakfast before work.",
+          "translation": "Wir haben vor der Arbeit gefrühstückt."
+        },
+        "difference": "vor + a period of time -> period + ago. vor + an event or a point in time -> before. vor + a place -> in front of."
+      },
+      "examples": [
+        {
+          "sentence": "She left the company two months ago.",
+          "translation": "Sie hat die Firma vor zwei Monaten verlassen."
+        },
+        {
+          "sentence": "Please read the contract before the meeting.",
+          "translation": "Bitte lies den Vertrag vor dem Meeting."
+        },
+        {
+          "sentence": "A taxi was waiting in front of the hotel.",
+          "translation": "Vor dem Hotel wartete ein Taxi."
+        },
+        {
+          "sentence": "Before that, I worked in Berlin.",
+          "translation": "Davor habe ich in Berlin gearbeitet."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "We opened our first branch ten years ___.",
+          "answer": [
+            "ago"
+          ],
+          "options": [
+            "before",
+            "since"
+          ],
+          "hint": "(vor zehn Jahren)"
+        },
+        {
+          "sentence": "Call me ___ you leave.",
+          "answer": [
+            "before"
+          ],
+          "options": [
+            "ago",
+            "in front of"
+          ],
+          "hint": "(vor)"
+        },
+        {
+          "sentence": "There is a car park ___ the building.",
+          "answer": [
+            "in front of"
+          ],
+          "options": [
+            "before",
+            "ago"
+          ],
+          "hint": "(vor - place)"
+        },
+        {
+          "sentence": "I met her a week ___.",
+          "answer": [
+            "ago"
+          ],
+          "options": [
+            "before",
+            "since"
+          ],
+          "hint": "(vor einer Woche)"
+        },
+        {
+          "sentence": "I worked in Paris. ___ that, I was in Lyon.",
+          "answer": [
+            "Before"
+          ],
+          "options": [
+            "Ago",
+            "In front of"
+          ],
+          "hint": "(davor)"
+        },
+        {
+          "sentence": "He gave his speech ___ 300 people.",
+          "answer": [
+            "in front of"
+          ],
+          "options": [
+            "before",
+            "ago"
+          ],
+          "hint": "(vor - place)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Das war vor drei Wochen.",
+          "answer": [
+            "That was three weeks ago.",
+            "It was three weeks ago."
+          ]
+        },
+        {
+          "de": "Ich warte vor dem Eingang.",
+          "answer": [
+            "I'll wait in front of the entrance.",
+            "I will wait in front of the entrance.",
+            "I'm waiting in front of the entrance.",
+            "I am waiting in front of the entrance.",
+            "I wait in front of the entrance."
+          ]
+        },
+        {
+          "de": "Vor dem Meeting trinke ich einen Kaffee.",
+          "answer": [
+            "Before the meeting I'll have a coffee.",
+            "Before the meeting, I'll have a coffee.",
+            "I'll have a coffee before the meeting.",
+            "I have a coffee before the meeting.",
+            "Before the meeting I have a coffee.",
+            "Before the meeting, I have a coffee."
+          ]
+        },
+        {
+          "de": "Sie hat vor zwei Jahren angefangen.",
+          "answer": [
+            "She started two years ago.",
+            "She began two years ago."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "I moved here before three years.",
+          "correct": [
+            "I moved here three years ago."
+          ],
+          "why": "vor + period -> ago"
+        },
+        {
+          "wrong": "The taxi is waiting before the hotel.",
+          "correct": [
+            "The taxi is waiting in front of the hotel."
+          ],
+          "why": "vor + place -> in front of"
+        },
+        {
+          "wrong": "We met ago the conference.",
+          "correct": [
+            "We met before the conference."
+          ],
+          "why": "vor + event -> before"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "I started this job three years ___.",
+          "options": [
+            "ago",
+            "before"
+          ],
+          "answer": "ago",
+          "why": "period + ago",
+          "reasons": [
+            "before + event"
+          ]
+        },
+        {
+          "sentence": "Let's talk ___ lunch.",
+          "options": [
+            "before",
+            "ago"
+          ],
+          "answer": "before",
+          "why": "event -> before",
+          "reasons": [
+            "period -> ago"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prepositions-of-place",
+      "learnType": "form",
+      "name": "Place: at, on, in",
+      "use": "at for a point or a specific place, an address with a house number and places where an activity happens. on for a surface or line, a street name without a number, public transport and the internet / media. in for an enclosed space or an area, cities, countries, private cars and fields of work.",
+      "form": "at the bus stop, at the airport, at 12 Station Road, at work, at SAP. on the desk, on the wall, on Station Road, on the bus / train / plane, on the internet, on TV, on social media. in the office, in the hotel, in the car, in Hamburg, in Germany, in the countryside, in the street (BrE), in marketing.",
+      "note": "AmE: on the street. Address with number -> at; street without number -> on.",
+      "examples": [
+        {
+          "sentence": "Let's meet at the train station.",
+          "translation": "Treffen wir uns am Bahnhof."
+        },
+        {
+          "sentence": "Our office is at 21 King Street in Manchester.",
+          "translation": "Unser Büro ist in der King Street 21 in Manchester."
+        },
+        {
+          "sentence": "She lives on King Street.",
+          "translation": "Sie wohnt in der King Street."
+        },
+        {
+          "sentence": "I read about it on the internet.",
+          "translation": "Ich habe im Internet darüber gelesen."
+        },
+        {
+          "sentence": "He works in sales.",
+          "translation": "Er arbeitet im Vertrieb."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "I left my phone ___ the taxi.",
+          "answer": [
+            "in"
+          ],
+          "options": [
+            "on",
+            "at"
+          ],
+          "hint": "(private car / taxi)"
+        },
+        {
+          "sentence": "I'll call you when I'm ___ the train.",
+          "answer": [
+            "on"
+          ],
+          "options": [
+            "in",
+            "at"
+          ],
+          "hint": "(public transport)"
+        },
+        {
+          "sentence": "Our new office is ___ 5 Market Square.",
+          "answer": [
+            "at"
+          ],
+          "options": [
+            "on",
+            "in"
+          ],
+          "hint": "(address with number)"
+        },
+        {
+          "sentence": "Their shop is ___ Market Street.",
+          "answer": [
+            "on"
+          ],
+          "options": [
+            "at",
+            "in"
+          ],
+          "hint": "(street without number)"
+        },
+        {
+          "sentence": "She has worked ___ finance for ten years.",
+          "answer": [
+            "in"
+          ],
+          "options": [
+            "at",
+            "on"
+          ],
+          "hint": "(field of work)"
+        },
+        {
+          "sentence": "There's a stain ___ the carpet.",
+          "answer": [
+            "on"
+          ],
+          "options": [
+            "in",
+            "at"
+          ]
+        },
+        {
+          "sentence": "We grew up ___ the countryside.",
+          "answer": [
+            "in"
+          ],
+          "options": [
+            "on",
+            "at"
+          ]
+        },
+        {
+          "sentence": "I'll meet you ___ the entrance.",
+          "answer": [
+            "at"
+          ],
+          "options": [
+            "on",
+            "in"
+          ],
+          "hint": "(a point)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich bin bei der Arbeit.",
+          "answer": [
+            "I'm at work.",
+            "I am at work."
+          ]
+        },
+        {
+          "de": "Sie wohnt in London.",
+          "answer": [
+            "She lives in London."
+          ]
+        },
+        {
+          "de": "Ich habe es im Fernsehen gesehen.",
+          "answer": [
+            "I saw it on TV.",
+            "I saw it on television.",
+            "I have seen it on TV.",
+            "I've seen it on TV."
+          ]
+        },
+        {
+          "de": "Er sitzt im Bus.",
+          "answer": [
+            "He is on the bus.",
+            "He's on the bus.",
+            "He is sitting on the bus.",
+            "He's sitting on the bus."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "I found the information in the internet.",
+          "correct": [
+            "I found the information on the internet."
+          ],
+          "why": "internet -> on"
+        },
+        {
+          "wrong": "Wait for me on the airport.",
+          "correct": [
+            "Wait for me at the airport."
+          ],
+          "why": "a specific place -> at"
+        },
+        {
+          "wrong": "He lives at Baker Street.",
+          "correct": [
+            "He lives on Baker Street."
+          ],
+          "why": "street without number -> on"
+        },
+        {
+          "wrong": "She works at IT.",
+          "correct": [
+            "She works in IT."
+          ],
+          "why": "field of work -> in"
+        }
+      ]
+    },
+    {
+      "id": "near-or-nearby",
+      "learnType": "compare",
+      "name": "near or nearby?",
+      "use": "near is a preposition and needs an object. nearby is an adjective or adverb and stands alone.",
+      "form": "near + noun: near the airport, a town near Hanover. nearby (alone): a nearby village, Does he live nearby?",
+      "compare": {
+        "a": {
+          "label": "Preposition + object",
+          "sentence": "Is your office near the airport?",
+          "translation": "Ist dein Büro in der Nähe des Flughafens?"
+        },
+        "b": {
+          "label": "Adjective / adverb, alone",
+          "sentence": "There is a café nearby.",
+          "translation": "Es gibt ein Café in der Nähe."
+        },
+        "difference": "Is there a noun after it? -> near. No noun, or before a noun as an adjective? -> nearby."
+      },
+      "examples": [
+        {
+          "sentence": "We stayed in a small town near Bremen.",
+          "translation": "Wir haben in einer Kleinstadt bei Bremen übernachtet."
+        },
+        {
+          "sentence": "They moved to a nearby village.",
+          "translation": "Sie sind in ein Dorf in der Nähe gezogen."
+        },
+        {
+          "sentence": "Does she still live nearby?",
+          "translation": "Wohnt sie noch in der Nähe?"
+        },
+        {
+          "sentence": "Is there a bank near here?",
+          "translation": "Gibt es hier in der Nähe eine Bank?"
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Is there a pharmacy ___?",
+          "answer": [
+            "nearby"
+          ],
+          "options": [
+            "near",
+            "nearly"
+          ],
+          "hint": "(near / nearby)"
+        },
+        {
+          "sentence": "We'd like a hotel ___ the trade fair.",
+          "answer": [
+            "near"
+          ],
+          "options": [
+            "nearby",
+            "nearly"
+          ],
+          "hint": "(near / nearby)"
+        },
+        {
+          "sentence": "Our warehouse is ___ the motorway.",
+          "answer": [
+            "near"
+          ],
+          "options": [
+            "nearby",
+            "near by"
+          ],
+          "hint": "(near / nearby)"
+        },
+        {
+          "sentence": "We had lunch at a ___ restaurant.",
+          "answer": [
+            "nearby"
+          ],
+          "options": [
+            "near",
+            "nearly"
+          ],
+          "hint": "(near / nearby)"
+        },
+        {
+          "sentence": "My parents live ___.",
+          "answer": [
+            "nearby"
+          ],
+          "options": [
+            "near",
+            "nearly"
+          ],
+          "hint": "(near / nearby)"
+        },
+        {
+          "sentence": "I want to work ___ my home.",
+          "answer": [
+            "near"
+          ],
+          "options": [
+            "nearby",
+            "nearly"
+          ],
+          "hint": "(near / nearby)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Gibt es hier in der Nähe ein Hotel?",
+          "answer": [
+            "Is there a hotel nearby?",
+            "Is there a hotel near here?"
+          ]
+        },
+        {
+          "de": "Wir wohnen in der Nähe des Bahnhofs.",
+          "answer": [
+            "We live near the station.",
+            "We live near the train station."
+          ]
+        },
+        {
+          "de": "Sie arbeitet in einem Büro in der Nähe.",
+          "answer": [
+            "She works in a nearby office.",
+            "She works in an office nearby."
+          ]
+        },
+        {
+          "de": "Die Firma ist in der Nähe von Frankfurt.",
+          "answer": [
+            "The company is near Frankfurt.",
+            "The firm is near Frankfurt."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Is your office nearby the airport?",
+          "correct": [
+            "Is your office near the airport?"
+          ],
+          "why": "near + object"
+        },
+        {
+          "wrong": "We stayed in a near hotel.",
+          "correct": [
+            "We stayed in a nearby hotel."
+          ],
+          "why": "adjective before a noun -> nearby"
+        },
+        {
+          "wrong": "She lives near.",
+          "correct": [
+            "She lives nearby.",
+            "She lives near here."
+          ],
+          "why": "no object -> nearby"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "Is your office ___ the station?",
+          "options": [
+            "near",
+            "nearby"
+          ],
+          "answer": "near",
+          "why": "followed by an object -> near",
+          "reasons": [
+            "no object -> nearby"
+          ]
+        },
+        {
+          "sentence": "Is there a supermarket ___?",
+          "options": [
+            "nearby",
+            "near"
+          ],
+          "answer": "nearby",
+          "why": "no object -> nearby",
+          "reasons": [
+            "with an object -> near"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -78,6 +78,13 @@
       "mode": "grammar"
     },
     {
+      "id": "prepositions",
+      "title": "Prepositions",
+      "order": 12,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
       "id": "commas",
       "title": "Commas",
       "order": 14,
