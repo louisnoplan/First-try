@@ -41,6 +41,13 @@ export interface Deck extends SyncMeta {
   newPerDay: number;
   color?: string;
   sortIndex: number;
+  /** Grammatik-Bibliothek: Kapitel-id vom Server (nur bei geladenen Kapiteln) */
+  libraryId?: string;
+  /** Version des geladenen Kapitels (neuere Server-Version ⇒ „Aktualisieren“) */
+  libraryVersion?: number;
+  /** Bereich und Reihenfolge im Katalog (für die Liste auch offline) */
+  librarySection?: 'course' | 'extra';
+  libraryOrder?: number;
 }
 
 export interface VocabCard extends SyncMeta {
@@ -129,7 +136,19 @@ export interface GrammarCard extends SyncMeta {
   strict?: boolean;
   tags?: string[];
   note?: string;
+  /** Grammatik-Bibliothek: feste Themen-id (Fortschritt bleibt bei Updates erhalten) */
+  libraryTopicId?: string;
+  /** Reihenfolge im Kapitel */
+  libraryOrder?: number;
+  /** Thema ist in der neuen Kapitel-Version weggefallen (bleibt mit Lernstand, bis man es löscht) */
+  obsolete?: boolean;
+  /** Art des Lernablaufs (fehlt bei alten Themen ⇒ „form“) */
+  learnType?: LearnType;
 }
+
+/** Geführter Lernablauf je Thema: Zeitform bilden, zwei Formen vergleichen, Regel anwenden, auswendig lernen */
+export type LearnType = 'form' | 'compare' | 'rule' | 'memo';
+export const LEARN_TYPES = ['form', 'compare', 'rule', 'memo'] as const satisfies readonly LearnType[];
 
 export type Card = VocabCard | TermCard | GrammarCard;
 

@@ -49,6 +49,8 @@ export class AppDatabase extends Dexie {
             if (d.mode === 'vocab' && !d.language) d.language = 'Englisch';
           }),
       );
+    // Grammatik-Bibliothek: Stapel per Kapitel-id finden (neue Felder an Stapel/Themen sind optional)
+    this.version(3).stores({ decks: 'id, mode, updatedAt, deletedAt, libraryId' });
   }
 }
 

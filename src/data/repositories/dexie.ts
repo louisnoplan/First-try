@@ -17,6 +17,8 @@ const active = <T extends { deletedAt?: string }>(x: T | undefined): x is T => !
 
 export const DEFAULT_NEW_PER_DAY = 15;
 
+const READ_ONLY = 'Themen aus der Grammatik-Bibliothek sind schreibgeschützt.';
+
 export function createDeckRepository(db: AppDatabase): DeckRepository {
   return {
     async list(mode?: Mode) {
@@ -127,6 +129,9 @@ export function createCardRepository(db: AppDatabase): CardRepository {
 
     async createMany(inputs) {
       const now = nowIso();
+      for (const deckId of new Set(inputs.map((i) => i.deckId))) {
+        if ((await db.decks.get(deckId))?.libraryId) throw new Error(READ_ONLY);
+      }
       const cards = inputs.map((input) => {
         validateCard(input);
         return { ...input, id: newId(), createdAt: now, updatedAt: now } as Card;
@@ -141,6 +146,7 @@ export function createCardRepository(db: AppDatabase): CardRepository {
     async update(id, patch) {
       const card = await db.cards.get(id);
       if (!active(card)) throw new Error('Karte nicht gefunden.');
+      if (card.kind === 'grammar' && card.libraryTopicId) throw new Error(READ_ONLY);
       validateCard({ ...card, ...patch, kind: card.kind } as Partial<NewCard> & { kind: Card['kind'] });
       const updated = { ...card, ...patch, kind: card.kind, id, updatedAt: nowIso() } as Card;
       await db.cards.put(updated);
@@ -149,6 +155,9 @@ export function createCardRepository(db: AppDatabase): CardRepository {
 
     async remove(id) {
       const now = nowIso();
+      const card = await db.cards.get(id);
+      // Bibliotheks-Themen nur löschen, wenn sie veraltet sind (sonst das ganze Kapitel entfernen)
+      if (card?.kind === 'grammar' && card.libraryTopicId && !card.obsolete) throw new Error(READ_ONLY);
       await db.cards.update(id, { deletedAt: now, updatedAt: now });
     },
 

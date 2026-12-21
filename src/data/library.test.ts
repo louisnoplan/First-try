@@ -1,0 +1,99 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { AppDatabase } from './db';
+import { chapterState, installChapter, libraryDecks } from './library';
+import { createCardRepository, createDeckRepository } from './repositories/dexie';
+import { libraryChapterSchema, type LibraryChapter } from '@/domain/library/chapter';
+import type { GrammarCard } from '@/domain/types';
+
+let db: AppDatabase;
+let n = 0;
+beforeEach(async () => {
+  db = new AppDatabase(`library-${n++}`);
+  await db.open();
+});
+
+const topic = (id: string, name: string) => ({
+  id,
+  learnType: 'form',
+  name,
+  use: `use of ${name}`,
+  form: 'form',
+  gaps: [{ sentence: 'She ___ here.', answer: 'works', options: ['work'] }],
+});
+const chapter = (version: number, topics: ReturnType<typeof topic>[]): LibraryChapter =>
+  libraryChapterSchema.parse({ format: 'explain-it-grammar-library', id: 'present-tenses', version, title: 'Present Tenses', language: 'Englisch', topics });
+const place = { section: 'course' as const, order: 6 };
+const cardsOf = async (deckId: string) => (await db.cards.where('deckId').equals(deckId).toArray()) as GrammarCard[];
+
+describe('Grammatik-Bibliothek: Kapitel speichern', () => {
+  it('legt einen schreibgeschützten Stapel mit festen Themen-ids an', async () => {
+    const r = await installChapter(chapter(1, [topic('simple', 'Present Simple'), topic('progressive', 'Present Progressive')]), place, db);
+    expect(r).toMatchObject({ added: 2, updated: 0, obsolete: 0 });
+    const deck = (await libraryDecks(db)).get('present-tenses')!;
+    expect(deck).toMatchObject({ mode: 'grammar', language: 'Englisch', libraryVersion: 1, librarySection: 'course', libraryOrder: 6 });
+    const cards = await createCardRepository(db).listByDeck(deck.id);
+    expect(cards.map((c) => (c as GrammarCard).libraryTopicId)).toEqual(['simple', 'progressive']);
+    expect(await db.progress.where('deckId').equals(deck.id).count()).toBe(2);
+
+    const repo = createCardRepository(db);
+    await expect(repo.update(cards[0]!.id, { name: 'x' })).rejects.toThrow(/schreibgeschützt/);
+    await expect(repo.remove(cards[0]!.id)).rejects.toThrow(/schreibgeschützt/);
+    await expect(repo.createMany([{ kind: 'grammar', deckId: deck.id, name: 'Eigenes', use: 'u', form: 'f' }])).rejects.toThrow(/schreibgeschützt/);
+  });
+
+  it('Update behält Lernstand, markiert weggefallene Themen als veraltet und holt sie bei Rückkehr zurück', async () => {
+    const { deckId } = await installChapter(chapter(1, [topic('simple', 'Present Simple'), topic('progressive', 'Present Progressive')]), place, db);
+    const [simple] = await cardsOf(deckId);
+    await db.progress.update(simple!.id, { stage: 'review', reps: 3 });
+
+    const r = await installChapter(chapter(2, [topic('simple', 'Present Simple (neu)'), topic('state', 'State Verbs')]), place, db);
+    expect(r).toMatchObject({ deckId, added: 1, updated: 1, obsolete: 1 });
+    expect(chapterState({ id: 'present-tenses', version: 2 }, await libraryDecks(db))).toBe('loaded');
+    expect(chapterState({ id: 'present-tenses', version: 3 }, await libraryDecks(db))).toBe('update');
+
+    const after = await cardsOf(deckId);
+    const s = after.find((c) => c.libraryTopicId === 'simple')!;
+    expect(s.id).toBe(simple!.id);
+    expect(s.name).toBe('Present Simple (neu)');
+    expect((await db.progress.get(s.id))!).toMatchObject({ stage: 'review', reps: 3 });
+    const old = after.find((c) => c.libraryTopicId === 'progressive')!;
+    expect(old.obsolete).toBe(true);
+    expect(await db.progress.get(old.id)).toBeDefined();
+
+    // Veraltete Themen lassen sich löschen
+    await createCardRepository(db).remove(old.id);
+    expect((await db.cards.get(old.id))!.deletedAt).toBeDefined();
+
+    // Kommt ein Thema zurück, ist es nicht mehr veraltet
+    const { deckId: d2 } = await installChapter(chapter(3, [topic('simple', 'Present Simple'), topic('state', 'State Verbs')]), place, db);
+    expect((await cardsOf(d2)).filter((c) => !c.deletedAt).every((c) => !c.obsolete)).toBe(true);
+  });
+
+  it('nach dem Entfernen wird das Kapitel neu angelegt', async () => {
+    const { deckId } = await installChapter(chapter(1, [topic('simple', 'Present Simple')]), place, db);
+    await createDeckRepository(db).remove(deckId);
+    expect((await libraryDecks(db)).size).toBe(0);
+    const again = await installChapter(chapter(1, [topic('simple', 'Present Simple')]), place, db);
+    expect(again.deckId).not.toBe(deckId);
+    expect(again.added).toBe(1);
+  });
+});
+
+describe('Grammatik-Bibliothek: Export, Import, Sicherung', () => {
+  it('Kapitel lassen sich nicht exportieren und nicht beschreiben; Sicherung enthält sie', async () => {
+    const { exportDeck, runImport } = await import('./importExport');
+    const { createBackup, restoreBackup } = await import('./backup');
+    const { deckId } = await installChapter(chapter(1, [topic('simple', 'Present Simple')]), place, db);
+    await expect(exportDeck(deckId, false, '0', db)).rejects.toThrow(/nicht exportieren/);
+    const file = { deck: { name: 'x', mode: 'grammar' as const }, cards: [], errors: [], hasProgress: false } as never;
+    await expect(runImport(file, { target: { kind: 'existing', deckId }, duplicates: 'skip', takeProgress: false } as never, db)).rejects.toThrow(/nichts importieren/);
+
+    const backup = await createBackup(db);
+    const other = new AppDatabase(`library-restore-${n++}`);
+    await other.open();
+    await restoreBackup(backup, other);
+    const restored = (await libraryDecks(other)).get('present-tenses')!;
+    expect(restored.libraryVersion).toBe(1);
+    expect(((await other.cards.where('deckId').equals(restored.id).toArray()) as GrammarCard[])[0]!.libraryTopicId).toBe('simple');
+  });
+});

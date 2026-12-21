@@ -78,6 +78,7 @@ export async function runImport(
       deckId = deck.id;
     } else {
       const deck = await db.decks.get(options.target.deckId);
+      if (deck?.libraryId) throw new Error('In Kapitel der Grammatik-Bibliothek kann man nichts importieren.');
       if (!deck || deck.deletedAt) throw new Error('Zielstapel nicht gefunden.');
       if (deck.mode !== file.deck.mode) throw new Error('Die Datei passt nicht zum Modus des Stapels.');
       deckId = deck.id;
@@ -116,6 +117,7 @@ export async function exportDeck(
 ): Promise<File> {
   const deck = await db.decks.get(deckId);
   if (!deck || deck.deletedAt) throw new Error('Stapel nicht gefunden.');
+  if (deck.libraryId) throw new Error('Kapitel aus der Grammatik-Bibliothek lassen sich nicht exportieren.');
   const cards = (await activeCards(db, deckId)).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
   const progress = includeProgress
     ? new Map((await db.progress.where('deckId').equals(deckId).toArray()).map((p) => [p.cardId, p]))
