@@ -4,15 +4,16 @@
  * nichts verloren geht, wenn man die Seite kurz verlässt (KI-Aufrufe kosten Geld).
  */
 import { validateTermForm, validateVocabForm } from '@/domain/cardForm';
-import { grammarFormFromCard, validateGrammarForm, type GrammarFormValues } from '@/domain/grammar/form';
 import type { NewCard } from '@/data/repositories';
-import type { Card, GrammarCard, Mode } from '@/domain/types';
+import type { Card } from '@/domain/types';
 import type { GeneratedCard } from '@/data/assistant';
 
 export type DraftFields =
   | { kind: 'vocab'; en: string; de: string; enParaphrase: string; deParaphrase: string }
-  | { kind: 'term'; term: string; explanation: string; aliases: string }
-  | ({ kind: 'grammar' } & GrammarFormValues);
+  | { kind: 'term'; term: string; explanation: string; aliases: string };
+
+/** Der Assistent erstellt nur Vokabeln und Begriffe – Grammatik kommt aus der Bibliothek. */
+export type AssistantMode = 'vocab' | 'terms';
 
 export interface DraftCard {
   id: string;
@@ -25,8 +26,8 @@ export interface DraftCard {
 export type DraftTarget = { kind: 'existing'; deckId: string } | { kind: 'new'; name: string };
 
 export interface Draft {
-  mode: Mode;
-  /** Sprache (Vokabeln/Grammatik) */
+  mode: AssistantMode;
+  /** Sprache (Vokabeln) */
   language?: string;
   target: DraftTarget;
   source: string;
@@ -39,7 +40,10 @@ const KEY = 'karteikarten-assistent-entwurf';
 export function loadDraft(): Draft | undefined {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as Draft) : undefined;
+    if (!raw) return undefined;
+    const d = JSON.parse(raw) as Draft;
+    // Alte Grammatik-Entwürfe lassen sich nicht mehr speichern
+    return d.mode === 'vocab' || d.mode === 'terms' ? d : undefined;
   } catch {
     return undefined;
   }
@@ -68,9 +72,7 @@ export function draftFromGenerated(cards: GeneratedCard[], existing: Card[], new
     const fields: DraftFields =
       c.kind === 'vocab'
         ? { kind: 'vocab', en: c.en.join(', '), de: c.de.join(', '), enParaphrase: c.enParaphrase ?? '', deParaphrase: c.deParaphrase ?? '' }
-        : c.kind === 'grammar'
-          ? { kind: 'grammar', ...grammarFormFromCard(c as unknown as GrammarCard) }
-          : { kind: 'term', term: c.term, explanation: c.explanation, aliases: (c.aliases ?? []).join(', ') };
+        : { kind: 'term', term: c.term, explanation: c.explanation, aliases: (c.aliases ?? []).join(', ') };
     return { id: newId(), selected: !duplicate, duplicate, fields };
   });
 }
@@ -85,16 +87,13 @@ export function draftToNewCards(cards: DraftCard[], deckId: string): { ok: NewCa
     const res =
       f.kind === 'vocab'
         ? validateVocabForm({ en: splitList(f.en), de: splitList(f.de), enParaphrase: f.enParaphrase, deParaphrase: f.deParaphrase }, deckId)
-        : f.kind === 'grammar'
-          ? validateGrammarForm(f, deckId)
-          : validateTermForm({ term: f.term, explanation: f.explanation, aliases: splitList(f.aliases) }, deckId);
+        : validateTermForm({ term: f.term, explanation: f.explanation, aliases: splitList(f.aliases) }, deckId);
     if (res.ok) ok.push(res.card);
     else invalid.push(c.id);
   }
   return { ok, invalid };
 }
 
-export const apiMode = (m: Mode) => (m === 'terms' ? 'term' : m) as 'vocab' | 'term' | 'grammar';
+export const apiMode = (m: AssistantMode) => (m === 'terms' ? 'term' : m) as 'vocab' | 'term';
 
-/** „Karte“ bzw. „Thema“ */
-export const itemNoun = (m: Mode, n: number) => (m === 'grammar' ? (n === 1 ? 'Thema' : 'Themen') : n === 1 ? 'Karte' : 'Karten');
+export const itemNoun = (_m: AssistantMode, n: number) => (n === 1 ? 'Karte' : 'Karten');

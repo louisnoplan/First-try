@@ -40,7 +40,7 @@ const dateTime = (iso: string) =>
 
 const itemWord = (mode: Mode, n: number) => (mode === 'grammar' ? (n === 1 ? 'Thema' : 'Themen') : n === 1 ? 'Karte' : 'Karten');
 
-/** „Englisch → Grammatik → Present Tenses (neu)“ */
+/** „Englisch → Vokabeln → Business Words (neu)“ */
 export function targetLabel(mode: Mode, target: ImportTarget, isNew: boolean): string {
   const parts = mode === 'terms' ? [MODE_LABELS.terms] : [target.language ?? DEFAULT_LANGUAGE, MODE_LABELS[mode]];
   return `${[...parts, target.name].join(' → ')}${isNew ? ' (neu)' : ''}`;
@@ -175,7 +175,7 @@ export function BulkImportSheet({ open, onClose }: { open: boolean; onClose: () 
           <div className="flex flex-col gap-4">
             {entries.length === 0 && (
               <p className="text-slate-600 dark:text-slate-300">
-                Wähle eine oder mehrere Dateien – Grammatik, Vokabeln, Begriffe oder eine Sicherung. Die App erkennt selbst, wohin sie gehören, und zeigt dir vorher eine
+                Wähle eine oder mehrere Dateien – Vokabeln, Begriffe oder eine Sicherung. Die App erkennt selbst, wohin sie gehören, und zeigt dir vorher eine
                 Vorschau.
               </p>
             )}

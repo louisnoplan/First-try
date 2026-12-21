@@ -6,7 +6,11 @@ import { newId, nowIso } from '@/lib/ids';
 import { deckLanguage, sameLanguage } from '@/domain/languages';
 
 /** Lernrunde für einen Stapel oder alle Stapel eines Modus (bei Vokabeln/Grammatik optional einer Sprache) */
-export type StudyScope = { kind: 'deck'; deckId: string } | { kind: 'mode'; mode: Mode; language?: string };
+export type StudyScope =
+  | { kind: 'deck'; deckId: string }
+  | { kind: 'mode'; mode: Mode; language?: string }
+  /** Ein einzelnes Thema (Grammatik-Bibliothek: „Dieses Thema lernen“) */
+  | { kind: 'topic'; cardId: string };
 
 export interface StudyData {
   mode: Mode;
@@ -38,8 +42,12 @@ export async function loadStudyData(scope: StudyScope, now: Date, db: AppDatabas
   let mode: Mode;
   let language: string | undefined;
   const ofLanguage = (d: Deck) => mode === 'terms' || language === undefined || sameLanguage(deckLanguage(d), language);
-  if (scope.kind === 'deck') {
-    const deck = await db.decks.get(scope.deckId);
+  let onlyCard: string | undefined;
+  if (scope.kind === 'deck' || scope.kind === 'topic') {
+    const card = scope.kind === 'topic' ? await db.cards.get(scope.cardId) : undefined;
+    if (scope.kind === 'topic' && (!card || card.deletedAt)) return null;
+    onlyCard = card?.id;
+    const deck = await db.decks.get(card?.deckId ?? (scope as { deckId: string }).deckId);
     if (!deck || deck.deletedAt) return null;
     decks = [deck];
     mode = deck.mode;
@@ -54,7 +62,7 @@ export async function loadStudyData(scope: StudyScope, now: Date, db: AppDatabas
   const allModeDecks = (await db.decks.where('mode').equals(mode).toArray()).filter((d) => !d.deletedAt && ofLanguage(d));
   const modeCards = (await db.cards.where('deckId').anyOf(allModeDecks.map((d) => d.id)).toArray()).filter((c) => !c.deletedAt);
   const ids = new Set(decks.map((d) => d.id));
-  const cards = modeCards.filter((c) => ids.has(c.deckId));
+  const cards = modeCards.filter((c) => ids.has(c.deckId) && (!onlyCard || c.id === onlyCard));
   const progress = new Map((await db.progress.where('deckId').anyOf([...ids]).toArray()).map((p) => [p.cardId, p]));
 
   // Karten mit offener KI-Bewertung (Outbox) bleiben bis dahin außen vor
@@ -62,6 +70,8 @@ export async function loadStudyData(scope: StudyScope, now: Date, db: AppDatabas
   const candidates: SessionCandidate[] = [];
   for (const card of cards) {
     const p = progress.get(card.id);
+    // Veraltete Bibliotheks-Themen nicht mehr neu einführen (Wiederholen geht weiter)
+    if (card.kind === 'grammar' && card.obsolete && p?.stage === 'new') continue;
     if (p && !pending.has(card.id)) candidates.push({ card, progress: p });
   }
 

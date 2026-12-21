@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { Ajv2020 } from 'ajv/dist/2020.js';
-import { buildDeckFile, GRAMMAR_FORMAT, parseDeckFile } from '../io/deckFile';
+import { GRAMMAR_FORMAT, GRAMMAR_IMPORT_REMOVED, parseDeckFile } from '../io/deckFile';
+import { libraryTopicSchema } from '../library/chapter';
 import { duplicateKey } from '../io/importPlan';
 import { initialProgress } from '../progress';
 import { applyAnswer, questionTypeFor } from '../srs/answer';
@@ -9,13 +8,9 @@ import { buildGrammarMc, chooseGrammarVariant, grammarMcVariants } from '../ques
 import { deckLanguage, languageInfo, languagePath, sameLanguage } from '../languages';
 import { accuracy } from '../stats';
 import { checkGap, chooseGrammarTask, grammarReference, matchesReference, taskKey } from './tasks';
-import { grammarFormFromCard, validateGrammarForm } from './form';
 import { seededRng } from '@/lib/random';
-import type { Card, Deck, GrammarCard } from '../types';
+import type { GrammarCard } from '../types';
 
-const read = (p: string) => readFileSync(new URL(`../../../${p}`, import.meta.url), 'utf8');
-const ajv = new Ajv2020({ allErrors: true, strict: false });
-const validateGrammarSchema = ajv.compile(JSON.parse(read('docs/grammar.schema.json')));
 
 const now = '2026-12-15T10:00:00.000Z';
 const topic = (id: string, name: string, extra: Partial<GrammarCard> = {}): GrammarCard => ({
@@ -30,141 +25,49 @@ const topic = (id: string, name: string, extra: Partial<GrammarCard> = {}): Gram
   ...extra,
 });
 
-describe('Grammatik-Datei', () => {
-  it('liest die Beispieldatei und sie passt zum Schema', () => {
-    const text = read('docs/examples/grammatik-beispiel.json');
-    expect(validateGrammarSchema(JSON.parse(text)), JSON.stringify(validateGrammarSchema.errors)).toBe(true);
-    const r = parseDeckFile(text);
-    expect(r.ok).toBe(true);
-    if (!r.ok) return;
-    expect(r.file.deck).toMatchObject({ mode: 'grammar', language: 'Englisch' });
-    expect(r.file.cards).toHaveLength(2);
-    const first = r.file.cards[0]!;
-    expect(first.kind).toBe('grammar');
-    if (first.kind !== 'grammar') return;
-    expect(first.name).toBe('Present Simple');
-    expect(first.fixes).toHaveLength(3);
-    expect(first.gaps?.[0]).toMatchObject({ answer: ['plays'], hint: '(play)' });
-    expect(first.translate?.[1]?.answer).toHaveLength(2);
-    expect(r.file.warnings).toEqual([]);
-  });
+const libTopic = (raw: object) => libraryTopicSchema.safeParse({ id: 'thema', learnType: 'form', ...raw });
 
-  it('liest die strenge Beispieldatei (Kommas, kein Artikel)', () => {
-    const text = read('docs/examples/grammatik-streng-beispiel.json');
-    expect(validateGrammarSchema(JSON.parse(text)), JSON.stringify(validateGrammarSchema.errors)).toBe(true);
-    const r = parseDeckFile(text);
-    expect(r.ok && r.file.warnings).toEqual([]);
-    expect(r.ok && r.file.cards[0]).toMatchObject({ strict: true });
-  });
-
+describe('Bibliotheks-Thema (Format)', () => {
   it('akzeptiert Kurzformen und überspringt kaputte Übungen', () => {
-    const r = parseDeckFile(
-      JSON.stringify({
-        deck: { name: 'Kurz' },
-        topics: [
-          {
-            name: 'Passiv',
-            use: 'Handlung wichtiger als Täter',
-            form: 'be + Partizip',
-            examples: ['The car was repaired. | Das Auto wurde repariert.'],
-            gaps: [
-              { sentence: 'Ohne Lücke', answer: 'x' },
-              { sentence: 'The house ___ in 1900.', answer: 'was built; got built', options: ['was built', 'built'] },
-            ],
-          },
-        ],
-      }),
-    );
-    expect(r.ok).toBe(true);
-    if (!r.ok) return;
-    expect(r.file.deck.mode).toBe('grammar');
-    const c = r.file.cards[0]!;
-    if (c.kind !== 'grammar') throw new Error('kein Thema');
-    expect(c.examples).toEqual([{ sentence: 'The car was repaired.', translation: 'Das Auto wurde repariert.' }]);
-    expect(c.gaps).toHaveLength(1);
+    const r = libTopic({
+      name: 'Passiv',
+      use: 'Handlung wichtiger als Täter',
+      form: 'be + Partizip',
+      examples: ['The car was repaired. | Das Auto wurde repariert.'],
+      gaps: [
+        { sentence: 'Ohne Lücke', answer: 'x' },
+        { sentence: 'The house ___ in 1900.', answer: 'was built; got built', options: ['was built', 'built'] },
+      ],
+    });
+    expect(r.success).toBe(true);
+    if (!r.success) return;
+    expect(r.data.examples).toEqual([{ sentence: 'The car was repaired.', translation: 'Das Auto wurde repariert.' }]);
+    expect(r.data.gaps).toHaveLength(1);
     // richtige Lösungen tauchen nicht als falsche Auswahl auf
-    expect(c.gaps![0]).toMatchObject({ answer: ['was built', 'got built'], options: ['built'] });
-    expect(r.file.warnings.some((w) => w.includes('format'))).toBe(true);
+    expect(r.data.gaps![0]).toMatchObject({ answer: ['was built', 'got built'], options: ['built'] });
   });
 
-  it('meldet fehlende Pflichtfelder pro Thema', () => {
-    const r = parseDeckFile(JSON.stringify({ format: GRAMMAR_FORMAT, version: 1, deck: { name: 'X' }, topics: [{ name: 'Nur Name' }] }));
-    expect(r.ok).toBe(true);
-    if (!r.ok) return;
-    expect(r.file.cards).toEqual([]);
-    expect(r.file.errors[0]).toMatch(/^Thema 1|„Nur Name“/);
-    expect(r.file.errors[0]).toContain('use');
+  it('verlangt Pflichtfelder, feste id und Lernart', () => {
+    expect(libTopic({ name: 'Nur Name' }).success).toBe(false);
+    expect(libraryTopicSchema.safeParse({ id: 'Mit Leerzeichen', learnType: 'form', name: 'A', use: 'u', form: 'f' }).success).toBe(false);
+    expect(libraryTopicSchema.safeParse({ id: 'a', learnType: 'anders', name: 'A', use: 'u', form: 'f' }).success).toBe(false);
   });
 
-  it('exportiert schema-konform und liest identisch zurück', () => {
-    const deck: Deck = { id: 'd1', mode: 'grammar', language: 'Französisch', name: 'Temps', newPerDay: 5, sortIndex: 0, createdAt: now, updatedAt: now };
-    const cards: Card[] = [
-      topic('g1', 'Passé composé', {
-        signalWords: ['hier'],
-        examples: [{ sentence: "J'ai mangé.", translation: 'Ich habe gegessen.' }],
-        gaps: [{ sentence: 'Hier, nous ___ au cinéma.', answer: ['sommes allés'], options: ['allons'], hint: '(aller)' }],
-        translate: [{ de: 'Ich habe gegessen.', answer: ["J'ai mangé."] }],
-      }),
-    ];
-    const progress = new Map([['g1', { ...initialProgress('g1', 'd1', now), stage: 'mc' as const }]]);
-    const out = buildDeckFile(deck, cards, progress, '0.1.0', new Date(now));
-    expect((out as { format?: string }).format).toBe(GRAMMAR_FORMAT);
-    expect(validateGrammarSchema(out), JSON.stringify(validateGrammarSchema.errors)).toBe(true);
-    const r = parseDeckFile(JSON.stringify(out));
-    expect(r.ok).toBe(true);
-    if (!r.ok) return;
-    expect(r.file.deck).toMatchObject({ mode: 'grammar', language: 'Französisch', name: 'Temps' });
-    expect(r.file.cards[0]).toMatchObject({ id: 'g1', name: 'Passé composé', signalWords: ['hier'] });
-    expect(r.file.cards[0]!.progress).toMatchObject({ stage: 'mc' });
+  it('Grammatik-Dateien lassen sich nicht mehr importieren', () => {
+    for (const file of [
+      { format: GRAMMAR_FORMAT, version: 1, deck: { name: 'X' }, topics: [{ name: 'A', use: 'u', form: 'f' }] },
+      { deck: { name: 'X', mode: 'grammar' }, cards: [] },
+      { format: 'explain-it-grammar-library', id: 'x' },
+    ]) {
+      const r = parseDeckFile(JSON.stringify(file));
+      expect(r.ok === false && r.error).toBe(GRAMMAR_IMPORT_REMOVED);
+    }
   });
 
   it('erkennt doppelte Themen am Namen', () => {
     expect(duplicateKey({ kind: 'grammar', name: ' Simple  Past ', use: 'a', form: 'b' } as never)).toBe(
       duplicateKey({ kind: 'grammar', name: 'simple past', use: 'c', form: 'd' } as never),
     );
-  });
-});
-
-describe('Grammatik-Formular', () => {
-  it('liest Zeilen und Spalten und schreibt sie wieder zurück', () => {
-    const values = {
-      name: 'Simple Past',
-      use: 'abgeschlossene Handlungen',
-      form: 'Verb + -ed',
-      signalWords: 'yesterday, ago',
-      examples: 'I played. | Ich spielte.\nShe went.',
-      gaps: 'He ___ yesterday. | worked; did work | works; working | (work)',
-      translate: 'Ich ging. | I went.',
-      fixes: 'He go home. | He went home. | past form | \nShe work here. | She works here.; She does work here.',
-      strict: false,
-    };
-    const r = validateGrammarForm(values, 'd1');
-    expect(r.ok).toBe(true);
-    if (!r.ok) return;
-    expect(r.card).toMatchObject({
-      kind: 'grammar',
-      signalWords: ['yesterday', 'ago'],
-      examples: [{ sentence: 'I played.', translation: 'Ich spielte.' }, { sentence: 'She went.' }],
-      gaps: [{ sentence: 'He ___ yesterday.', answer: ['worked', 'did work'], options: ['works', 'working'], hint: '(work)' }],
-      translate: [{ de: 'Ich ging.', answer: ['I went.'] }],
-      fixes: [
-        { wrong: 'He go home.', correct: ['He went home.'], why: 'past form' },
-        { wrong: 'She work here.', correct: ['She works here.', 'She does work here.'] },
-      ],
-    });
-    expect(r.card.strict).toBeUndefined();
-    const back = grammarFormFromCard({ ...r.card, id: 'x', createdAt: now, updatedAt: now } as GrammarCard);
-    expect(back).toEqual({ ...values, fixes: 'He go home. | He went home. | past form\nShe work here. | She works here.; She does work here.' });
-  });
-
-  it('meldet fehlende Lücken und Pflichtfelder', () => {
-    const r = validateGrammarForm({ name: '', use: 'x', form: 'y', signalWords: '', examples: '', gaps: 'Kein Platzhalter | a', translate: 'Nur Deutsch', fixes: 'Nur falsch', strict: false }, 'd1');
-    expect(r.ok).toBe(false);
-    if (r.ok) return;
-    expect(r.errors.name).toBeDefined();
-    expect(r.errors.gaps).toContain('___');
-    expect(r.errors.translate).toContain('Zeile 1');
-    expect(r.errors.fixes).toContain('Zeile 1');
   });
 });
 

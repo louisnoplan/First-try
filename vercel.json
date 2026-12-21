@@ -4,6 +4,9 @@
   "functions": {
     "api/assistant/cards.ts": {
       "maxDuration": 300
+    },
+    "api/grammar/[name].ts": {
+      "includeFiles": "api/_content/grammar/**"
     }
   },
   "rewrites": [

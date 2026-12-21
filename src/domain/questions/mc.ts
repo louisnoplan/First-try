@@ -19,7 +19,13 @@ export type McVariant =
   /** Grammatik: Lückensatz ⇒ richtige Form wählen */
   | 'grammar-gap'
   /** Grammatik: Welcher Satz ist richtig? (aus „fixes“) */
-  | 'grammar-fix';
+  | 'grammar-fix'
+  /** Grammatik: A oder B? – mit Begründung als zweiter Auswahl (aus „choices“) */
+  | 'grammar-choice'
+  /** Grammatik: Welcher Satz ist falsch? (Fehler finden, aus „fixes“) */
+  | 'grammar-find-error'
+  /** Grammatik: Karteikarte – Vorderseite gezeigt ⇒ passende Rückseite (aus „pairs“) */
+  | 'grammar-pair';
 
 export interface McOption {
   text: string;
@@ -44,6 +50,8 @@ export interface McQuestion {
   explain?: string;
   /** Zweite Auswahl (nur „de→en-both“: Umschreibung); richtig nur, wenn beide stimmen */
   second?: { options: McOption[]; correctIndex: number };
+  /** Überschriften der beiden Listen (Standard: „1. Wort“, „2. Umschreibung“) */
+  secondLabels?: [string, string];
 }
 
 export const MC_OPTIONS = 4;

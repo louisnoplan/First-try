@@ -15,6 +15,8 @@ export interface AnswerContext {
   /** Zieldatum des Stapels (JJJJ-MM-TT), falls gesetzt */
   targetDate?: string;
   rng?: Rng;
+  /** Kürzere Abstände (Grammatik-Lerntyp „memo“) */
+  shortIntervals?: boolean;
 }
 
 export type ProgressEvent =
@@ -36,10 +38,11 @@ export interface AnswerOutcome {
 const clampEase = (e: number) => Math.min(SRS.maxEase, Math.max(SRS.minEase, Math.round(e * 100) / 100));
 
 /** Neues Intervall (Tage) nach einer guten Wiederholung (Score ≥ 8). */
-function nextGoodInterval(reps: number, prevInterval: number, ease: number): number {
-  const ladder = SRS.ladder as readonly number[];
+function nextGoodInterval(reps: number, prevInterval: number, ease: number, short = false): number {
+  const ladder = (short ? SRS.memoLadder : SRS.ladder) as readonly number[];
   if (reps <= ladder.length) return ladder[reps - 1]!;
-  return Math.max(prevInterval + 1, Math.round(prevInterval * ease));
+  const growth = short ? Math.min(ease, SRS.memoMaxGrowth) : ease;
+  return Math.max(prevInterval + 1, Math.round(prevInterval * growth));
 }
 
 function withFuzz(days: number, rng: Rng): number {
@@ -71,11 +74,11 @@ function applyReview(p: CardProgress, score: number, ctx: Required<Pick<AnswerCo
     if (score >= 10) ease += 0.1;
     else if (score < 9) ease -= 0.05;
     reps += 1;
-    interval = nextGoodInterval(reps, intervalDays, clampEase(ease));
+    interval = nextGoodInterval(reps, intervalDays, clampEase(ease), ctx.shortIntervals);
   }
 
   ease = clampEase(ease);
-  interval = Math.min(SRS.maxIntervalDays, withFuzz(interval, ctx.rng));
+  interval = Math.min(ctx.shortIntervals ? SRS.memoMaxIntervalDays : SRS.maxIntervalDays, withFuzz(interval, ctx.rng));
   const cap = maxIntervalForTarget(ctx.targetDate, ctx.now);
   if (cap !== null) interval = Math.min(interval, cap);
   interval = Math.max(1, interval);

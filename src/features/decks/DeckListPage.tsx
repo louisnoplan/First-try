@@ -72,7 +72,7 @@ function DeckRow({ deck, stats }: DeckSummary) {
 }
 
 /** Stapel einer Sprache (Route /sprachen/:sprache/vokabeln bzw. /grammatik) */
-export function LanguageDeckListPage({ mode }: { mode: 'vocab' | 'grammar' }) {
+export function LanguageDeckListPage({ mode }: { mode: 'vocab' }) {
   const { sprache = '' } = useParams();
   const languages = useLanguages();
   // Schreibweise der gespeicherten Sprache übernehmen (z. B. „englisch“ in der Adresse)
@@ -82,7 +82,7 @@ export function LanguageDeckListPage({ mode }: { mode: 'vocab' | 'grammar' }) {
 
 const EMPTY_TEXT: Record<Mode, string> = {
   vocab: 'Lege einen Stapel an, z. B. „Business-Vokabeln“.',
-  grammar: 'Lege einen Stapel an, z. B. „Zeitformen“ – oder importiere deine Grammatik-Datei.',
+  grammar: 'Die englische Grammatik lädst du unter Englisch → Grammatik.',
   terms: 'Lege einen Stapel an, z. B. „Modul Finance“ – optional mit Klausurtermin.',
 };
 

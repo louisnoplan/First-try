@@ -41,6 +41,13 @@ export interface Deck extends SyncMeta {
   newPerDay: number;
   color?: string;
   sortIndex: number;
+  /** Grammatik-Bibliothek: Kapitel-id vom Server (nur bei geladenen Kapiteln) */
+  libraryId?: string;
+  /** Version des geladenen Kapitels (neuere Server-Version ⇒ „Aktualisieren“) */
+  libraryVersion?: number;
+  /** Bereich und Reihenfolge im Katalog (für die Liste auch offline) */
+  librarySection?: 'course' | 'extra';
+  libraryOrder?: number;
 }
 
 export interface VocabCard extends SyncMeta {
@@ -111,6 +118,50 @@ export interface GrammarTranslation {
   answer: string[];
 }
 
+/** „A oder B?“ mit Begründung (vor allem bei learnType „compare“) */
+export interface GrammarChoice {
+  /** Satz, meist mit Lücke „___“ */
+  sentence: string;
+  /** Genau zwei Möglichkeiten */
+  options: [string, string];
+  /** Die richtige der beiden */
+  answer: string;
+  /** Begründung (richtig) */
+  why: string;
+  /** Falsche Begründungen für die zweite Auswahl „Warum?“ (optional) */
+  reasons?: string[];
+}
+
+/** Satz ordnen: Wörter werden gemischt, man tippt sie in die richtige Reihenfolge */
+export interface GrammarOrder {
+  /** Richtiger Satz; die Wörter entstehen durch Trennen an Leerzeichen */
+  sentence: string;
+  /** Weitere richtige Reihenfolgen (gleiche Wörter) */
+  alternatives?: string[];
+  /** Deutsche Bedeutung als Hilfe (optional) */
+  de?: string;
+}
+
+/** Karteikarte bei learnType „memo“ (z. B. Verb → Präposition) */
+export interface GrammarPair {
+  front: string;
+  back: string;
+}
+
+/** Zwei Sätze nebeneinander (learnType „compare“) */
+export interface GrammarCompare {
+  a: { label: string; sentence: string; translation?: string };
+  b: { label: string; sentence: string; translation?: string };
+  /** Der Unterschied in einem Satz */
+  difference: string;
+}
+
+/** Kleine Gruppe zum Auswendiglernen (learnType „memo“) */
+export interface GrammarGroup {
+  title: string;
+  items: string[];
+}
+
 /** Grammatik-Thema, z. B. „Simple Present“ */
 export interface GrammarCard extends SyncMeta {
   kind: 'grammar';
@@ -125,11 +176,30 @@ export interface GrammarCard extends SyncMeta {
   gaps?: GrammarGap[];
   translate?: GrammarTranslation[];
   fixes?: GrammarFix[];
+  /** Geführter Ablauf (Bibliothek, alle optional): A oder B, Satz ordnen, Karteikarten, Vergleich, Ausnahmen, Gruppen */
+  choices?: GrammarChoice[];
+  order?: GrammarOrder[];
+  pairs?: GrammarPair[];
+  compare?: GrammarCompare;
+  exceptions?: string[];
+  groups?: GrammarGroup[];
   /** Strenge Prüfung: Groß-/Kleinschreibung und Satzzeichen zählen (Kommas, Großschreibung, Zahlen) */
   strict?: boolean;
   tags?: string[];
   note?: string;
+  /** Grammatik-Bibliothek: feste Themen-id (Fortschritt bleibt bei Updates erhalten) */
+  libraryTopicId?: string;
+  /** Reihenfolge im Kapitel */
+  libraryOrder?: number;
+  /** Thema ist in der neuen Kapitel-Version weggefallen (bleibt mit Lernstand, bis man es löscht) */
+  obsolete?: boolean;
+  /** Art des Lernablaufs (fehlt bei alten Themen ⇒ „form“) */
+  learnType?: LearnType;
 }
+
+/** Geführter Lernablauf je Thema: Zeitform bilden, zwei Formen vergleichen, Regel anwenden, auswendig lernen */
+export type LearnType = 'form' | 'compare' | 'rule' | 'memo';
+export const LEARN_TYPES = ['form', 'compare', 'rule', 'memo'] as const satisfies readonly LearnType[];
 
 export type Card = VocabCard | TermCard | GrammarCard;
 

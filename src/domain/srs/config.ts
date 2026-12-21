@@ -17,6 +17,10 @@ export const SRS = {
   goodScore: 8,
   /** Feste Abstände der ersten erfolgreichen Wiederholungen (Tage) */
   ladder: [3, 7, 14],
+  /** Auswendig-Themen (Grammatik „memo“): kürzere Abstände, langsameres Wachstum, Obergrenze */
+  memoLadder: [2, 4, 8],
+  memoMaxGrowth: 1.8,
+  memoMaxIntervalDays: 60,
   initialEase: 2.3,
   minEase: 1.3,
   maxEase: 3.0,

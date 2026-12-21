@@ -22,6 +22,10 @@ export const GRAMMAR_FORMAT = 'explain-it-grammar';
 const FORMAT_ALIASES = [FILE_FORMAT, 'explain-it-deck', GRAMMAR_FORMAT];
 export const FILE_VERSION = 1;
 
+/** Grammatik-Dateien werden nicht mehr importiert (eigene Grammatik entfällt) */
+export const GRAMMAR_IMPORT_REMOVED =
+  'Grammatik-Dateien lassen sich nicht mehr importieren. Die englische Grammatik lädst du in der App unter Englisch → Grammatik.';
+
 // ---------- Bausteine ----------
 
 const dedupe = (list: string[]) => [...new Set(list)];
@@ -148,6 +152,31 @@ const translateSchema = z.object({
   answer: textList,
 });
 
+/** „A oder B?“: genau zwei verschiedene Möglichkeiten, die Lösung ist eine davon */
+const choiceSchema = z
+  .object({
+    sentence: requiredText,
+    options: z.tuple([requiredText, requiredText]),
+    answer: requiredText,
+    why: requiredText,
+    reasons: optionalTextList,
+  })
+  .refine((c) => strictSentence(c.options[0]) !== strictSentence(c.options[1]), 'die beiden Möglichkeiten sind gleich')
+  .refine((c) => c.options.some((o) => strictSentence(o) === strictSentence(c.answer)), 'die Lösung ist keine der beiden Möglichkeiten')
+  .transform((c) => ({ ...c, reasons: c.reasons?.filter((r) => r !== c.why) }));
+
+/** Satz ordnen: mindestens drei Wörter; Alternativen müssen dieselben Wörter haben */
+const orderWords = (s: string) => s.trim().split(/\s+/).sort().join(' ');
+const orderSchema = z
+  .object({ sentence: requiredText, alternatives: optionalTextList, de: optionalText })
+  .refine((o) => o.sentence.trim().split(/\s+/).length >= 3, 'braucht mindestens drei Wörter')
+  .transform((o) => ({ ...o, alternatives: o.alternatives?.filter((a) => orderWords(a) === orderWords(o.sentence) && a.trim() !== o.sentence.trim()) }));
+
+const pairSchema = z.object({ front: requiredText, back: requiredText });
+const compareSide = z.object({ label: requiredText, sentence: requiredText, translation: optionalText });
+const compareSchema = z.object({ a: compareSide, b: compareSide, difference: requiredText });
+const groupSchema = z.object({ title: requiredText, items: textList });
+
 /** Listen, in denen einzelne fehlerhafte Einträge übersprungen werden (statt das ganze Thema zu verwerfen) */
 function lenientList<T extends z.ZodType>(item: T) {
   return z
@@ -173,6 +202,12 @@ export const grammarCardSchema = z.object({
   gaps: lenientList(gapSchema),
   translate: lenientList(translateSchema),
   fixes: lenientList(fixSchema),
+  choices: lenientList(choiceSchema),
+  order: lenientList(orderSchema),
+  pairs: lenientList(pairSchema),
+  compare: compareSchema.nullish().transform((v) => v ?? undefined),
+  exceptions: optionalTextList,
+  groups: lenientList(groupSchema),
   strict: z
     .union([z.boolean(), z.literal('true'), z.literal('false')])
     .nullish()
@@ -275,6 +310,7 @@ export function parseDeckFile(text: string): ParseResult {
   const root = { ...(data as Record<string, unknown>) };
   const warnings: string[] = [];
 
+  if (root.format === 'explain-it-grammar-library') return { ok: false, error: GRAMMAR_IMPORT_REMOVED };
   if (root.format !== undefined && !FORMAT_ALIASES.includes(String(root.format))) {
     return { ok: false, error: `Unbekanntes Format „${String(root.format)}“ – erwartet wird „${FILE_FORMAT}“ oder „${GRAMMAR_FORMAT}“.` };
   }
@@ -295,17 +331,19 @@ export function parseDeckFile(text: string): ParseResult {
     return { ok: false, error: describeIssue(root.deck, first, 'Stapel').replace('Stapel: Eintrag fehlt', 'Feld „deck“ fehlt') };
   }
   const deck = deckResult.data;
+  // Eigene Grammatik gibt es nicht mehr – sie kommt aus der Bibliothek
+  if (deck.mode === 'grammar') return { ok: false, error: GRAMMAR_IMPORT_REMOVED };
 
   if (!Array.isArray(root.cards)) {
-    return { ok: false, error: deck.mode === 'grammar' ? 'Feld „topics“ fehlt oder ist keine Liste.' : 'Feld „cards“ fehlt oder ist keine Liste.' };
+    return { ok: false, error: 'Feld „cards“ fehlt oder ist keine Liste.' };
   }
 
   const cards: ParsedCard[] = [];
   const errors: string[] = [];
   let progressIgnored = 0;
-  const schema = deck.mode === 'vocab' ? vocabCardSchema : deck.mode === 'grammar' ? grammarCardSchema : termCardSchema;
-  const kind = deck.mode === 'vocab' ? 'vocab' : deck.mode === 'grammar' ? 'grammar' : 'term';
-  const itemLabel = deck.mode === 'grammar' ? 'Thema' : 'Karte';
+  const schema = deck.mode === 'vocab' ? vocabCardSchema : termCardSchema;
+  const kind = deck.mode === 'vocab' ? 'vocab' : 'term';
+  const itemLabel = 'Karte';
 
   root.cards.forEach((raw, i) => {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
@@ -326,12 +364,8 @@ export function parseDeckFile(text: string): ParseResult {
     cards.push({ ...r.data, kind, progress } as ParsedCard);
   });
 
-  if (progressIgnored) warnings.push(`Bei ${progressIgnored} ${itemLabel === 'Thema' ? 'Thema/Themen' : 'Karte(n)'} war der Lernfortschritt ungültig und wird ignoriert.`);
-  if (root.cards.length === 0) warnings.push(deck.mode === 'grammar' ? 'Die Datei enthält keine Themen.' : 'Die Datei enthält keine Karten.');
-  if (deck.mode === 'grammar') {
-    const bare = cards.filter((c) => c.kind === 'grammar' && !c.translate && !c.gaps && !c.fixes).length;
-    if (bare) warnings.push(`${bare} ${bare === 1 ? 'Thema hat' : 'Themen haben'} keine Lücken-, Fehler- oder Übersetzungssätze – dort erklärst du die Regel stattdessen selbst.`);
-  }
+  if (progressIgnored) warnings.push(`Bei ${progressIgnored} Karte(n) war der Lernfortschritt ungültig und wird ignoriert.`);
+  if (root.cards.length === 0) warnings.push('Die Datei enthält keine Karten.');
 
   return { ok: true, file: { deck, cards, errors, warnings, hasProgress: cards.some((c) => c.progress) } };
 }

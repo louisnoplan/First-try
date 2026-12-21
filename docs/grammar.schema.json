@@ -1,76 +1,41 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://explain-it.app/schema/grammar-v1.json",
-  "title": "Explain It – Grammatik (Version 1)",
-  "description": "Grammatikthemen zum Import in „Explain It“. Siehe docs/GRAMMATIK.md.",
+  "$id": "https://explain-it.app/schema/grammar-library-v1.json",
+  "title": "Explain It – Grammatik-Bibliothek: Kapitel (Version 1)",
+  "description": "Ein Kapitel der zentralen Grammatik-Bibliothek (api/_content/grammar/<id>.json). Nicht importierbar – die App lädt es vom Server. Siehe docs/GRAMMATIK-BIBLIOTHEK.md; geprüft mit npm run check:content.",
   "type": "object",
   "required": [
-    "deck",
+    "format",
+    "id",
+    "version",
+    "title",
+    "language",
     "topics"
   ],
   "properties": {
     "format": {
-      "const": "explain-it-grammar",
-      "description": "Kennung des Dateiformats."
+      "const": "explain-it-grammar-library"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Gleich dem Dateinamen und der id im Katalog."
     },
     "version": {
-      "const": 1
+      "type": "integer",
+      "minimum": 1,
+      "description": "Bei jeder Änderung erhöhen – die App bietet dann ein Update an."
     },
-    "exportedAt": {
+    "title": {
       "type": "string",
-      "format": "date-time",
-      "description": "Nur beim Export gesetzt."
+      "minLength": 1
     },
-    "app": {
-      "type": "string",
-      "description": "Nur beim Export gesetzt."
-    },
-    "deck": {
-      "type": "object",
-      "required": [
-        "name"
-      ],
-      "properties": {
-        "name": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 100
-        },
-        "mode": {
-          "const": "grammar",
-          "description": "Optional – Grammatikdateien sind immer grammar."
-        },
-        "language": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "maxLength": 40,
-          "description": "Sprache, z. B. „Englisch“. Fehlt sie, gilt die Sprache, in die importiert wird."
-        },
-        "description": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "maxLength": 500
-        },
-        "targetDate": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
-        },
-        "newPerDay": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 200
-        }
-      }
+    "language": {
+      "const": "Englisch"
     },
     "topics": {
       "type": "array",
+      "minItems": 1,
       "items": {
         "$ref": "#/$defs/topic"
       }
@@ -124,6 +89,8 @@
     "topic": {
       "type": "object",
       "required": [
+        "id",
+        "learnType",
         "name",
         "use",
         "form"
@@ -131,7 +98,8 @@
       "properties": {
         "id": {
           "type": "string",
-          "description": "Nur beim Export gesetzt."
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "Feste id innerhalb des Kapitels – nie ändern, sonst geht der Lernstand verloren."
         },
         "name": {
           "$ref": "#/$defs/text",
@@ -279,6 +247,169 @@
         },
         "progress": {
           "description": "Lernfortschritt – wie in deck.schema.json."
+        },
+        "learnType": {
+          "enum": [
+            "form",
+            "compare",
+            "rule",
+            "memo"
+          ],
+          "description": "Lernablauf: Form bilden, zwei Formen vergleichen, Regel anwenden, auswendig lernen."
+        },
+        "minimumExceptions": {
+          "type": "string",
+          "description": "Begründung, warum das Thema weniger Übungen hat (Feldname nennen, z. B. „gaps: …“)."
+        },
+        "choices": {
+          "type": "array",
+          "description": "„A oder B?“ mit Begründung.",
+          "items": {
+            "type": "object",
+            "required": [
+              "sentence",
+              "options",
+              "answer",
+              "why"
+            ],
+            "properties": {
+              "sentence": {
+                "$ref": "#/$defs/text"
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/text"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "answer": {
+                "$ref": "#/$defs/text",
+                "description": "Eine der beiden Möglichkeiten."
+              },
+              "why": {
+                "$ref": "#/$defs/text"
+              },
+              "reasons": {
+                "$ref": "#/$defs/optionalTextList",
+                "description": "Falsche Begründungen für „Warum?“."
+              }
+            }
+          }
+        },
+        "order": {
+          "type": "array",
+          "description": "Satz ordnen (mindestens drei Wörter).",
+          "items": {
+            "type": "object",
+            "required": [
+              "sentence"
+            ],
+            "properties": {
+              "sentence": {
+                "$ref": "#/$defs/text"
+              },
+              "alternatives": {
+                "$ref": "#/$defs/optionalTextList"
+              },
+              "de": {
+                "$ref": "#/$defs/optionalText"
+              }
+            }
+          }
+        },
+        "pairs": {
+          "type": "array",
+          "description": "Karteikarten (memo).",
+          "items": {
+            "type": "object",
+            "required": [
+              "front",
+              "back"
+            ],
+            "properties": {
+              "front": {
+                "$ref": "#/$defs/text"
+              },
+              "back": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "compare": {
+          "type": "object",
+          "description": "Zwei Sätze nebeneinander (compare).",
+          "required": [
+            "a",
+            "b",
+            "difference"
+          ],
+          "properties": {
+            "a": {
+              "type": "object",
+              "required": [
+                "label",
+                "sentence"
+              ],
+              "properties": {
+                "label": {
+                  "$ref": "#/$defs/text"
+                },
+                "sentence": {
+                  "$ref": "#/$defs/text"
+                },
+                "translation": {
+                  "$ref": "#/$defs/optionalText"
+                }
+              }
+            },
+            "b": {
+              "type": "object",
+              "required": [
+                "label",
+                "sentence"
+              ],
+              "properties": {
+                "label": {
+                  "$ref": "#/$defs/text"
+                },
+                "sentence": {
+                  "$ref": "#/$defs/text"
+                },
+                "translation": {
+                  "$ref": "#/$defs/optionalText"
+                }
+              }
+            },
+            "difference": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "exceptions": {
+          "$ref": "#/$defs/optionalTextList",
+          "description": "Ausnahmen (rule)."
+        },
+        "groups": {
+          "type": "array",
+          "description": "Kleine Gruppen zum Auswendiglernen (memo).",
+          "items": {
+            "type": "object",
+            "required": [
+              "title",
+              "items"
+            ],
+            "properties": {
+              "title": {
+                "$ref": "#/$defs/text"
+              },
+              "items": {
+                "$ref": "#/$defs/textList"
+              }
+            }
+          }
         }
       }
     }

@@ -5,15 +5,15 @@ Persönliche Lern-App (PWA, mobile first) für **Sprachen** (Vokabeln und Gramma
 ## Funktionen
 
 - **Start:** *Sprachen* oder *Begriffe*. Sprachen beliebig anlegen; pro Sprache *Vokabeln* und *Grammatik*
-- **Stapel** für Vokabeln (Fremdsprache/Deutsch, optional Umschreibung), Grammatikthemen und Begriffe (Begriff/Erklärung), beliebig viele, mit optionalem Zieldatum
+- **Stapel** für Vokabeln (Fremdsprache/Deutsch, optional Umschreibung) und Begriffe (Begriff/Erklärung), beliebig viele, mit optionalem Zieldatum; Grammatik kommt als fertige Kapitel
 - **Lernen:** Multiple Choice → Schreiben → Spaced Repetition; Deutsch → Fremdsprache doppelt so oft (einstellbar), Groß-/Kleinschreibung zählt, Synonyme zählen; die Runde endet bei der angezeigten Kartenzahl
 - **Umschreibungen:** Wort → Umschreibung (Auswahl und Schreiben), Deutsch → Wort und Umschreibung (beides anklicken bzw. beides schreiben); Karten auch ohne Deutsch, nur mit Umschreibung
-- **Grammatik:** Kennenlernen → Zuordnen → Übersetzen (KI prüft Satz und Zeitform), Lücken füllen und Fehler korrigieren (lokal geprüft, auf Wunsch streng mit Kommas und Großschreibung) → Wiederholen; Regeln als Datei hochladen ([`docs/GRAMMATIK.md`](docs/GRAMMATIK.md))
+- **Grammatik (Englisch):** zentrale Bibliothek auf dem Server; Kapitel mit Haupt- oder Gast-Code aufs Handy laden und offline lernen: Kennenlernen → Zuordnen → Übersetzen (KI prüft Satz und Zeitform), Lücken und Fehlersätze lokal geprüft → Wiederholen; Status pro Thema und Kapitel ([`docs/GRAMMATIK.md`](docs/GRAMMATIK.md))
 - **KI-Bewertung** (Claude) für Umschreibungen und Begriffserklärungen mit 0–10 Punkten und Feedback; offline Selbsteinschätzung oder Bewertung später
 - **KI-Assistent:** Karten aus PDF/Fotos vorschlagen lassen, Felder per „Vorschlag“ ergänzen
 - **Durchblättern** ohne Einfluss auf den Fortschritt
 - **Statistik**, Lernserie, tägliche **Erinnerung** per Push
-- **Dateien importieren:** mehrere Dateien auf einmal, die App sortiert sie selbst ein (Grammatik, Vokabeln, Begriffe); **Prompt kopieren** für den Claude-Chat, der aus PDFs/Fotos passende Dateien erstellt
+- **Dateien importieren:** mehrere Dateien auf einmal, die App sortiert sie selbst ein (Vokabeln, Begriffe); **Prompt kopieren** für den Claude-Chat, der aus PDFs/Fotos passende Dateien erstellt
 - **Import/Export** (JSON) pro Stapel und **komplette Sicherung**
 - Offline nutzbar, installierbar, hell/dunkel, keine Anmeldung, Daten bleiben auf dem Gerät
 
@@ -27,7 +27,8 @@ Persönliche Lern-App (PWA, mobile first) für **Sprachen** (Vokabeln und Gramma
 | [`docs/PLAY-STORE.md`](docs/PLAY-STORE.md) | Optional: Veröffentlichung im Google Play Store (TWA) |
 | [`docs/IMPORT.md`](docs/IMPORT.md) | Import/Export-Format (Vokabeln, Begriffe), zentraler Import |
 | [`docs/PROMPT.md`](docs/PROMPT.md) | Prompt für den Claude-Chat (aus dem Code erzeugt) |
-| [`docs/GRAMMATIK.md`](docs/GRAMMATIK.md) | Grammatik: Lernablauf, Dateiformat, Prompt zum Erstellen mit Claude |
+| [`docs/GRAMMATIK.md`](docs/GRAMMATIK.md) | Grammatik-Bibliothek: Kapitel laden, Lernablauf, Status |
+| [`docs/GRAMMATIK-BIBLIOTHEK.md`](docs/GRAMMATIK-BIBLIOTHEK.md) | Auftrag, Technik und Inhaltsplan der Bibliothek |
 | [`docs/PLAN.md`](docs/PLAN.md) | Plan, Entscheidungen, Umsetzungsnotizen |
 
 Die Datenschutzerklärung der App liegt unter `/datenschutz` (Kontaktdaten über `VITE_CONTACT_NAME`/`VITE_CONTACT_EMAIL`).

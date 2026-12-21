@@ -1,6 +1,6 @@
 /**
  * Zentraler Import: mehrere Dateien auf einmal, Ziel wird pro Datei erkannt
- * (Grammatik / Vokabeln → Sprache aus der Datei, Begriffe). Gleichnamige Stapel
+ * (Vokabeln → Sprache aus der Datei, Begriffe; Grammatik-Dateien werden abgelehnt). Gleichnamige Stapel
  * im selben Bereich werden ergänzt (Duplikate übersprungen, Lernstand bleibt).
  */
 import { db as defaultDb, type AppDatabase } from './db';
@@ -19,7 +19,7 @@ export type ImportSource =
   | { kind: 'backup'; fileName: string; backup: Backup; summary: BackupSummary }
   | { kind: 'error'; fileName: string; error: string };
 
-/** Erkennt, was in einer Datei steckt: Stapel (Grammatik/Vokabeln/Begriffe), Sicherung oder Fehler. */
+/** Erkennt, was in einer Datei steckt: Stapel (Vokabeln/Begriffe), Sicherung oder Fehler. */
 export function readImportFile(fileName: string, text: string): ImportSource {
   let format: unknown;
   try {

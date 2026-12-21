@@ -1,0 +1,18 @@
+{
+  "chapters": [
+    {
+      "id": "present-tenses",
+      "title": "Present Tenses",
+      "order": 6,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
+      "id": "commas",
+      "title": "Commas",
+      "order": 14,
+      "section": "course",
+      "mode": "grammar"
+    }
+  ]
+}

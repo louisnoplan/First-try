@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://karteikarten.app/schema/deck-v1.json",
   "title": "Explain It – Stapel (Version 1)",
-  "description": "Ein Stapel Vokabeln oder Begriffe zum Import/Export in „Explain It“. Siehe docs/IMPORT.md. Grammatik: docs/grammar.schema.json.",
+  "description": "Ein Stapel Vokabeln oder Begriffe zum Import/Export in „Explain It“. Siehe docs/IMPORT.md. Grammatik kommt aus der Bibliothek (docs/GRAMMATIK-BIBLIOTHEK.md).",
   "type": "object",
   "required": [
     "format",

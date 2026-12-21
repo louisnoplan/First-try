@@ -17,8 +17,7 @@ import { useDeckCards, useDecks } from '@/data/hooks';
 import { cards as cardRepo, decks as deckRepo } from '@/data/repositories';
 import { db } from '@/data/db';
 import { AiRequestError } from '@/lib/aiClient';
-import type { Mode } from '@/domain/types';
-import { apiMode, draftFromGenerated, draftToNewCards, frontOf, itemNoun, loadDraft, saveDraft, type Draft, type DraftCard, type DraftFields } from './draft';
+import { apiMode, draftFromGenerated, draftToNewCards, frontOf, itemNoun, loadDraft, saveDraft, type AssistantMode, type Draft, type DraftCard, type DraftFields } from './draft';
 import { useLanguages } from '@/data/languages';
 import { DEFAULT_LANGUAGE, deckLanguage, languageInfo } from '@/domain/languages';
 import { SourceError, imagePayload, isImage, isPdf, loadPdf, pdfPayload, type LoadedPdf, type SourcePayload } from './source';
@@ -87,7 +86,7 @@ type PdfState = { status: 'loading' } | { status: 'ready'; pdf: LoadedPdf; from:
 function SetupView({ offline, onDraft }: { offline: boolean; onDraft: (d: Draft) => void }) {
   const [params] = useSearchParams();
   const initialMode = params.get('modus');
-  const [mode, setMode] = useState<Mode>(initialMode === 'terms' || initialMode === 'grammar' ? initialMode : 'vocab');
+  const [mode, setMode] = useState<AssistantMode>(initialMode === 'terms' ? 'terms' : 'vocab');
   const languages = useLanguages();
   const [language, setLanguage] = useState(params.get('sprache') ?? DEFAULT_LANGUAGE);
   const hasLanguage = mode !== 'terms';
@@ -110,7 +109,7 @@ function SetupView({ offline, onDraft }: { offline: boolean; onDraft: (d: Draft)
     const id = params.get('stapel');
     if (!id) return;
     void db.decks.get(id).then((d) => {
-      if (!d || d.deletedAt) return;
+      if (!d || d.deletedAt || d.mode === 'grammar') return;
       setMode(d.mode);
       if (d.mode !== 'terms') setLanguage(deckLanguage(d));
     });
@@ -219,7 +218,7 @@ function SetupView({ offline, onDraft }: { offline: boolean; onDraft: (d: Draft)
   return (
     <div className="flex flex-col gap-6 pb-8">
       <p className="text-slate-600 dark:text-slate-300">
-        Lade Vorlesungsfolien, ein Skript, deine Grammatikregeln oder ein Foto hoch – die KI schlägt dir Karten bzw. Grammatik-Themen vor, die du vor dem Speichern prüfen und bearbeiten kannst.
+        Lade Vorlesungsfolien, ein Skript oder ein Foto hoch – die KI schlägt dir Vokabeln oder Begriffe vor, die du vor dem Speichern prüfen und bearbeiten kannst.
       </p>
 
       <Segmented
@@ -227,7 +226,6 @@ function SetupView({ offline, onDraft }: { offline: boolean; onDraft: (d: Draft)
         value={mode}
         options={[
           { value: 'vocab', label: 'Vokabeln' },
-          { value: 'grammar', label: 'Grammatik' },
           { value: 'terms', label: 'Begriffe' },
         ]}
         onChange={(m) => {
@@ -369,9 +367,7 @@ function SetupView({ offline, onDraft }: { offline: boolean; onDraft: (d: Draft)
         placeholder={
           mode === 'vocab'
             ? 'z. B. nur Wirtschaftsvokabular, keine einfachen Wörter'
-            : mode === 'grammar'
-              ? 'z. B. nur die Zeitformen, mit vielen Übersetzungssätzen'
-              : 'z. B. nur Kapitel 3, Fokus auf Definitionen'
+            : 'z. B. nur Kapitel 3, Fokus auf Definitionen'
         }
       />
 
@@ -565,21 +561,12 @@ function DraftItem({
           type="checkbox"
           checked={card.selected}
           onChange={(e) => onChange({ selected: e.target.checked })}
-          aria-label={`„${f.kind === 'vocab' ? f.en : f.kind === 'grammar' ? f.name : f.term}“ übernehmen`}
+          aria-label={`„${f.kind === 'vocab' ? f.en : f.term}“ übernehmen`}
           className="mt-1 size-5 shrink-0 accent-primary-600"
         />
         <div className="min-w-0 flex-1">
           {!open ? (
-            f.kind === 'grammar' ? (
-              <>
-                <p className="font-medium">{f.name}</p>
-                <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">{f.use}</p>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{f.form}</p>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                  {[f.examples, f.gaps, f.translate].map((x) => x.split('\n').filter((l) => l.trim()).length).reduce((a, b) => a + b, 0)} Beispiel- und Übungssätze
-                </p>
-              </>
-            ) : f.kind === 'vocab' ? (
+            f.kind === 'vocab' ? (
               <>
                 <p className="font-medium">
                   <span lang={code}>{f.en}</span>
@@ -601,17 +588,7 @@ function DraftItem({
             )
           ) : (
             <div className="flex flex-col gap-3">
-              {f.kind === 'grammar' ? (
-                <>
-                  <TextField label="Name" value={f.name} onChange={(e) => set({ name: e.target.value })} />
-                  <TextArea label="Wofür?" value={f.use} onChange={(e) => set({ use: e.target.value })} rows={2} />
-                  <TextArea label="Bildung" value={f.form} onChange={(e) => set({ form: e.target.value })} rows={2} />
-                  <TextField label="Signalwörter" lang={code} value={f.signalWords} onChange={(e) => set({ signalWords: e.target.value })} hint="Mit Komma trennen" />
-                  <TextArea label="Beispielsätze" lang={code} value={f.examples} onChange={(e) => set({ examples: e.target.value })} rows={3} hint="Satz | Übersetzung – eine Zeile pro Satz" spellCheck={false} />
-                  <TextArea label="Lückensätze" lang={code} value={f.gaps} onChange={(e) => set({ gaps: e.target.value })} rows={3} hint="Satz mit ___ | Lösung | falsche Auswahl (;) | Hinweis" spellCheck={false} />
-                  <TextArea label="Übersetzungssätze" value={f.translate} onChange={(e) => set({ translate: e.target.value })} rows={3} hint="Deutscher Satz | Lösung" spellCheck={false} />
-                </>
-              ) : f.kind === 'vocab' ? (
+              {f.kind === 'vocab' ? (
                 <>
                   <TextField label={langName} lang={code} value={f.en} onChange={(e) => set({ en: e.target.value })} hint="Mehrere mit Komma trennen" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
                   <TextField label="Deutsch" lang="de" value={f.de} onChange={(e) => set({ de: e.target.value })} autoCapitalize="off" autoCorrect="off" spellCheck={false} />
@@ -627,7 +604,7 @@ function DraftItem({
               )}
               {invalid && (
                 <p className="text-sm text-red-600 dark:text-red-400">
-                  {f.kind === 'grammar' ? 'Bitte Name, Wofür und Bildung ausfüllen und die Satzzeilen prüfen – oder das Thema abwählen.' : 'Bitte alle Pflichtfelder ausfüllen oder die Karte abwählen.'}
+                  Bitte alle Pflichtfelder ausfüllen oder die Karte abwählen.
                 </p>
               )}
             </div>

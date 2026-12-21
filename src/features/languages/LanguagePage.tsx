@@ -1,3 +1,4 @@
+import { LIBRARY_LANGUAGE } from '@/domain/library/chapter';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { PageHeader } from '@/components/PageHeader';
@@ -98,7 +99,11 @@ export function LanguagePage() {
           to={`${base}/grammatik`}
           icon="grammar"
           title="Grammatik"
-          text={`Regeln kennenlernen, zuordnen, übersetzen · ${lang.grammarDecks} Stapel`}
+          text={
+            sameLanguage(lang.name, LIBRARY_LANGUAGE)
+              ? `Kapitel laden und Schritt für Schritt lernen · ${lang.grammarDecks} geladen`
+              : 'Für diese Sprache gibt es noch keine Grammatik.'
+          }
           due={lang.stats.grammar.due}
           fresh={lang.stats.grammar.fresh}
         />

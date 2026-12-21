@@ -5,7 +5,7 @@ Jeder Stapel lässt sich als JSON-Datei exportieren und wieder importieren – z
 - **Mehrere Dateien auf einmal (empfohlen):** Startseite oder *Einstellungen → Importieren* → **Dateien importieren**. Siehe unten.
 - **Exportieren:** Stapel öffnen → `⋯` → *Exportieren (JSON)*. Optional mit Lernfortschritt.
 - **Importieren als neuer Stapel:** *Sprachen → (Sprache) → Vokabeln* bzw. *Begriffe* öffnen → Import-Symbol oben rechts.
-- **Grammatik:** eigenes Format mit Themen statt Karten – siehe [`GRAMMATIK.md`](GRAMMATIK.md).
+- **Grammatik:** lässt sich nicht importieren. Die englische Grammatik lädst du in der App unter *Englisch → Grammatik* – siehe [`GRAMMATIK.md`](GRAMMATIK.md).
 - **Importieren in einen bestehenden Stapel:** Stapel öffnen → `⋯` → *Karten importieren (JSON)*.
 
 Vor dem Import zeigt die App eine Vorschau: wie viele Karten neu sind, welche es schon gibt (überspringen oder aktualisieren) und welche fehlerhaft sind. Fehlerhafte Karten werden übersprungen, der Rest wird importiert.
@@ -16,20 +16,20 @@ Unter **Dateien importieren** (Startseite oder *Einstellungen*) wählst du eine 
 
 | Datei | Ziel |
 |---|---|
-| `"format": "explain-it-grammar"` | *Sprachen → (deck.language) → Grammatik* |
 | `"karteikarten-deck"` / `"explain-it-deck"` mit `"mode": "vocab"` | *Sprachen → (deck.language) → Vokabeln* |
 | `"mode": "terms"` | *Begriffe* |
+| `"format": "explain-it-grammar"` oder `"mode": "grammar"` | wird abgelehnt (Grammatik kommt aus der Bibliothek) |
 | Sicherung (`"karteikarten-backup"`) | wird nicht still eingespielt; du kannst sie einzeln **wiederherstellen** (ersetzt alle Daten) |
 
 - Fehlt die Sprache in der App, wird sie angelegt. Fehlt `deck.language` in der Datei, nimmt die App Englisch an und zeigt einen Hinweis.
 - Gibt es im selben Bereich schon einen Stapel mit gleichem Namen (Groß/Klein egal), kommen die Karten dort hinzu. Duplikate werden übersprungen, der Lernfortschritt bleibt. Sonst entsteht ein neuer Stapel.
 - Mehrere Dateien mit gleichem Stapelnamen (z. B. `-teil1`, `-teil2`) landen im selben Stapel.
-- In der Vorschau siehst du pro Datei das Ziel (z. B. „Englisch → Grammatik → Present Tenses (neu)“), wie viele Einträge neu sind, übersprungen werden oder fehlerhaft sind. Du kannst Dateien abwählen und unter **Ziel ändern** Sprache, Stapel oder Namen anpassen.
+- In der Vorschau siehst du pro Datei das Ziel (z. B. „Englisch → Vokabeln → Business (neu)“), wie viele Einträge neu sind, übersprungen werden oder fehlerhaft sind. Du kannst Dateien abwählen und unter **Ziel ändern** Sprache, Stapel oder Namen anpassen.
 - Danach führt eine Zusammenfassung mit Links zu den Stapeln.
 
 Die Import-Knöpfe in den einzelnen Stapeln gibt es weiterhin (dort auch mit „Duplikate aktualisieren“).
 
-Formale Beschreibung: [`deck.schema.json`](deck.schema.json), für Grammatik [`grammar.schema.json`](grammar.schema.json) (JSON Schema, Draft 2020-12) · Beispiele: [`examples/`](examples/)
+Formale Beschreibung: [`deck.schema.json`](deck.schema.json) (JSON Schema, Draft 2020-12) · Beispiele: [`examples/`](examples/)
 
 ---
 
@@ -110,7 +110,7 @@ Am einfachsten geht das mit **„Prompt kopieren“** in der App (unter *Assiste
 
 1. Fremdsprache wählen, auf **Prompt kopieren** tippen.
 2. In einem normalen Claude-Chat einfügen und dein Material anhängen (PDF, Fotos, Notizen).
-3. Claude listet zuerst die geplanten Dateien auf (Grammatik pro Kapitel, Vokabeln, Begriffe) und schreibt dann **eine Datei pro Antwort**. Mit „weiter“ kommt die nächste.
+3. Claude listet zuerst die geplanten Dateien auf (Vokabeln, Begriffe; Grammatik überspringt er) und schreibt dann **eine Datei pro Antwort**. Mit „weiter“ kommt die nächste.
 4. Die Dateien speichern und in der App unter **Dateien importieren** alle auf einmal auswählen.
 
-Der Prompt enthält alle drei Formate mit Beispielen und Regeln. Den vollständigen Text (Fassung für Englisch) findest du in [`PROMPT.md`](PROMPT.md). Er wird aus dem App-Code erzeugt und ist deshalb immer aktuell.
+Der Prompt enthält beide Formate mit Beispielen und Regeln. Den vollständigen Text (Fassung für Englisch) findest du in [`PROMPT.md`](PROMPT.md). Er wird aus dem App-Code erzeugt und ist deshalb immer aktuell.

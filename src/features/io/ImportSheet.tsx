@@ -13,8 +13,6 @@ import { MODE_LABELS, type Deck, type Mode } from '@/domain/types';
 import { downloadFile } from '@/lib/download';
 import vocabExample from '../../../docs/examples/vokabeln-beispiel.json?raw';
 import termsExample from '../../../docs/examples/begriffe-beispiel.json?raw';
-import grammarExample from '../../../docs/examples/grammatik-beispiel.json?raw';
-import grammarStrictExample from '../../../docs/examples/grammatik-streng-beispiel.json?raw';
 import { deckLanguage } from '@/domain/languages';
 
 const MAX_BYTES = 20 * 1024 * 1024;
@@ -26,7 +24,7 @@ interface Props {
   mode: Mode;
   /** Gesetzt ⇒ Import standardmäßig in diesen Stapel */
   deck?: Deck;
-  /** Sprache der Seite (neue Vokabel-/Grammatik-Stapel landen hier) */
+  /** Sprache der Seite (neue Vokabel-Stapel landen hier) */
   language?: string;
 }
 
@@ -153,7 +151,7 @@ export function ImportSheet({ open, onClose, mode, deck, language: pageLanguage 
     <Sheet
       open={open}
       onClose={onClose}
-      title={mode === 'grammar' ? 'Grammatik importieren' : 'Karten importieren'}
+      title="Karten importieren"
       footer={
         parsed ? (
           <Button
@@ -183,9 +181,7 @@ export function ImportSheet({ open, onClose, mode, deck, language: pageLanguage 
       {!parsed && (
         <div className="flex flex-col gap-4">
           <p className="text-slate-600 dark:text-slate-300">
-            {mode === 'grammar'
-              ? 'Wähle eine JSON-Datei mit deinen Grammatik-Themen – z. B. eine, die du dir von Claude aus deinen Regeln hast erstellen lassen. Aus jedem Thema werden automatisch die Übungen.'
-              : 'Wähle eine JSON-Datei mit Karten – z. B. einen früheren Export oder eine Datei, die du dir von Claude aus Vorlesungsfolien hast erstellen lassen.'}
+            Wähle eine JSON-Datei mit Karten – z. B. einen früheren Export oder eine Datei, die du dir von Claude aus Vorlesungsfolien hast erstellen lassen.
           </p>
           <Button block onClick={() => inputRef.current?.click()}>
             Datei auswählen
@@ -200,15 +196,10 @@ export function ImportSheet({ open, onClose, mode, deck, language: pageLanguage 
             <p>Beispieldateien zum Nachbauen:</p>
             <div className="mt-1 flex flex-wrap gap-x-4">
               {(
-                (mode === 'grammar'
-                  ? [
-                      ['grammatik-beispiel.json', grammarExample],
-                      ['grammatik-streng-beispiel.json', grammarStrictExample],
-                    ]
-                  : [
-                      ['vokabeln-beispiel.json', vocabExample],
-                      ['begriffe-beispiel.json', termsExample],
-                    ]) as [string, string][]
+                [
+                  ['vokabeln-beispiel.json', vocabExample],
+                  ['begriffe-beispiel.json', termsExample],
+                ] as [string, string][]
               ).map(([name, content]) => (
                 <button
                   key={name}
