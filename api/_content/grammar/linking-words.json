@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "linking-words",
-  "version": 1,
+  "version": 2,
   "title": "Linking Words",
   "language": "Englisch",
   "topics": [
@@ -9,6 +9,88 @@
       "id": "contrast",
       "learnType": "compare",
       "name": "although, despite, however",
+      "intro": {
+        "en": "although, despite and however all express a contrast – but each one needs a different structure after it. The key question: does a full clause follow or only a noun?",
+        "de": "although, despite und however drücken alle einen Gegensatz aus – aber jedes braucht danach eine andere Struktur. Die Kernfrage: Folgt ein ganzer Satz oder nur ein Nomen?"
+      },
+      "build": {
+        "text": {
+          "en": "although + subject + verb. despite / in spite of + noun or -ing. Sentence. However, ... (new sentence + comma). whereas / while compare two facts.",
+          "de": "although + Subjekt + Verb. despite / in spite of + Nomen oder -ing. Satz. However, ... (neuer Satz + Komma). whereas / while vergleichen zwei Fakten."
+        },
+        "example": "Although the train was late, we arrived on time."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "although – a clause follows",
+            "de": "although – ein Satz folgt"
+          },
+          "text": {
+            "en": "although / even though / though + subject + verb.",
+            "de": "although / even though / though + Subjekt + Verb."
+          },
+          "example": "Although it was expensive, we bought it."
+        },
+        {
+          "title": {
+            "en": "despite – a noun follows",
+            "de": "despite – ein Nomen folgt"
+          },
+          "text": {
+            "en": "despite / in spite of + noun or -ing. Never despite of. With a clause: despite the fact that ...",
+            "de": "despite / in spite of + Nomen oder -ing. Nie despite of. Mit Satz: despite the fact that ..."
+          },
+          "example": "In spite of the bad weather, the event was a success."
+        },
+        {
+          "title": {
+            "en": "however and whereas",
+            "de": "however und whereas"
+          },
+          "text": {
+            "en": "However starts a new sentence, comma after it. whereas / while compare two facts in one sentence.",
+            "de": "However beginnt einen neuen Satz, Komma danach. whereas / while vergleichen zwei Fakten in einem Satz."
+          },
+          "example": "Sales rose in May. However, profits fell."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Despite the rain, we played tennis.",
+          "mark": [
+            "Despite"
+          ],
+          "why": {
+            "en": "Only a noun follows -> despite (no of).",
+            "de": "Nur ein Nomen folgt -> despite (ohne of)."
+          }
+        },
+        "wrong": {
+          "sentence": "Despite it was late, she called me.",
+          "mark": [
+            "Despite it was"
+          ],
+          "why": {
+            "en": "A subject and verb follow -> although.",
+            "de": "Subjekt und Verb folgen -> although."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "although + subject + verb",
+          "de": "although + Subjekt + Verb"
+        },
+        {
+          "en": "despite / in spite of + noun / -ing (never despite of)",
+          "de": "despite / in spite of + Nomen / -ing (nie despite of)"
+        },
+        {
+          "en": "Sentence. However, ...",
+          "de": "Satz. However, ..."
+        }
+      ],
       "use": "All of these express a contrast, but they take different structures. although / even though / though + clause. despite / in spite of + noun or -ing. however / nevertheless start a new sentence and are followed by a comma. whereas / while compare two facts.",
       "form": "although + subject + verb. despite / in spite of + noun / -ing / the fact that. Sentence. However, ... whereas / while + clause (comparison).",
       "note": "despite never takes of: despite the rain, in spite of the rain. but joins two clauses in one sentence; however usually starts a new one.",
@@ -59,7 +141,12 @@
             "Despite",
             "However"
           ],
-          "hint": "(obwohl)"
+          "hint": "(obwohl)",
+          "tip": {
+            "en": "A subject and verb follow.",
+            "de": "Subjekt und Verb folgen."
+          },
+          "step": 0
         },
         {
           "sentence": "___ the noise, I managed to sleep.",
@@ -71,7 +158,12 @@
             "Although",
             "Despite of"
           ],
-          "hint": "(trotz)"
+          "hint": "(trotz)",
+          "tip": {
+            "en": "Only a noun follows.",
+            "de": "Nur ein Nomen folgt."
+          },
+          "step": 1
         },
         {
           "sentence": "The plan is good. ___, it is too expensive.",
@@ -83,7 +175,12 @@
             "Although",
             "Despite"
           ],
-          "hint": "(jedoch)"
+          "hint": "(jedoch)",
+          "tip": {
+            "en": "A new sentence, comma after it.",
+            "de": "Ein neuer Satz, Komma danach."
+          },
+          "step": 2
         },
         {
           "sentence": "She is very quiet, ___ her brother talks all the time.",
@@ -95,7 +192,12 @@
             "despite",
             "however"
           ],
-          "hint": "(während, Vergleich)"
+          "hint": "(während, Vergleich)",
+          "tip": {
+            "en": "Comparing two people in one sentence.",
+            "de": "Zwei Personen in einem Satz vergleichen."
+          },
+          "step": 2
         },
         {
           "sentence": "In spite ___ the rain, we went for a walk.",
@@ -106,7 +208,12 @@
             "at",
             "from"
           ],
-          "hint": "(In spite ...)"
+          "hint": "(In spite ...)",
+          "tip": {
+            "en": "In spite + small word.",
+            "de": "In spite + kleines Wort."
+          },
+          "step": 1
         },
         {
           "sentence": "Despite ___ hard, he failed the exam.",
@@ -117,7 +224,12 @@
             "study",
             "he studied"
           ],
-          "hint": "(study)"
+          "hint": "(study)",
+          "tip": {
+            "en": "After despite: noun or -ing.",
+            "de": "Nach despite: Nomen oder -ing."
+          },
+          "step": 1
         },
         {
           "sentence": "Despite the fact ___ he was tired, he kept working.",
@@ -128,7 +240,12 @@
             "which",
             "of"
           ],
-          "hint": "(Despite the fact ...)"
+          "hint": "(Despite the fact ...)",
+          "tip": {
+            "en": "Despite the fact + linking word + clause.",
+            "de": "Despite the fact + Bindewort + Satz."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -141,7 +258,12 @@
             "Although it rained, we kept playing.",
             "Though it was raining, we kept playing.",
             "Although it was raining, we continued to play."
-          ]
+          ],
+          "tip": {
+            "en": "obwohl + clause.",
+            "de": "obwohl + Satz."
+          },
+          "step": 0
         },
         {
           "de": "Trotz des Staus kamen wir pünktlich.",
@@ -151,7 +273,12 @@
             "Despite the traffic jam, we were on time.",
             "In spite of the traffic jam, we were on time.",
             "Despite the traffic, we arrived on time."
-          ]
+          ],
+          "tip": {
+            "en": "trotz + noun.",
+            "de": "trotz + Nomen."
+          },
+          "step": 1
         },
         {
           "de": "Das Hotel war schön. Es war jedoch sehr laut.",
@@ -160,7 +287,12 @@
             "The hotel was nice. However, it was very loud.",
             "The hotel was beautiful. However, it was very noisy.",
             "The hotel was beautiful. However, it was very loud."
-          ]
+          ],
+          "tip": {
+            "en": "jedoch – new sentence.",
+            "de": "jedoch – neuer Satz."
+          },
+          "step": 2
         },
         {
           "de": "Ich arbeite gern früh, während mein Kollege lieber spät arbeitet.",
@@ -171,7 +303,12 @@
             "I like to work early, while my colleague prefers to work late.",
             "I like working early, whereas my colleague prefers to work late.",
             "I like to work early, whereas my colleague prefers working late."
-          ]
+          ],
+          "tip": {
+            "en": "während as a comparison.",
+            "de": "während als Vergleich."
+          },
+          "step": 2
         }
       ],
       "fixes": [
@@ -181,7 +318,13 @@
             "Despite the rain, we played tennis.",
             "In spite of the rain, we played tennis."
           ],
-          "why": "despite without of"
+          "why": "despite without of",
+          "tip": {
+            "en": "despite and of?",
+            "de": "despite und of?"
+          },
+          "step": 1,
+          "whyDe": "despite ohne of"
         },
         {
           "wrong": "Although the bad weather, we went out.",
@@ -189,7 +332,13 @@
             "Despite the bad weather, we went out.",
             "In spite of the bad weather, we went out."
           ],
-          "why": "noun only -> despite / in spite of"
+          "why": "noun only -> despite / in spite of",
+          "tip": {
+            "en": "Only a noun follows.",
+            "de": "Nur ein Nomen folgt."
+          },
+          "step": 1,
+          "whyDe": "nur Nomen -> despite / in spite of"
         },
         {
           "wrong": "Despite it was late, she called me.",
@@ -197,7 +346,13 @@
             "Although it was late, she called me.",
             "Even though it was late, she called me."
           ],
-          "why": "clause -> although"
+          "why": "clause -> although",
+          "tip": {
+            "en": "A subject and verb follow.",
+            "de": "Subjekt und Verb folgen."
+          },
+          "step": 0,
+          "whyDe": "Satz -> although"
         }
       ],
       "choices": [
@@ -211,6 +366,15 @@
           "why": "noun only -> despite",
           "reasons": [
             "clause -> although"
+          ],
+          "tip": {
+            "en": "Clause or noun?",
+            "de": "Satz oder Nomen?"
+          },
+          "step": 1,
+          "whyDe": "nur Nomen -> despite",
+          "reasonsDe": [
+            "Satz -> although"
           ]
         },
         {
@@ -223,6 +387,15 @@
           "why": "subject + verb -> although",
           "reasons": [
             "noun only -> despite"
+          ],
+          "tip": {
+            "en": "Clause or noun?",
+            "de": "Satz oder Nomen?"
+          },
+          "step": 0,
+          "whyDe": "Subjekt + Verb -> although",
+          "reasonsDe": [
+            "nur Nomen -> despite"
           ]
         }
       ]
@@ -231,6 +404,77 @@
       "id": "reason-result",
       "learnType": "compare",
       "name": "because, because of, so, therefore",
+      "intro": {
+        "en": "because + clause, because of + noun – that is the main difference. For a result use so or Therefore.",
+        "de": "because + Satz, because of + Nomen – das ist der Hauptunterschied. Für eine Folge nimmt man so oder Therefore."
+      },
+      "build": {
+        "text": {
+          "en": "Reason: because / as / since + subject + verb. because of / due to + noun. Result: ..., so + clause. Sentence. Therefore, ...",
+          "de": "Grund: because / as / since + Subjekt + Verb. because of / due to + Nomen. Folge: ..., so + Satz. Satz. Therefore, ..."
+        },
+        "example": "The meeting was postponed due to illness."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Reason",
+            "de": "Grund"
+          },
+          "text": {
+            "en": "because / as / since + subject + verb. because of / due to / owing to + noun.",
+            "de": "because / as / since + Subjekt + Verb. because of / due to / owing to + Nomen."
+          },
+          "example": "As it was late, we took a taxi."
+        },
+        {
+          "title": {
+            "en": "Result",
+            "de": "Folge"
+          },
+          "text": {
+            "en": "so joins two clauses (..., so ...). Therefore / As a result start a new sentence + comma.",
+            "de": "so verbindet zwei Sätze (..., so ...). Therefore / As a result beginnen einen neuen Satz + Komma."
+          },
+          "example": "I was tired, so I went to bed early."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "She left early because she was ill.",
+          "mark": [
+            "because she was"
+          ],
+          "why": {
+            "en": "A clause follows -> because.",
+            "de": "Ein Satz folgt -> because."
+          }
+        },
+        "wrong": {
+          "sentence": "We were late because the traffic.",
+          "mark": [
+            "because the traffic"
+          ],
+          "why": {
+            "en": "Only a noun -> because of.",
+            "de": "Nur ein Nomen -> because of."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "because / as / since + clause",
+          "de": "because / as / since + Satz"
+        },
+        {
+          "en": "because of / due to + noun",
+          "de": "because of / due to + Nomen"
+        },
+        {
+          "en": "Result: so / Therefore,",
+          "de": "Folge: so / Therefore,"
+        }
+      ],
       "use": "because / as / since give a reason and are followed by a clause; because of / due to / owing to are followed by a noun. so, therefore and as a result introduce a result.",
       "form": "because / as / since + subject + verb. because of / due to + noun. ..., so + clause. Sentence. Therefore, / As a result, ...",
       "note": "due to is more formal than because of. so (result) is not the same as so that (purpose).",
@@ -281,7 +525,12 @@
             "because",
             "since"
           ],
-          "hint": "(wegen)"
+          "hint": "(wegen)",
+          "tip": {
+            "en": "Only a noun follows.",
+            "de": "Nur ein Nomen folgt."
+          },
+          "step": 0
         },
         {
           "sentence": "We stayed at home ___ it was stormy.",
@@ -294,7 +543,12 @@
             "because of",
             "due to"
           ],
-          "hint": "(weil)"
+          "hint": "(weil)",
+          "tip": {
+            "en": "A subject and verb follow.",
+            "de": "Subjekt und Verb folgen."
+          },
+          "step": 0
         },
         {
           "sentence": "It was raining, ___ we took the bus.",
@@ -305,7 +559,12 @@
             "because",
             "therefore of"
           ],
-          "hint": "(also)"
+          "hint": "(also)",
+          "tip": {
+            "en": "A result in the same sentence.",
+            "de": "Eine Folge im selben Satz."
+          },
+          "step": 1
         },
         {
           "sentence": "The company lost money. ___, it closed two stores.",
@@ -318,7 +577,12 @@
             "Because",
             "Because of"
           ],
-          "hint": "(deshalb)"
+          "hint": "(deshalb)",
+          "tip": {
+            "en": "A result, new sentence.",
+            "de": "Eine Folge, neuer Satz."
+          },
+          "step": 1
         },
         {
           "sentence": "The delay was due ___ a technical problem.",
@@ -329,7 +593,12 @@
             "of",
             "from"
           ],
-          "hint": "(due ...)"
+          "hint": "(due ...)",
+          "tip": {
+            "en": "due + small word.",
+            "de": "due + kleines Wort."
+          },
+          "step": 0
         },
         {
           "sentence": "___ he had no ticket, he couldn't get in.",
@@ -342,7 +611,12 @@
             "Because of",
             "So"
           ],
-          "hint": "(da)"
+          "hint": "(da)",
+          "tip": {
+            "en": "A reason with a clause, at the start.",
+            "de": "Ein Grund mit Satz, am Anfang."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -354,7 +628,12 @@
             "Because of the strike, no trains were running.",
             "Due to the strike, no trains were running.",
             "Owing to the strike, there were no trains."
-          ]
+          ],
+          "tip": {
+            "en": "wegen + noun.",
+            "de": "wegen + Nomen."
+          },
+          "step": 0
         },
         {
           "de": "Ich rief an, weil ich Hilfe brauchte.",
@@ -362,7 +641,12 @@
             "I called because I needed help.",
             "I phoned because I needed help.",
             "I rang because I needed help."
-          ]
+          ],
+          "tip": {
+            "en": "weil + clause.",
+            "de": "weil + Satz."
+          },
+          "step": 0
         },
         {
           "de": "Es war kalt, also blieben wir drinnen.",
@@ -370,7 +654,12 @@
             "It was cold, so we stayed inside.",
             "It was cold, so we stayed indoors.",
             "It was cold, so we stayed in."
-          ]
+          ],
+          "tip": {
+            "en": "also = result.",
+            "de": "also = Folge."
+          },
+          "step": 1
         },
         {
           "de": "Die Preise stiegen. Deshalb kauften wir weniger.",
@@ -380,7 +669,12 @@
             "Prices rose. As a result, we bought less.",
             "Prices went up. As a result, we bought less.",
             "The prices rose. Therefore, we bought less."
-          ]
+          ],
+          "tip": {
+            "en": "Deshalb – new sentence.",
+            "de": "Deshalb – neuer Satz."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -390,21 +684,39 @@
             "We were late because of the traffic.",
             "We were late due to the traffic."
           ],
-          "why": "noun only -> because of"
+          "why": "noun only -> because of",
+          "tip": {
+            "en": "Only a noun follows.",
+            "de": "Nur ein Nomen folgt."
+          },
+          "step": 0,
+          "whyDe": "nur Nomen -> because of"
         },
         {
           "wrong": "She left early because of she was ill.",
           "correct": [
             "She left early because she was ill."
           ],
-          "why": "clause -> because"
+          "why": "clause -> because",
+          "tip": {
+            "en": "A clause follows.",
+            "de": "Ein Satz folgt."
+          },
+          "step": 0,
+          "whyDe": "Satz -> because"
         },
         {
           "wrong": "It was late, because we went home.",
           "correct": [
             "It was late, so we went home."
           ],
-          "why": "result -> so; reason -> because"
+          "why": "result -> so; reason -> because",
+          "tip": {
+            "en": "Reason or result?",
+            "de": "Grund oder Folge?"
+          },
+          "step": 1,
+          "whyDe": "Folge -> so; Grund -> because"
         }
       ],
       "choices": [
@@ -418,6 +730,15 @@
           "why": "noun only -> because of",
           "reasons": [
             "clause -> because"
+          ],
+          "tip": {
+            "en": "Clause or noun?",
+            "de": "Satz oder Nomen?"
+          },
+          "step": 0,
+          "whyDe": "nur Nomen -> because of",
+          "reasonsDe": [
+            "Satz -> because"
           ]
         },
         {
@@ -430,6 +751,15 @@
           "why": "result -> so",
           "reasons": [
             "reason -> because"
+          ],
+          "tip": {
+            "en": "Reason or result?",
+            "de": "Grund oder Folge?"
+          },
+          "step": 1,
+          "whyDe": "Folge -> so",
+          "reasonsDe": [
+            "Grund -> because"
           ]
         }
       ]
@@ -438,6 +768,88 @@
       "id": "purpose-sequence",
       "learnType": "compare",
       "name": "to, so that, in order to; first, then, finally",
+      "intro": {
+        "en": "um ... zu is to + infinitive – never for to. damit with a new subject is so that. And to order your points: First, Then, After that, Finally.",
+        "de": "um ... zu heißt to + Infinitiv – nie for to. damit mit neuem Subjekt heißt so that. Und um Punkte zu ordnen: First, Then, After that, Finally."
+      },
+      "build": {
+        "text": {
+          "en": "Purpose: to / in order to + infinitive; so that + subject + can / could. Sequence: First, Then, After that, Finally. Addition: In addition, Moreover.",
+          "de": "Zweck: to / in order to + Infinitiv; so that + Subjekt + can / could. Reihenfolge: First, Then, After that, Finally. Ergänzung: In addition, Moreover."
+        },
+        "example": "Speak slowly so that everyone can understand you."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "to or so that?",
+            "de": "to oder so that?"
+          },
+          "text": {
+            "en": "Same subject, simple aim: to / in order to. Negative: in order not to. New subject or can / could: so that.",
+            "de": "Gleiches Subjekt, einfaches Ziel: to / in order to. Verneint: in order not to. Neues Subjekt oder can / could: so that."
+          },
+          "example": "She left early in order to catch the train."
+        },
+        {
+          "title": {
+            "en": "Not for",
+            "de": "Nicht for"
+          },
+          "text": {
+            "en": "for + -ing is the use of a thing: a knife for cutting. A person's aim: to. Never for to.",
+            "de": "for + -ing ist der Zweck einer Sache: a knife for cutting. Ziel einer Person: to. Nie for to."
+          },
+          "example": "I came here to learn English."
+        },
+        {
+          "title": {
+            "en": "Sequence and addition",
+            "de": "Reihenfolge und Ergänzung"
+          },
+          "text": {
+            "en": "First, Then, After that, Finally (not At last = endlich). More: In addition, Moreover, Also.",
+            "de": "First, Then, After that, Finally (nicht At last = endlich). Mehr: In addition, Moreover, Also."
+          },
+          "example": "First, open the app. Then, enter your code."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I came to London to learn English.",
+          "mark": [
+            "to learn"
+          ],
+          "why": {
+            "en": "A person's aim -> to + infinitive.",
+            "de": "Ziel einer Person -> to + Infinitiv."
+          }
+        },
+        "wrong": {
+          "sentence": "I'm calling for to ask about the job.",
+          "mark": [
+            "for to"
+          ],
+          "why": {
+            "en": "um ... zu = to, never for to.",
+            "de": "um ... zu = to, nie for to."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "um ... zu = to + infinitive (never for to)",
+          "de": "um ... zu = to + Infinitiv (nie for to)"
+        },
+        {
+          "en": "damit + new subject = so that",
+          "de": "damit + neues Subjekt = so that"
+        },
+        {
+          "en": "First, Then, After that, Finally",
+          "de": "First, Then, After that, Finally"
+        }
+      ],
       "use": "Purpose: to / in order to + infinitive (same subject), so that + clause (often with can / could / will / would). Sequence: first(ly), then, next, after that, finally. Addition: also, in addition, moreover, as well as.",
       "form": "to / in order to / so as to + infinitive. so that + subject + can / could / would. not to / in order not to. First, ... Then ... After that, ... Finally, ...",
       "note": "for + -ing describes the general use of a thing (a knife for cutting), not a person's purpose: I came here to learn, not for learn.",
@@ -487,7 +899,12 @@
             "for",
             "for to"
           ],
-          "hint": "(um ... zu)"
+          "hint": "(um ... zu)",
+          "tip": {
+            "en": "um ... zu.",
+            "de": "um ... zu."
+          },
+          "step": 0
         },
         {
           "sentence": "I'll write it down ___ I don't forget.",
@@ -498,7 +915,12 @@
             "to",
             "for"
           ],
-          "hint": "(damit)"
+          "hint": "(damit)",
+          "tip": {
+            "en": "damit + subject + verb.",
+            "de": "damit + Subjekt + Verb."
+          },
+          "step": 0
         },
         {
           "sentence": "He whispered in order ___ wake the baby.",
@@ -509,7 +931,12 @@
             "to not",
             "don't"
           ],
-          "hint": "(um nicht ... zu)"
+          "hint": "(um nicht ... zu)",
+          "tip": {
+            "en": "in order + negative.",
+            "de": "in order + Verneinung."
+          },
+          "step": 0
         },
         {
           "sentence": "___, mix the flour and the sugar. Then add the eggs.",
@@ -522,7 +949,12 @@
             "Finally",
             "At last"
           ],
-          "hint": "(zuerst)"
+          "hint": "(zuerst)",
+          "tip": {
+            "en": "The opening step of the recipe.",
+            "de": "Der erste Schritt des Rezepts."
+          },
+          "step": 2
         },
         {
           "sentence": "The flat is cheap. ___, it is close to the station.",
@@ -536,7 +968,12 @@
             "However",
             "Therefore"
           ],
-          "hint": "(außerdem)"
+          "hint": "(außerdem)",
+          "tip": {
+            "en": "Adding another point.",
+            "de": "Einen weiteren Punkt hinzufügen."
+          },
+          "step": 2
         },
         {
           "sentence": "We arrived early ___ we could get good seats.",
@@ -547,7 +984,12 @@
             "for",
             "in order to"
           ],
-          "hint": "(damit)"
+          "hint": "(damit)",
+          "tip": {
+            "en": "damit + subject + could.",
+            "de": "damit + Subjekt + could."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -560,7 +1002,12 @@
             "I am learning English in order to work abroad.",
             "I learn English to work abroad.",
             "I learn English in order to work abroad."
-          ]
+          ],
+          "tip": {
+            "en": "um ... zu.",
+            "de": "um ... zu."
+          },
+          "step": 0
         },
         {
           "de": "Ich rufe dich an, damit du Bescheid weißt.",
@@ -571,7 +1018,12 @@
             "I'll phone you so that you know.",
             "I'm calling you so that you know.",
             "I call you so that you know."
-          ]
+          ],
+          "tip": {
+            "en": "damit + new subject.",
+            "de": "damit + neues Subjekt."
+          },
+          "step": 0
         },
         {
           "de": "Zuerst lesen wir den Text.",
@@ -581,7 +1033,12 @@
             "First, we'll read the text.",
             "First, we will read the text.",
             "Firstly, we read the text."
-          ]
+          ],
+          "tip": {
+            "en": "The first step.",
+            "de": "Der erste Schritt."
+          },
+          "step": 2
         },
         {
           "de": "Zum Schluss fassen wir zusammen.",
@@ -591,7 +1048,12 @@
             "Finally, we sum up.",
             "Finally, we'll sum up.",
             "Finally, we will sum up."
-          ]
+          ],
+          "tip": {
+            "en": "The last step.",
+            "de": "Der letzte Schritt."
+          },
+          "step": 2
         }
       ],
       "fixes": [
@@ -600,21 +1062,39 @@
           "correct": [
             "I came to London to learn English."
           ],
-          "why": "purpose -> to + infinitive"
+          "why": "purpose -> to + infinitive",
+          "tip": {
+            "en": "um ... zu – which word?",
+            "de": "um ... zu – welches Wort?"
+          },
+          "step": 1,
+          "whyDe": "Zweck -> to + Infinitiv"
         },
         {
           "wrong": "I'm calling for to ask about the job.",
           "correct": [
             "I'm calling to ask about the job."
           ],
-          "why": "purpose -> to, not for to"
+          "why": "purpose -> to, not for to",
+          "tip": {
+            "en": "um ... zu – one word is too many.",
+            "de": "um ... zu – ein Wort zu viel."
+          },
+          "step": 1,
+          "whyDe": "Zweck -> to, nicht for to"
         },
         {
           "wrong": "At last, I'd like to thank you all for coming.",
           "correct": [
             "Finally, I'd like to thank you all for coming."
           ],
-          "why": "last point in a list -> finally (at last = endlich)"
+          "why": "last point in a list -> finally (at last = endlich)",
+          "tip": {
+            "en": "endlich or the last point?",
+            "de": "endlich oder der letzte Punkt?"
+          },
+          "step": 2,
+          "whyDe": "letzter Punkt -> finally (at last = endlich)"
         }
       ],
       "choices": [
@@ -628,6 +1108,15 @@
           "why": "purpose of a person -> to + infinitive",
           "reasons": [
             "for + noun / -ing: use of a thing"
+          ],
+          "tip": {
+            "en": "A person's aim?",
+            "de": "Das Ziel einer Person?"
+          },
+          "step": 1,
+          "whyDe": "Ziel einer Person -> to + Infinitiv",
+          "reasonsDe": [
+            "for + Nomen / -ing: Zweck einer Sache"
           ]
         },
         {
@@ -640,6 +1129,15 @@
           "why": "new subject + can -> so that",
           "reasons": [
             "same subject -> to"
+          ],
+          "tip": {
+            "en": "New subject + can?",
+            "de": "Neues Subjekt + can?"
+          },
+          "step": 0,
+          "whyDe": "neues Subjekt + can -> so that",
+          "reasonsDe": [
+            "gleiches Subjekt -> to"
           ]
         }
       ]
