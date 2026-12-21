@@ -10,7 +10,7 @@ Der Auftrag ist in drei Teile gegliedert:
 |---|---|---|
 | 1 | Technik (Server, Laden/Speichern, Oberfläche, eigene Grammatik entfernen, geführter Lernablauf) und 2 Beispielkapitel: „Present Tenses“, „Commas“ | umgesetzt |
 | 2 | Zugang nur mit Hauptcode; alle übrigen Kapitel nach dem Inhaltsplan unten, Irregular Verbs als Vokabelstapel | umgesetzt |
-| 3 | Abschluss (Durchsicht, Feinschliff, Doku) | offen |
+| 3 | Abschluss (Durchsicht, Feinschliff, Doku) | umgesetzt |
 
 ## Ziel
 
@@ -145,6 +145,43 @@ Themen sind Richtwerte (10–15 Minuten pro Thema); keine Regel aus dem Guide da
 3. `npm run check:content` prüft: Schema (Grammatik und Vokabel-Pakete), Titel = Katalog, eindeutige ids, Katalog = Dateien, genau ein `___` pro Lücke, keine richtige Antwort unter den Optionen, Fehlersatz ≠ Lösung (mit `why`), keine doppelten Sätze, keine typografischen Apostrophe, Mindestmengen (Ausnahme nur mit Begründung in `minimumExceptions`, Feldname nennen) und was der Lerntyp braucht (compare: `compare` + 2 `choices`; memo: 4 `pairs` + `groups`; rule: 3 Fehlersätze). Bei Vokabel-Paketen zusätzlich: eindeutige Karten-ids und Hauptformen, keine doppelte Form in einer Karte. Läuft auch in `npm test`.
 
 Abdeckung des Leitfadens pro Kapitel: [`GRAMMATIK-ABDECKUNG.md`](GRAMMATIK-ABDECKUNG.md).
+
+Stand Teil 3 – Abschluss:
+
+- **Durchsicht** aller 22 Kapitel gegen den Leitfaden: falsche oder mehrdeutige Aufgaben korrigiert, fehlende Antwortvarianten ergänzt, Sätze, die in zwei Kapiteln vorkamen, ersetzt; Hinweise, die die Lösung verrieten, umformuliert. Geänderte Kapitel haben `version` 2 (die App bietet ein Update an). Themen-ids unverändert.
+- **Browser-Stichproben** (Playwright, Handygröße, hell und dunkel): je ein Thema pro Lerntyp bis „Runde geschafft“, Abschlusstest für alle 22 Kapitel, ein Abschlusstest offline, eine Lernrunde Irregular Verbs.
+- **Zugang** gegen den echten Handler geprüft: Hauptcode 200; Gast 403; falscher/kein Code 401; Gast mit `GRAMMAR_GUEST_ACCESS=true` 200.
+- **Feinschliff:** „Alle Kapitel laden“ zählt auch fehlgeschlagene Kapitel weiter; Fortschrittsbalken und Lade-Buttons haben sprechende Bezeichnungen für Screenreader, „Lade Kapitel …“ wird angesagt.
+- **Irregular Verbs** stehen bewusst nicht im Grammatik-Teil, sondern unter *Englisch → Vokabeln* (Vokabel-Paket).
+
+| Kapitel | Themen | Aufgaben |
+|---|---|---|
+| Nouns | 9 | 165 |
+| Articles | 10 | 194 |
+| Pronouns and Possessives | 7 | 132 |
+| Adjectives and Adverbs | 8 | 156 |
+| Questions and Negatives | 6 | 102 |
+| Present Tenses | 5 | 113 |
+| Past Tenses | 6 | 88 |
+| Present Perfect | 6 | 96 |
+| Future | 6 | 84 |
+| Conditionals | 7 | 98 |
+| Gerund and Infinitive | 8 | 141 |
+| Prepositions | 7 | 147 |
+| Word Order and Relative Clauses | 3 | 51 |
+| Commas | 7 | 85 |
+| Capitalization | 6 | 93 |
+| Spelling, Numbers and Dates | 7 | 128 |
+| Commonly Confused Words | 7 | 151 |
+| *Zusatz:* Passive | 5 | 74 |
+| *Zusatz:* Reported Speech | 4 | 74 |
+| *Zusatz:* Modal Verbs | 4 | 63 |
+| *Zusatz:* Linking Words | 3 | 46 |
+| *Zusatz:* Advanced Structures (C1) | 3 | 44 |
+| **Summe** | **134** | **2325** |
+| Irregular Verbs (Vokabeln) | – | 119 Verben |
+
+„Aufgaben“ zählt Lücken, Übersetzungen, Fehlersätze, A-oder-B, Satz ordnen, Paare und Gruppen.
 
 Stand Teil 2 – fertig: Nouns, Articles, Pronouns and Possessives, Adjectives and Adverbs, Questions and Negatives (Paket 1); Past Tenses, Present Perfect, Future, Conditionals (Paket 2); Gerund and Infinitive, Prepositions, Word Order and Relative Clauses (Paket 3); Capitalization, Spelling, Numbers and Dates, Commonly Confused Words (Paket 4); Irregular Verbs als Vokabel-Paket mit 119 Verben (Paket 5); Zusatzkapitel Passive, Reported Speech, Modal Verbs, Linking Words, Advanced Structures (C1) aus allgemeinem Grammatikwissen, nicht aus dem Leitfaden (Paket 6). Teil 2 ist abgeschlossen.
 

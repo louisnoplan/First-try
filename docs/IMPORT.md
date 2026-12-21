@@ -5,7 +5,7 @@ Jeder Stapel lässt sich als JSON-Datei exportieren und wieder importieren – z
 - **Mehrere Dateien auf einmal (empfohlen):** Startseite oder *Einstellungen → Importieren* → **Dateien importieren**. Siehe unten.
 - **Exportieren:** Stapel öffnen → `⋯` → *Exportieren (JSON)*. Optional mit Lernfortschritt.
 - **Importieren als neuer Stapel:** *Sprachen → (Sprache) → Vokabeln* bzw. *Begriffe* öffnen → Import-Symbol oben rechts.
-- **Grammatik:** lässt sich nicht importieren. Die englische Grammatik lädst du in der App unter *Englisch → Grammatik* – siehe [`GRAMMATIK.md`](GRAMMATIK.md).
+- **Grammatik:** lässt sich nicht importieren. Die englische Grammatik lädst du in der App unter *Englisch → Grammatik* – siehe [`GRAMMATIK.md`](GRAMMATIK.md). Ebenso die **Irregular Verbs**: kein Import nötig, sie kommen als fertiger Stapel unter *Englisch → Vokabeln*.
 - **Importieren in einen bestehenden Stapel:** Stapel öffnen → `⋯` → *Karten importieren (JSON)*.
 
 Vor dem Import zeigt die App eine Vorschau: wie viele Karten neu sind, welche es schon gibt (überspringen oder aktualisieren) und welche fehlerhaft sind. Fehlerhafte Karten werden übersprungen, der Rest wird importiert.

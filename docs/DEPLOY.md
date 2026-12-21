@@ -56,6 +56,8 @@ Eine Vorlage aller Namen ohne Werte steht in [`.env.example`](../.env.example).
 
 **Grammatik-Bibliothek und Gäste:** Kapitel laden (`/api/grammar/*`) darf standardmäßig nur der Hauptcode. Gäste bekommen 403 („Die Grammatik-Bibliothek ist nur mit dem Hauptcode verfügbar.“) und sehen in der App einen freundlichen Hinweis; schon geladene Kapitel bleiben nutzbar. Mit `GRAMMAR_GUEST_ACCESS=true` (danach Redeploy) dürfen auch gültige Gast-Codes laden. Abgelaufene oder falsche Codes bekommen weiter 401. Die Regel steht an einer Stelle: `api/_lib/grammarAccess.ts`.
 
+**Grammatik-Inhalte ändern:** Die Kapitel liegen in `api/_content/grammar/` und werden nur von der Serverfunktion gelesen, nicht in die App gebaut. Nach einer Änderung `version` im Kapitel erhöhen, `npm run check:content` laufen lassen und pushen – Vercel deployt neu, die App bietet dann „Aktualisieren“ an. Ein Redeploy ist nur für geänderte Variablen nötig.
+
 > Variablen mit `VITE_` landen beim Bauen in der App und sind öffentlich. Dort nie etwas Geheimes eintragen. Nach jeder Änderung an Variablen: **Deployments → … → Redeploy**.
 
 ## 4. Upstash Redis

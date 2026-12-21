@@ -12,6 +12,10 @@ Technik, Auftrag und Inhaltsplan: [`GRAMMATIK-BIBLIOTHEK.md`](GRAMMATIK-BIBLIOTH
 
 Die Liste folgt der Reihenfolge des Kurses. Darunter steht **Zusatz (nicht im Kurs)**. Pro Kapitel siehst du einen Balken, „x/y sicher“ und ob es geladen ist oder ein Update hat.
 
+Es gibt 17 Kapitel aus dem Kurs und 5 Zusatzkapitel (Übersicht: [`GRAMMATIK-BIBLIOTHEK.md`](GRAMMATIK-BIBLIOTHEK.md)). „Alle Kapitel laden“ holt nur Kapitel, die noch fehlen oder ein Update haben.
+
+**Irregular Verbs** sind kein Grammatik-Kapitel: Du findest sie unter **Englisch → Vokabeln** als fertigen Stapel zum Laden (gleicher Code wie für die Grammatik).
+
 Für andere Sprachen gibt es noch keine Grammatik.
 
 ## Update und Entfernen
