@@ -1,0 +1,124 @@
+import { catalogFileSchema, libraryChapterSchema } from './chapter';
+import { strictSentence } from '../grammar/tasks';
+
+/**
+ * Prüft die Inhalte der Grammatik-Bibliothek (api/_content/grammar) – läuft mit `npm run check:content`
+ * und in den Tests. Regeln: docs/GRAMMATIK-BIBLIOTHEK.md („Umfang pro Thema“, „Qualität“).
+ */
+
+/** Mindestmengen pro Thema; weniger nur mit Begründung in `minimumExceptions` (Feldname nennen) */
+export const MINIMUM = { examples: 4, gaps: 6, translate: 4, fixes: 3 } as const;
+
+type Raw = Record<string, unknown>;
+const list = (v: unknown): Raw[] => (Array.isArray(v) ? (v as Raw[]) : []);
+const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : typeof v === 'string' ? [v] : []);
+const TYPOGRAPHIC = /[‘’‚′´`]/;
+const GAP = /_{2,}/g;
+
+function allStrings(v: unknown, out: string[] = []): string[] {
+  if (typeof v === 'string') out.push(v);
+  else if (Array.isArray(v)) v.forEach((x) => allStrings(x, out));
+  else if (v && typeof v === 'object') Object.values(v).forEach((x) => allStrings(x, out));
+  return out;
+}
+
+/** Prüft eine Kapitel-Datei; `fileId` ist der Dateiname ohne .json. */
+export function checkChapter(raw: unknown, fileId: string): string[] {
+  const errors: string[] = [];
+  const parsed = libraryChapterSchema.safeParse(raw);
+  if (!parsed.success) {
+    return parsed.error.issues.map((i) => `${fileId}: Schema – ${i.path.join('.')}: ${i.message}`);
+  }
+  const chapter = parsed.data;
+  if (chapter.id !== fileId) errors.push(`${fileId}: id „${chapter.id}“ passt nicht zum Dateinamen`);
+
+  for (const s of allStrings(raw)) if (TYPOGRAPHIC.test(s)) errors.push(`${fileId}: typografischer Apostroph in „${s}“`);
+
+  const rawTopics = list((raw as Raw).topics);
+  const ids = new Set<string>();
+  const sentences = new Map<string, string>();
+  const seen = (topicId: string, kind: string, s: string) => {
+    const key = strictSentence(s).toLocaleLowerCase();
+    const prev = sentences.get(key);
+    if (prev) errors.push(`${fileId}/${topicId}: Satz doppelt (${kind}, schon in ${prev}): „${s}“`);
+    else sentences.set(key, `${topicId}/${kind}`);
+  };
+
+  chapter.topics.forEach((topic, i) => {
+    const rt = rawTopics[i] ?? {};
+    const where = `${fileId}/${topic.id}`;
+    if (ids.has(topic.id)) errors.push(`${where}: Themen-id doppelt`);
+    ids.add(topic.id);
+
+    // Nichts darf beim Einlesen still wegfallen
+    for (const field of ['examples', 'gaps', 'translate', 'fixes', 'choices', 'order', 'pairs', 'groups'] as const) {
+      const before = list(rt[field]).length;
+      const after = (topic[field] as unknown[] | undefined)?.length ?? 0;
+      if (before !== after) errors.push(`${where}: ${before - after} ungültige Einträge in „${field}“`);
+    }
+
+    // Lücken: genau eine Lücke, keine richtige Antwort unter den falschen Optionen
+    for (const g of list(rt.gaps)) {
+      const sentence = String(g.sentence ?? '');
+      const count = sentence.match(GAP)?.length ?? 0;
+      if (count !== 1) errors.push(`${where}: Lücke braucht genau ein „___“ (${count}): „${sentence}“`);
+      const answers = strings(g.answer).map(strictSentence);
+      for (const o of strings(g.options)) if (answers.includes(strictSentence(o))) errors.push(`${where}: richtige Antwort „${o}“ steht unter den Optionen: „${sentence}“`);
+      seen(topic.id, 'gaps', sentence);
+    }
+    // Fehler: falsch ≠ richtig
+    for (const f of list(rt.fixes)) {
+      const wrong = String(f.wrong ?? '');
+      for (const c of strings(f.correct)) if (strictSentence(c) === strictSentence(wrong)) errors.push(`${where}: Fehlersatz gleich der Lösung: „${wrong}“`);
+      if (!f.why) errors.push(`${where}: Fehlersatz ohne „why“: „${wrong}“`);
+      seen(topic.id, 'fixes', wrong);
+    }
+    for (const e of topic.examples ?? []) seen(topic.id, 'examples', e.sentence);
+    for (const t of topic.translate ?? []) seen(topic.id, 'translate', t.de);
+    for (const c of topic.choices ?? []) seen(topic.id, 'choices', c.sentence);
+    for (const o of topic.order ?? []) seen(topic.id, 'order', o.sentence);
+
+    // Mindestmengen (Ausnahmen nur mit Begründung)
+    const exceptions = topic.minimumExceptions ?? '';
+    for (const [field, min] of Object.entries(MINIMUM)) {
+      const n = (topic[field as keyof typeof MINIMUM] as unknown[] | undefined)?.length ?? 0;
+      if (n < min && !new RegExp(`\\b${field}\\b`).test(exceptions)) errors.push(`${where}: nur ${n} „${field}“ (mindestens ${min}) – oder Begründung in minimumExceptions`);
+    }
+    // Was der Lerntyp braucht
+    if (topic.learnType === 'compare') {
+      if (!topic.compare) errors.push(`${where}: compare braucht „compare“ (zwei Sätze und den Unterschied)`);
+      if ((topic.choices?.length ?? 0) < 2) errors.push(`${where}: compare braucht mindestens 2 „choices“`);
+    }
+    if (topic.learnType === 'memo') {
+      if ((topic.pairs?.length ?? 0) < 4) errors.push(`${where}: memo braucht mindestens 4 „pairs“`);
+      if (!topic.groups?.length) errors.push(`${where}: memo braucht „groups“`);
+    }
+    if (topic.learnType === 'rule' && (topic.fixes?.filter((f) => !f.task).length ?? 0) < 3) errors.push(`${where}: rule braucht mindestens 3 Fehlersätze`);
+  });
+  return errors;
+}
+
+/** Prüft Katalog und alle Kapitel-Dateien. `files`: Dateiname ohne .json → Inhalt */
+export function checkContent(catalogRaw: unknown, files: Record<string, unknown>): string[] {
+  const errors: string[] = [];
+  const catalog = catalogFileSchema.safeParse(catalogRaw);
+  if (!catalog.success) return catalog.error.issues.map((i) => `catalog: ${i.path.join('.')}: ${i.message}`);
+  const entries = catalog.data.chapters;
+  const ids = new Set<string>();
+  for (const e of entries) {
+    if (ids.has(e.id)) errors.push(`catalog: id „${e.id}“ doppelt`);
+    ids.add(e.id);
+    const file = files[e.id];
+    if (file === undefined) {
+      errors.push(`catalog: Datei ${e.id}.json fehlt`);
+      continue;
+    }
+    if (e.mode === 'grammar') {
+      errors.push(...checkChapter(file, e.id));
+      const title = (file as Raw).title;
+      if (title !== e.title) errors.push(`${e.id}: Titel „${String(title)}“ ≠ Katalog „${e.title}“`);
+    }
+  }
+  for (const id of Object.keys(files)) if (!ids.has(id)) errors.push(`${id}.json steht nicht im Katalog`);
+  return errors;
+}

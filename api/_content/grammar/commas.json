@@ -6,82 +6,1052 @@
   "language": "Englisch",
   "topics": [
     {
-      "id": "no-comma-before-a-following-dependent-clause",
+      "id": "lists-and-fanboys",
       "learnType": "rule",
-      "name": "No comma before a following dependent clause",
-      "use": "If the dependent clause (if, when, until, because …) comes second, there is no comma.",
-      "form": "Dependent clause first → comma. Main clause first → no comma.",
-      "signalWords": [
-        "if",
-        "when",
-        "until",
-        "unless",
-        "because"
-      ],
       "strict": true,
-      "note": "German puts a comma before almost every subordinate clause – English does not.",
+      "name": "Lists and FANBOYS",
+      "use": "Use a comma in a list of three or more and before FANBOYS (for, and, nor, but, or, yet, so) when they join two main clauses.",
+      "form": "A, B(,) and C - the comma before and (Oxford comma) is optional in BrE and common in AmE. Main clause, + FANBOYS + main clause.",
+      "signalWords": [
+        "for",
+        "and",
+        "nor",
+        "but",
+        "or",
+        "yet",
+        "so"
+      ],
+      "note": "Two full sentences need a comma AND a FANBOYS word (or a semicolon) - never just a comma.",
+      "exceptions": [
+        "No comma between only two items: salt and pepper.",
+        "No comma before a second verb with the same subject: We cut costs and raised prices.",
+        "The Oxford comma before and in a list is optional."
+      ],
+      "minimumExceptions": "gaps: Kommas übt man am ganzen Satz (Fehler korrigieren, A oder B, Fehler finden). Eine Lücke für ein einzelnes Komma wäre keine sinnvolle Aufgabe.",
       "examples": [
         {
-          "sentence": "If it is profitable, we will produce it.",
-          "translation": "Wenn es sich lohnt, produzieren wir es."
+          "sentence": "We compared cost, quality and speed.",
+          "translation": "Wir haben Kosten, Qualität und Geschwindigkeit verglichen."
         },
         {
-          "sentence": "We will produce it if it is profitable.",
-          "translation": "Wir produzieren es, wenn es sich lohnt."
+          "sentence": "We compared price, service, and delivery time.",
+          "translation": "Wir haben Preis, Service und Lieferzeit verglichen. (mit Oxford-Komma)"
+        },
+        {
+          "sentence": "We reduced our costs, and our profits rose.",
+          "translation": "Wir haben unsere Kosten gesenkt, und unsere Gewinne sind gestiegen."
+        },
+        {
+          "sentence": "The offer was cheap, but the quality was poor.",
+          "translation": "Das Angebot war günstig, aber die Qualität war schlecht."
+        },
+        {
+          "sentence": "Our manager praised the team, so we asked her for a bonus.",
+          "translation": "Unsere Chefin hat das Team gelobt, also haben wir sie um einen Bonus gebeten."
         }
       ],
       "fixes": [
         {
-          "wrong": "We'll close the deal, if they agree.",
-          "correct": "We'll close the deal if they agree.",
-          "why": "no comma when the dependent clause comes second"
+          "wrong": "We cut costs, sales rose.",
+          "correct": [
+            "We cut costs, and sales rose.",
+            "We cut costs; sales rose."
+          ],
+          "why": "comma splice: never join two full sentences with only a comma"
         },
         {
-          "wrong": "Let's not start, until they are all here.",
-          "correct": "Let's not start until they are all here.",
-          "why": "also no comma before until, while, unless, because"
+          "wrong": "We need laptops monitors and keyboards.",
+          "correct": [
+            "We need laptops, monitors and keyboards.",
+            "We need laptops, monitors, and keyboards."
+          ],
+          "why": "list of three or more -> commas"
         },
         {
-          "wrong": "If it is profitable we will produce it.",
-          "correct": "If it is profitable, we will produce it.",
-          "why": "comma after an introductory clause"
+          "wrong": "The meeting was long but nobody complained.",
+          "correct": [
+            "The meeting was long, but nobody complained."
+          ],
+          "why": "comma before but when it joins two main clauses"
+        },
+        {
+          "wrong": "We cut costs, and raised prices.",
+          "correct": [
+            "We cut costs and raised prices."
+          ],
+          "why": "no comma before a second verb with the same subject"
+        },
+        {
+          "wrong": "Do you want salt, and pepper?",
+          "correct": [
+            "Do you want salt and pepper?"
+          ],
+          "why": "no comma between paired items"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "Two main clauses joined by and:",
+          "options": [
+            "She wrote the report, and her boss presented it.",
+            "She wrote the report and her boss presented it."
+          ],
+          "answer": "She wrote the report, and her boss presented it.",
+          "why": "and joins two main clauses (each with its own subject) -> comma"
+        },
+        {
+          "sentence": "One subject, two verbs:",
+          "options": [
+            "We checked the figures and sent the report.",
+            "We checked the figures, and sent the report."
+          ],
+          "answer": "We checked the figures and sent the report.",
+          "why": "same subject, second verb -> no comma"
+        },
+        {
+          "sentence": "Two main clauses joined by so:",
+          "options": [
+            "The price was low, so we ordered 500 units.",
+            "The price was low so we ordered 500 units."
+          ],
+          "answer": "The price was low, so we ordered 500 units.",
+          "why": "so joins two main clauses -> comma"
         }
       ],
       "translate": [
         {
-          "de": "Wir unterschreiben, wenn sie den Preis senken.",
+          "de": "Wir haben die Preise gesenkt, aber der Umsatz ist nicht gestiegen.",
           "answer": [
-            "We will sign if they lower the price.",
-            "We'll sign if they lower the price."
+            "We lowered prices, but sales did not rise.",
+            "We lowered prices, but sales didn't rise.",
+            "We lowered our prices, but sales did not rise.",
+            "We lowered our prices, but sales didn't rise.",
+            "We cut prices, but sales did not rise.",
+            "We cut prices, but sales didn't rise."
+          ]
+        },
+        {
+          "de": "Wir brauchen Stifte, Papier und Ordner.",
+          "answer": [
+            "We need pens, paper and folders.",
+            "We need pens, paper, and folders.",
+            "We need pens, paper and files.",
+            "We need pens, paper, and files."
+          ]
+        },
+        {
+          "de": "Er hat die E-Mail gelesen und sofort geantwortet.",
+          "answer": [
+            "He read the email and replied immediately.",
+            "He read the e-mail and replied immediately.",
+            "He read the email and answered immediately.",
+            "He read the email and replied straight away."
+          ]
+        },
+        {
+          "de": "Es regnete, also blieben wir im Büro.",
+          "answer": [
+            "It was raining, so we stayed in the office.",
+            "It rained, so we stayed in the office.",
+            "It was raining, so we stayed at the office."
+          ]
+        },
+        {
+          "de": "Du kannst mich anrufen, oder du schreibst mir eine E-Mail.",
+          "answer": [
+            "You can call me, or you can send me an email.",
+            "You can call me, or you can email me.",
+            "You can call me, or you can write me an email.",
+            "You can phone me, or you can email me."
           ]
         }
       ]
     },
     {
-      "id": "zero-article",
+      "id": "introductory-elements",
       "learnType": "rule",
-      "name": "Zero article",
-      "use": "No article with general uncountable nouns, cities and most countries.",
-      "form": "Ø + uncountable noun in general; Ø + city / country",
-      "gaps": [
+      "strict": true,
+      "name": "Introductory words, phrases and clauses",
+      "use": "Put a comma after an introductory word, phrase or clause that comes before the main clause.",
+      "form": "However, ... / Two years ago, ... / If it is profitable, we will produce it. Main clause first -> no comma: We will produce it if it is profitable.",
+      "signalWords": [
+        "however",
+        "unfortunately",
+        "in my opinion",
+        "two years ago",
+        "if",
+        "when",
+        "although",
+        "as soon as"
+      ],
+      "note": "Dependent clause first -> comma. Dependent clause second -> no comma.",
+      "exceptions": [
+        "When the dependent clause comes second, there is no comma (see When not to use a comma)."
+      ],
+      "minimumExceptions": "gaps: Kommas übt man am ganzen Satz (Fehler korrigieren, A oder B, Fehler finden). Eine Lücke für ein einzelnes Komma wäre keine sinnvolle Aufgabe.",
+      "examples": [
         {
-          "sentence": "___ inflation is a problem in many countries.",
-          "answer": "Ø",
+          "sentence": "However, the figures are not final yet.",
+          "translation": "Die Zahlen sind allerdings noch nicht endgültig."
+        },
+        {
+          "sentence": "Last year, we opened two new branches.",
+          "translation": "Letztes Jahr haben wir zwei neue Filialen eröffnet."
+        },
+        {
+          "sentence": "If the client agrees, we will start in May.",
+          "translation": "Wenn der Kunde zustimmt, fangen wir im Mai an."
+        },
+        {
+          "sentence": "When the meeting ended, everybody left quickly.",
+          "translation": "Als die Besprechung zu Ende war, gingen alle schnell."
+        },
+        {
+          "sentence": "In my opinion, the plan is too risky.",
+          "translation": "Meiner Meinung nach ist der Plan zu riskant."
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "However this is not correct.",
+          "correct": [
+            "However, this is not correct."
+          ],
+          "why": "comma after an introductory word"
+        },
+        {
+          "wrong": "Two years ago we did much better.",
+          "correct": [
+            "Two years ago, we did much better."
+          ],
+          "why": "comma after an introductory phrase"
+        },
+        {
+          "wrong": "If it is profitable we will produce it.",
+          "correct": [
+            "If it is profitable, we will produce it."
+          ],
+          "why": "comma after an introductory clause"
+        },
+        {
+          "wrong": "Although the hotel was expensive the service was poor.",
+          "correct": [
+            "Although the hotel was expensive, the service was poor."
+          ],
+          "why": "comma after an introductory clause"
+        },
+        {
+          "wrong": "As soon as we receive the payment we will ship the goods.",
+          "correct": [
+            "As soon as we receive the payment, we will ship the goods."
+          ],
+          "why": "comma after an introductory clause"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "The if-clause comes first:",
           "options": [
-            "The",
-            "An"
+            "If you need help, call me.",
+            "If you need help call me."
+          ],
+          "answer": "If you need help, call me.",
+          "why": "if-clause first -> comma",
+          "reasons": [
+            "if-clause second -> no comma"
           ]
         },
         {
-          "sentence": "She works for a big company in ___ Frankfurt.",
-          "answer": "Ø",
+          "sentence": "The if-clause comes second:",
           "options": [
-            "the",
-            "a"
+            "Call me if you need help.",
+            "Call me, if you need help."
+          ],
+          "answer": "Call me if you need help.",
+          "why": "if-clause second -> no comma",
+          "reasons": [
+            "if-clause first -> comma"
+          ]
+        },
+        {
+          "sentence": "An introductory word:",
+          "options": [
+            "Unfortunately, the flight was cancelled.",
+            "Unfortunately the flight was cancelled."
+          ],
+          "answer": "Unfortunately, the flight was cancelled.",
+          "why": "comma after an introductory word"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Leider ist der Flug gestrichen worden.",
+          "answer": [
+            "Unfortunately, the flight has been cancelled.",
+            "Unfortunately, the flight has been canceled.",
+            "Unfortunately, the flight was cancelled.",
+            "Unfortunately, the flight was canceled."
+          ]
+        },
+        {
+          "de": "Wenn du Fragen hast, ruf mich an.",
+          "answer": [
+            "If you have any questions, call me.",
+            "If you have questions, call me.",
+            "If you have any questions, give me a call.",
+            "If you have questions, give me a call."
+          ]
+        },
+        {
+          "de": "Nach dem Meeting haben wir zu Mittag gegessen.",
+          "answer": [
+            "After the meeting, we had lunch.",
+            "After the meeting, we went to lunch."
+          ]
+        },
+        {
+          "de": "Trotzdem haben wir den Vertrag unterschrieben.",
+          "answer": [
+            "Nevertheless, we signed the contract.",
+            "Still, we signed the contract.",
+            "Even so, we signed the contract.",
+            "Nonetheless, we signed the contract."
+          ]
+        },
+        {
+          "de": "Obwohl es spät war, haben wir weitergearbeitet.",
+          "answer": [
+            "Although it was late, we kept working.",
+            "Although it was late, we continued working.",
+            "Although it was late, we went on working.",
+            "Even though it was late, we kept working."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-information",
+      "learnType": "rule",
+      "strict": true,
+      "name": "Extra information, interrupters and tags",
+      "use": "Put commas around optional extra information, interrupters and names in direct address. Use a comma between coordinate adjectives and before tag questions and contrasts.",
+      "form": "Anna, our team leader, ... / The deal, however, failed. / Thank you, Ms Lee. / a clear, concise report / It's late, isn't it? / A plan, not a promise.",
+      "note": "Coordinate adjectives: you can swap them or put and between them -> comma. Cumulative adjectives with a fixed order -> no comma.",
+      "exceptions": [
+        "No commas between cumulative adjectives: a big old wooden desk."
+      ],
+      "minimumExceptions": "gaps: Kommas übt man am ganzen Satz (Fehler korrigieren, A oder B, Fehler finden). Eine Lücke für ein einzelnes Komma wäre keine sinnvolle Aufgabe.",
+      "examples": [
+        {
+          "sentence": "Our new colleague, a lawyer from Dublin, starts on Monday.",
+          "translation": "Unsere neue Kollegin, eine Juristin aus Dublin, fängt am Montag an."
+        },
+        {
+          "sentence": "The project, however, is behind schedule.",
+          "translation": "Das Projekt liegt jedoch hinter dem Zeitplan."
+        },
+        {
+          "sentence": "Thank you, Mr Brown, for your quick reply.",
+          "translation": "Danke, Herr Brown, für Ihre schnelle Antwort."
+        },
+        {
+          "sentence": "She gave a short, clear presentation.",
+          "translation": "Sie hat eine kurze, klare Präsentation gehalten."
+        },
+        {
+          "sentence": "You've read the contract, haven't you?",
+          "translation": "Du hast den Vertrag gelesen, oder?"
+        },
+        {
+          "sentence": "We need a decision, not another meeting.",
+          "translation": "Wir brauchen eine Entscheidung, keine weitere Besprechung."
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "The deal however failed.",
+          "correct": [
+            "The deal, however, failed."
+          ],
+          "why": "commas around an interrupter"
+        },
+        {
+          "wrong": "Thank you Ms Lee.",
+          "correct": [
+            "Thank you, Ms Lee.",
+            "Thank you, Ms. Lee."
+          ],
+          "why": "comma before a name in direct address"
+        },
+        {
+          "wrong": "It's late isn't it?",
+          "correct": [
+            "It's late, isn't it?"
+          ],
+          "why": "comma before a tag question"
+        },
+        {
+          "wrong": "She wrote a clear concise report.",
+          "correct": [
+            "She wrote a clear, concise report."
+          ],
+          "why": "coordinate adjectives (clear and concise) -> comma"
+        },
+        {
+          "wrong": "We bought a big, old, wooden desk.",
+          "correct": [
+            "We bought a big old wooden desk."
+          ],
+          "why": "cumulative adjectives (fixed order, no and possible) -> no commas"
+        },
+        {
+          "wrong": "Anna our team leader is on holiday.",
+          "correct": [
+            "Anna, our team leader, is on holiday."
+          ],
+          "why": "commas around extra information"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "Two adjectives you could join with and:",
+          "options": [
+            "It's a long, boring report.",
+            "It's a long boring report."
+          ],
+          "answer": "It's a long, boring report.",
+          "why": "coordinate adjectives -> comma",
+          "reasons": [
+            "cumulative adjectives -> no comma"
+          ]
+        },
+        {
+          "sentence": "Adjectives in a fixed order:",
+          "options": [
+            "They live in a nice old wooden house.",
+            "They live in a nice, old, wooden house."
+          ],
+          "answer": "They live in a nice old wooden house.",
+          "why": "cumulative adjectives -> no comma",
+          "reasons": [
+            "coordinate adjectives -> comma"
+          ]
+        },
+        {
+          "sentence": "A tag question:",
+          "options": [
+            "You're coming, aren't you?",
+            "You're coming aren't you?"
+          ],
+          "answer": "You're coming, aren't you?",
+          "why": "comma before a tag question"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Herr Wagner, unser Dozent, ist heute krank.",
+          "answer": [
+            "Mr Wagner, our lecturer, is ill today.",
+            "Mr. Wagner, our lecturer, is sick today.",
+            "Mr Wagner, our lecturer, is sick today.",
+            "Mr. Wagner, our lecturer, is ill today."
+          ]
+        },
+        {
+          "de": "Das ist eine gute Idee, nicht wahr?",
+          "answer": [
+            "That's a good idea, isn't it?",
+            "That is a good idea, isn't it?",
+            "This is a good idea, isn't it?"
+          ]
+        },
+        {
+          "de": "Wir brauchen einen Plan, kein Versprechen.",
+          "answer": [
+            "We need a plan, not a promise."
+          ]
+        },
+        {
+          "de": "Danke, Anna!",
+          "answer": [
+            "Thank you, Anna!",
+            "Thanks, Anna!",
+            "Thank you, Anna."
+          ]
+        },
+        {
+          "de": "Der Bericht ist jedoch noch nicht fertig.",
+          "answer": [
+            "The report, however, is not finished yet.",
+            "The report, however, isn't finished yet.",
+            "The report, however, is not ready yet.",
+            "The report, however, isn't ready yet."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relative-clauses",
+      "learnType": "rule",
+      "strict": true,
+      "name": "Relative clauses: comma or no comma?",
+      "use": "Defining (essential) relative clauses tell you which one: no commas. Non-defining clauses add extra information about something that is already clear: commas around them, and who / which instead of that.",
+      "form": "Employees who work in sales get a bonus. (only those) / Our CFO, who joined in May, is leaving. (we have one CFO)",
+      "signalWords": [
+        "who",
+        "which",
+        "that",
+        "whose",
+        "where"
+      ],
+      "note": "The comma changes the meaning. Names are already clear (Paris, which ...) -> commas.",
+      "exceptions": [
+        "that is only possible in defining clauses - never after a comma."
+      ],
+      "minimumExceptions": "gaps: Kommas übt man am ganzen Satz (Fehler korrigieren, A oder B, Fehler finden). Eine Lücke für ein einzelnes Komma wäre keine sinnvolle Aufgabe.",
+      "examples": [
+        {
+          "sentence": "Employees who work overtime get an extra day off.",
+          "translation": "Mitarbeiter, die Überstunden machen, bekommen einen zusätzlichen freien Tag."
+        },
+        {
+          "sentence": "Our CEO, who founded the company in 2010, is retiring.",
+          "translation": "Unser Geschäftsführer, der die Firma 2010 gegründet hat, geht in Rente."
+        },
+        {
+          "sentence": "The report that I sent you yesterday has a mistake.",
+          "translation": "Der Bericht, den ich dir gestern geschickt habe, hat einen Fehler."
+        },
+        {
+          "sentence": "Berlin, which is the capital of Germany, has many start-ups.",
+          "translation": "Berlin, die Hauptstadt Deutschlands, hat viele Start-ups."
+        },
+        {
+          "sentence": "Nurses, who work very hard, are often underpaid.",
+          "translation": "Pflegekräfte, die sehr hart arbeiten, sind oft unterbezahlt. (alle Pflegekräfte)"
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "The report, that I wrote, is ready.",
+          "correct": [
+            "The report that I wrote is ready."
+          ],
+          "why": "defining clause -> no commas"
+        },
+        {
+          "wrong": "Our CFO, that joined in May, left.",
+          "correct": [
+            "Our CFO, who joined in May, left."
+          ],
+          "why": "no that in non-defining clauses"
+        },
+        {
+          "wrong": "Students, who cheat, will fail the exam.",
+          "correct": [
+            "Students who cheat will fail the exam."
+          ],
+          "why": "only those students -> defining -> no commas"
+        },
+        {
+          "wrong": "Angela Merkel who was chancellor for 16 years studied physics.",
+          "correct": [
+            "Angela Merkel, who was chancellor for 16 years, studied physics."
+          ],
+          "why": "a name is already clear -> non-defining -> commas"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "Only some managers:",
+          "options": [
+            "Managers who make wise decisions are rare.",
+            "Managers, who make wise decisions, are rare."
+          ],
+          "answer": "Managers who make wise decisions are rare.",
+          "why": "only those managers -> defining -> no commas",
+          "reasons": [
+            "all managers -> non-defining -> commas"
+          ]
+        },
+        {
+          "sentence": "A name:",
+          "options": [
+            "Paris, which I visited last year, was beautiful.",
+            "Paris which I visited last year was beautiful."
+          ],
+          "answer": "Paris, which I visited last year, was beautiful.",
+          "why": "a name is already clear -> non-defining -> commas",
+          "reasons": [
+            "only this one -> defining -> no commas"
+          ]
+        },
+        {
+          "sentence": "Which laptop? The one I bought:",
+          "options": [
+            "The laptop that I bought last week is broken.",
+            "The laptop, that I bought last week, is broken."
+          ],
+          "answer": "The laptop that I bought last week is broken.",
+          "why": "defining clause with that -> no commas"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Studierende, die aus dem Ausland kommen, zahlen höhere Gebühren.",
+          "answer": [
+            "Students who come from abroad pay higher fees.",
+            "Students who come from abroad pay higher tuition fees.",
+            "Students that come from abroad pay higher fees."
+          ]
+        },
+        {
+          "de": "Mein Chef, der normalerweise sehr ruhig ist, war wütend.",
+          "answer": [
+            "My boss, who is usually very calm, was angry.",
+            "My boss, who is normally very calm, was angry.",
+            "My boss, who is usually very calm, was furious."
+          ]
+        },
+        {
+          "de": "Ich suche ein Hotel, das nah am Bahnhof liegt.",
+          "answer": [
+            "I'm looking for a hotel that is close to the station.",
+            "I am looking for a hotel that is close to the station.",
+            "I'm looking for a hotel which is close to the station.",
+            "I'm looking for a hotel that is near the station."
+          ]
+        },
+        {
+          "de": "Hamburg, wo ich studiert habe, ist eine schöne Stadt.",
+          "answer": [
+            "Hamburg, where I studied, is a beautiful city.",
+            "Hamburg, where I studied, is a lovely city.",
+            "Hamburg, where I went to university, is a beautiful city."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-comma",
+      "learnType": "rule",
+      "strict": true,
+      "name": "When not to use a comma",
+      "use": "English uses far fewer commas than German: no comma between subject and verb, between verb and object, before that / if / whether, when the dependent clause comes second, or directly after such as / like / including.",
+      "form": "Main clause + dependent clause (if, until, because ...) -> no comma. I am sure that ... -> no comma. The head of the department announced ... -> no comma before the verb.",
+      "signalWords": [
+        "that",
+        "if",
+        "whether",
+        "until",
+        "while",
+        "unless",
+        "because",
+        "as soon as",
+        "such as",
+        "including"
+      ],
+      "note": "German puts a comma before almost every subordinate clause (Ich glaube, dass ...). English does not.",
+      "exceptions": [
+        "Strong contrast: a comma is possible (not required) before while / whereas: I don't like my job, while my co-worker loves hers.",
+        "Non-defining relative clauses keep their commas (see Relative clauses)."
+      ],
+      "minimumExceptions": "gaps: Kommas übt man am ganzen Satz (Fehler korrigieren, A oder B, Fehler finden). Eine Lücke für ein einzelnes Komma wäre keine sinnvolle Aufgabe.",
+      "examples": [
+        {
+          "sentence": "We'll sign the contract if they lower the price.",
+          "translation": "Wir unterschreiben den Vertrag, wenn sie den Preis senken."
+        },
+        {
+          "sentence": "I think that the plan will work.",
+          "translation": "Ich glaube, dass der Plan funktionieren wird."
+        },
+        {
+          "sentence": "The head of the department announced the changes.",
+          "translation": "Der Abteilungsleiter hat die Änderungen angekündigt."
+        },
+        {
+          "sentence": "We need tools such as hammers and saws.",
+          "translation": "Wir brauchen Werkzeuge wie Hämmer und Sägen."
+        },
+        {
+          "sentence": "I don't like my job, whereas my co-worker loves hers.",
+          "translation": "Ich mag meinen Job nicht, während meine Kollegin ihren liebt. (starker Gegensatz: Komma möglich)"
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "The CEO of the firm, announced the merger.",
+          "correct": [
+            "The CEO of the firm announced the merger."
+          ],
+          "why": "no comma between subject and verb"
+        },
+        {
+          "wrong": "We decided, to close the deal.",
+          "correct": [
+            "We decided to close the deal."
+          ],
+          "why": "no comma between verb and object"
+        },
+        {
+          "wrong": "I am convinced, that I am the right person.",
+          "correct": [
+            "I am convinced that I am the right person."
+          ],
+          "why": "no comma before an object clause with that / if / whether"
+        },
+        {
+          "wrong": "We'll close the deal, if they agree.",
+          "correct": [
+            "We'll close the deal if they agree."
+          ],
+          "why": "no comma when the dependent clause comes second"
+        },
+        {
+          "wrong": "Let's not start, until they are all here.",
+          "correct": [
+            "Let's not start until they are all here."
+          ],
+          "why": "also no comma before until, while, unless, because, as soon as ..."
+        },
+        {
+          "wrong": "We sell tools such as, hammers and saws.",
+          "correct": [
+            "We sell tools such as hammers and saws."
+          ],
+          "why": "no comma directly after such as, like, including or that"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "An object clause with that:",
+          "options": [
+            "I'm sure that she will agree.",
+            "I'm sure, that she will agree."
+          ],
+          "answer": "I'm sure that she will agree.",
+          "why": "no comma before that"
+        },
+        {
+          "sentence": "The when-clause comes second:",
+          "options": [
+            "We'll start the meeting when everybody is here.",
+            "We'll start the meeting, when everybody is here."
+          ],
+          "answer": "We'll start the meeting when everybody is here.",
+          "why": "dependent clause second -> no comma"
+        },
+        {
+          "sentence": "A long subject:",
+          "options": [
+            "The manager of our Berlin office called.",
+            "The manager of our Berlin office, called."
+          ],
+          "answer": "The manager of our Berlin office called.",
+          "why": "no comma between subject and verb"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich glaube, dass er recht hat.",
+          "answer": [
+            "I think that he is right.",
+            "I think he is right.",
+            "I think that he's right.",
+            "I think he's right.",
+            "I believe that he is right.",
+            "I believe he is right."
+          ]
+        },
+        {
+          "de": "Wir warten, bis alle da sind.",
+          "answer": [
+            "We'll wait until everybody is here.",
+            "We will wait until everybody is here.",
+            "We'll wait until everyone is here.",
+            "We will wait until everyone is here."
+          ]
+        },
+        {
+          "de": "Weißt du, ob sie morgen kommt?",
+          "answer": [
+            "Do you know if she is coming tomorrow?",
+            "Do you know whether she is coming tomorrow?",
+            "Do you know if she's coming tomorrow?",
+            "Do you know whether she's coming tomorrow?",
+            "Do you know if she will come tomorrow?",
+            "Do you know whether she will come tomorrow?"
+          ]
+        },
+        {
+          "de": "Wir haben beschlossen, das Büro zu schließen.",
+          "answer": [
+            "We decided to close the office.",
+            "We have decided to close the office.",
+            "We've decided to close the office."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quotes",
+      "learnType": "rule",
+      "strict": true,
+      "name": "Direct quotes and reported speech",
+      "use": "Use a comma to introduce a direct quote. Reported (indirect) speech has no comma - also not before that.",
+      "form": "She said, \"I'll call you.\" / \"I'll call you,\" she said. / She said that she would call. (no comma)",
+      "note": "Direct speech -> comma + quotation marks. Reported speech -> no comma, no quotation marks.",
+      "minimumExceptions": "gaps: Kommas übt man am ganzen Satz (Fehler korrigieren, A oder B, Fehler finden). Eine Lücke für ein einzelnes Komma wäre keine sinnvolle Aufgabe.",
+      "examples": [
+        {
+          "sentence": "He said, \"We need more time.\"",
+          "translation": "Er sagte: \"Wir brauchen mehr Zeit.\""
+        },
+        {
+          "sentence": "\"The price is too high,\" the client said.",
+          "translation": "\"Der Preis ist zu hoch\", sagte der Kunde."
+        },
+        {
+          "sentence": "She told me that the order had arrived.",
+          "translation": "Sie hat mir gesagt, dass die Bestellung angekommen ist."
+        },
+        {
+          "sentence": "Our boss asked, \"Who is responsible for this?\"",
+          "translation": "Unsere Chefin fragte: \"Wer ist dafür verantwortlich?\""
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "She said, that she would call.",
+          "correct": [
+            "She said that she would call."
+          ],
+          "why": "no comma in indirect speech / before that"
+        },
+        {
+          "wrong": "He said \"I agree.\"",
+          "correct": [
+            "He said, \"I agree.\""
+          ],
+          "why": "comma before a direct quote"
+        },
+        {
+          "wrong": "The manager told us, that the meeting was cancelled.",
+          "correct": [
+            "The manager told us that the meeting was cancelled.",
+            "The manager told us that the meeting was canceled."
+          ],
+          "why": "reported speech: no comma before that"
+        },
+        {
+          "wrong": "\"We are ready\" she said.",
+          "correct": [
+            "\"We are ready,\" she said."
+          ],
+          "why": "comma at the end of the quote before she said"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "Direct speech:",
+          "options": [
+            "He said, \"I am tired.\"",
+            "He said \"I am tired.\""
+          ],
+          "answer": "He said, \"I am tired.\"",
+          "why": "comma before a direct quote",
+          "reasons": [
+            "reported speech -> no comma"
+          ]
+        },
+        {
+          "sentence": "Reported speech:",
+          "options": [
+            "He said that he was tired.",
+            "He said, that he was tired."
+          ],
+          "answer": "He said that he was tired.",
+          "why": "reported speech: no comma before that",
+          "reasons": [
+            "direct quote -> comma"
           ]
         }
       ],
-      "strict": true
+      "translate": [
+        {
+          "de": "Sie sagte: \"Ich rufe dich an.\"",
+          "answer": [
+            "She said, \"I'll call you.\"",
+            "She said, \"I will call you.\"",
+            "She said, \"I'll phone you.\"",
+            "She said, \"I'll ring you.\""
+          ]
+        },
+        {
+          "de": "Sie hat gesagt, dass sie später anruft.",
+          "answer": [
+            "She said that she would call later.",
+            "She said she would call later.",
+            "She said that she'd call later.",
+            "She said she'd call later."
+          ]
+        },
+        {
+          "de": "Der Kunde fragte: \"Wann kommt die Lieferung?\"",
+          "answer": [
+            "The client asked, \"When will the delivery arrive?\"",
+            "The customer asked, \"When will the delivery arrive?\"",
+            "The client asked, \"When is the delivery coming?\"",
+            "The customer asked, \"When is the delivery coming?\""
+          ]
+        },
+        {
+          "de": "Er hat uns erzählt, dass er kündigt.",
+          "answer": [
+            "He told us that he was quitting.",
+            "He told us he was quitting.",
+            "He told us that he was resigning.",
+            "He told us he was resigning."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dates-numbers-letters",
+      "learnType": "rule",
+      "strict": true,
+      "name": "Dates, addresses, numbers and letters",
+      "use": "Use commas in American dates, in addresses and large numbers, in letters (after the greeting and the closing) and with titles after names.",
+      "form": "December 1, 2026 (AmE) / Berlin, Germany / 1,000,000 - but 2.5% (point for decimals) / Dear Anna, ... Best regards, / Sam Park, CEO, said ...",
+      "note": "English uses a comma for thousands and a point for decimals - the opposite of German (1.000.000,50 -> 1,000,000.50).",
+      "exceptions": [
+        "British dates usually need no comma: 1 December 2026.",
+        "Years have no comma: 2026."
+      ],
+      "minimumExceptions": "gaps: Kommas übt man am ganzen Satz (Fehler korrigieren, A oder B, Fehler finden). Eine Lücke für ein einzelnes Komma wäre keine sinnvolle Aufgabe.",
+      "examples": [
+        {
+          "sentence": "The conference starts on March 3, 2027.",
+          "translation": "Die Konferenz beginnt am 3. März 2027."
+        },
+        {
+          "sentence": "Our head office is in Vienna, Austria.",
+          "translation": "Unsere Zentrale ist in Wien, Österreich."
+        },
+        {
+          "sentence": "The company made a profit of 2,500,000 euros.",
+          "translation": "Die Firma hat einen Gewinn von 2.500.000 Euro gemacht."
+        },
+        {
+          "sentence": "Inflation rose to 3.5% last year.",
+          "translation": "Die Inflation stieg letztes Jahr auf 3,5 %."
+        },
+        {
+          "sentence": "Sam Park, CEO of Brightline, said the results were strong.",
+          "translation": "Sam Park, Geschäftsführer von Brightline, sagte, die Ergebnisse seien stark."
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "The company earned 1.500.000 dollars.",
+          "correct": [
+            "The company earned 1,500,000 dollars."
+          ],
+          "why": "English: comma for thousands"
+        },
+        {
+          "wrong": "Prices rose by 2,5%.",
+          "correct": [
+            "Prices rose by 2.5%."
+          ],
+          "why": "English: point for decimals"
+        },
+        {
+          "wrong": "We moved to Lyon France last year.",
+          "correct": [
+            "We moved to Lyon, France, last year.",
+            "We moved to Lyon, France last year."
+          ],
+          "why": "comma between city and country"
+        },
+        {
+          "wrong": "The meeting is on June 5 2027.",
+          "correct": [
+            "The meeting is on June 5, 2027."
+          ],
+          "why": "American date: comma before the year"
+        },
+        {
+          "wrong": "Dear Mr Patel",
+          "correct": [
+            "Dear Mr Patel,",
+            "Dear Mr. Patel,"
+          ],
+          "why": "comma after the greeting in a letter"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "Twelve thousand:",
+          "options": [
+            "The company has 12,000 employees.",
+            "The company has 12.000 employees."
+          ],
+          "answer": "The company has 12,000 employees.",
+          "why": "English uses a comma for thousands",
+          "reasons": [
+            "English uses a point for decimals"
+          ]
+        },
+        {
+          "sentence": "Four point two per cent:",
+          "options": [
+            "Sales grew by 4.2%.",
+            "Sales grew by 4,2%."
+          ],
+          "answer": "Sales grew by 4.2%.",
+          "why": "English uses a point for decimals",
+          "reasons": [
+            "English uses a comma for thousands"
+          ]
+        }
+      ],
+      "translate": [
+        {
+          "de": "Wir haben 1.250 Kunden.",
+          "answer": [
+            "We have 1,250 customers.",
+            "We have 1,250 clients."
+          ]
+        },
+        {
+          "de": "Die Kosten sind um 7,5 % gestiegen.",
+          "answer": [
+            "Costs rose by 7.5%.",
+            "Costs have risen by 7.5%.",
+            "Costs increased by 7.5%.",
+            "Costs have increased by 7.5%.",
+            "Costs went up by 7.5%."
+          ]
+        },
+        {
+          "de": "Sehr geehrte Frau Lee,",
+          "answer": [
+            "Dear Ms Lee,",
+            "Dear Ms. Lee,",
+            "Dear Mrs Lee,",
+            "Dear Mrs. Lee,"
+          ]
+        },
+        {
+          "de": "Sie wohnt in Zürich, Schweiz.",
+          "answer": [
+            "She lives in Zurich, Switzerland.",
+            "She lives in Zürich, Switzerland."
+          ]
+        }
+      ]
     }
   ]
 }

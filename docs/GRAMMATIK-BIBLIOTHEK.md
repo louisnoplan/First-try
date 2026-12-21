@@ -130,6 +130,14 @@ Themen sind Richtwerte (10–15 Minuten pro Thema); keine Regel aus dem Guide da
 - Britisch UND amerikanisch, Kurz- und Langformen akzeptieren, nur gerade Apostrophe.
 - Beispiele aus Beruf, Studium, Alltag, B1–C1.
 
+## Inhalte pflegen
+
+1. Kapitel als `api/_content/grammar/<id>.json` anlegen (Format: [`grammar.schema.json`](grammar.schema.json)), im Katalog `catalog.json` eintragen (`id`, `title`, `order`, `section`, `mode`).
+2. Themen-ids nie ändern – sonst verlieren Lernende ihren Fortschritt. Bei jeder Änderung `version` erhöhen; die App bietet dann ein Update an.
+3. `npm run check:content` prüft: Schema, eindeutige ids, Katalog = Dateien, genau ein `___` pro Lücke, keine richtige Antwort unter den Optionen, Fehlersatz ≠ Lösung (mit `why`), keine doppelten Sätze, keine typografischen Apostrophe, Mindestmengen (Ausnahme nur mit Begründung in `minimumExceptions`, Feldname nennen) und was der Lerntyp braucht (compare: `compare` + 2 `choices`; memo: 4 `pairs` + `groups`; rule: 3 Fehlersätze). Läuft auch in `npm test`.
+
+Stand Teil 1: **Present Tenses** (5 Themen: present simple, present progressive, simple or progressive, state verbs, state or action) und **Commas** (7 Themen, alle `rule` + `strict`; Lücken bewusst ersetzt durch Fehlersätze und A-oder-B).
+
 ## Fertig, wenn (Teil 1)
 
 - Hauptcode und Gast-Code laden die 2 Beispielkapitel und lernen offline; ohne/falscher Code bekommt nichts.

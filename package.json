@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.sw.json && tsc -p tsconfig.api.json",
     "test": "vitest run",
+    "check:content": "vitest run src/domain/library/content.test.ts",
     "test:watch": "vitest"
   },
   "dependencies": {
