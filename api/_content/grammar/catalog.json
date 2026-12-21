@@ -64,6 +64,13 @@
       "mode": "grammar"
     },
     {
+      "id": "conditionals",
+      "title": "Conditionals",
+      "order": 10,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
       "id": "commas",
       "title": "Commas",
       "order": 14,
