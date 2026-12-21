@@ -1,16 +1,16 @@
-import { checkAccessCode } from '../_lib/auth.js';
+import { checkLibraryAccess } from '../_lib/grammarAccess.js';
 import { libraryFromEnv, type GrammarLibrary } from '../_lib/grammarLibrary.js';
 import { ApiError, errorResponse, json } from '../_lib/http.js';
 import { dispatch } from '../_lib/router.js';
 
 type Get = (library: GrammarLibrary, url: URL) => Response;
 
-/** Hauptcode und Gast-Code dürfen laden (kostet keine KI); sonst 401. */
+/** Zugang: siehe checkLibraryAccess (Hauptcode; Gäste nur mit GRAMMAR_GUEST_ACCESS=true). */
 const withAccess =
   (get: Get, library: () => GrammarLibrary = libraryFromEnv) =>
   (request: Request): Response => {
     try {
-      checkAccessCode(request, process.env.APP_ACCESS_CODE);
+      checkLibraryAccess(request);
       return get(library(), new URL(request.url));
     } catch (e) {
       if (e instanceof ApiError) return errorResponse(e);

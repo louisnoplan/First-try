@@ -24,11 +24,16 @@ import {
 
 export class LibraryError extends Error {}
 
+/** Mit Gast-Code (Server: 403) – freundlicher Hinweis statt Fehler */
+export const GUEST_HINT = 'Neue Kapitel gibt es nur mit dem Hauptcode. Bereits geladene Kapitel kannst du weiter lernen.';
+export const isLibraryForbidden = (e: unknown): boolean => e instanceof AiRequestError && e.kind === 'forbidden';
+
 /** Fehlermeldung für die Oberfläche */
 export function libraryErrorMessage(e: unknown): string {
   if (e instanceof AiRequestError) {
     if (e.kind === 'offline' || e.kind === 'timeout') return 'Keine Verbindung – bereits geladene Kapitel funktionieren weiter.';
     if (e.kind === 'no-code') return 'Für die Grammatik brauchst du einen Zugangscode (Einstellungen → KI).';
+    if (e.kind === 'forbidden') return GUEST_HINT;
     return e.message;
   }
   return e instanceof Error ? e.message : 'Laden fehlgeschlagen.';
@@ -191,7 +196,7 @@ export async function downloadAll(
     } catch (e) {
       failed.push(entry.title);
       // Ohne Verbindung oder Code bringt es nichts, weiterzumachen
-      if (e instanceof AiRequestError && ['offline', 'timeout', 'no-code', 'unauthorized'].includes(e.kind)) break;
+      if (e instanceof AiRequestError && ['offline', 'timeout', 'no-code', 'unauthorized', 'forbidden'].includes(e.kind)) break;
     }
     onProgress(done, todo.length);
   }

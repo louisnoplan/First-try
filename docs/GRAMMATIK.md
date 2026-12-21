@@ -6,7 +6,7 @@ Technik, Auftrag und Inhaltsplan: [`GRAMMATIK-BIBLIOTHEK.md`](GRAMMATIK-BIBLIOTH
 
 ## Kapitel laden
 
-1. In den **Einstellungen** den Zugangscode eingeben. Haupt-Code und Gast-Code funktionieren beide. Ohne (gültigen) Code gibt es keine Inhalte.
+1. In den **Einstellungen** den Zugangscode eingeben. Laden kann nur der Hauptcode (Gast-Codes nur, wenn das in Vercel freigeschaltet ist, siehe [`DEPLOY.md`](DEPLOY.md)). Ohne (gültigen) Code gibt es keine Inhalte. Schon geladene Kapitel bleiben mit jedem Code nutzbar.
 2. **Sprachen → Englisch → Grammatik** öffnen.
 3. Bei einem Kapitel auf **Laden** tippen – oder oben **Alle Kapitel laden**. Ein Fortschrittsbalken zeigt, wie weit es ist; Abbrechen geht jederzeit.
 

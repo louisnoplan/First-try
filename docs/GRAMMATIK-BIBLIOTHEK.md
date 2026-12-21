@@ -15,7 +15,7 @@ Der Auftrag ist in drei Teile gegliedert:
 ## Ziel
 
 1. Die englische Grammatik liegt zentral auf dem Server. In der App lädt man Kapitel als Pakete herunter.
-2. Laden dürfen Hauptcode UND Gast-Code (kostet keine KI). Ohne oder mit falschem Code gibt es nichts.
+2. Laden darf der Hauptcode; Gast-Codes nur mit `GRAMMAR_GUEST_ACCESS=true` (Teil 2, vorher: beide). Ohne oder mit falschem Code gibt es nichts.
 3. Eigene Grammatik hinzufügen fällt weg. Selbst anlegen und importieren geht nur noch bei Vokabeln und Begriffen.
 4. Jedes Thema hat einen geführten Lernablauf passend zu seiner Art.
 
@@ -33,7 +33,7 @@ Der Auftrag ist in drei Teile gegliedert:
 - `api/grammar/[name].ts` mit `dispatch` (Vercel-Limit 12 Functions):
   - `GET /api/grammar/catalog` – Kapitel mit `id`, `title`, `order`, `section` (`course` | `extra`), `mode`, Themenzahl, `version`
   - `GET /api/grammar/chapter?id=…` – ein ganzes Kapitel
-- `checkAccessCode`: Hauptcode und Gast-Code bekommen Daten, sonst 401. Kein `ANTHROPIC_API_KEY` nötig.
+- `checkLibraryAccess` (`api/_lib/grammarAccess.ts`, einzige Stelle für die Regel): Hauptcode bekommt Daten; Gast-Code 403 „Die Grammatik-Bibliothek ist nur mit dem Hauptcode verfügbar.“, außer `GRAMMAR_GUEST_ACCESS=true`; kein/falscher/abgelaufener Code 401. Ein späteres Bezahlmodell würde hier andocken. Kein `ANTHROPIC_API_KEY` nötig.
 - Die Kapitel-id wird nur im Katalog nachgeschlagen, nie als Dateipfad benutzt. Unbekannt → 404.
 - Die JSON-Dateien werden statisch importiert; Vercel bündelt sie dadurch in die Function.
 - Neues Kapitel: Datei anlegen, in `catalog.json` eintragen, in `api/_lib/grammarLibrary.ts` importieren, `version` erhöhen bei Änderungen. `npm run check:content` prüft alles.

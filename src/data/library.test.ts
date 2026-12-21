@@ -98,3 +98,14 @@ describe('Grammatik-Bibliothek: Export, Import, Sicherung', () => {
     expect(((await other.cards.where('deckId').equals(restored.id).toArray()) as GrammarCard[])[0]!.libraryTopicId).toBe('simple');
   });
 });
+
+describe('Gast-Code ohne Freigabe (403)', () => {
+  it('freundlicher Hinweis statt Fehler, „Alle laden“ bricht ab', async () => {
+    const { AiRequestError } = await import('@/lib/aiClient');
+    const { libraryErrorMessage, isLibraryForbidden, GUEST_HINT } = await import('./library');
+    const e = new AiRequestError('forbidden', 'Die Grammatik-Bibliothek ist nur mit dem Hauptcode verfügbar.');
+    expect(isLibraryForbidden(e)).toBe(true);
+    expect(libraryErrorMessage(e)).toBe(GUEST_HINT);
+    expect(GUEST_HINT).toMatch(/Bereits geladene Kapitel/);
+  });
+});

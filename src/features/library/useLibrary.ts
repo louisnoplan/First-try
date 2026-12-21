@@ -3,7 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/data/db';
 import { settings } from '@/data/repositories';
 import { useAppSetting } from '@/data/appSettings';
-import { downloadAll, downloadChapter, fetchCatalog, libraryErrorMessage } from '@/data/library';
+import { downloadAll, downloadChapter, fetchCatalog, isLibraryForbidden, libraryErrorMessage } from '@/data/library';
 import { useOnline } from '@/lib/useOnline';
 import { useToast } from '@/components/Toast';
 import { chapterProgress, type ChapterProgress } from '@/domain/library/status';
@@ -44,8 +44,9 @@ export function useLoadedChapters(): Map<string, LoadedChapter> | undefined {
 
 export type CatalogState =
   | { status: 'loading' }
-  | { status: 'ready'; chapters: CatalogChapter[]; fromCache: boolean; error?: string }
-  | { status: 'unavailable'; error?: string };
+  | { status: 'ready'; chapters: CatalogChapter[]; fromCache: boolean; error?: string; guest?: boolean }
+  /** guest: der Code ist ein Gast-Code, der Server gibt die Bibliothek nicht frei */
+  | { status: 'unavailable'; error?: string; guest?: boolean };
 
 /**
  * Katalog: zuerst der zuletzt geladene (offline), dann frisch vom Server,
@@ -75,7 +76,8 @@ export function useCatalog(): { state: CatalogState; reload: () => void; hasCode
       } catch (e) {
         if (cancelled) return;
         const error = libraryErrorMessage(e);
-        setState(cached ? { status: 'ready', chapters: cached, fromCache: true, error } : { status: 'unavailable', error });
+        const guest = isLibraryForbidden(e);
+        setState(cached ? { status: 'ready', chapters: cached, fromCache: true, error, guest } : { status: 'unavailable', error, guest });
       }
     })();
     return () => {
