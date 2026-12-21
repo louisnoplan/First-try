@@ -9,7 +9,7 @@ Der Auftrag ist in drei Teile gegliedert:
 | Teil | Inhalt | Stand |
 |---|---|---|
 | 1 | Technik (Server, Laden/Speichern, Oberfläche, eigene Grammatik entfernen, geführter Lernablauf) und 2 Beispielkapitel: „Present Tenses“, „Commas“ | umgesetzt |
-| 2 | Zugang nur mit Hauptcode; alle übrigen Kapitel nach dem Inhaltsplan unten, Irregular Verbs als Vokabelstapel | in Arbeit (siehe „Stand Teil 2“) |
+| 2 | Zugang nur mit Hauptcode; alle übrigen Kapitel nach dem Inhaltsplan unten, Irregular Verbs als Vokabelstapel | umgesetzt |
 | 3 | Abschluss (Durchsicht, Feinschliff, Doku) | offen |
 
 ## Ziel
@@ -146,7 +146,7 @@ Themen sind Richtwerte (10–15 Minuten pro Thema); keine Regel aus dem Guide da
 
 Abdeckung des Leitfadens pro Kapitel: [`GRAMMATIK-ABDECKUNG.md`](GRAMMATIK-ABDECKUNG.md).
 
-Stand Teil 2 – fertig: Nouns, Articles, Pronouns and Possessives, Adjectives and Adverbs, Questions and Negatives (Paket 1); Past Tenses, Present Perfect, Future, Conditionals (Paket 2); Gerund and Infinitive, Prepositions, Word Order and Relative Clauses (Paket 3); Capitalization, Spelling, Numbers and Dates, Commonly Confused Words (Paket 4); Irregular Verbs als Vokabel-Paket mit 119 Verben (Paket 5). Offen: Paket 6 (Extras).
+Stand Teil 2 – fertig: Nouns, Articles, Pronouns and Possessives, Adjectives and Adverbs, Questions and Negatives (Paket 1); Past Tenses, Present Perfect, Future, Conditionals (Paket 2); Gerund and Infinitive, Prepositions, Word Order and Relative Clauses (Paket 3); Capitalization, Spelling, Numbers and Dates, Commonly Confused Words (Paket 4); Irregular Verbs als Vokabel-Paket mit 119 Verben (Paket 5); Zusatzkapitel Passive, Reported Speech, Modal Verbs, Linking Words, Advanced Structures (C1) aus allgemeinem Grammatikwissen, nicht aus dem Leitfaden (Paket 6). Teil 2 ist abgeschlossen.
 
 Stand Teil 1: **Present Tenses** (5 Themen: present simple, present progressive, simple or progressive, state verbs, state or action) und **Commas** (7 Themen, alle `rule` + `strict`; Lücken bewusst ersetzt durch Fehlersätze und A-oder-B).
 

@@ -319,3 +319,57 @@ Regeln dafür:
 | Anhang A: Confusing pairs (lie / lay / lie-lügen, rise / raise) | lie, lay, rise (note); ausführlich in Commonly Confused Words: lie-or-lay, rise-or-raise | note |
 
 - Lernmodus wie jeder Vokabel-Stapel (Deutsch → drei Formen und umgekehrt).
+
+## 1. Passive (`passive`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| Zusatz (nicht im Leitfaden): Passiv in allen Zeiten | passive-forms | alle |
+| Zusatz: Aktiv oder Passiv, by-agent, Verben ohne Objekt, man-Sätze | active-or-passive | alle |
+| Zusatz: Passiv mit Modalverben (be / have been + participle) | passive-with-modals | alle |
+| Zusatz: It is said that / He is said to | it-is-said-that | alle |
+| Zusatz: have / get something done | have-something-done | alle |
+
+- Kapitel aus allgemeinem Grammatikwissen erstellt; nicht Teil des Kurs-Leitfadens.
+
+## 2. Reported Speech (`reported-speech`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| Zusatz (nicht im Leitfaden): Aussagen, Zeitverschiebung, Zeit- und Ortswörter, say / tell | reported-statements | alle |
+| Zusatz: indirekte Fragen (if / whether, Wortstellung) | reported-questions | alle |
+| Zusatz: Bitten und Aufforderungen (ask / tell + to, not to) | reported-requests-and-commands | alle |
+| Zusatz: Reporting verbs und ihre Muster | reporting-verbs | alle |
+
+- Kapitel aus allgemeinem Grammatikwissen erstellt; nicht Teil des Kurs-Leitfadens.
+
+## 3. Modal Verbs (`modal-verbs`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| Zusatz (nicht im Leitfaden): can / could / be able to / managed to | can-could-be-able-to | alle |
+| Zusatz: must / have to / mustn't / don't have to / needn't | must-have-to-needn-t | alle |
+| Zusatz: should / ought to / may / might | should-may-might | alle |
+| Zusatz: should have / must have / can't have / could have / might have | modal-perfect | alle |
+
+- Kapitel aus allgemeinem Grammatikwissen erstellt; nicht Teil des Kurs-Leitfadens.
+
+## 4. Linking Words (`linking-words`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| Zusatz (nicht im Leitfaden): although / despite / in spite of / however / whereas | contrast | alle |
+| Zusatz: because / because of / due to / so / therefore / as a result | reason-result | alle |
+| Zusatz: to / in order to / so that; first / then / finally; in addition | purpose-sequence | alle |
+
+- Kapitel aus allgemeinem Grammatikwissen erstellt; nicht Teil des Kurs-Leitfadens.
+
+## 5. Advanced Structures (C1) (`advanced-structures`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| Zusatz (nicht im Leitfaden): Inversion nach never / rarely / not only / hardly / no sooner / only then | inversion | alle |
+| Zusatz: Cleft sentences (It is ... that / What ... is / All ... is) | cleft-sentences | alle |
+| Zusatz: Participle clauses (-ing, past participle, having + past participle) | participle-clauses | alle |
+
+- Kapitel aus allgemeinem Grammatikwissen erstellt; nicht Teil des Kurs-Leitfadens.
