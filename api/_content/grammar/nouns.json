@@ -979,6 +979,14 @@
         {
           "sentence": "She has a good knowledge of economics.",
           "translation": "Sie hat gute Kenntnisse in VWL."
+        },
+        {
+          "sentence": "The museum bought a work of art by Paul Klee.",
+          "translation": "Das Museum hat ein Kunstwerk von Paul Klee gekauft."
+        },
+        {
+          "sentence": "There is a light in the hallway.",
+          "translation": "Im Flur ist eine Lampe."
         }
       ],
       "gaps": [
@@ -1045,6 +1053,28 @@
             "were"
           ],
           "hint": "(is / are)"
+        },
+        {
+          "sentence": "The library has all the ___ of Shakespeare.",
+          "answer": [
+            "works"
+          ],
+          "options": [
+            "work",
+            "working"
+          ],
+          "hint": "(work - his books and plays)"
+        },
+        {
+          "sentence": "I have too much ___ this week.",
+          "answer": [
+            "work"
+          ],
+          "options": [
+            "works",
+            "a work"
+          ],
+          "hint": "(work = Arbeit)"
         }
       ],
       "translate": [

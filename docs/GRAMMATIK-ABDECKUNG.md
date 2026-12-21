@@ -1,0 +1,137 @@
+# Grammatik-Bibliothek: Abdeckung des Leitfadens
+
+Diese Liste zeigt für jedes Kapitel, welche Regel des Grammatik-Leitfadens in welchem Thema steckt.
+Grundlage ist der Leitfaden „English Grammar – Complete Study Guide“ (die PDF liegt nicht im Repo).
+
+Regeln dafür:
+
+- Jede Regel, jede Zeile aus „Common mistakes“ und jede Aufgabe aus Anhang B kommt in einem Thema vor.
+- „Common mistakes“ stehen als Fehlersätze (`fixes`), meist wörtlich wie im Leitfaden.
+- Aufgaben aus Anhang B stehen als Lücken oder Fehlersätze. Aufgaben mit mehreren Lücken sind in einzelne Lücken aufgeteilt.
+- Sätze aus dem Workbook und den Kursunterlagen (Anhang B.6) sind nicht wörtlich übernommen. Die geprüfte Regel steckt in eigenen Sätzen.
+- Wo der Kurstest eine Form verlangt, legt `hint` sie fest. Die Alternative steht in `note`.
+- Themen-IDs ändern sich nie (Lernstand hängt daran).
+
+## 1. Nouns (`nouns`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| 1 Überblick: countable / mass / collective / plural-only | mass-nouns, collective-nouns, plural-only-nouns | use/form |
+| 1.1 Mass nouns: Gruppen (Substanzen, Abstrakta, Business-Wörter) | mass-nouns | signalWords, examples |
+| 1.1 Die fünf Regeln | mass-nouns | form, gaps, fixes |
+| 1.1 Unit words (piece of, job, skill, course ...) | unit-words | groups, pairs, gaps |
+| 1.1 Number or amount? / [Added] fewer / less | number-or-amount | compare, gaps, choices |
+| 1.1 Looks plural, but is singular (+ Ausnahmen statistics, economics of) | singular-nouns-in-s | exceptions, gaps |
+| 1.1 Mass and countable use (business, paper, experience, time, qualities, coffee, light, knowledge, work of art) | countable-or-mass-meaning | examples, choices, fixes |
+| 1.1 BrE/AmE accommodation(s) | unit-words | gap hint (BrE) |
+| 1.2 Collective nouns: Einheit vs. Mitglieder, Hinweiswörter, AmE, Konsistenz, police; For the course test | collective-nouns | note, gaps, choices |
+| 1.3 Plural-only nouns, a pair of, Careful: assets / savings | plural-only-nouns | exceptions, fixes |
+| 1.4 Amounts, distances, sums, periods | amounts-as-one-unit | alle |
+| 1.5 [Added] Plural forms | plural-forms | form, gaps |
+| 1.6 Common mistakes (14 Zeilen) | mass-nouns, unit-words, number-or-amount, singular-nouns-in-s, collective-nouns, plural-only-nouns, amounts-as-one-unit | fixes |
+| B.1 Aufgaben 1-15 | singular-nouns-in-s (1, 10, 11), mass-nouns (2), collective-nouns (3, 4, 7, 14), plural-only-nouns (5, 9, 15), unit-words (6), number-or-amount (8, 13), amounts-as-one-unit (12) | gaps/fixes |
+
+- B.1 Nr. 3 und 4: Lösung per hint festgelegt (has = Einheit; were = BrE-Regel für den Kurstest); Alternativen in note.
+
+## 2. Articles (`articles`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| 2.1 Big picture: a / the / Ø; Tabelle; Key point (singular countable braucht Determiner) | article-decision, uses-of-a-an | fixes (I bought laptop.) |
+| 2.2 a / an: Laut entscheidet; Abkürzungen; Adjektiv entscheidet | a-or-an | alle |
+| 2.2 Use a / an (erste Erwähnung, Berufe, Klassifizieren, typisches Mitglied, Raten, Zahlen, Ausrufe, quite/such/what/half, feste Wendungen) | uses-of-a-an | form, examples, gaps |
+| 2.2 Fractions, half, half-day, a half hour (AmE), a kilogram / two kilograms, half the price | uses-of-a-an | note, gaps, fixes |
+| 2.2 a few / few, a little / little | few-or-a-few | alle |
+| 2.3 the: erwähnt, Situation, einzigartig, Superlative, Ordinalzahlen, only/same/main, Spezifizierung, je-desto, Instrumente, Medien; Watch out of-Phrase | uses-of-the | alle |
+| 2.3 General vs. specific; the + adjective; Generic statements | general-or-specific | alle |
+| 2.4 Zero article (Sprachen, Fächer, Mahlzeiten, Sport, by + Verkehrsmittel, Jahreszeiten, Tage, Zeitwörter, Krankheiten) | zero-article | form, exceptions |
+| 2.4 Places with a purpose | places-with-a-purpose | alle |
+| 2.4 Other determiners replace the article (+ Ausnahmen); Body parts | zero-article, article-decision | note, gaps, fixes |
+| 2.5 Names: geography, institutions, groups | names-and-places | groups, pairs, gaps |
+| 2.6 Fixed expressions | fixed-expressions | groups, pairs |
+| 2.7 Decision method; Exam priorities; Business English (the market, the euro / Ø inflation) | article-decision | form, note, gaps |
+| 2.8 Common mistakes (11 Zeilen) | article-decision, uses-of-a-an, a-or-an, zero-article, general-or-specific, names-and-places | fixes |
+| B.2 Aufgaben 1-15 (jede Lücke einzeln) | uses-of-a-an (1a, 1b, 4b, 7a, 7c, 13), places-with-a-purpose (5a, 14a, 14b), zero-article (5b, 10b), uses-of-the (2a, 2b, 7b, 8, 10a, 11), general-or-specific (4a, 9), names-and-places (1c, 6, 15), a-or-an (12), article-decision (3) | gaps |
+
+- B.2: Aufgaben mit mehreren Lücken sind in einzelne Lücken aufgeteilt (die anderen Lücken sind ausgefüllt).
+- B.2 Nr. 3: some und Ø gelten beide. Nr. 14: BrE (in hospital), per hint festgelegt; AmE in note.
+
+## 3. Pronouns and Possessives (`pronouns-and-possessives`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| 3.1 Pronoun forms (Tabelle); kein Apostroph bei Possessivformen | pronoun-forms | groups, pairs, fixes |
+| 3.2 Subject / object case; Reihenfolge (yourself last); Tests I/me, as/than | subject-or-object-case | alle |
+| 3.2 who / whom (+ Kasten: formal, Kurstest = whom) | who-or-whom | alle |
+| 3.2 reflexive (gleiche Person, Betonung, nie statt me) | reflexive-pronouns | alle |
+| 3.3 Pronoun agreement: singular antecedents, singular they, each of, collective nouns, neither ... nor, companies = it, clear reference | pronoun-agreement | alle |
+| 3.4 Possessive nouns (alle 8 Fälle); 's oder of | possessive-s | form, gaps, fixes |
+| 3.4 Apostrophe traps (it's/its, who's/whose, you're/your, they're/their/there, Plural) | apostrophe-traps | alle |
+| 3.5 Common mistakes (10 Zeilen) | subject-or-object-case, reflexive-pronouns, pronoun-agreement, apostrophe-traps, possessive-s | fixes |
+| B.3 Aufgaben 1-15 | possessive-s (1-4), apostrophe-traps (5, 6, 13), subject-or-object-case (7, 8, 9, 11), who-or-whom (10), pronoun-agreement (12, 14, 15) | gaps/fixes |
+| B.6 Worksheet S. 33, Ex. 1 (public's, shareholders', children's, car buyers', months', its, Williams's / Williams', CEO's) | possessive-s, apostrophe-traps, pronoun-agreement | eigene Sätze: gaps |
+| B.6 Worksheet S. 33, Ex. 2 (Antezedenten 1-6) | subject-or-object-case, pronoun-agreement | gaps, examples |
+| B.6 Worksheet S. 33, Ex. 3 (Pronomen 1-10: as well as I, Renaldo and she, Sam, Tim and I, to ... and me, between you and me, We and they, as much as me, as tall as I, with whom / for whom, Whom do you trust) | subject-or-object-case, reflexive-pronouns, who-or-whom | gaps, fixes, examples |
+
+- B.3 Nr. 9 (than he) und 10 (Whom): formale Form für den Kurstest per hint; die umgangssprachliche Form steht in note.
+- B.3 Nr. 14: beide konsistenten Lösungen (his or her ... he or she / their ... they) gelten.
+
+## 4. Adjectives and Adverbs (`adjectives-and-adverbs`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| Einleitung: typischer deutscher Fehler; Adjektiv vs. Adverb (Tabelle) | adjective-or-adverb | compare, fixes |
+| 4.1 Use and position; linking verbs; Careful looked angry / angrily | adjective-or-adverb | form, note, gaps |
+| 4.1 Spelling -ful; negative prefixes; Rule of thumb im-/ir-/il- | negative-prefixes | groups, pairs, fixes |
+| 4.2 Adverb forms (-ly, -le, -ily, -ally, public, -ly-Adjektive, true/due/whole) | adverb-forms | form, exceptions, gaps |
+| 4.2 Special adverbs: good / well; gleiche Form; -ly mit anderer Bedeutung | adverb-forms, hard-or-hardly | alle |
+| 4.2 Position (vor dem Bezugswort, Satzadverb, Häufigkeit, Art und Weise) | adverb-position | alle |
+| 4.3 Comparison forms (inkl. zwei Formen, Komposita, worse off, fewer / less, closely) | comparison-forms | alle |
+| 4.3 Comparison structures | comparison-structures | alle |
+| 4.4 Order of adjectives | adjective-order | order, gaps, fixes |
+| 4.5 Common mistakes (12 Zeilen) | adjective-or-adverb, adverb-forms, negative-prefixes, hard-or-hardly, adverb-position, comparison-forms, comparison-structures | fixes |
+| Anhang B | - | kein eigener B-Abschnitt zu Kapitel 4 |
+
+## 5. Questions and Negatives (`questions-and-negatives`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| Einleitung: Hilfsverben (be, have, do, Modalverben) | questions-with-auxiliary | use |
+| 5.1 Sätze mit Hilfsverb (Verneinung, geschlossene / offene Frage) | questions-with-auxiliary | alle |
+| 5.2 do / does / did; have to / have = Vollverb; have got (BrE) | do-does-did | alle |
+| 5.3 be als einziges Verb; Subjektfragen vs. Objektfragen | subject-questions | alle |
+| 5.4 Short answers, question tags, negative questions | short-answers-and-tags | alle |
+| 5.4 Indirect questions; prepositions in questions | indirect-questions | alle |
+| 5.4 Other negative words | negative-words | alle |
+| 5.5 Statements as questions | negative-words | use, note |
+| 5.6 Common mistakes (8 Zeilen) | questions-with-auxiliary, do-does-did, subject-questions, indirect-questions | fixes |
+| Anhang B | - | kein eigener B-Abschnitt zu Kapitel 5 |
+
+## 6. Present Tenses (`present-tenses`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| 6.1 Overview: forms | present-simple, present-progressive | form |
+| 6.2 Present simple: Use, Form (-s, does), Signal words | present-simple | alle |
+| 6.3 Present progressive: Use (jetzt, vorübergehend, Veränderung, Plan), Form (-ing-Schreibung), Signal words | present-progressive | alle |
+| 6.2 / 6.3 Regel oder Ausnahme? (simple vs. progressive) | simple-or-progressive | compare, choices |
+| 6.4 State verbs (Gruppen) | state-verbs | groups, pairs |
+| 6.4 State verbs mit Handlungsbedeutung (have, think, taste ...) | state-or-action | alle |
+| 6.5 Common mistakes (9 Zeilen) | present-simple, present-progressive, simple-or-progressive, state-verbs | fixes |
+| B.4 Aufgaben 1, 3, 5, 6, 8, 11, 13, 14 (Present simple / progressive / state verbs) | simple-or-progressive (1, 3, 6, 11, 13), state-verbs (5, 8, 14) | gaps/fixes |
+| B.4 Aufgaben 2, 4, 7, 9, 10, 12, 15 (Present perfect) | siehe Kapitel Present Perfect | - |
+| B.6 Worksheet S. 34 (Present tenses, 25 Punkte) | present-simple, present-progressive, state-verbs, state-or-action; Perfekt-Punkte siehe Present Perfect | Regeln mit eigenen Sätzen |
+
+## 14. Commas (`commas`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| 14.1 Listen, FANBOYS | lists-and-fanboys | alle |
+| 14.1 Einleitende Elemente, Nebensatz zuerst | introductory-elements | alle |
+| 14.1 Zusatzinformation, Einschübe, Anrede, Tags, gleichrangige Adjektive | extra-information | alle |
+| 14.1 Zitate | quotes | alle |
+| 14.1 Daten, Zahlen, Orte, Briefe | dates-numbers-letters | alle |
+| 14.2 Wann kein Komma (Subjekt-Verb, Verb-Objekt, that, Nebensatz an zweiter Stelle, such as) | no-comma | alle |
+| 14.3 Ausnahme: starker Gegensatz (while / whereas, but still) | no-comma | note |
+| 14.4 Relativsätze: Komma oder nicht (Übersetzungen aus dem Unterricht) | relative-clauses | alle |
+| Common mistakes | - | Kapitel 14 hat keinen eigenen Common-mistakes-Abschnitt; typische Fehler stehen als fixes in allen Themen |

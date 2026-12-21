@@ -9,7 +9,7 @@ Der Auftrag ist in drei Teile gegliedert:
 | Teil | Inhalt | Stand |
 |---|---|---|
 | 1 | Technik (Server, Laden/Speichern, Oberfläche, eigene Grammatik entfernen, geführter Lernablauf) und 2 Beispielkapitel: „Present Tenses“, „Commas“ | umgesetzt |
-| 2 | Alle übrigen Kapitel nach dem Inhaltsplan unten, Irregular Verbs als Vokabelstapel | offen |
+| 2 | Zugang nur mit Hauptcode; alle übrigen Kapitel nach dem Inhaltsplan unten, Irregular Verbs als Vokabelstapel | in Arbeit (siehe „Stand Teil 2“) |
 | 3 | Abschluss (Durchsicht, Feinschliff, Doku) | offen |
 
 ## Ziel
@@ -35,8 +35,8 @@ Der Auftrag ist in drei Teile gegliedert:
   - `GET /api/grammar/chapter?id=…` – ein ganzes Kapitel
 - `checkLibraryAccess` (`api/_lib/grammarAccess.ts`, einzige Stelle für die Regel): Hauptcode bekommt Daten; Gast-Code 403 „Die Grammatik-Bibliothek ist nur mit dem Hauptcode verfügbar.“, außer `GRAMMAR_GUEST_ACCESS=true`; kein/falscher/abgelaufener Code 401. Ein späteres Bezahlmodell würde hier andocken. Kein `ANTHROPIC_API_KEY` nötig.
 - Die Kapitel-id wird nur im Katalog nachgeschlagen, nie als Dateipfad benutzt. Unbekannt → 404.
-- Die JSON-Dateien werden statisch importiert; Vercel bündelt sie dadurch in die Function.
-- Neues Kapitel: Datei anlegen, in `catalog.json` eintragen, in `api/_lib/grammarLibrary.ts` importieren, `version` erhöhen bei Änderungen. `npm run check:content` prüft alles.
+- Die Function liest die JSON-Dateien zur Laufzeit; Vercel bündelt sie über `includeFiles` in `vercel.json` mit.
+- Neues Kapitel: Datei anlegen und in `catalog.json` eintragen (kein Code nötig), `version` erhöhen bei Änderungen. `npm run check:content` prüft alles.
 
 ### Laden und Speichern
 
@@ -135,6 +135,10 @@ Themen sind Richtwerte (10–15 Minuten pro Thema); keine Regel aus dem Guide da
 1. Kapitel als `api/_content/grammar/<id>.json` anlegen (Format: [`grammar.schema.json`](grammar.schema.json)), im Katalog `catalog.json` eintragen (`id`, `title`, `order`, `section`, `mode`).
 2. Themen-ids nie ändern – sonst verlieren Lernende ihren Fortschritt. Bei jeder Änderung `version` erhöhen; die App bietet dann ein Update an.
 3. `npm run check:content` prüft: Schema, eindeutige ids, Katalog = Dateien, genau ein `___` pro Lücke, keine richtige Antwort unter den Optionen, Fehlersatz ≠ Lösung (mit `why`), keine doppelten Sätze, keine typografischen Apostrophe, Mindestmengen (Ausnahme nur mit Begründung in `minimumExceptions`, Feldname nennen) und was der Lerntyp braucht (compare: `compare` + 2 `choices`; memo: 4 `pairs` + `groups`; rule: 3 Fehlersätze). Läuft auch in `npm test`.
+
+Abdeckung des Leitfadens pro Kapitel: [`GRAMMATIK-ABDECKUNG.md`](GRAMMATIK-ABDECKUNG.md).
+
+Stand Teil 2 – fertig: Nouns, Articles, Pronouns and Possessives, Adjectives and Adverbs, Questions and Negatives (Paket 1). Offen: Paket 2–6 (Past Tenses bis Conditionals; Gerund bis Word Order; Capitalization bis Confused Words; Irregular Verbs; Extras).
 
 Stand Teil 1: **Present Tenses** (5 Themen: present simple, present progressive, simple or progressive, state verbs, state or action) und **Commas** (7 Themen, alle `rule` + `strict`; Lücken bewusst ersetzt durch Fehlersätze und A-oder-B).
 
