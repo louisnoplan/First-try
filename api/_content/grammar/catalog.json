@@ -43,6 +43,13 @@
       "mode": "grammar"
     },
     {
+      "id": "past-tenses",
+      "title": "Past Tenses",
+      "order": 7,
+      "section": "course",
+      "mode": "grammar"
+    },
+    {
       "id": "commas",
       "title": "Commas",
       "order": 14,

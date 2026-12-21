@@ -1,0 +1,1089 @@
+{
+  "format": "explain-it-grammar-library",
+  "id": "past-tenses",
+  "version": 1,
+  "title": "Past Tenses",
+  "language": "Englisch",
+  "topics": [
+    {
+      "id": "past-simple",
+      "learnType": "form",
+      "name": "Past simple: finished past time",
+      "use": "Use the past simple for an action or state completed at a specific time in the past, with little or no link to the present: a finished time (named or clearly meant), a sequence of finished actions, historical facts and people who are dead.",
+      "form": "regular: verb + -ed (asked, cancelled) / irregular: second form (went, ate, forgot - see Irregular Verbs) / be: was / were",
+      "signalWords": [
+        "... ago (vor ...)",
+        "last week / month / year",
+        "yesterday, the day before yesterday",
+        "the other day (neulich)",
+        "on / at + date, time",
+        "in + year / decade",
+        "What time ...? / When ...?",
+        "then, after that, when (time clause)"
+      ],
+      "note": "German vor + time = time + ago: vor zwei Tagen = two days ago. If there is no finished time and the result matters now, use the present perfect.",
+      "examples": [
+        {
+          "sentence": "They cancelled the flight two days ago.",
+          "translation": "Sie haben den Flug vor zwei Tagen gestrichen."
+        },
+        {
+          "sentence": "She walked up to his desk, said hello and introduced herself.",
+          "translation": "Sie ging zu seinem Schreibtisch, sagte Hallo und stellte sich vor."
+        },
+        {
+          "sentence": "The company went bankrupt in 2009.",
+          "translation": "Die Firma ging 2009 pleite."
+        },
+        {
+          "sentence": "I saw her the other day.",
+          "translation": "Ich habe sie neulich gesehen."
+        },
+        {
+          "sentence": "When the CEO arrived, we started.",
+          "translation": "Als die Chefin ankam, haben wir angefangen."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "We ___ the contract last Friday.",
+          "answer": [
+            "signed"
+          ],
+          "options": [
+            "have signed",
+            "sign"
+          ],
+          "hint": "(sign)"
+        },
+        {
+          "sentence": "The meeting ___ at 9 a.m. yesterday.",
+          "answer": [
+            "started",
+            "began"
+          ],
+          "options": [
+            "has started",
+            "starts"
+          ],
+          "hint": "(start)"
+        },
+        {
+          "sentence": "I ___ him at the trade fair two years ago.",
+          "answer": [
+            "met"
+          ],
+          "options": [
+            "have met",
+            "meet"
+          ],
+          "hint": "(meet)"
+        },
+        {
+          "sentence": "Steve Jobs ___ Apple in 1976.",
+          "answer": [
+            "founded",
+            "co-founded"
+          ],
+          "options": [
+            "has founded",
+            "found"
+          ],
+          "hint": "(found)"
+        },
+        {
+          "sentence": "What time ___ you leave the office yesterday?",
+          "answer": [
+            "did"
+          ],
+          "options": [
+            "have",
+            "do"
+          ]
+        },
+        {
+          "sentence": "We ___ a great time at the conference last week.",
+          "answer": [
+            "had"
+          ],
+          "options": [
+            "have had",
+            "have"
+          ],
+          "hint": "(have)"
+        },
+        {
+          "sentence": "She ___ to Madrid the day before yesterday.",
+          "answer": [
+            "flew"
+          ],
+          "options": [
+            "has flown",
+            "flied"
+          ],
+          "hint": "(fly)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich habe sie gestern gesehen.",
+          "answer": [
+            "I saw her yesterday."
+          ]
+        },
+        {
+          "de": "Wir haben uns vor zwei Jahren kennengelernt.",
+          "answer": [
+            "We met two years ago.",
+            "We got to know each other two years ago."
+          ]
+        },
+        {
+          "de": "Wann hast du angefangen?",
+          "answer": [
+            "When did you start?",
+            "When did you begin?"
+          ]
+        },
+        {
+          "de": "Letzte Woche war ich in London.",
+          "answer": [
+            "Last week I was in London.",
+            "I was in London last week.",
+            "Last week, I was in London."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "I have seen her yesterday.",
+          "correct": [
+            "I saw her yesterday."
+          ],
+          "why": "finished time -> past simple"
+        },
+        {
+          "wrong": "We have met in 2022.",
+          "correct": [
+            "We met in 2022."
+          ],
+          "why": "finished time -> past simple"
+        },
+        {
+          "wrong": "Before two days we met.",
+          "correct": [
+            "We met two days ago."
+          ],
+          "why": "German vor = ago after the time"
+        },
+        {
+          "wrong": "He has started a while ago but didn't finish yet.",
+          "correct": [
+            "He started a while ago but hasn't finished yet."
+          ],
+          "why": "a while ago -> past simple; not ... yet -> present perfect"
+        }
+      ]
+    },
+    {
+      "id": "past-simple-forms",
+      "learnType": "form",
+      "name": "Past simple: -ed spelling, negatives and questions",
+      "use": "Negatives and questions use did + base form. be uses was / were without did. Regular verbs add -ed with some spelling rules.",
+      "form": "negative: did not (didn't) + base form / question: did + subject + base form / be: was / were (no did) / spelling: agree -> agreed; try -> tried (but play -> played); stop -> stopped, plan -> planned, prefer -> preferred; BrE cancelled, travelled / AmE canceled, traveled",
+      "examples": [
+        {
+          "sentence": "We didn't hear back from the client.",
+          "translation": "Wir haben vom Kunden nichts gehört."
+        },
+        {
+          "sentence": "Did you sign the deal?",
+          "translation": "Hast du den Vertrag unterschrieben?"
+        },
+        {
+          "sentence": "Were you in the office last Wednesday?",
+          "translation": "Warst du letzten Mittwoch im Büro?"
+        },
+        {
+          "sentence": "It wasn't easy.",
+          "translation": "Es war nicht leicht."
+        },
+        {
+          "sentence": "They planned the launch carefully.",
+          "translation": "Sie haben den Launch sorgfältig geplant."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "We ___ the deadline - everything was on time.",
+          "answer": [
+            "kept"
+          ],
+          "options": [
+            "keeped",
+            "have kept"
+          ],
+          "hint": "(keep)"
+        },
+        {
+          "sentence": "She ___ to call him back.",
+          "answer": [
+            "tried"
+          ],
+          "options": [
+            "tryed",
+            "trieed"
+          ],
+          "hint": "(try)"
+        },
+        {
+          "sentence": "The bus ___ right in front of the office.",
+          "answer": [
+            "stopped"
+          ],
+          "options": [
+            "stoped",
+            "stopt"
+          ],
+          "hint": "(stop)"
+        },
+        {
+          "sentence": "They ___ the event because of the strike.",
+          "answer": [
+            "cancelled",
+            "canceled"
+          ],
+          "options": [
+            "cancel",
+            "canceld"
+          ],
+          "hint": "(cancel)"
+        },
+        {
+          "sentence": "He ___ have time for lunch.",
+          "answer": [
+            "didn't",
+            "did not"
+          ],
+          "options": [
+            "doesn't",
+            "hasn't"
+          ],
+          "hint": "(negative)"
+        },
+        {
+          "sentence": "___ you at the party on Saturday?",
+          "answer": [
+            "Were"
+          ],
+          "options": [
+            "Did",
+            "Was"
+          ],
+          "hint": "(be)"
+        },
+        {
+          "sentence": "We ___ golf with the clients after the meeting.",
+          "answer": [
+            "played"
+          ],
+          "options": [
+            "plaied",
+            "plaid"
+          ],
+          "hint": "(play)"
+        },
+        {
+          "sentence": "I ___ with you completely.",
+          "answer": [
+            "agreed"
+          ],
+          "options": [
+            "agreeed",
+            "agred"
+          ],
+          "hint": "(agree, past)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Wir haben den Vertrag nicht unterschrieben.",
+          "answer": [
+            "We didn't sign the contract.",
+            "We did not sign the contract."
+          ]
+        },
+        {
+          "de": "Hast du gestern angerufen?",
+          "answer": [
+            "Did you call yesterday?",
+            "Did you phone yesterday?",
+            "Did you ring yesterday?"
+          ]
+        },
+        {
+          "de": "Es war nicht teuer.",
+          "answer": [
+            "It wasn't expensive.",
+            "It was not expensive."
+          ]
+        },
+        {
+          "de": "Sie hat es versucht.",
+          "answer": [
+            "She tried.",
+            "She tried it.",
+            "She has tried.",
+            "She's tried."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "We did not signed the contract.",
+          "correct": [
+            "We did not sign the contract."
+          ],
+          "why": "did + base form"
+        },
+        {
+          "wrong": "Did you signed the deal?",
+          "correct": [
+            "Did you sign the deal?"
+          ],
+          "why": "did + base form"
+        },
+        {
+          "wrong": "Did you were at home?",
+          "correct": [
+            "Were you at home?"
+          ],
+          "why": "be: was / were, no did"
+        },
+        {
+          "wrong": "They planed the trip.",
+          "correct": [
+            "They planned the trip."
+          ],
+          "why": "double the consonant after a short stressed vowel"
+        }
+      ]
+    },
+    {
+      "id": "past-progressive",
+      "learnType": "form",
+      "name": "Past progressive",
+      "use": "Use the past progressive for an action in progress at a certain time in the past, for a background action interrupted by a shorter one, and for two actions in progress at the same time.",
+      "form": "was / were + -ing. Negative: wasn't / weren't + -ing. Question: Were you working?",
+      "signalWords": [
+        "while",
+        "when",
+        "as",
+        "at that moment",
+        "at 5 o'clock yesterday",
+        "all morning"
+      ],
+      "note": "State verbs normally stay in the past simple: I knew (not I was knowing).",
+      "examples": [
+        {
+          "sentence": "At 9 a.m. yesterday we were still negotiating.",
+          "translation": "Gestern um 9 Uhr haben wir noch verhandelt."
+        },
+        {
+          "sentence": "I was preparing the slides when the client called.",
+          "translation": "Ich bereitete gerade die Folien vor, als der Kunde anrief."
+        },
+        {
+          "sentence": "While I was checking the figures, my colleague was writing the summary.",
+          "translation": "Während ich die Zahlen prüfte, schrieb meine Kollegin die Zusammenfassung."
+        },
+        {
+          "sentence": "It was raining all morning.",
+          "translation": "Es hat den ganzen Vormittag geregnet."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "At 8 p.m. last night I ___ an important email.",
+          "answer": [
+            "was writing"
+          ],
+          "options": [
+            "wrote",
+            "were writing"
+          ],
+          "hint": "(write)"
+        },
+        {
+          "sentence": "They ___ lunch when the fire alarm went off.",
+          "answer": [
+            "were having"
+          ],
+          "options": [
+            "had",
+            "was having"
+          ],
+          "hint": "(have)"
+        },
+        {
+          "sentence": "While she ___ the report, her phone rang twice.",
+          "answer": [
+            "was reading"
+          ],
+          "options": [
+            "read",
+            "is reading"
+          ],
+          "hint": "(read)"
+        },
+        {
+          "sentence": "What ___ you doing at ten o'clock yesterday?",
+          "answer": [
+            "were"
+          ],
+          "options": [
+            "did",
+            "was"
+          ]
+        },
+        {
+          "sentence": "We ___ paying attention, so we missed the point.",
+          "answer": [
+            "weren't",
+            "were not"
+          ],
+          "options": [
+            "didn't",
+            "wasn't"
+          ],
+          "hint": "(negative)"
+        },
+        {
+          "sentence": "I ___ the answer, but I was too nervous to say it.",
+          "answer": [
+            "knew"
+          ],
+          "options": [
+            "was knowing",
+            "knowed"
+          ],
+          "hint": "(know)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich habe gerade telefoniert, als du kamst.",
+          "answer": [
+            "I was on the phone when you came.",
+            "I was phoning when you came.",
+            "I was talking on the phone when you came.",
+            "I was on the phone when you arrived.",
+            "I was making a phone call when you arrived.",
+            "I was making a phone call when you came."
+          ]
+        },
+        {
+          "de": "Was hast du gestern um acht gemacht?",
+          "answer": [
+            "What were you doing at eight yesterday?",
+            "What were you doing yesterday at eight?"
+          ]
+        },
+        {
+          "de": "Es regnete den ganzen Tag.",
+          "answer": [
+            "It was raining all day.",
+            "It rained all day."
+          ]
+        },
+        {
+          "de": "Während er schlief, arbeitete sie.",
+          "answer": [
+            "While he was sleeping, she was working.",
+            "While he slept, she worked.",
+            "While he was sleeping, she worked."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "I was knowing the answer.",
+          "correct": [
+            "I knew the answer."
+          ],
+          "why": "state verb"
+        },
+        {
+          "wrong": "At 10 a.m. yesterday we negotiated still.",
+          "correct": [
+            "At 10 a.m. yesterday we were still negotiating."
+          ],
+          "why": "in progress at a past time"
+        },
+        {
+          "wrong": "While I checked the figures, the phone was ringing.",
+          "correct": [
+            "While I was checking the figures, the phone rang."
+          ],
+          "why": "background = progressive, short action = simple"
+        }
+      ]
+    },
+    {
+      "id": "simple-or-progressive-past",
+      "learnType": "compare",
+      "name": "Was doing or did? Background and event",
+      "use": "The past progressive sets the scene (what was going on); the past simple tells what happened - the short action that interrupts, or the next step in a sequence.",
+      "form": "background: was / were + -ing / event: past simple. When I arrived, the meeting started (after I arrived). When I arrived, the meeting was starting (it was just beginning).",
+      "compare": {
+        "a": {
+          "label": "Background (in progress)",
+          "sentence": "I was preparing the slides when the client called.",
+          "translation": "Ich bereitete gerade die Folien vor, als der Kunde anrief."
+        },
+        "b": {
+          "label": "Sequence of events",
+          "sentence": "When the client called, I prepared the slides.",
+          "translation": "Als der Kunde anrief, bereitete ich (daraufhin) die Folien vor."
+        },
+        "difference": "Was the action already going on? -> was / were + -ing. Did it happen next, one after the other? -> past simple."
+      },
+      "examples": [
+        {
+          "sentence": "We were having dinner when the power went out.",
+          "translation": "Wir aßen gerade zu Abend, als der Strom ausfiel."
+        },
+        {
+          "sentence": "She opened the door, looked around and left.",
+          "translation": "Sie öffnete die Tür, sah sich um und ging."
+        },
+        {
+          "sentence": "When I arrived, the meeting started.",
+          "translation": "Als ich ankam, begann das Meeting."
+        },
+        {
+          "sentence": "As I was walking to work, I saw an accident.",
+          "translation": "Als ich zur Arbeit ging, sah ich einen Unfall."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "I ___ my emails when the boss came in.",
+          "answer": [
+            "was checking"
+          ],
+          "options": [
+            "checked",
+            "have checked"
+          ],
+          "hint": "(check)"
+        },
+        {
+          "sentence": "When the boss came in, everybody ___ up.",
+          "answer": [
+            "stood"
+          ],
+          "options": [
+            "was standing",
+            "has stood"
+          ],
+          "hint": "(stand - reaction)"
+        },
+        {
+          "sentence": "The phone ___ while I was talking to the client.",
+          "answer": [
+            "rang"
+          ],
+          "options": [
+            "was ringing",
+            "has rung"
+          ],
+          "hint": "(ring - short action)"
+        },
+        {
+          "sentence": "She was driving to the airport when she ___ the news.",
+          "answer": [
+            "heard"
+          ],
+          "options": [
+            "was hearing",
+            "has heard"
+          ],
+          "hint": "(hear)"
+        },
+        {
+          "sentence": "When I arrived, the meeting ___.",
+          "answer": [
+            "started"
+          ],
+          "options": [
+            "has started",
+            "starts"
+          ],
+          "hint": "(start - one event after the other)"
+        },
+        {
+          "sentence": "Sorry, I didn't answer - I ___ a shower.",
+          "answer": [
+            "was having"
+          ],
+          "options": [
+            "had",
+            "have had"
+          ],
+          "hint": "(have - in progress)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich arbeitete gerade, als er anrief.",
+          "answer": [
+            "I was working when he called.",
+            "I was working when he phoned.",
+            "I was working when he rang."
+          ]
+        },
+        {
+          "de": "Als sie ankam, fing das Meeting an.",
+          "answer": [
+            "When she arrived, the meeting started.",
+            "When she arrived, the meeting began."
+          ]
+        },
+        {
+          "de": "Wir haben gerade gegessen, als das Telefon klingelte.",
+          "answer": [
+            "We were eating when the phone rang.",
+            "We were having dinner when the phone rang.",
+            "We were having lunch when the phone rang."
+          ]
+        },
+        {
+          "de": "Er stand auf und ging.",
+          "answer": [
+            "He stood up and left.",
+            "He got up and left.",
+            "He stood up and went."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "When I was arriving, the meeting started.",
+          "correct": [
+            "When I arrived, the meeting started.",
+            "When I arrived, the meeting had started."
+          ],
+          "why": "short action = past simple; earlier action = past perfect"
+        },
+        {
+          "wrong": "I watched TV when my sister was calling.",
+          "correct": [
+            "I was watching TV when my sister called."
+          ],
+          "why": "background = progressive, short action = simple"
+        },
+        {
+          "wrong": "While we drove home, it was starting to snow.",
+          "correct": [
+            "While we were driving home, it started to snow."
+          ],
+          "why": "background = progressive, short action = simple"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "When I arrived, the meeting ___ already.",
+          "options": [
+            "had started",
+            "was starting"
+          ],
+          "answer": "had started",
+          "why": "earlier action -> past perfect",
+          "reasons": [
+            "in progress at that moment"
+          ]
+        },
+        {
+          "sentence": "I ___ to music when the doorbell rang.",
+          "options": [
+            "was listening",
+            "listened"
+          ],
+          "answer": "was listening",
+          "why": "background action -> past progressive",
+          "reasons": [
+            "short finished action"
+          ]
+        },
+        {
+          "sentence": "He ___ the email and then called his boss.",
+          "options": [
+            "read",
+            "was reading"
+          ],
+          "answer": "read",
+          "why": "sequence of finished actions -> past simple",
+          "reasons": [
+            "background action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "past-perfect",
+      "learnType": "form",
+      "name": "Past perfect: the past of the past",
+      "use": "The past perfect shows that something happened before another past event. Use it only when the order of events matters or is not clear from the context.",
+      "form": "had + past participle (all persons): I had signed, she had left. Negative: hadn't + past participle. Question: Had you met him before? Progressive: had been + -ing.",
+      "signalWords": [
+        "already",
+        "before",
+        "after",
+        "by the time",
+        "until",
+        "when (= after)",
+        "never ... before",
+        "just"
+      ],
+      "note": "The past perfect also appears in the third conditional and in reported speech.",
+      "examples": [
+        {
+          "sentence": "When I arrived, the meeting had already started.",
+          "translation": "Als ich ankam, hatte das Meeting schon angefangen."
+        },
+        {
+          "sentence": "We lost the client because we had missed two deadlines.",
+          "translation": "Wir haben den Kunden verloren, weil wir zwei Fristen verpasst hatten."
+        },
+        {
+          "sentence": "By the time the bank reacted, the share price had fallen by 40%.",
+          "translation": "Als die Bank reagierte, war der Aktienkurs um 40 % gefallen."
+        },
+        {
+          "sentence": "We had been waiting for an hour when the train finally came.",
+          "translation": "Wir hatten eine Stunde gewartet, als der Zug endlich kam."
+        },
+        {
+          "sentence": "I had never seen such a big warehouse before.",
+          "translation": "Ich hatte noch nie so ein großes Lager gesehen."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "By the time we got to the airport, the plane ___.",
+          "answer": [
+            "had left"
+          ],
+          "options": [
+            "left",
+            "has left"
+          ],
+          "hint": "(leave)"
+        },
+        {
+          "sentence": "She was nervous because she ___ a presentation before.",
+          "answer": [
+            "had never given",
+            "hadn't given",
+            "had not given"
+          ],
+          "options": [
+            "never gave",
+            "has never given"
+          ],
+          "hint": "(never give)"
+        },
+        {
+          "sentence": "We ___ for two hours when the client finally arrived.",
+          "answer": [
+            "had been waiting"
+          ],
+          "options": [
+            "have been waiting",
+            "were waited"
+          ],
+          "hint": "(wait - progressive)"
+        },
+        {
+          "sentence": "___ you met her before the interview?",
+          "answer": [
+            "Had"
+          ],
+          "options": [
+            "Have",
+            "Did"
+          ]
+        },
+        {
+          "sentence": "After he ___ the contract, he sent it back.",
+          "answer": [
+            "had signed"
+          ],
+          "options": [
+            "has signed",
+            "was signing"
+          ],
+          "hint": "(sign)"
+        },
+        {
+          "sentence": "The shop was closed because the owner ___ on holiday.",
+          "answer": [
+            "had gone"
+          ],
+          "options": [
+            "has gone",
+            "had went"
+          ],
+          "hint": "(go)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Als ich ankam, war er schon gegangen.",
+          "answer": [
+            "When I arrived, he had already left.",
+            "When I arrived, he had already gone.",
+            "When I got there, he had already left.",
+            "When I got there, he had already gone."
+          ]
+        },
+        {
+          "de": "Ich hatte ihn noch nie gesehen.",
+          "answer": [
+            "I had never seen him.",
+            "I had never seen him before.",
+            "I'd never seen him before.",
+            "I'd never seen him."
+          ]
+        },
+        {
+          "de": "Sie hatte den Bericht schon geschrieben.",
+          "answer": [
+            "She had already written the report.",
+            "She'd already written the report."
+          ]
+        },
+        {
+          "de": "Wir hatten zwei Stunden gewartet.",
+          "answer": [
+            "We had waited for two hours.",
+            "We had been waiting for two hours.",
+            "We had waited two hours.",
+            "We'd been waiting for two hours."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "When I arrived, the train already left.",
+          "correct": [
+            "When I arrived, the train had already left."
+          ],
+          "why": "earlier past action -> past perfect"
+        },
+        {
+          "wrong": "She had went home before the call.",
+          "correct": [
+            "She had gone home before the call."
+          ],
+          "why": "had + past participle"
+        },
+        {
+          "wrong": "We lost the deal because we have made mistakes.",
+          "correct": [
+            "We lost the deal because we had made mistakes."
+          ],
+          "why": "earlier past -> past perfect, not present perfect"
+        }
+      ]
+    },
+    {
+      "id": "used-to-and-would",
+      "learnType": "compare",
+      "name": "Past habits: used to and would",
+      "use": "used to + base form: a past habit or state that is no longer true. would + base form: a repeated past action (not a state), more literary.",
+      "form": "used to + base form / didn't use to + base form / Did ... use to + base form? / would + base form (actions only)",
+      "note": "Do not confuse with be / get used to + -ing (= be accustomed to): I'm used to working late. (see Gerund and Infinitive)",
+      "compare": {
+        "a": {
+          "label": "State or habit (no longer true)",
+          "sentence": "The firm used to be the market leader.",
+          "translation": "Die Firma war früher Marktführer."
+        },
+        "b": {
+          "label": "Repeated action (story style)",
+          "sentence": "Every Friday, the boss would take us out for lunch.",
+          "translation": "Jeden Freitag lud uns der Chef zum Mittagessen ein."
+        },
+        "difference": "For states (be, have, know, live) only used to. For repeated actions both are possible; would sounds more literary."
+      },
+      "examples": [
+        {
+          "sentence": "I used to work in sales.",
+          "translation": "Früher habe ich im Vertrieb gearbeitet."
+        },
+        {
+          "sentence": "We didn't use to have a compliance team.",
+          "translation": "Früher hatten wir kein Compliance-Team."
+        },
+        {
+          "sentence": "Did you use to live in Munich?",
+          "translation": "Hast du früher in München gewohnt?"
+        },
+        {
+          "sentence": "On Sundays my grandfather would read the paper for hours.",
+          "translation": "Sonntags las mein Großvater stundenlang Zeitung."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "I ___ to smoke, but I stopped years ago.",
+          "answer": [
+            "used"
+          ],
+          "options": [
+            "use",
+            "was used"
+          ],
+          "hint": "(use to)"
+        },
+        {
+          "sentence": "We didn't ___ to have an HR department.",
+          "answer": [
+            "use"
+          ],
+          "options": [
+            "used",
+            "using"
+          ],
+          "hint": "(use to - negative)"
+        },
+        {
+          "sentence": "___ you use to work for a bank?",
+          "answer": [
+            "Did"
+          ],
+          "options": [
+            "Were",
+            "Do"
+          ]
+        },
+        {
+          "sentence": "This building ___ to be a factory.",
+          "answer": [
+            "used"
+          ],
+          "options": [
+            "use",
+            "would"
+          ],
+          "hint": "(state)"
+        },
+        {
+          "sentence": "Every summer we ___ visit our grandparents in Kiel.",
+          "answer": [
+            "would",
+            "used to"
+          ],
+          "options": [
+            "are used to",
+            "use to"
+          ],
+          "hint": "(repeated past action)"
+        },
+        {
+          "sentence": "She ___ have long hair when she was a student.",
+          "answer": [
+            "used to"
+          ],
+          "options": [
+            "would",
+            "was used to"
+          ],
+          "hint": "(state - no longer true)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Früher habe ich in Berlin gewohnt.",
+          "answer": [
+            "I used to live in Berlin."
+          ]
+        },
+        {
+          "de": "Er hat früher nicht geraucht.",
+          "answer": [
+            "He didn't use to smoke.",
+            "He did not use to smoke.",
+            "He never used to smoke."
+          ]
+        },
+        {
+          "de": "Hast du früher Fußball gespielt?",
+          "answer": [
+            "Did you use to play football?",
+            "Did you use to play soccer?"
+          ]
+        },
+        {
+          "de": "Das war früher eine Bank.",
+          "answer": [
+            "That used to be a bank.",
+            "This used to be a bank.",
+            "It used to be a bank."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "I use to work in sales, but now I work in marketing.",
+          "correct": [
+            "I used to work in sales, but now I work in marketing."
+          ],
+          "why": "used to + base form"
+        },
+        {
+          "wrong": "We didn't used to have an office.",
+          "correct": [
+            "We didn't use to have an office."
+          ],
+          "why": "didn't use to"
+        },
+        {
+          "wrong": "This building would be a hotel.",
+          "correct": [
+            "This building used to be a hotel."
+          ],
+          "why": "states: only used to"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "I ___ live in Hamburg.",
+          "options": [
+            "used to",
+            "would"
+          ],
+          "answer": "used to",
+          "why": "live is a state -> only used to",
+          "reasons": [
+            "would: repeated actions only"
+          ]
+        },
+        {
+          "sentence": "When I was a trainee, I ___ working late.",
+          "options": [
+            "got used to",
+            "used to"
+          ],
+          "answer": "got used to",
+          "why": "got used to + -ing = became accustomed to",
+          "reasons": [
+            "used to + base form: past habit"
+          ]
+        }
+      ]
+    }
+  ]
+}
