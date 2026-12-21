@@ -1,0 +1,1130 @@
+{
+  "format": "explain-it-grammar-library",
+  "id": "questions-and-negatives",
+  "version": 1,
+  "title": "Questions and Negatives",
+  "language": "Englisch",
+  "topics": [
+    {
+      "id": "questions-with-auxiliary",
+      "learnType": "form",
+      "name": "Questions and negatives with an auxiliary",
+      "use": "English needs an auxiliary (be, have, do, will, would, can, could, shall, should, may, might, must) to make a question or a negative. If the sentence already has one, use it.",
+      "form": "negative: auxiliary + not (isn't, hasn't, won't, shouldn't) / closed question: auxiliary + subject + main verb? / open question: question word + auxiliary + subject + main verb?",
+      "note": "Put not directly after the first auxiliary: She has not been told.",
+      "examples": [
+        {
+          "sentence": "Stan isn't leaving.",
+          "translation": "Stan geht nicht."
+        },
+        {
+          "sentence": "Has Lynn succeeded?",
+          "translation": "Hat Lynn Erfolg gehabt?"
+        },
+        {
+          "sentence": "How will you benefit from the deal?",
+          "translation": "Wie wirst du von dem Geschäft profitieren?"
+        },
+        {
+          "sentence": "Why should they hurry?",
+          "translation": "Warum sollten sie sich beeilen?"
+        },
+        {
+          "sentence": "The client hasn't been informed yet.",
+          "translation": "Der Kunde wurde noch nicht informiert."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "___ you help me with the slides?",
+          "answer": [
+            "Can",
+            "Could",
+            "Will",
+            "Would"
+          ],
+          "options": [
+            "Do",
+            "Does"
+          ]
+        },
+        {
+          "sentence": "Our team ___ coming to the fair.",
+          "answer": [
+            "isn't",
+            "is not"
+          ],
+          "options": [
+            "doesn't",
+            "don't"
+          ],
+          "hint": "(be - negative)"
+        },
+        {
+          "sentence": "Where ___ she worked before?",
+          "answer": [
+            "has"
+          ],
+          "options": [
+            "does",
+            "did"
+          ],
+          "hint": "(present perfect)"
+        },
+        {
+          "sentence": "We ___ finish the project by Friday.",
+          "answer": [
+            "won't",
+            "will not"
+          ],
+          "options": [
+            "don't",
+            "aren't"
+          ],
+          "hint": "(will - negative)"
+        },
+        {
+          "sentence": "___ they be informed about the changes?",
+          "answer": [
+            "Should"
+          ],
+          "options": [
+            "Do",
+            "Are"
+          ],
+          "hint": "(should)"
+        },
+        {
+          "sentence": "Why ___ you calling the supplier?",
+          "answer": [
+            "are"
+          ],
+          "options": [
+            "do",
+            "have"
+          ],
+          "hint": "(present progressive)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Kannst du mir helfen?",
+          "answer": [
+            "Can you help me?",
+            "Could you help me?"
+          ]
+        },
+        {
+          "de": "Wo hast du gearbeitet?",
+          "answer": [
+            "Where did you work?",
+            "Where have you worked?"
+          ]
+        },
+        {
+          "de": "Sie wird nicht kommen.",
+          "answer": [
+            "She won't come.",
+            "She will not come.",
+            "She isn't coming.",
+            "She is not coming.",
+            "She's not coming."
+          ]
+        },
+        {
+          "de": "Warum sollten wir warten?",
+          "answer": [
+            "Why should we wait?"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Do you can help me?",
+          "correct": [
+            "Can you help me?"
+          ],
+          "why": "modal = auxiliary, no do"
+        },
+        {
+          "wrong": "Where you are going?",
+          "correct": [
+            "Where are you going?"
+          ],
+          "why": "auxiliary before the subject"
+        },
+        {
+          "wrong": "Does she can drive?",
+          "correct": [
+            "Can she drive?"
+          ],
+          "why": "modal = auxiliary, no do"
+        },
+        {
+          "wrong": "We not will accept this offer.",
+          "correct": [
+            "We will not accept this offer."
+          ],
+          "why": "not after the auxiliary"
+        }
+      ],
+      "order": [
+        {
+          "sentence": "When is the new manager starting?",
+          "de": "Wann fängt die neue Managerin an?"
+        },
+        {
+          "sentence": "Has the client signed the contract?",
+          "de": "Hat der Kunde den Vertrag unterschrieben?"
+        },
+        {
+          "sentence": "How will the change affect our team?",
+          "de": "Wie wird die Änderung unser Team betreffen?"
+        },
+        {
+          "sentence": "We should not wait any longer.",
+          "de": "Wir sollten nicht länger warten."
+        }
+      ]
+    },
+    {
+      "id": "do-does-did",
+      "learnType": "form",
+      "name": "No auxiliary? Use do / does / did",
+      "use": "If the sentence has no auxiliary, add do, does or did and use the base form of the main verb. The -s or the past form moves to do.",
+      "form": "She works -> She doesn't work. / Does she work? / Dan made coffee -> Did Dan make coffee? / Where did Dan make coffee?",
+      "note": "have to and have (= possess) are main verbs and need do: We don't have to ... / Do you have a budget? BrE also: Have you got a minute? I haven't got time.",
+      "examples": [
+        {
+          "sentence": "This doesn't mean more work.",
+          "translation": "Das bedeutet nicht mehr Arbeit."
+        },
+        {
+          "sentence": "Did Jodi do it right?",
+          "translation": "Hat Jodi es richtig gemacht?"
+        },
+        {
+          "sentence": "Do we have to save money?",
+          "translation": "Müssen wir Geld sparen?"
+        },
+        {
+          "sentence": "Why does this mean more work?",
+          "translation": "Warum bedeutet das mehr Arbeit?"
+        },
+        {
+          "sentence": "Have you got a minute?",
+          "translation": "Hast du eine Minute?"
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "He ___ work here any more.",
+          "answer": [
+            "doesn't",
+            "does not"
+          ],
+          "options": [
+            "don't",
+            "isn't"
+          ],
+          "hint": "(do / does - negative)"
+        },
+        {
+          "sentence": "___ you go to the conference last year?",
+          "answer": [
+            "Did"
+          ],
+          "options": [
+            "Do",
+            "Were"
+          ]
+        },
+        {
+          "sentence": "Where ___ your sister live?",
+          "answer": [
+            "does"
+          ],
+          "options": [
+            "do",
+            "is"
+          ],
+          "hint": "(do / does)"
+        },
+        {
+          "sentence": "We ___ have to come in on Friday.",
+          "answer": [
+            "don't",
+            "do not"
+          ],
+          "options": [
+            "haven't",
+            "doesn't"
+          ],
+          "hint": "(do / does - negative)"
+        },
+        {
+          "sentence": "Did they ___ the invoice?",
+          "answer": [
+            "pay"
+          ],
+          "options": [
+            "paid",
+            "pays"
+          ],
+          "hint": "(pay)"
+        },
+        {
+          "sentence": "___ you have a budget for this?",
+          "answer": [
+            "Do"
+          ],
+          "options": [
+            "Have",
+            "Are"
+          ],
+          "hint": "(do / have - AmE and BrE)"
+        },
+        {
+          "sentence": "She didn't ___ the email.",
+          "answer": [
+            "read"
+          ],
+          "options": [
+            "reads",
+            "readed"
+          ],
+          "hint": "(read)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Er arbeitet nicht hier.",
+          "answer": [
+            "He doesn't work here.",
+            "He does not work here."
+          ]
+        },
+        {
+          "de": "Hast du ihn gestern gesehen?",
+          "answer": [
+            "Did you see him yesterday?"
+          ]
+        },
+        {
+          "de": "Wir müssen nicht warten.",
+          "answer": [
+            "We don't have to wait.",
+            "We do not have to wait.",
+            "We needn't wait.",
+            "We don't need to wait.",
+            "We do not need to wait."
+          ]
+        },
+        {
+          "de": "Wo wohnt sie?",
+          "answer": [
+            "Where does she live?"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "He doesn't works here.",
+          "correct": [
+            "He doesn't work here."
+          ],
+          "why": "-s moves to does"
+        },
+        {
+          "wrong": "Did you went there?",
+          "correct": [
+            "Did you go there?"
+          ],
+          "why": "past form moves to did"
+        },
+        {
+          "wrong": "I not agree.",
+          "correct": [
+            "I don't agree.",
+            "I do not agree."
+          ],
+          "why": "negative needs an auxiliary"
+        },
+        {
+          "wrong": "Are you agree?",
+          "correct": [
+            "Do you agree?"
+          ],
+          "why": "agree is a main verb, not an adjective"
+        },
+        {
+          "wrong": "We haven't to pay now.",
+          "correct": [
+            "We don't have to pay now.",
+            "We do not have to pay now."
+          ],
+          "why": "have to is a main verb -> do"
+        }
+      ],
+      "order": [
+        {
+          "sentence": "Where did you buy that laptop?",
+          "de": "Wo hast du den Laptop gekauft?"
+        },
+        {
+          "sentence": "Does the price include shipping?",
+          "de": "Ist der Versand im Preis enthalten?"
+        },
+        {
+          "sentence": "We don't have to change the plan.",
+          "de": "Wir müssen den Plan nicht ändern."
+        },
+        {
+          "sentence": "Why did the supplier cancel the order?",
+          "de": "Warum hat der Lieferant die Bestellung storniert?"
+        }
+      ]
+    },
+    {
+      "id": "subject-questions",
+      "learnType": "compare",
+      "name": "No do: be alone and subject questions",
+      "use": "There are only two situations without do: 1. a simple form of be is the only verb. 2. the question word asks about the subject - then use normal statement word order.",
+      "form": "be: Is Anna ambitious? / Were they on time? subject question: Who likes her team? (Someone likes her team.) object question: Who does Muriel like? (Muriel likes someone.)",
+      "compare": {
+        "a": {
+          "label": "Subject question (no do)",
+          "sentence": "Who called the client?",
+          "translation": "Wer hat den Kunden angerufen?"
+        },
+        "b": {
+          "label": "Object question (with do)",
+          "sentence": "Who did the client call?",
+          "translation": "Wen hat der Kunde angerufen?"
+        },
+        "difference": "Does the question word replace the subject of the answer (Someone called ...)? -> no do. Does it replace the object (The client called someone)? -> do / does / did."
+      },
+      "examples": [
+        {
+          "sentence": "Is Anna ambitious?",
+          "translation": "Ist Anna ehrgeizig?"
+        },
+        {
+          "sentence": "Were they on time?",
+          "translation": "Waren sie pünktlich?"
+        },
+        {
+          "sentence": "What shocked the investors?",
+          "translation": "Was hat die Investoren schockiert?"
+        },
+        {
+          "sentence": "What has changed since last year?",
+          "translation": "Was hat sich seit letztem Jahr geändert?"
+        },
+        {
+          "sentence": "Who did the report criticise?",
+          "translation": "Wen hat der Bericht kritisiert?"
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Who ___ the meeting yesterday?",
+          "answer": [
+            "organised",
+            "organized"
+          ],
+          "options": [
+            "did organise",
+            "organise"
+          ],
+          "hint": "(organise - past; subject question)"
+        },
+        {
+          "sentence": "Who ___ you meet at the fair?",
+          "answer": [
+            "did"
+          ],
+          "options": [
+            "has",
+            "was"
+          ],
+          "hint": "(object question, past)"
+        },
+        {
+          "sentence": "What ___ next?",
+          "answer": [
+            "happened"
+          ],
+          "options": [
+            "did happen",
+            "happens"
+          ],
+          "hint": "(happen - past; subject question)"
+        },
+        {
+          "sentence": "___ the presentation interesting?",
+          "answer": [
+            "Was"
+          ],
+          "options": [
+            "Did",
+            "Had"
+          ],
+          "hint": "(be, past)"
+        },
+        {
+          "sentence": "Which team ___ the best results?",
+          "answer": [
+            "has",
+            "had"
+          ],
+          "options": [
+            "does have",
+            "do"
+          ],
+          "hint": "(have - possess)"
+        },
+        {
+          "sentence": "What ___ you think of the offer?",
+          "answer": [
+            "do"
+          ],
+          "options": [
+            "are",
+            "have"
+          ],
+          "hint": "(think, present simple)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Wer hat das gesagt?",
+          "answer": [
+            "Who said that?",
+            "Who said this?",
+            "Who has said that?"
+          ]
+        },
+        {
+          "de": "Wen hast du angerufen?",
+          "answer": [
+            "Who did you call?",
+            "Whom did you call?",
+            "Who have you called?",
+            "Who did you phone?",
+            "Whom have you called?"
+          ]
+        },
+        {
+          "de": "Was ist passiert?",
+          "answer": [
+            "What happened?",
+            "What has happened?",
+            "What's happened?"
+          ]
+        },
+        {
+          "de": "Bist du müde?",
+          "answer": [
+            "Are you tired?"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Who did call you?",
+          "correct": [
+            "Who called you?"
+          ],
+          "why": "subject question: no do"
+        },
+        {
+          "wrong": "What did happen at the meeting?",
+          "correct": [
+            "What happened at the meeting?"
+          ],
+          "why": "subject question: no do"
+        },
+        {
+          "wrong": "Do you are ready?",
+          "correct": [
+            "Are you ready?"
+          ],
+          "why": "be alone: no do"
+        },
+        {
+          "wrong": "Who did send this parcel?",
+          "correct": [
+            "Who sent this parcel?"
+          ],
+          "why": "subject question: no do"
+        }
+      ],
+      "choices": [
+        {
+          "sentence": "Who ___ the contract?",
+          "options": [
+            "signed",
+            "did sign"
+          ],
+          "answer": "signed",
+          "why": "who = subject -> no do",
+          "reasons": [
+            "who = object -> do / does / did"
+          ]
+        },
+        {
+          "sentence": "Who ___ the manager hire?",
+          "options": [
+            "did",
+            "has"
+          ],
+          "answer": "did",
+          "why": "who = object (the manager hired someone) -> did",
+          "reasons": [
+            "who = subject -> no do"
+          ]
+        },
+        {
+          "sentence": "___ she happy with the result?",
+          "options": [
+            "Is",
+            "Does"
+          ],
+          "answer": "Is",
+          "why": "be is the only verb -> no do",
+          "reasons": [
+            "main verb -> do"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short-answers-and-tags",
+      "learnType": "form",
+      "name": "Short answers, question tags, negative questions",
+      "use": "Short answers and question tags repeat the auxiliary, not the main verb. A positive sentence gets a negative tag; a negative sentence gets a positive tag. Negative questions express surprise or expect yes.",
+      "form": "Do you agree? - Yes, I do. / No, I don't. / Has she signed? - Yes, she has. / It's late, isn't it? / You don't mind, do you? / She signed, didn't she? / Didn't you get my email?",
+      "note": "I am -> aren't I? (I'm right, aren't I?). Let's ... -> shall we?",
+      "examples": [
+        {
+          "sentence": "Do you agree? - Yes, I do.",
+          "translation": "Bist du einverstanden? - Ja."
+        },
+        {
+          "sentence": "It's late, isn't it?",
+          "translation": "Es ist spät, oder?"
+        },
+        {
+          "sentence": "You don't mind, do you?",
+          "translation": "Es macht dir nichts aus, oder?"
+        },
+        {
+          "sentence": "She signed, didn't she?",
+          "translation": "Sie hat unterschrieben, oder?"
+        },
+        {
+          "sentence": "Isn't this the final version?",
+          "translation": "Ist das nicht die endgültige Version?"
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Has the parcel arrived? - Yes, it ___.",
+          "answer": [
+            "has"
+          ],
+          "options": [
+            "did",
+            "is"
+          ],
+          "hint": "(short answer)"
+        },
+        {
+          "sentence": "Do you work here? - No, I ___.",
+          "answer": [
+            "don't",
+            "do not"
+          ],
+          "options": [
+            "am not",
+            "haven't"
+          ],
+          "hint": "(short answer)"
+        },
+        {
+          "sentence": "The meeting starts at ten, ___ it?",
+          "answer": [
+            "doesn't"
+          ],
+          "options": [
+            "isn't",
+            "don't"
+          ],
+          "hint": "(question tag)"
+        },
+        {
+          "sentence": "You haven't seen my keys, ___ you?",
+          "answer": [
+            "have"
+          ],
+          "options": [
+            "haven't",
+            "did"
+          ],
+          "hint": "(question tag)"
+        },
+        {
+          "sentence": "They were late again, ___ they?",
+          "answer": [
+            "weren't"
+          ],
+          "options": [
+            "didn't",
+            "were"
+          ],
+          "hint": "(question tag)"
+        },
+        {
+          "sentence": "___ you get my message? I sent it yesterday.",
+          "answer": [
+            "Didn't"
+          ],
+          "options": [
+            "Don't",
+            "Haven't"
+          ],
+          "hint": "(negative question, surprise)"
+        },
+        {
+          "sentence": "I'm on the list, ___ I?",
+          "answer": [
+            "aren't"
+          ],
+          "options": [
+            "amn't",
+            "am not"
+          ],
+          "hint": "(question tag)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Das ist teuer, oder?",
+          "answer": [
+            "That's expensive, isn't it?",
+            "That is expensive, isn't it?",
+            "It's expensive, isn't it?",
+            "It is expensive, isn't it?",
+            "This is expensive, isn't it?"
+          ]
+        },
+        {
+          "de": "Hast du ihn gesehen? - Ja.",
+          "answer": [
+            "Did you see him? - Yes, I did.",
+            "Have you seen him? - Yes, I have."
+          ]
+        },
+        {
+          "de": "Hast du meine E-Mail nicht bekommen?",
+          "answer": [
+            "Didn't you get my email?",
+            "Didn't you get my e-mail?",
+            "Haven't you got my email?",
+            "Didn't you receive my email?",
+            "Didn't you receive my e-mail?",
+            "Haven't you received my email?"
+          ]
+        },
+        {
+          "de": "Du kommst morgen, oder?",
+          "answer": [
+            "You're coming tomorrow, aren't you?",
+            "You are coming tomorrow, aren't you?",
+            "You'll come tomorrow, won't you?",
+            "You will come tomorrow, won't you?"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Do you like it? - Yes, I like.",
+          "correct": [
+            "Do you like it? - Yes, I do."
+          ],
+          "why": "short answer: repeat the auxiliary"
+        },
+        {
+          "wrong": "She works in sales, isn't it?",
+          "correct": [
+            "She works in sales, doesn't she?"
+          ],
+          "why": "tag: same auxiliary, same subject"
+        },
+        {
+          "wrong": "You don't eat meat, don't you?",
+          "correct": [
+            "You don't eat meat, do you?"
+          ],
+          "why": "negative sentence -> positive tag"
+        },
+        {
+          "wrong": "Has he called? - Yes, he called.",
+          "correct": [
+            "Has he called? - Yes, he has."
+          ],
+          "why": "short answer: repeat the auxiliary"
+        }
+      ]
+    },
+    {
+      "id": "indirect-questions",
+      "learnType": "rule",
+      "name": "Indirect questions and prepositions in questions",
+      "use": "After a polite introduction (Could you tell me ..., Do you know ..., I wonder ...) use statement word order and no do. Yes / no questions use if or whether. In direct questions the preposition usually goes to the end.",
+      "form": "Could you tell me where the office is? (not where is the office) / I wonder whether / if they agreed. (not did they agree) / Who are you working for? / What is it about?",
+      "examples": [
+        {
+          "sentence": "Could you tell me where the office is?",
+          "translation": "Könnten Sie mir sagen, wo das Büro ist?"
+        },
+        {
+          "sentence": "I wonder whether they agreed.",
+          "translation": "Ich frage mich, ob sie zugestimmt haben."
+        },
+        {
+          "sentence": "Do you know when the train leaves?",
+          "translation": "Weißt du, wann der Zug abfährt?"
+        },
+        {
+          "sentence": "Who are you working for?",
+          "translation": "Für wen arbeitest du?"
+        },
+        {
+          "sentence": "What is the meeting about?",
+          "translation": "Worum geht es in dem Meeting?"
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Could you tell me where the station ___?",
+          "answer": [
+            "is"
+          ],
+          "options": [
+            "is it",
+            "does"
+          ],
+          "hint": "(be)"
+        },
+        {
+          "sentence": "Do you know when the meeting ___?",
+          "answer": [
+            "starts"
+          ],
+          "options": [
+            "does start",
+            "start"
+          ],
+          "hint": "(start)"
+        },
+        {
+          "sentence": "I wonder ___ they will accept our offer.",
+          "answer": [
+            "if",
+            "whether"
+          ],
+          "options": [
+            "that",
+            "do"
+          ]
+        },
+        {
+          "sentence": "Can you tell me how much this ___?",
+          "answer": [
+            "costs"
+          ],
+          "options": [
+            "does cost",
+            "cost"
+          ],
+          "hint": "(cost)"
+        },
+        {
+          "sentence": "Who did you send the file ___?",
+          "answer": [
+            "to"
+          ],
+          "options": [
+            "for to",
+            "at"
+          ],
+          "hint": "(preposition at the end)"
+        },
+        {
+          "sentence": "Do you remember what she ___?",
+          "answer": [
+            "said"
+          ],
+          "options": [
+            "did say",
+            "says did"
+          ],
+          "hint": "(say, past)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Wissen Sie, wo der Bahnhof ist?",
+          "answer": [
+            "Do you know where the station is?",
+            "Do you know where the train station is?"
+          ]
+        },
+        {
+          "de": "Ich frage mich, ob er kommt.",
+          "answer": [
+            "I wonder if he is coming.",
+            "I wonder whether he is coming.",
+            "I wonder if he's coming.",
+            "I wonder whether he's coming.",
+            "I wonder if he will come.",
+            "I wonder whether he will come."
+          ]
+        },
+        {
+          "de": "Worum geht es?",
+          "answer": [
+            "What is it about?",
+            "What's it about?"
+          ]
+        },
+        {
+          "de": "Können Sie mir sagen, wie spät es ist?",
+          "answer": [
+            "Can you tell me what time it is?",
+            "Could you tell me what time it is?",
+            "Can you tell me the time?",
+            "Could you tell me the time?"
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Can you tell me where is the station?",
+          "correct": [
+            "Can you tell me where the station is?"
+          ],
+          "why": "indirect question: statement order"
+        },
+        {
+          "wrong": "I wonder did they agree.",
+          "correct": [
+            "I wonder whether they agreed.",
+            "I wonder if they agreed."
+          ],
+          "why": "indirect question: if / whether, no do"
+        },
+        {
+          "wrong": "Do you know when does the train leave?",
+          "correct": [
+            "Do you know when the train leaves?"
+          ],
+          "why": "indirect question: no do"
+        },
+        {
+          "wrong": "For who are you working?",
+          "correct": [
+            "Who are you working for?",
+            "For whom are you working?"
+          ],
+          "why": "preposition at the end (or formal: for whom)"
+        }
+      ],
+      "order": [
+        {
+          "sentence": "Can you tell me when the shop opens?",
+          "de": "Kannst du mir sagen, wann der Laden öffnet?"
+        },
+        {
+          "sentence": "Do you know where the meeting room is?",
+          "de": "Weißt du, wo der Besprechungsraum ist?"
+        },
+        {
+          "sentence": "I wonder whether they received our offer.",
+          "de": "Ich frage mich, ob sie unser Angebot erhalten haben."
+        },
+        {
+          "sentence": "What are you talking about?",
+          "de": "Wovon redest du?"
+        }
+      ]
+    },
+    {
+      "id": "negative-words",
+      "learnType": "rule",
+      "name": "No, never, nobody: no extra not",
+      "use": "Negative words (no, never, nobody, nothing, nowhere, none) already make the sentence negative. Do not add a second not. A statement with a rising tone as a question expresses surprise and can sound unfriendly - do not use it as your default.",
+      "form": "I have no time. / I never said that. / Nobody called. / I didn't see anybody. (not I didn't see nobody)",
+      "note": "You want to buy this? (rising tone) = Really? Perhaps you shouldn't. Ask Do you want to buy this? instead.",
+      "examples": [
+        {
+          "sentence": "I have no time today.",
+          "translation": "Ich habe heute keine Zeit."
+        },
+        {
+          "sentence": "I never said that.",
+          "translation": "Das habe ich nie gesagt."
+        },
+        {
+          "sentence": "Nobody answered the phone.",
+          "translation": "Niemand ging ans Telefon."
+        },
+        {
+          "sentence": "We didn't find anything.",
+          "translation": "Wir haben nichts gefunden."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "I didn't see ___ at the reception.",
+          "answer": [
+            "anybody",
+            "anyone"
+          ],
+          "options": [
+            "nobody",
+            "no one"
+          ],
+          "hint": "(niemand)"
+        },
+        {
+          "sentence": "We have ___ money left in the budget.",
+          "answer": [
+            "no"
+          ],
+          "options": [
+            "not",
+            "none"
+          ],
+          "hint": "(kein)"
+        },
+        {
+          "sentence": "She ___ arrives late.",
+          "answer": [
+            "never"
+          ],
+          "options": [
+            "doesn't never",
+            "not ever"
+          ],
+          "hint": "(nie)"
+        },
+        {
+          "sentence": "There was ___ in the office when I arrived.",
+          "answer": [
+            "nobody",
+            "no one"
+          ],
+          "options": [
+            "anybody",
+            "somebody"
+          ],
+          "hint": "(niemand)"
+        },
+        {
+          "sentence": "He didn't say ___ about the delay.",
+          "answer": [
+            "anything"
+          ],
+          "options": [
+            "nothing",
+            "something"
+          ],
+          "hint": "(nichts)"
+        },
+        {
+          "sentence": "___ of the samples were damaged.",
+          "answer": [
+            "None"
+          ],
+          "options": [
+            "No",
+            "Not"
+          ],
+          "hint": "(keine)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Ich habe keine Ahnung.",
+          "answer": [
+            "I have no idea.",
+            "I've got no idea.",
+            "I don't have any idea."
+          ]
+        },
+        {
+          "de": "Niemand weiß es.",
+          "answer": [
+            "Nobody knows.",
+            "No one knows.",
+            "Nobody knows it.",
+            "No one knows it."
+          ]
+        },
+        {
+          "de": "Das habe ich nie gesagt.",
+          "answer": [
+            "I never said that.",
+            "I have never said that.",
+            "I've never said that."
+          ]
+        },
+        {
+          "de": "Wir haben nichts gehört.",
+          "answer": [
+            "We didn't hear anything.",
+            "We heard nothing.",
+            "We haven't heard anything.",
+            "We have heard nothing.",
+            "We did not hear anything."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "I didn't never say that.",
+          "correct": [
+            "I never said that."
+          ],
+          "why": "never: no extra not"
+        },
+        {
+          "wrong": "We don't have no time.",
+          "correct": [
+            "We don't have any time.",
+            "We have no time."
+          ],
+          "why": "no double negative"
+        },
+        {
+          "wrong": "Nobody didn't call.",
+          "correct": [
+            "Nobody called."
+          ],
+          "why": "nobody: no extra not"
+        },
+        {
+          "wrong": "I didn't see nothing.",
+          "correct": [
+            "I didn't see anything.",
+            "I saw nothing."
+          ],
+          "why": "no double negative"
+        }
+      ]
+    }
+  ]
+}
