@@ -360,6 +360,40 @@
             "ourselves"
           ],
           "hint": "(we / us)"
+        },
+        {
+          "sentence": "___ and they will share the costs.",
+          "answer": [
+            "We"
+          ],
+          "options": [
+            "Us",
+            "Ourselves"
+          ],
+          "hint": "(we / us)"
+        },
+        {
+          "sentence": "My brother is as tall as ___.",
+          "answer": [
+            "I",
+            "I am"
+          ],
+          "options": [
+            "me",
+            "myself"
+          ],
+          "hint": "(I / me - formal, for the course test)"
+        },
+        {
+          "sentence": "Mia, Leo and ___ organised the event.",
+          "answer": [
+            "I"
+          ],
+          "options": [
+            "me",
+            "myself"
+          ],
+          "hint": "(I / me)"
         }
       ],
       "translate": [
@@ -573,6 +607,17 @@
           "options": [
             "Whom",
             "Who's"
+          ],
+          "hint": "(who / whom)"
+        },
+        {
+          "sentence": "Tell me with whom you work and for ___ you work.",
+          "answer": [
+            "whom"
+          ],
+          "options": [
+            "who",
+            "which"
           ],
           "hint": "(who / whom)"
         }
@@ -1128,6 +1173,51 @@
             "days'"
           ],
           "hint": "(the work of one day)"
+        },
+        {
+          "sentence": "Ms ___ shares are worth more than ours.",
+          "answer": [
+            "Williams's",
+            "Williams'"
+          ],
+          "options": [
+            "Williams",
+            "William's"
+          ],
+          "hint": "(the shares of Ms Williams)"
+        },
+        {
+          "sentence": "Her targets are not the same as our ___.",
+          "answer": [
+            "CEO's"
+          ],
+          "options": [
+            "CEOs",
+            "CEOs'"
+          ],
+          "hint": "(the targets of our CEO)"
+        },
+        {
+          "sentence": "We still owe three ___ rent.",
+          "answer": [
+            "months'"
+          ],
+          "options": [
+            "months",
+            "month's"
+          ],
+          "hint": "(the rent for three months)"
+        },
+        {
+          "sentence": "Many products are rated by ___ reviews.",
+          "answer": [
+            "online shoppers'"
+          ],
+          "options": [
+            "online shopper's",
+            "online shoppers"
+          ],
+          "hint": "(the reviews of online shoppers)"
         }
       ],
       "translate": [
