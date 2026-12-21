@@ -258,3 +258,54 @@ Regeln dafür:
 | 14.3 Ausnahme: starker Gegensatz (while / whereas, but still) | no-comma | note |
 | 14.4 Relativsätze: Komma oder nicht (Übersetzungen aus dem Unterricht) | relative-clauses | alle |
 | Common mistakes | - | Kapitel 14 hat keinen eigenen Common-mistakes-Abschnitt; typische Fehler stehen als fixes in allen Themen |
+
+## 15. Capitalization (`capitalization`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| 15 Central principle: proper vs. common nouns | always-capitalize, normally-lowercase | use |
+| 15.1 Always capitalize (Tabelle, alle Kategorien) | always-capitalize; Titel vor Namen, direkte Anrede, Familienwörter: job-titles-and-family-words; Abteilungen, Kurse, Unis: subjects-courses-departments; Publikationstitel: titles-headings-colons | alle |
+| 15.2 Normally lowercase (Tabelle) | normally-lowercase; Fächer, Abteilungen: subjects-courses-departments; Himmelsrichtungen: directions-and-regions | alle |
+| 15.3 Directions and regions | directions-and-regions | alle |
+| 15.4 Title Case, headings, colons (BrE / AmE), dates | titles-headings-colons | alle |
+| 15.5 Tricky cases aus den Kursübungen (pp. 11, 30) | job-titles-and-family-words (Titel), subjects-courses-departments (Abteilungen, Kurse, Sprachen, Unis), normally-lowercase (e-learning, full name, curriculum, internet economy, euros, winter semester), directions-and-regions (Western, northern Africa, Middle Eastern), always-capitalize (Industrial Revolution, Brexit, eBay, iPhone), titles-headings-colons (Kurstitel in Title Case) | eigene Sätze |
+| 15.6 Common mistakes (8 Zeilen) | always-capitalize (monday/january, english, i, german companies), normally-lowercase (Summer, Manager, Customers of our Company), subjects-courses-departments (Economics) | fixes |
+| Appendix B | – | Kein B-Abschnitt für Kapitel 15 |
+
+- Alle Themen sind `strict`: Groß- und Kleinschreibung zählt.
+- Nach dem Doppelpunkt gilt für den Kurstest die BrE-Regel (klein); AmE (groß) steht in note.
+- Namen aus den Kursübungen (z. B. Professor Frickelmeier) sind durch eigene ersetzt.
+
+## 16. Spelling, Numbers and Dates (`spelling-numbers-and-dates`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| 16.1 Numbers: written vs. spoken (bn, k, million ohne -s, and, Bindestrich, point, noon, per cent) | numbers-written-and-spoken | alle |
+| 16.1 German vs. English: Komma / Punkt, Währungssymbol vorn | decimals-and-thousands | alle |
+| 16.1 Dates (UK / US / mehrdeutig, Ordinalendungen) | writing-dates | alle |
+| 16.2.1 Capital letters (korrigierter Kurstext) | Kapitel Capitalization: normally-lowercase, job-titles-and-family-words, subjects-courses-departments | eigene Sätze |
+| 16.2.2 Double letters | double-letters | alle |
+| 16.2.3 Silent / unstressed letters, whether / weather, were / where | silent-letters-and-ie | alle |
+| 16.2.4 i before e, except after c | silent-letters-and-ie | gaps, fixes |
+| 16.2.5 Keine deutsche / französische Schreibung, Komposita, -ies | no-german-or-french-spelling | alle |
+| 16.2.6 Unsystematische Regeln (cancelled, -able) | spelling-rules-to-learn | alle |
+| 16.2.7 Phonetic spelling (korrigierter Kurstext) | no-german-or-french-spelling | examples, gaps, fixes (eigene Sätze) |
+| 16.3 Common mistakes (8 Zeilen) | numbers-written-and-spoken (two millions), decimals-and-thousands (0,23 %, 1.000.000 €), double-letters (adress, acomodation), silent-letters-and-ie (definitly, unfortunatly, recieve, beleive), no-german-or-french-spelling (responsability), spelling-rules-to-learn (loose money) | fixes |
+| Appendix B | – | Kein B-Abschnitt für Kapitel 16 |
+
+- Zahlen- und Datumsthemen sind `strict` (Komma, Punkt und Symbol zählen); Rechtschreibthemen nicht.
+- Die korrigierten Kurstexte (p. 10-11) sind nicht übernommen; ihre Wörter stecken in eigenen Sätzen.
+
+## 17. Commonly Confused Words (`commonly-confused-words`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| 17.1 Time and order (at last / last / at least, first / at first, on time / in time, late / too late, sometimes / sometime, recently / shortly) | time-and-order-words | alle |
+| 17.2 Similar adjectives (historic / historical, classic / classical, economic / economical) | historic-classic-economic | alle |
+| 17.3 lie / lie / lay | lie-or-lay | alle |
+| 17.3 rise / raise, pay raise | rise-or-raise | alle |
+| 17.3 lose / loose / loosen / loser, safe / save, life / live, advice / advise, effect / affect, corporation / cooperation | similar-verbs-and-nouns | alle |
+| 17.4 either ... or / neither ... nor / not ... either / either (of the two) | either-or-neither | alle |
+| 17.4 it's / its, used to / be used to, then / than, there / their / they're, to / too / two, whether / weather, were / where | small-confusable-words | alle |
+| 17.5 Common mistakes (8 Zeilen) | rise-or-raise (Prices raised), lie-or-lay (laying in bed), either-or-neither (didn't know neither), time-and-order-words (At first Thailand, at least, in time), historic-classic-economic (historical turning point), small-confusable-words (it's strategy) | fixes |
+| Appendix B | – | Kein B-Abschnitt für Kapitel 17 |
