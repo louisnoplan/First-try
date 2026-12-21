@@ -1,7 +1,9 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { Button } from '@/components/Button';
-import { checkFix, checkGap, isNoArticle, matchesReference, type FixCheck, type GapCheck } from '@/domain/grammar/tasks';
-import type { GrammarFix, GrammarGap, GrammarTranslation, ReviewLog } from '@/domain/types';
+import { checkFix, checkGap, checkOrder, isNoArticle, matchesReference, orderTokens, type FixCheck, type GapCheck } from '@/domain/grammar/tasks';
+import { shuffle } from '@/lib/random';
+import { OrderBoard } from '../grammar/OrderBoard';
+import type { GrammarFix, GrammarGap, GrammarOrder, GrammarTranslation, ReviewLog } from '@/domain/types';
 import { gradeGrammar, useAiAvailability, type GrammarGradeRequest, type GrammarGradeResponse } from '@/data/aiGrading';
 import type { OutboxPayload } from '@/data/outbox';
 import { AiRequestError } from '@/lib/aiClient';
@@ -73,6 +75,7 @@ export function GrammarWriteView(props: Props) {
   if (task.kind === 'translate') return <TranslateView {...props} item={task.item} />;
   if (task.kind === 'gap') return <GapView {...props} item={task.item} />;
   if (task.kind === 'fix') return <FixView {...props} item={task.item} />;
+  if (task.kind === 'order') return <OrderView {...props} item={task.item} />;
   return null; // „explain“ übernimmt TermWriteView
 }
 
@@ -542,5 +545,76 @@ function FixView({ question, onSubmit, onNext, item }: Props & { item: GrammarFi
         </Button>
       </div>
     </form>
+  );
+}
+
+// ─── Satz ordnen ─────────────────────────────────────────────────────────────
+
+/** Mischt die Wörter so, dass sie nicht schon in der richtigen Reihenfolge liegen */
+function mixed(item: GrammarOrder): { tokens: string[] } {
+  const words = orderTokens(item);
+  for (let i = 0; i < 5; i++) {
+    const tokens = shuffle(words);
+    if (!checkOrder(tokens, item)) return { tokens };
+  }
+  return { tokens: [...words].reverse() };
+}
+
+function OrderView({ question, onSubmit, onNext, item }: Props & { item: GrammarOrder }) {
+  const { lang } = question;
+  const [{ tokens }] = useState(() => mixed(item));
+  const [picked, setPicked] = useState<number[]>([]);
+  const [correct, setCorrect] = useState<boolean | null>(null);
+  const { busy, done, finish } = useFinish(onSubmit, onNext);
+  const nextRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (correct !== null || done) nextRef.current?.focus();
+  }, [correct, done]);
+
+  const complete = picked.length === tokens.length;
+  const header = (
+    <Header question={question} label="Bring die Wörter in die richtige Reihenfolge">
+      {item.de && <p className="mt-4 text-lg font-medium" lang="de">{item.de}</p>}
+    </Header>
+  );
+
+  if (done) {
+    return (
+      <div className="flex flex-1 flex-col gap-4">
+        {header}
+        <EventNote events={done.events} />
+        <Button ref={nextRef} block className="mt-auto" onClick={onNext}>
+          Weiter
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-1 flex-col gap-4">
+      {header}
+      <OrderBoard tokens={tokens} picked={picked} onChange={setPicked} disabled={correct !== null} lang={lang.code} />
+      {correct === true && <Feedback tone="good" title="Richtig!" />}
+      {correct === false && (
+        <Feedback tone="bad" title="Leider falsch">
+          <p>
+            Richtig: <span lang={lang.code} className="font-semibold">{item.sentence}</span>
+          </p>
+        </Feedback>
+      )}
+      {correct === false && <RuleHint question={question} />}
+      <div className="mt-auto">
+        {correct === null ? (
+          <Button block disabled={!complete} onClick={() => setCorrect(checkOrder(picked.map((i) => tokens[i]!), item))}>
+            Prüfen
+          </Button>
+        ) : (
+          <Button ref={nextRef} block loading={busy} onClick={() => void finish(correct ? 10 : 2, 'local')}>
+            Weiter
+          </Button>
+        )}
+      </div>
+    </div>
   );
 }

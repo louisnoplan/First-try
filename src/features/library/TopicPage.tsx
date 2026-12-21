@@ -9,7 +9,7 @@ import { cards as cardRepo } from '@/data/repositories';
 import { languageInfo } from '@/domain/languages';
 import { LIBRARY_LANGUAGE } from '@/domain/library/chapter';
 import { topicStatus } from '@/domain/library/status';
-import { GrammarDetails } from '../study/GrammarDetails';
+import { GrammarUnderstand } from '../study/GrammarUnderstand';
 import { studyPath } from '../study/paths';
 import { StatusChip, useChapter } from './ChapterPage';
 import { chapterPath } from './paths';
@@ -80,7 +80,7 @@ export function TopicPage() {
           Dieses Thema lernen
         </Button>
         <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
-          <GrammarDetails card={topic} lang={languageInfo(LIBRARY_LANGUAGE).code} />
+          <GrammarUnderstand card={topic} lang={languageInfo(LIBRARY_LANGUAGE).code} />
         </section>
       </div>
     </>

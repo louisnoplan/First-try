@@ -34,14 +34,25 @@ Für andere Sprachen gibt es noch keine Grammatik.
 - **Dieses Thema lernen** (Themenseite): nur dieses Thema, auch wenn es noch nicht fällig ist.
 - Auf der Themenseite liest du die Regel: wofür, Bildung, Signalwörter, Beispiele, typische Fehler, Merksatz.
 
-Jedes Thema durchläuft vier Stufen:
+Jedes Thema läuft geführt ab:
 
-| Stufe | Was passiert |
-|---|---|
-| **1. Kennenlernen** | Erklärung, Bildung, Signalwörter, Beispiele, typische Fehler. Zählt nicht zur Trefferquote. |
-| **2. Zuordnen** | Multiple Choice: Regel ↔ Verwendung, Beispielsatz → Regel, Lückensatz → richtige Form, „Welcher Satz ist richtig?“ |
-| **3. Schreiben** | Übersetzen (die **KI bewertet**), Lücken füllen und Fehlersätze korrigieren (lokal geprüft) |
-| **4. Wiederholen** | Spaced Repetition in wachsenden Abständen |
+1. **Einstieg:** 2–3 kurze Testfragen – was weißt du schon? Zählt nicht, lässt sich überspringen.
+2. **Verstehen:** die Regel, passend zur Art des Themas (siehe unten).
+3. **Üben:** erst erkennen (Auswahl), dann selbst schreiben. Nach 2× richtig in Folge geht es vom Erkennen zum Schreiben, nach 3 richtigen Schreib-Antworten in die Wiederholung.
+4. **Wiederholen:** Spaced Repetition mit allen Aufgaben gemischt, in wachsenden Abständen.
+
+| Art | Verstehen | Üben |
+|---|---|---|
+| Form bilden (z. B. Zeitformen) | Erklärung, Bauplan, Signalwörter, Beispiele | Auswahl → Lücke → umformen → übersetzen |
+| Vergleich (A oder B) | zwei Sätze nebeneinander, der Unterschied | „A oder B – und warum?“ → Lücken → übersetzen |
+| Regel (z. B. Kommas) | kurze Regel, richtig/falsch, Ausnahmen | Fehler finden → korrigieren oder Satz ordnen → übersetzen |
+| Auswendig (z. B. Präpositionen) | kleine Gruppen, Merksatz | Karteikarten → Lücken → übersetzen; kürzere Abstände |
+
+Übersetzungen bewertet die **KI**, alles andere prüft die App selbst.
+
+## Abschlusstest
+
+Auf der Kapitelseite: **Abschlusstest**. Etwa 15 gemischte Aufgaben aus allen Themen, ohne Hinweis auf die Regel, auch offline. Am Ende siehst du dein Ergebnis, deine Fehler mit Lösung und Begründung und die schwächsten Themen (antippen zum Üben). Der Test ändert deinen Lernstand nicht.
 
 Ohne Internet oder Code kannst du Übersetzungen später bewerten lassen oder dich selbst einschätzen.
 

@@ -6,8 +6,9 @@ import { applyAnswer, questionTypeFor, type ProgressEvent } from '@/domain/srs/a
 import { vocabDirection } from '@/domain/srs/direction';
 import { afterAnswer, buildSession, currentCard, isFinished, sessionProgress, startSession, type SessionState } from '@/domain/srs/session';
 import { buildMcQuestion, chooseMcVariant, type McQuestion } from '@/domain/questions/mc';
-import { buildGrammarMc, chooseGrammarVariant, grammarMcVariants } from '@/domain/questions/grammarMc';
-import { chooseGrammarTask, taskKey, type GrammarTask } from '@/domain/grammar/tasks';
+import { buildGrammarMc, grammarMcVariants } from '@/domain/questions/grammarMc';
+import { taskKey, type GrammarTask } from '@/domain/grammar/tasks';
+import { entryQuestions, recognizeVariant, shortIntervals, writeTask } from '@/domain/grammar/flow';
 import { deckLanguage, languageInfo, type LanguageInfo } from '@/domain/languages';
 import type { Card, CardProgress, Direction, GrammarCard, QuestionType, ReviewLog } from '@/domain/types';
 
@@ -23,8 +24,8 @@ interface QuestionBase {
 export type Question =
   | (QuestionBase & { type: 'mc'; mc: McQuestion })
   | (QuestionBase & { type: 'write' })
-  /** Grammatik: Thema kennenlernen */
-  | (QuestionBase & { type: 'intro'; card: GrammarCard })
+  /** Grammatik: Thema kennenlernen (mit Einstiegsfragen, die nicht zählen) */
+  | (QuestionBase & { type: 'intro'; card: GrammarCard; entry: McQuestion[] })
   /** Grammatik: übersetzen, Lücke schreiben oder Regel erklären */
   | (QuestionBase & { type: 'grammar-write'; card: GrammarCard; task: GrammarTask });
 
@@ -82,14 +83,14 @@ export function useStudySession(scope: StudyScope) {
     if (card.kind === 'grammar') {
       const base = { card, progress: p, direction: 'grammar' as const, lang, shownAt };
       const type = questionTypeFor(p.stage, 'grammar');
-      if (type === 'intro') return { ...base, type: 'intro' };
+      const primary = d.modeCards.filter((c) => c.deckId === card.deckId);
+      if (type === 'intro') return { ...base, type: 'intro', entry: entryQuestions(card, primary, Math.random) };
       if (type === 'mc') {
-        const primary = d.modeCards.filter((c) => c.deckId === card.deckId);
         const fallback = d.modeCards.filter((c) => c.deckId !== card.deckId);
-        const variant = chooseGrammarVariant(grammarMcVariants(card, primary, fallback), Math.random);
+        const variant = recognizeVariant(card, grammarMcVariants(card, primary, fallback), Math.random);
         if (variant) return { ...base, type: 'mc', mc: buildGrammarMc({ card, variant, primary, fallback, rng: Math.random }) };
       }
-      const task = chooseGrammarTask(card, Math.random, lastTask.current.get(card.id));
+      const task = writeTask(card, p.stage === 'review' ? 'review' : p.writeCorrect, Math.random, lastTask.current.get(card.id));
       lastTask.current.set(card.id, taskKey(task));
       return { ...base, type: 'grammar-write', task };
     }
@@ -169,7 +170,7 @@ export function useStudySession(scope: StudyScope) {
     const d = data.current!;
     const deck = d.decks.get(q.card.deckId);
     const before = progress.current.get(q.card.id)!;
-    const outcome = applyAnswer(before, { questionType, score }, { now: new Date(), targetDate: deck?.targetDate });
+    const outcome = applyAnswer(before, { questionType, score }, { now: new Date(), targetDate: deck?.targetDate, shortIntervals: shortIntervals(q.card) });
     progress.current.set(q.card.id, outcome.progress);
 
     const s = summary.current;

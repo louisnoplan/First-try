@@ -63,7 +63,20 @@ Rahmen pro Thema: 1. Einstieg (2–3 Testfragen ohne Wertung) → 2. Verstehen �
 | `rule` | kurze Regel, richtig/falsch, Ausnahmen | Fehler finden → korrigieren oder Satz ordnen → übersetzen |
 | `memo` | kleine Gruppen, Merksatz | Karteikarten → Lücken → übersetzen, kürzere Abstände |
 
-Abschlusstest pro Kapitel: ca. 15 gemischte Aufgaben ohne Regelhinweis, nur lokal prüfbar (offline); am Ende Ergebnis, Fehler mit Begründung, schwächste Themen zum Üben. Der Test ändert den Lernstand nicht.
+Umsetzung: `src/domain/grammar/flow.ts` (Erkennen = Stufe „mc“, Schreiben = Stufe „write“, Schritt nach Zahl der richtigen Schreib-Antworten; fehlt eine Aufgabenart, kommt die nächste), Einstieg und Verstehen in `GrammarIntroView`/`GrammarUnderstand`, „memo“-Abstände 2/4/8 Tage (höchstens 60) in `srs/answer.ts`. Themen ohne `learnType` (alte eigene Stapel) lernen wie bisher.
+
+Neue, optionale Felder je Thema:
+
+| Feld | Inhalt | genutzt für |
+|---|---|---|
+| `choices` | `{ sentence, options: [A, B], answer, why, reasons? }` | „A oder B?“ mit „Warum?“ als zweiter Auswahl, Einstieg, Abschlusstest |
+| `order` | `{ sentence, alternatives?, de? }` (mind. 3 Wörter) | Satz ordnen |
+| `pairs` | `{ front, back }` (mind. 2) | Karteikarten (memo) |
+| `compare` | `{ a: { label, sentence, translation? }, b: {…}, difference }` | Verstehen (compare) |
+| `exceptions` | Liste | Verstehen (rule) |
+| `groups` | `{ title, items }` | Verstehen (memo) |
+
+Abschlusstest pro Kapitel (`/abschlusstest?kapitel=<id>`, `src/domain/library/finalTest.ts`): ca. 15 gemischte Aufgaben ohne Regelhinweis, nur lokal prüfbar (offline); am Ende Ergebnis, Fehler mit Begründung, schwächste Themen zum Üben. Der Test ändert den Lernstand nicht.
 
 ## Inhaltsplan (umgesetzt in Teil 2)
 

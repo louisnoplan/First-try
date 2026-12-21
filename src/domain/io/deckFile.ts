@@ -152,6 +152,31 @@ const translateSchema = z.object({
   answer: textList,
 });
 
+/** „A oder B?“: genau zwei verschiedene Möglichkeiten, die Lösung ist eine davon */
+const choiceSchema = z
+  .object({
+    sentence: requiredText,
+    options: z.tuple([requiredText, requiredText]),
+    answer: requiredText,
+    why: requiredText,
+    reasons: optionalTextList,
+  })
+  .refine((c) => strictSentence(c.options[0]) !== strictSentence(c.options[1]), 'die beiden Möglichkeiten sind gleich')
+  .refine((c) => c.options.some((o) => strictSentence(o) === strictSentence(c.answer)), 'die Lösung ist keine der beiden Möglichkeiten')
+  .transform((c) => ({ ...c, reasons: c.reasons?.filter((r) => r !== c.why) }));
+
+/** Satz ordnen: mindestens drei Wörter; Alternativen müssen dieselben Wörter haben */
+const orderWords = (s: string) => s.trim().split(/\s+/).sort().join(' ');
+const orderSchema = z
+  .object({ sentence: requiredText, alternatives: optionalTextList, de: optionalText })
+  .refine((o) => o.sentence.trim().split(/\s+/).length >= 3, 'braucht mindestens drei Wörter')
+  .transform((o) => ({ ...o, alternatives: o.alternatives?.filter((a) => orderWords(a) === orderWords(o.sentence) && a.trim() !== o.sentence.trim()) }));
+
+const pairSchema = z.object({ front: requiredText, back: requiredText });
+const compareSide = z.object({ label: requiredText, sentence: requiredText, translation: optionalText });
+const compareSchema = z.object({ a: compareSide, b: compareSide, difference: requiredText });
+const groupSchema = z.object({ title: requiredText, items: textList });
+
 /** Listen, in denen einzelne fehlerhafte Einträge übersprungen werden (statt das ganze Thema zu verwerfen) */
 function lenientList<T extends z.ZodType>(item: T) {
   return z
@@ -177,6 +202,12 @@ export const grammarCardSchema = z.object({
   gaps: lenientList(gapSchema),
   translate: lenientList(translateSchema),
   fixes: lenientList(fixSchema),
+  choices: lenientList(choiceSchema),
+  order: lenientList(orderSchema),
+  pairs: lenientList(pairSchema),
+  compare: compareSchema.nullish().transform((v) => v ?? undefined),
+  exceptions: optionalTextList,
+  groups: lenientList(groupSchema),
   strict: z
     .union([z.boolean(), z.literal('true'), z.literal('false')])
     .nullish()

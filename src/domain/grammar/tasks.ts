@@ -1,5 +1,5 @@
 import { normalizeAnswer } from '../grading/local';
-import type { GrammarCard, GrammarFix, GrammarGap, GrammarTranslation } from '../types';
+import type { GrammarCard, GrammarFix, GrammarGap, GrammarOrder, GrammarTranslation } from '../types';
 import { pickOne, type Rng } from '@/lib/random';
 
 /**
@@ -7,12 +7,14 @@ import { pickOne, type Rng } from '@/lib/random';
  * - translate: deutschen Satz übersetzen (KI bewertet, ob Regel und Satz stimmen)
  * - gap: Lücke selbst ausfüllen (lokal geprüft)
  * - fix: falschen Satz korrigieren bzw. Satz umformen (lokal geprüft)
+ * - order: Satz aus gemischten Wörtern ordnen (lokal geprüft)
  * - explain: hat das Thema keine Sätze, wird die Regel selbst erklärt (KI wie bei Begriffen)
  */
 export type GrammarTask =
   | { kind: 'translate'; item: GrammarTranslation }
   | { kind: 'gap'; item: GrammarGap }
   | { kind: 'fix'; item: GrammarFix }
+  | { kind: 'order'; item: GrammarOrder }
   | { kind: 'explain' };
 
 /** Übersetzungen kommen doppelt so oft wie Lückensätze. */
@@ -21,6 +23,7 @@ export function chooseGrammarTask(card: GrammarCard, rng: Rng, avoid?: string): 
     ...(card.translate ?? []).flatMap((item) => [{ kind: 'translate', item } as const, { kind: 'translate', item } as const]),
     ...(card.gaps ?? []).map((item) => ({ kind: 'gap', item }) as const),
     ...(card.fixes ?? []).map((item) => ({ kind: 'fix', item }) as const),
+    ...(card.order ?? []).map((item) => ({ kind: 'order', item }) as const),
   ];
   if (!tasks.length) return { kind: 'explain' };
   // Nicht zweimal hintereinander denselben Satz
@@ -29,7 +32,7 @@ export function chooseGrammarTask(card: GrammarCard, rng: Rng, avoid?: string): 
 }
 
 export const taskKey = (t: GrammarTask): string =>
-  t.kind === 'translate' ? `t:${t.item.de}` : t.kind === 'gap' ? `g:${t.item.sentence}` : t.kind === 'fix' ? `f:${t.item.wrong}` : 'explain';
+  t.kind === 'translate' ? `t:${t.item.de}` : t.kind === 'gap' ? `g:${t.item.sentence}` : t.kind === 'fix' ? `f:${t.item.wrong}` : t.kind === 'order' ? `o:${t.item.sentence}` : 'explain';
 
 /** Für Vergleiche: ohne Groß/Klein, Satzzeichen und doppelte Leerzeichen */
 export function looseSentence(s: string): string {
@@ -106,3 +109,12 @@ export const grammarReference = (card: GrammarCard): string =>
   [`Verwendung: ${card.use}`, `Bildung: ${card.form}`, card.signalWords?.length ? `Signalwörter: ${card.signalWords.join(', ')}` : '']
     .filter(Boolean)
     .join('\n');
+
+/** Wörter eines Satzes zum Ordnen (an Leerzeichen getrennt, Satzzeichen bleiben am Wort) */
+export const orderTokens = (item: GrammarOrder): string[] => item.sentence.trim().split(/\s+/);
+
+/** Geordneten Satz prüfen: Reihenfolge muss genau stimmen (Wörter sind vorgegeben). */
+export function checkOrder(tokens: readonly string[], item: GrammarOrder): boolean {
+  const given = tokens.join(' ');
+  return [item.sentence, ...(item.alternatives ?? [])].some((s) => strictSentence(s) === strictSentence(given));
+}

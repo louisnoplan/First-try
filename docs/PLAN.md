@@ -432,6 +432,7 @@ Jeder Schritt endet mit lauffähigem, getestetem Stand und einem Commit.
 | **20** | Gast-Code ohne KI-Erstellung: Assistent und Kartenvorschläge (`/api/assistant/*`) nur mit dem Hauptcode (403 für Gäste); Bewertung, Ping, Erinnerungen und Import bleiben erlaubt | Kosten begrenzen |
 | **21** | Begriffe: eigene Falschantworten `distractors` (2–4 plausible Verwechslungen) für Multiple Choice; aufgefüllt mit ähnlich langen Erklärungen anderer Karten; Datei, Formular, Prompt | MC nicht mehr am Stil erratbar |
 | **22** | Grammatik-Bibliothek Teil 1: Inhalte zentral auf dem Server (`api/_content/grammar`, `/api/grammar/catalog`, `/api/grammar/chapter`, nur mit Haupt- oder Gast-Code), Kapitel laden/aktualisieren/entfernen (Fortschritt bleibt, fehlende Themen „veraltet“, schreibgeschützt), Pfad Englisch → Grammatik → Kapitel → Thema mit Status; eigene Grammatik entfernt (Formular, Import, Assistent, Prompt), alte Stapel unter „Eigene Stapel (alt)“ – siehe [`GRAMMATIK-BIBLIOTHEK.md`](GRAMMATIK-BIBLIOTHEK.md) | Grammatik aus einer Quelle |
+| **23** | Geführter Lernablauf je `learnType` (Einstieg ohne Wertung → Verstehen → erkennen → schreiben → Wiederholen; „A oder B mit Begründung“, „Fehler finden“, „Satz ordnen“, Karteikarten, kürzere Abstände bei memo); Abschlusstest pro Kapitel (`/abschlusstest`, lokal geprüft, ändert den Lernstand nicht) | Grammatik Schritt für Schritt |
 
 ---
 

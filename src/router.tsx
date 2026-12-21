@@ -7,6 +7,7 @@ import { LanguagePage } from './features/languages/LanguagePage';
 import { DeckPage } from './features/decks/DeckPage';
 import { GrammarPage } from './features/library/GrammarLibraryPage';
 import { ChapterPage } from './features/library/ChapterPage';
+import { FinalTestPage } from './features/library/FinalTestPage';
 import { TopicPage } from './features/library/TopicPage';
 import { StatsPage } from './features/stats/StatsPage';
 import { AssistantPage } from './features/assistant/AssistantPage';
@@ -26,6 +27,7 @@ export const router = createBrowserRouter([
       // Lernrunde im Vollbild, ohne Navigationsleiste
       { path: 'lernen', element: <StudyPage />, errorElement: <RouteError /> },
       { path: 'durchblaettern', element: <BrowsePage />, errorElement: <RouteError /> },
+      { path: 'abschlusstest', element: <FinalTestPage />, errorElement: <RouteError /> },
       {
         element: <AppLayout />,
         errorElement: <RouteError />,

@@ -27,6 +27,12 @@ export function mcPromptLabel(variant: McVariant, lang: LanguageInfo): string {
       return 'Was gehört in die Lücke?';
     case 'grammar-fix':
       return 'Welcher Satz ist richtig?';
+    case 'grammar-choice':
+      return 'A oder B – und warum?';
+    case 'grammar-find-error':
+      return 'Welcher Satz ist falsch?';
+    case 'grammar-pair':
+      return 'Was gehört dazu?';
   }
 }
 

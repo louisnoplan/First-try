@@ -71,6 +71,7 @@ export function McQuestionView({
 }) {
   const { mc, lang } = question;
   const two = !!mc.second;
+  const labels = mc.secondLabels ?? ['1. Wort', '2. Umschreibung'];
   const [picked, setPicked] = useState<number | null>(null);
   const [picked2, setPicked2] = useState<number | null>(null);
   const [revealed, setRevealed] = useState(false);
@@ -127,13 +128,13 @@ export function McQuestionView({
       {two ? (
         <div className="mt-auto flex flex-col gap-4">
           <section className="flex flex-col gap-2">
-            <h2 className="text-sm font-medium text-slate-600 dark:text-slate-300">1. Wort</h2>
-            <OptionList label="Wort" options={mc.options} correctIndex={mc.correctIndex} picked={picked} revealed={revealed} lang={answerLang} onPick={pickFirst} />
+            <h2 className="text-sm font-medium text-slate-600 dark:text-slate-300">{labels[0]}</h2>
+            <OptionList label={labels[0]} options={mc.options} correctIndex={mc.correctIndex} picked={picked} revealed={revealed} lang={answerLang} onPick={pickFirst} />
           </section>
           <section className="flex flex-col gap-2">
-            <h2 className="text-sm font-medium text-slate-600 dark:text-slate-300">2. Umschreibung</h2>
+            <h2 className="text-sm font-medium text-slate-600 dark:text-slate-300">{labels[1]}</h2>
             <OptionList
-              label="Umschreibung"
+              label={labels[1]}
               options={mc.second!.options}
               correctIndex={mc.second!.correctIndex}
               picked={picked2}
