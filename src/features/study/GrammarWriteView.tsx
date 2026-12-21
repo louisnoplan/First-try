@@ -61,8 +61,8 @@ function Header({ question, label, children }: { question: GrammarWriteQuestion;
   return (
     <div className="rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
       <div className="flex items-center justify-between gap-3 text-sm text-slate-500 dark:text-slate-400">
-        <span>{label}</span>
-        <span className="truncate rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700 dark:bg-slate-800 dark:text-primary-300">
+        <span className="shrink-0">{label}</span>
+        <span className="min-w-0 truncate rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700 dark:bg-slate-800 dark:text-primary-300">
           {question.card.name}
         </span>
       </div>
