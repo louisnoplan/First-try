@@ -138,7 +138,7 @@ Themen sind Richtwerte (10–15 Minuten pro Thema); keine Regel aus dem Guide da
 
 Abdeckung des Leitfadens pro Kapitel: [`GRAMMATIK-ABDECKUNG.md`](GRAMMATIK-ABDECKUNG.md).
 
-Stand Teil 2 – fertig: Nouns, Articles, Pronouns and Possessives, Adjectives and Adverbs, Questions and Negatives (Paket 1). Offen: Paket 2–6 (Past Tenses bis Conditionals; Gerund bis Word Order; Capitalization bis Confused Words; Irregular Verbs; Extras).
+Stand Teil 2 – fertig: Nouns, Articles, Pronouns and Possessives, Adjectives and Adverbs, Questions and Negatives (Paket 1); Past Tenses, Present Perfect, Future, Conditionals (Paket 2). Offen: Paket 3–6 (Gerund bis Word Order; Capitalization bis Confused Words; Irregular Verbs; Extras).
 
 Stand Teil 1: **Present Tenses** (5 Themen: present simple, present progressive, simple or progressive, state verbs, state or action) und **Commas** (7 Themen, alle `rule` + `strict`; Lücken bewusst ersetzt durch Fehlersätze und A-oder-B).
 

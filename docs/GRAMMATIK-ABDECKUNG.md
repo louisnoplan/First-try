@@ -122,6 +122,77 @@ Regeln dafür:
 | B.4 Aufgaben 2, 4, 7, 9, 10, 12, 15 (Present perfect) | siehe Kapitel Present Perfect | - |
 | B.6 Worksheet S. 34 (Present tenses, 25 Punkte) | present-simple, present-progressive, state-verbs, state-or-action; Perfekt-Punkte siehe Present Perfect | Regeln mit eigenen Sätzen |
 
+## 7. Past Tenses (`past-tenses`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| 7.1 Past simple: Use (abgeschlossene Zeit, Abfolge, Geschichte) | past-simple | use, examples |
+| 7.1 Form (positiv, did not, did-Frage, was / were) | past-simple-forms | form, gaps |
+| 7.1 [Added] -ed-Schreibung (BrE / AmE cancelled / canceled) | past-simple-forms | form, gaps |
+| 7.1 Signal words (ago, last, yesterday, the other day, on / at, in, What time / When, then / when) | past-simple | signalWords, gaps |
+| 7.2 Past progressive (Use, Form, Signal words, state verbs) | past-progressive, simple-or-progressive-past | alle |
+| 7.3 Past perfect (Use, Form, Progressive, Signal words) | past-perfect | alle |
+| 7.4 used to / would; didn't use to; be / get used to | used-to-and-would | alle |
+| 7.5 Overview of past forms | past-simple, past-progressive, past-perfect; present perfect siehe Kapitel 8 | form |
+| 7.6 Common mistakes (8 Zeilen) | past-simple, past-simple-forms, simple-or-progressive-past, past-progressive | fixes |
+| Anhang B | - | kein eigener B-Abschnitt zu Kapitel 7 |
+
+- Das Lehman-Beispiel aus dem Workbook (S. 63) ist nicht übernommen (keine wörtlichen Workbook-Sätze).
+
+## 8. Present Perfect (`present-perfect`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| Einleitung: zwei Verwendungen (done deals, unfinished business) | done-deals, unfinished-business | use |
+| 8.1 Form simple / progressive; Watch the helper verb (did not have / has not had) | present-perfect-form | alle |
+| 8.2 Use A: done deals (Erfahrung, Leistung, Rückschlag, Ergebnis) | done-deals | use, examples |
+| 8.2 Signal words (already ... this week) | done-deals | signalWords, gaps |
+| 8.3 Quick test; What you should remember; Vergleichstabelle | past-simple-or-present-perfect | use, compare |
+| 8.3 Trouble spots (ever / never, since, over the years, today, headline / details, dead people, German Perfekt) | past-simple-or-present-perfect | note, examples, gaps, fixes |
+| 8.4 Use B: unfinished business; typischer deutscher Fehler; Remember | unfinished-business | alle |
+| 8.4 Signal words since / for, Seit wann (Kurs: Since when), How long, all day, for a long time | since-or-for | alle |
+| 8.4 Form: state verb simple, action verb progressive | unfinished-business | form, gaps |
+| 8.5 Simple vs. progressive (Fokus, state verbs, sichtbares Ergebnis, work / live / study / teach) | perfect-simple-or-progressive | alle |
+| 8.6 Common mistakes (10 Zeilen) | unfinished-business, present-perfect-form, past-simple-or-present-perfect, perfect-simple-or-progressive, since-or-for | fixes |
+| B.4 Aufgaben 2, 4, 7, 9, 10, 12, 15 | present-perfect-form (2), unfinished-business (4, 7, 10, 15), done-deals (9, 12) | gaps/fixes |
+| B.6 Worksheet S. 34, Perfekt-Punkte (1, 4, 7, 9, 11, 14, 18, 21, 23) | unfinished-business, since-or-for, done-deals, perfect-simple-or-progressive | Regeln mit eigenen Sätzen |
+
+- B.4 Nr. 4 und 7: beide Formen (progressive / simple) gelten, hint nennt den Fokus auf die Dauer.
+- Workbook-Beispiele (Apex, Kuala Lumpur, from scratch) sind durch eigene Sätze ersetzt.
+
+## 9. Future (`future`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| Einleitung: typischer deutscher Fehler; What you should remember | will-future | use, note, fixes |
+| 9.1 Overview (vier Formen) | will-future, going-to, arrangements-and-timetables | use |
+| 9.2 will future: Use (Vorhersage, spontan, Versprechen, Fakten), Form, Shall I / we | will-future | alle |
+| 9.3 be going to (Absicht, sichtbare Anzeichen) | going-to | alle |
+| 9.4 Present progressive for the future | arrangements-and-timetables | alle |
+| 9.5 Present simple: Fahrpläne; Zukunft im Nebensatz (if, when, as soon as, before, after, until, unless, once, in case) | arrangements-and-timetables, future-in-time-clauses | alle |
+| 9.6 Choosing the right form | will-or-going-to | alle |
+| 9.7 Future progressive, future perfect, be about to; Signal words | future-progressive-and-perfect | alle |
+| 9.8 Common mistakes (7 Zeilen) | will-future, future-in-time-clauses, arrangements-and-timetables, going-to | fixes |
+| Anhang B | - | kein eigener B-Abschnitt zu Kapitel 9 |
+
+## 10. Conditionals (`conditionals`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| Einleitung: typischer deutscher Fehler (gleiche Form in beiden Teilen, kein will / would im if-Satz) | second-conditional, conditional-word-order-and-commas | note, fixes |
+| 10.1 Overview (0, 1st, 2nd, 3rd, mixed) | alle Themen | form |
+| 10.2 First conditional (Use, Form, Modal / Imperativ im Hauptsatz) | first-conditional, first-or-second-conditional | alle |
+| 10.3 Second conditional (Use, Form, were für alle Personen) | second-conditional, first-or-second-conditional | alle |
+| 10.4 Third conditional | third-conditional | alle |
+| 10.5 Zero und mixed conditionals (beide Richtungen) | zero-and-mixed-conditionals | alle |
+| 10.6 Alternatives to if (unless, as long as / provided, in case, I wish / If only, should / were to) | alternatives-to-if | alle |
+| 10.7 Commas in conditional sentences | conditional-word-order-and-commas | alle |
+| 10.8 Memory aid | first-conditional | note |
+| 10.9 Common mistakes (6 Zeilen) | second-conditional, first-conditional, third-conditional, conditional-word-order-and-commas, alternatives-to-if | fixes |
+| Anhang B | - | kein eigener B-Abschnitt zu Kapitel 10 |
+
+- Das Donut-Beispiel aus dem Workbook ist durch einen eigenen Satz ersetzt.
+
 ## 14. Commas (`commas`)
 
 | Leitfaden-Regel | Thema | Wo |
