@@ -193,6 +193,58 @@ Regeln dafür:
 
 - Das Donut-Beispiel aus dem Workbook ist durch einen eigenen Satz ersetzt.
 
+## 11. Gerund and Infinitive (`gerund-and-infinitive`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| Einleitung: feste Wendungen in E-Mails | gerund-uses, to-as-preposition | note |
+| 11.1 Gerund: nach Präpositionen, als Subjekt, nach Verben, mean, spend / waste, feste Ausdrücke | gerund-uses, verbs-with-gerund-or-infinitive | alle |
+| 11.1 to als Präposition + Test (it / noun) | to-as-preposition | alle |
+| 11.2 Infinitive: nach Verben, Adjektiven, Zweck, too / enough, Verb + Objekt, used to | infinitive-uses, verbs-with-gerund-or-infinitive | alle |
+| 11.2 Bare infinitive (Modalverben, let / make, had better, would rather) | bare-infinitive | alle |
+| 11.3 Beide Formen; keine zwei -ing; would like + to | verbs-with-gerund-or-infinitive | groups, note, gaps |
+| 11.4 Bedeutungsunterschiede (remember, forget, regret, stop, try, go on, mean) + Good to know | gerund-or-infinitive-meaning | alle |
+| 11.5 used to / be used to / get used to | used-to-or-be-used-to | alle |
+| 11.6 suggest / recommend | suggest-and-recommend | alle |
+| 11.7 Quick comparison | verbs-with-gerund-or-infinitive | form, note |
+| 11.8 Common mistakes (13 Zeilen) | to-as-preposition, verbs-with-gerund-or-infinitive, gerund-uses, suggest-and-recommend, infinitive-uses, bare-infinitive | fixes |
+| B.5 Aufgaben 1-15 | to-as-preposition (1), verbs-with-gerund-or-infinitive (2, 5, 13), suggest-and-recommend (3), gerund-uses (4, 14), gerund-or-infinitive-meaning (6, 7, 8, 9, 10, 15), infinitive-uses (11), to-as-preposition (12) | gaps |
+| B.6 Worksheet S. 32, Ex. 1 (21 Punkte) | used-to-or-be-used-to (1, 2), gerund-or-infinitive-meaning (3, 8, 14, 17, 18, 19, 20), verbs-with-gerund-or-infinitive (4, 6, 10, 12, 15, 16, 21), infinitive-uses (5, 9, 11), gerund-uses (7), suggest-and-recommend (13) | eigene Sätze |
+| B.6 Worksheet S. 32, Ex. 2 (remember, forget, try, go on) | gerund-or-infinitive-meaning | compare, gaps, choices |
+
+- B.5 Nr. 10: korrigierter hint (go on to = neues Thema); went on talking (= weitergemacht) ist eine eigene Lücke.
+
+## 12. Prepositions (`prepositions`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| 12 Einleitung: vier Probleme | alle Themen | use |
+| 12.1 Problem 1: Verb bestimmt die Präposition (with, on, from, to, in, of) + Remember (-ing) | verbs-with-prepositions | alle |
+| 12.2 Problem 2: Englisch und Deutsch verschieden (Tabelle, discuss / answer / handle ohne Präposition) | german-english-prepositions | alle |
+| 12.3 Problem 3: at / on / in (Zeit) | prepositions-of-time | alle |
+| 12.3 by / until / during / since / for + Box by or until? | by-until-since-for-during | alle |
+| 12.3 German vor, seit, bis | ago-before-in-front-of (vor), by-until-since-for-during (seit, bis) | alle |
+| 12.3 Practice from class p. 8-9 | prepositions-of-time, by-until-since-for-during | eigene Sätze |
+| 12.4 Problem 4: at / on / in (Ort) | prepositions-of-place | alle |
+| 12.4 Practice from class p. 9 | prepositions-of-place | eigene Sätze |
+| 12.4 near or nearby? | near-or-nearby | alle |
+| 12.5 Common mistakes (11 Zeilen) | german-english-prepositions (discussed about, interested for, depends from, typical for, Congratulations to, in social media, working by SAP), by-until-since-for-during (until Monday, since two years), ago-before-in-front-of (before three years), near-or-nearby (nearby the airport), prepositions-of-place (in the internet) | fixes |
+| Appendix B | – | Kein B-Abschnitt für Kapitel 12 |
+
+- Die Übungssätze aus den Kursunterlagen (p. 8-9) sind durch eigene Sätze mit derselben Regel ersetzt.
+
+## 13. Word Order and Relative Clauses (`word-order-and-relative-clauses`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| 13.1 Basic word order S-V-O-M-P-T, keine Inversion, Verb nicht ans Ende, place before time + Remember | basic-word-order | alle (auch order) |
+| 13.2 Relativpronomen (who, whom, which, that, whose, where / when) | relative-pronouns | alle |
+| 13.2 Defining vs. non-defining (Kommas, that, Weglassen) | defining-or-non-defining | alle |
+| 13.3 Common mistakes (6 Zeilen) | basic-word-order (Yesterday have we, like very much), defining-or-non-defining (The report, that; CFO, that), relative-pronouns (man which, who's contract) | fixes |
+| Appendix B | – | Kein B-Abschnitt für Kapitel 13 |
+
+- Die Kommaregeln zu Relativsätzen stehen zusätzlich im Kapitel Commas (relative-clauses).
+
 ## 14. Commas (`commas`)
 
 | Leitfaden-Regel | Thema | Wo |
