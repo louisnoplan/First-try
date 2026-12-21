@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "gerund-and-infinitive",
-  "version": 1,
+  "version": 2,
   "title": "Gerund and Infinitive",
   "language": "Englisch",
   "topics": [
@@ -9,6 +9,88 @@
       "id": "gerund-uses",
       "learnType": "form",
       "name": "When to use the gerund (-ing)",
+      "intro": {
+        "en": "The gerund is a verb with -ing that works like a noun: Thank you for sending ... You need it in many fixed places – above all after prepositions.",
+        "de": "Das Gerundium ist ein Verb mit -ing, das wie ein Nomen arbeitet: Thank you for sending ... Du brauchst es an vielen festen Stellen – vor allem nach Präpositionen."
+      },
+      "build": {
+        "text": {
+          "en": "Preposition + -ing (for sending, by reducing, without asking). -ing as subject. spend time + -ing. it's worth + -ing.",
+          "de": "Präposition + -ing (for sending, by reducing, without asking). -ing als Subjekt. spend time + -ing. it's worth + -ing."
+        },
+        "example": "Thank you for sending the documents."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "After prepositions: always -ing",
+            "de": "Nach Präpositionen: immer -ing"
+          },
+          "text": {
+            "en": "for, by, without, instead of, interested in + -ing. Never preposition + to.",
+            "de": "for, by, without, instead of, interested in + -ing. Nie Präposition + to."
+          },
+          "example": "He left without paying."
+        },
+        {
+          "title": {
+            "en": "-ing as subject",
+            "de": "-ing als Subjekt"
+          },
+          "text": {
+            "en": "An activity at the start of a sentence: Building trust takes time.",
+            "de": "Eine Tätigkeit am Satzanfang: Building trust takes time."
+          },
+          "example": "Smoking is unhealthy."
+        },
+        {
+          "title": {
+            "en": "Fixed phrases",
+            "de": "Feste Wendungen"
+          },
+          "text": {
+            "en": "spend / waste time + -ing, it's worth, there's no point in, be busy + -ing.",
+            "de": "spend / waste time + -ing, it's worth, there's no point in, be busy + -ing."
+          },
+          "example": "We spent months developing the app."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Thank you for helping me.",
+          "mark": [
+            "for helping"
+          ],
+          "why": {
+            "en": "After a preposition: -ing.",
+            "de": "Nach einer Präposition: -ing."
+          }
+        },
+        "wrong": {
+          "sentence": "Thank you for help me.",
+          "mark": [
+            "for help me"
+          ],
+          "why": {
+            "en": "The verb after for needs -ing.",
+            "de": "Das Verb nach for braucht -ing."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Preposition + -ing, always",
+          "de": "Präposition + -ing, immer"
+        },
+        {
+          "en": "-ing as subject: Building trust takes time.",
+          "de": "-ing als Subjekt: Building trust takes time."
+        },
+        {
+          "en": "spend time / it's worth + -ing",
+          "de": "spend time / it's worth + -ing"
+        }
+      ],
       "use": "Use the gerund after prepositions (always), as the subject of a sentence, after certain verbs, after spend / waste time or money, after mean (= involve) and after fixed expressions.",
       "form": "preposition + -ing: interested in expanding, by reducing, without asking, instead of waiting, Thank you for sending / subject: Building trust takes time. / spend time + -ing / it's worth, it's no use, there's no point (in), be busy, can't help + -ing",
       "note": "Many e-mail phrases depend on this choice: Thank you for sending ... / I look forward to hearing from you.",
@@ -44,7 +126,12 @@
             "send",
             "to send"
           ],
-          "hint": "(send)"
+          "hint": "(send)",
+          "tip": {
+            "en": "After the preposition for.",
+            "de": "Nach der Präposition for."
+          },
+          "step": 0
         },
         {
           "sentence": "By ___ discounts, we won back many customers.",
@@ -55,7 +142,12 @@
             "offer",
             "to offer"
           ],
-          "hint": "(offer)"
+          "hint": "(offer)",
+          "tip": {
+            "en": "After the preposition By.",
+            "de": "Nach der Präposition By."
+          },
+          "step": 0
         },
         {
           "sentence": "Instead of ___ for an answer, call them.",
@@ -66,7 +158,12 @@
             "wait",
             "to wait"
           ],
-          "hint": "(wait)"
+          "hint": "(wait)",
+          "tip": {
+            "en": "After the preposition Instead of.",
+            "de": "Nach der Präposition Instead of."
+          },
+          "step": 0
         },
         {
           "sentence": "___ in a team is not always easy.",
@@ -77,7 +174,12 @@
             "Work",
             "To working"
           ],
-          "hint": "(work - subject)"
+          "hint": "(work - subject)",
+          "tip": {
+            "en": "An activity as the subject.",
+            "de": "Eine Tätigkeit als Subjekt."
+          },
+          "step": 1
         },
         {
           "sentence": "It's not worth ___ the old printer.",
@@ -88,7 +190,12 @@
             "repair",
             "to repair"
           ],
-          "hint": "(repair)"
+          "hint": "(repair)",
+          "tip": {
+            "en": "it's worth + ?",
+            "de": "it's worth + ?"
+          },
+          "step": 2
         },
         {
           "sentence": "We wasted two hours ___ for the bus.",
@@ -99,7 +206,12 @@
             "wait",
             "to wait"
           ],
-          "hint": "(wait)"
+          "hint": "(wait)",
+          "tip": {
+            "en": "waste time + ?",
+            "de": "waste time + ?"
+          },
+          "step": 2
         },
         {
           "sentence": "Are you interested in ___ abroad?",
@@ -110,7 +222,12 @@
             "work",
             "to work"
           ],
-          "hint": "(work)"
+          "hint": "(work)",
+          "tip": {
+            "en": "After the preposition in.",
+            "de": "Nach der Präposition in."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -119,21 +236,36 @@
           "answer": [
             "Thank you for listening.",
             "Thanks for listening."
-          ]
+          ],
+          "tip": {
+            "en": "Danke fürs = Thank you for + -ing.",
+            "de": "Danke fürs = Thank you for + -ing."
+          },
+          "step": 0
         },
         {
           "de": "Rauchen ist ungesund.",
           "answer": [
             "Smoking is unhealthy.",
             "Smoking is bad for your health."
-          ]
+          ],
+          "tip": {
+            "en": "Rauchen as the subject.",
+            "de": "Rauchen als Subjekt."
+          },
+          "step": 1
         },
         {
           "de": "Er ist gegangen, ohne zu zahlen.",
           "answer": [
             "He left without paying.",
             "He went without paying."
-          ]
+          ],
+          "tip": {
+            "en": "ohne zu = without + -ing.",
+            "de": "ohne zu = without + -ing."
+          },
+          "step": 0
         },
         {
           "de": "Es lohnt sich nicht zu warten.",
@@ -141,7 +273,12 @@
             "It's not worth waiting.",
             "It is not worth waiting.",
             "It isn't worth waiting."
-          ]
+          ],
+          "tip": {
+            "en": "Es lohnt sich = it's worth.",
+            "de": "Es lohnt sich = it's worth."
+          },
+          "step": 2
         }
       ],
       "fixes": [
@@ -150,28 +287,52 @@
           "correct": [
             "By reducing costs, we saved money."
           ],
-          "why": "preposition + gerund"
+          "why": "preposition + gerund",
+          "tip": {
+            "en": "After By: no to.",
+            "de": "Nach By: kein to."
+          },
+          "step": 0,
+          "whyDe": "Präposition + Gerundium"
         },
         {
           "wrong": "Thank you for help me.",
           "correct": [
             "Thank you for helping me."
           ],
-          "why": "preposition + gerund"
+          "why": "preposition + gerund",
+          "tip": {
+            "en": "After for: which form?",
+            "de": "Nach for: welche Form?"
+          },
+          "step": 0,
+          "whyDe": "Präposition + Gerundium"
         },
         {
           "wrong": "He left without to say goodbye.",
           "correct": [
             "He left without saying goodbye."
           ],
-          "why": "preposition + gerund"
+          "why": "preposition + gerund",
+          "tip": {
+            "en": "After without: no to.",
+            "de": "Nach without: kein to."
+          },
+          "step": 0,
+          "whyDe": "Präposition + Gerundium"
         },
         {
           "wrong": "We spent years to build goodwill.",
           "correct": [
             "We spent years building goodwill."
           ],
-          "why": "spend time + gerund"
+          "why": "spend time + gerund",
+          "tip": {
+            "en": "spend time + ?",
+            "de": "spend time + ?"
+          },
+          "step": 2,
+          "whyDe": "spend time + Gerundium"
         }
       ]
     },
@@ -179,6 +340,77 @@
       "id": "to-as-preposition",
       "learnType": "rule",
       "name": "to as a preposition: look forward to + -ing",
+      "intro": {
+        "en": "In look forward to, to is not part of a verb – it is a preposition. And after a preposition comes -ing: I look forward to hearing from you.",
+        "de": "In look forward to ist to kein Teil eines Verbs – es ist eine Präposition. Und nach einer Präposition kommt -ing: I look forward to hearing from you."
+      },
+      "build": {
+        "text": {
+          "en": "look forward to, be used to, get used to, object to, be committed to, in addition to + -ing.",
+          "de": "look forward to, be used to, get used to, object to, be committed to, in addition to + -ing."
+        },
+        "example": "We look forward to hearing from you."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "The it test",
+            "de": "Der it-Test"
+          },
+          "text": {
+            "en": "Can you say to it? I look forward to it. -> to is a preposition -> -ing.",
+            "de": "Kannst du to it sagen? I look forward to it. -> to ist Präposition -> -ing."
+          },
+          "example": "I object to working on Saturdays."
+        },
+        {
+          "title": {
+            "en": "be / get used to",
+            "de": "be / get used to"
+          },
+          "text": {
+            "en": "be used to = gewohnt sein. get used to = sich gewöhnen. Both + -ing.",
+            "de": "be used to = gewohnt sein. get used to = sich gewöhnen. Beide + -ing."
+          },
+          "example": "She is getting used to working from home."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "We look forward to hearing from you.",
+          "mark": [
+            "to hearing"
+          ],
+          "why": {
+            "en": "to is a preposition here.",
+            "de": "to ist hier eine Präposition."
+          }
+        },
+        "wrong": {
+          "sentence": "We look forward to hear from you.",
+          "mark": [
+            "to hear"
+          ],
+          "why": {
+            "en": "It looks like an infinitive, but to is a preposition.",
+            "de": "Es sieht aus wie ein Infinitiv, aber to ist eine Präposition."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "look forward to + -ing",
+          "de": "look forward to + -ing"
+        },
+        {
+          "en": "be / get used to + -ing",
+          "de": "be / get used to + -ing"
+        },
+        {
+          "en": "Test: to it works -> -ing",
+          "de": "Test: to it geht -> -ing"
+        }
+      ],
       "use": "In some expressions to is a preposition, not part of the infinitive. Then a gerund follows. Test: can you put it or a noun after to? I look forward to it -> preposition -> gerund.",
       "form": "look forward to, be used to, get used to, object to, be committed to, in addition to, when it comes to + -ing",
       "examples": [
@@ -209,7 +441,12 @@
             "meet",
             "be meeting"
           ],
-          "hint": "(meet)"
+          "hint": "(meet)",
+          "tip": {
+            "en": "look forward to it -> preposition.",
+            "de": "look forward to it -> Präposition."
+          },
+          "step": 0
         },
         {
           "sentence": "Our sales team is used to ___ with tight deadlines.",
@@ -220,7 +457,12 @@
             "work",
             "be working"
           ],
-          "hint": "(work)"
+          "hint": "(work)",
+          "tip": {
+            "en": "be used to it -> preposition.",
+            "de": "be used to it -> Präposition."
+          },
+          "step": 1
         },
         {
           "sentence": "I object to ___ on Saturdays.",
@@ -231,7 +473,12 @@
             "work",
             "be working"
           ],
-          "hint": "(work)"
+          "hint": "(work)",
+          "tip": {
+            "en": "object to it -> preposition.",
+            "de": "object to it -> Präposition."
+          },
+          "step": 0
         },
         {
           "sentence": "In addition to ___ the budget, she manages the team.",
@@ -242,7 +489,12 @@
             "plan",
             "be planning"
           ],
-          "hint": "(plan)"
+          "hint": "(plan)",
+          "tip": {
+            "en": "In addition to it -> preposition.",
+            "de": "In addition to it -> Präposition."
+          },
+          "step": 0
         },
         {
           "sentence": "You'll soon get used to ___ in English.",
@@ -253,7 +505,12 @@
             "speak",
             "be speaking"
           ],
-          "hint": "(speak)"
+          "hint": "(speak)",
+          "tip": {
+            "en": "get used to it -> preposition.",
+            "de": "get used to it -> Präposition."
+          },
+          "step": 1
         },
         {
           "sentence": "We are committed to ___ the best service.",
@@ -264,7 +521,12 @@
             "provide",
             "be providing"
           ],
-          "hint": "(provide)"
+          "hint": "(provide)",
+          "tip": {
+            "en": "committed to it -> preposition.",
+            "de": "committed to it -> Präposition."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -274,14 +536,24 @@
             "I look forward to meeting you.",
             "I am looking forward to meeting you.",
             "I'm looking forward to meeting you."
-          ]
+          ],
+          "tip": {
+            "en": "sich freuen auf = look forward to.",
+            "de": "sich freuen auf = look forward to."
+          },
+          "step": 0
         },
         {
           "de": "Ich bin es gewohnt, früh aufzustehen.",
           "answer": [
             "I am used to getting up early.",
             "I'm used to getting up early."
-          ]
+          ],
+          "tip": {
+            "en": "gewohnt sein = be used to.",
+            "de": "gewohnt sein = be used to."
+          },
+          "step": 1
         },
         {
           "de": "Sie gewöhnt sich daran, im Homeoffice zu arbeiten.",
@@ -289,7 +561,12 @@
             "She is getting used to working from home.",
             "She's getting used to working from home.",
             "She is getting used to working at home."
-          ]
+          ],
+          "tip": {
+            "en": "sich gewöhnen = get used to.",
+            "de": "sich gewöhnen = get used to."
+          },
+          "step": 1
         },
         {
           "de": "Wir freuen uns auf Ihre Antwort.",
@@ -298,7 +575,12 @@
             "We look forward to your reply.",
             "We look forward to your answer.",
             "We are looking forward to your reply."
-          ]
+          ],
+          "tip": {
+            "en": "sich freuen auf = look forward to.",
+            "de": "sich freuen auf = look forward to."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -307,28 +589,52 @@
           "correct": [
             "We look forward to hearing from you."
           ],
-          "why": "to = preposition"
+          "why": "to = preposition",
+          "tip": {
+            "en": "to is a preposition here.",
+            "de": "to ist hier eine Präposition."
+          },
+          "step": 0,
+          "whyDe": "to = Präposition"
         },
         {
           "wrong": "I am used to work late.",
           "correct": [
             "I am used to working late."
           ],
-          "why": "be used to + gerund"
+          "why": "be used to + gerund",
+          "tip": {
+            "en": "to is a preposition here.",
+            "de": "to ist hier eine Präposition."
+          },
+          "step": 1,
+          "whyDe": "be used to + Gerundium"
         },
         {
           "wrong": "She got used to live in London.",
           "correct": [
             "She got used to living in London."
           ],
-          "why": "get used to + gerund"
+          "why": "get used to + gerund",
+          "tip": {
+            "en": "to is a preposition here.",
+            "de": "to ist hier eine Präposition."
+          },
+          "step": 1,
+          "whyDe": "get used to + Gerundium"
         },
         {
           "wrong": "I look forward to see you.",
           "correct": [
             "I look forward to seeing you."
           ],
-          "why": "to = preposition"
+          "why": "to = preposition",
+          "tip": {
+            "en": "to is a preposition here.",
+            "de": "to ist hier eine Präposition."
+          },
+          "step": 0,
+          "whyDe": "to = Präposition"
         }
       ]
     },
@@ -336,6 +642,88 @@
       "id": "infinitive-uses",
       "learnType": "form",
       "name": "When to use the infinitive (to + verb)",
+      "intro": {
+        "en": "The infinitive (to + verb) looks ahead: plans, purposes, what you are asked to do. It often answers the question wozu?",
+        "de": "Der Infinitiv (to + Verb) blickt nach vorne: Pläne, Zwecke, was man tun soll. Er beantwortet oft die Frage wozu?"
+      },
+      "build": {
+        "text": {
+          "en": "Adjective + to (happy to help). Purpose: um zu = to. too / enough + to. Verb + object + to (ask, tell, allow someone to).",
+          "de": "Adjektiv + to (happy to help). Zweck: um zu = to. too / enough + to. Verb + Objekt + to (ask, tell, allow someone to)."
+        },
+        "example": "I called to confirm the date."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Purpose: um ... zu",
+            "de": "Zweck: um ... zu"
+          },
+          "text": {
+            "en": "I came to help. Not for to help.",
+            "de": "I came to help. Nicht for to help."
+          },
+          "example": "She went to the bank to ask for a loan."
+        },
+        {
+          "title": {
+            "en": "After adjectives",
+            "de": "Nach Adjektiven"
+          },
+          "text": {
+            "en": "happy to help, wrong to assume, too late to call.",
+            "de": "happy to help, wrong to assume, too late to call."
+          },
+          "example": "It's too late to call."
+        },
+        {
+          "title": {
+            "en": "Verb + person + to",
+            "de": "Verb + Person + to"
+          },
+          "text": {
+            "en": "ask, tell, allow, advise, enable, remind + someone + to + verb.",
+            "de": "ask, tell, allow, advise, enable, remind + jemand + to + Verb."
+          },
+          "example": "She asked me to wait."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "She advised me to take a break.",
+          "mark": [
+            "me to take"
+          ],
+          "why": {
+            "en": "advise + person + to.",
+            "de": "advise + Person + to."
+          }
+        },
+        "wrong": {
+          "sentence": "She advised me taking a break.",
+          "mark": [
+            "me taking"
+          ],
+          "why": {
+            "en": "After advise + person comes to + verb.",
+            "de": "Nach advise + Person kommt to + Verb."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Purpose: to (not for to)",
+          "de": "Zweck: to (nicht for to)"
+        },
+        {
+          "en": "Adjective + to: happy to help",
+          "de": "Adjektiv + to: happy to help"
+        },
+        {
+          "en": "ask / tell / allow + person + to",
+          "de": "ask / tell / allow + Person + to"
+        }
+      ],
       "use": "Use the infinitive after verbs of plans and decisions, after adjectives, to express purpose, after too / enough, after verb + object and in used to.",
       "form": "decide / plan / want / need ... + to + verb / adjective + to: happy to help, wrong to assume / purpose: I called to confirm. / too small to ..., enough staff to ... / verb + object + to: ask, tell, allow, advise, remind, persuade, enable, invite, want, expect",
       "examples": [
@@ -374,7 +762,12 @@
             "assuming",
             "assume"
           ],
-          "hint": "(assume)"
+          "hint": "(assume)",
+          "tip": {
+            "en": "After an adjective.",
+            "de": "Nach einem Adjektiv."
+          },
+          "step": 1
         },
         {
           "sentence": "She went to the bank ___ a loan.",
@@ -385,7 +778,12 @@
             "asking for",
             "for asking"
           ],
-          "hint": "(ask for - purpose)"
+          "hint": "(ask for - purpose)",
+          "tip": {
+            "en": "Why did she go? Purpose.",
+            "de": "Warum ging sie? Zweck."
+          },
+          "step": 0
         },
         {
           "sentence": "He is too young ___ the contract.",
@@ -396,7 +794,12 @@
             "signing",
             "for signing"
           ],
-          "hint": "(sign)"
+          "hint": "(sign)",
+          "tip": {
+            "en": "too + adjective + ?",
+            "de": "too + Adjektiv + ?"
+          },
+          "step": 1
         },
         {
           "sentence": "Our boss told us ___ the report by Friday.",
@@ -407,7 +810,12 @@
             "finishing",
             "finish"
           ],
-          "hint": "(finish)"
+          "hint": "(finish)",
+          "tip": {
+            "en": "tell + person + ?",
+            "de": "tell + Person + ?"
+          },
+          "step": 2
         },
         {
           "sentence": "We are happy ___ you with the move.",
@@ -418,7 +826,12 @@
             "helping",
             "help"
           ],
-          "hint": "(help)"
+          "hint": "(help)",
+          "tip": {
+            "en": "After an adjective.",
+            "de": "Nach einem Adjektiv."
+          },
+          "step": 1
         },
         {
           "sentence": "The new software enables us ___ faster.",
@@ -429,7 +842,12 @@
             "working",
             "work"
           ],
-          "hint": "(work)"
+          "hint": "(work)",
+          "tip": {
+            "en": "enable + person + ?",
+            "de": "enable + Person + ?"
+          },
+          "step": 2
         },
         {
           "sentence": "The company used ___ a small family business.",
@@ -440,7 +858,12 @@
             "being",
             "be"
           ],
-          "hint": "(be)"
+          "hint": "(be)",
+          "tip": {
+            "en": "A past state – used + ?",
+            "de": "Ein früherer Zustand – used + ?"
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -450,13 +873,23 @@
             "I came to help.",
             "I have come to help.",
             "I've come to help."
-          ]
+          ],
+          "tip": {
+            "en": "um zu helfen = purpose.",
+            "de": "um zu helfen = Zweck."
+          },
+          "step": 0
         },
         {
           "de": "Sie hat mich gebeten zu warten.",
           "answer": [
             "She asked me to wait."
-          ]
+          ],
+          "tip": {
+            "en": "bitten + person + to.",
+            "de": "bitten + Person + to."
+          },
+          "step": 2
         },
         {
           "de": "Es ist zu spät, um anzurufen.",
@@ -465,7 +898,12 @@
             "It is too late to call.",
             "It's too late to phone.",
             "It is too late to phone."
-          ]
+          ],
+          "tip": {
+            "en": "zu spät, um = too late + to.",
+            "de": "zu spät, um = too late + to."
+          },
+          "step": 1
         },
         {
           "de": "Wir helfen gern.",
@@ -476,7 +914,12 @@
             "We would be happy to help.",
             "We're glad to help.",
             "We are glad to help."
-          ]
+          ],
+          "tip": {
+            "en": "gern helfen = happy + to.",
+            "de": "gern helfen = happy + to."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -485,28 +928,52 @@
           "correct": [
             "It is wrong to assume that prices will fall."
           ],
-          "why": "adjective + infinitive"
+          "why": "adjective + infinitive",
+          "tip": {
+            "en": "After the adjective wrong.",
+            "de": "Nach dem Adjektiv wrong."
+          },
+          "step": 1,
+          "whyDe": "Adjektiv + Infinitiv"
         },
         {
           "wrong": "He allowed us leaving early.",
           "correct": [
             "He allowed us to leave early."
           ],
-          "why": "verb + object + infinitive"
+          "why": "verb + object + infinitive",
+          "tip": {
+            "en": "allow + person + ?",
+            "de": "allow + Person + ?"
+          },
+          "step": 2,
+          "whyDe": "Verb + Objekt + Infinitiv"
         },
         {
           "wrong": "I came here for to learn English.",
           "correct": [
             "I came here to learn English."
           ],
-          "why": "purpose: to + verb"
+          "why": "purpose: to + verb",
+          "tip": {
+            "en": "Purpose: for is too much.",
+            "de": "Zweck: for ist zu viel."
+          },
+          "step": 0,
+          "whyDe": "Zweck: to + Verb"
         },
         {
           "wrong": "She advised me taking a break.",
           "correct": [
             "She advised me to take a break."
           ],
-          "why": "verb + object + infinitive"
+          "why": "verb + object + infinitive",
+          "tip": {
+            "en": "advise + person + ?",
+            "de": "advise + Person + ?"
+          },
+          "step": 2,
+          "whyDe": "Verb + Objekt + Infinitiv"
         }
       ]
     },
@@ -514,6 +981,88 @@
       "id": "bare-infinitive",
       "learnType": "form",
       "name": "Infinitive without to",
+      "intro": {
+        "en": "Sometimes the verb comes without to: after can, must, should, after let and make, and after had better and would rather.",
+        "de": "Manchmal steht das Verb ohne to: nach can, must, should, nach let und make und nach had better und would rather."
+      },
+      "build": {
+        "text": {
+          "en": "Modal verb + base form. let / make + person + base form. had better / would rather + base form. Passive: be made to + verb.",
+          "de": "Modalverb + Grundform. let / make + Person + Grundform. had better / would rather + Grundform. Passiv: be made to + Verb."
+        },
+        "example": "Let me explain."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Modal verbs",
+            "de": "Modalverben"
+          },
+          "text": {
+            "en": "must, can, should, will, might + base form, never to.",
+            "de": "must, can, should, will, might + Grundform, nie to."
+          },
+          "example": "We must finish today."
+        },
+        {
+          "title": {
+            "en": "let and make",
+            "de": "let und make"
+          },
+          "text": {
+            "en": "let me explain, make him rewrite – no to. Passive: We were made to work.",
+            "de": "let me explain, make him rewrite – kein to. Passiv: We were made to work."
+          },
+          "example": "The boss made us redo it."
+        },
+        {
+          "title": {
+            "en": "had better, would rather",
+            "de": "had better, would rather"
+          },
+          "text": {
+            "en": "You'd better tell your boss. I'd rather take the train.",
+            "de": "You'd better tell your boss. I'd rather take the train."
+          },
+          "example": "I'd rather stay at home."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Let me explain.",
+          "mark": [
+            "Let me explain"
+          ],
+          "why": {
+            "en": "let + person + base form.",
+            "de": "let + Person + Grundform."
+          }
+        },
+        "wrong": {
+          "sentence": "Let me to explain.",
+          "mark": [
+            "to explain"
+          ],
+          "why": {
+            "en": "After let no to.",
+            "de": "Nach let kein to."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Modal verb + base form (no to)",
+          "de": "Modalverb + Grundform (kein to)"
+        },
+        {
+          "en": "let / make + person + base form",
+          "de": "let / make + Person + Grundform"
+        },
+        {
+          "en": "Passive: be made to + verb",
+          "de": "Passiv: be made to + Verb"
+        }
+      ],
       "use": "Use the base form without to after modal verbs, after let and make + object, and after had better and would rather.",
       "form": "must / can / will / should / may / might / could / would + base form / let + object + base form / make + object + base form (passive: be made to + verb) / had better, would rather + base form",
       "examples": [
@@ -548,7 +1097,12 @@
             "to explain",
             "explaining"
           ],
-          "hint": "(explain)"
+          "hint": "(explain)",
+          "tip": {
+            "en": "After let: no to.",
+            "de": "Nach let: kein to."
+          },
+          "step": 1
         },
         {
           "sentence": "She made him ___ the whole text.",
@@ -559,7 +1113,12 @@
             "to rewrite",
             "rewriting"
           ],
-          "hint": "(rewrite)"
+          "hint": "(rewrite)",
+          "tip": {
+            "en": "After make + person: no to.",
+            "de": "Nach make + Person: kein to."
+          },
+          "step": 1
         },
         {
           "sentence": "We were made ___ overtime.",
@@ -570,7 +1129,12 @@
             "work",
             "working"
           ],
-          "hint": "(work - passive)"
+          "hint": "(work - passive)",
+          "tip": {
+            "en": "Passive of make – here to comes back.",
+            "de": "Passiv von make – hier kommt to zurück."
+          },
+          "step": 1
         },
         {
           "sentence": "You'd better ___ your boss.",
@@ -581,7 +1145,12 @@
             "to tell",
             "telling"
           ],
-          "hint": "(tell)"
+          "hint": "(tell)",
+          "tip": {
+            "en": "After had better.",
+            "de": "Nach had better."
+          },
+          "step": 2
         },
         {
           "sentence": "I'd rather ___ the train.",
@@ -592,7 +1161,12 @@
             "to take",
             "taking"
           ],
-          "hint": "(take)"
+          "hint": "(take)",
+          "tip": {
+            "en": "After would rather.",
+            "de": "Nach would rather."
+          },
+          "step": 2
         },
         {
           "sentence": "We must ___ to attach the invoice.",
@@ -603,7 +1177,12 @@
             "to remember",
             "remembering"
           ],
-          "hint": "(remember)"
+          "hint": "(remember)",
+          "tip": {
+            "en": "After a modal verb.",
+            "de": "Nach einem Modalverb."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -611,7 +1190,12 @@
           "de": "Lass mich dir helfen.",
           "answer": [
             "Let me help you."
-          ]
+          ],
+          "tip": {
+            "en": "Lass mich = let me + base form.",
+            "de": "Lass mich = let me + Grundform."
+          },
+          "step": 1
         },
         {
           "de": "Du solltest besser gehen.",
@@ -620,7 +1204,12 @@
             "You had better go.",
             "You'd better leave.",
             "You had better leave."
-          ]
+          ],
+          "tip": {
+            "en": "besser = had better.",
+            "de": "besser = had better."
+          },
+          "step": 2
         },
         {
           "de": "Ich würde lieber zu Hause bleiben.",
@@ -629,13 +1218,23 @@
             "I would rather stay at home.",
             "I'd rather stay home.",
             "I would rather stay home."
-          ]
+          ],
+          "tip": {
+            "en": "lieber = would rather.",
+            "de": "lieber = would rather."
+          },
+          "step": 2
         },
         {
           "de": "Er hat mich lachen lassen.",
           "answer": [
             "He made me laugh."
-          ]
+          ],
+          "tip": {
+            "en": "lachen lassen = make + person + base form.",
+            "de": "lachen lassen = make + Person + Grundform."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -644,28 +1243,52 @@
           "correct": [
             "Let me explain."
           ],
-          "why": "let + bare infinitive"
+          "why": "let + bare infinitive",
+          "tip": {
+            "en": "After let: no to.",
+            "de": "Nach let: kein to."
+          },
+          "step": 1,
+          "whyDe": "let + Grundform"
         },
         {
           "wrong": "You'd better to call her.",
           "correct": [
             "You'd better call her."
           ],
-          "why": "had better + bare infinitive"
+          "why": "had better + bare infinitive",
+          "tip": {
+            "en": "After had better: no to.",
+            "de": "Nach had better: kein to."
+          },
+          "step": 2,
+          "whyDe": "had better + Grundform"
         },
         {
           "wrong": "They made us to wait outside.",
           "correct": [
             "They made us wait outside."
           ],
-          "why": "make + object + bare infinitive"
+          "why": "make + object + bare infinitive",
+          "tip": {
+            "en": "After make + person: no to.",
+            "de": "Nach make + Person: kein to."
+          },
+          "step": 1,
+          "whyDe": "make + Objekt + Grundform"
         },
         {
           "wrong": "We must to finish today.",
           "correct": [
             "We must finish today."
           ],
-          "why": "modal + bare infinitive"
+          "why": "modal + bare infinitive",
+          "tip": {
+            "en": "After must: no to.",
+            "de": "Nach must: kein to."
+          },
+          "step": 0,
+          "whyDe": "Modalverb + Grundform"
         }
       ]
     },
@@ -673,6 +1296,99 @@
       "id": "verbs-with-gerund-or-infinitive",
       "learnType": "memo",
       "name": "Which verbs take -ing, which take to?",
+      "intro": {
+        "en": "enjoy doing, but decide to do: some verbs take -ing, others to. There is a helpful tendency – but in the end you learn them in groups.",
+        "de": "enjoy doing, aber decide to do: Manche Verben nehmen -ing, andere to. Es gibt eine hilfreiche Tendenz – am Ende lernst du sie in Gruppen."
+      },
+      "build": {
+        "text": {
+          "en": "+ -ing: enjoy, avoid, finish, risk, consider, mind, suggest. + to: decide, plan, want, need, afford, manage, refuse, would like. Both: start, begin, like.",
+          "de": "+ -ing: enjoy, avoid, finish, risk, consider, mind, suggest. + to: decide, plan, want, need, afford, manage, refuse, would like. Beides: start, begin, like."
+        },
+        "example": "I enjoy working with clients."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "The tendency",
+            "de": "Die Tendenz"
+          },
+          "text": {
+            "en": "Plan, decision, goal -> to (decide to, want to). Activity, experience -> -ing (enjoy, avoid).",
+            "de": "Plan, Entscheidung, Ziel -> to (decide to, want to). Tätigkeit, Erfahrung -> -ing (enjoy, avoid)."
+          },
+          "example": "The board decided to expand."
+        },
+        {
+          "title": {
+            "en": "Learn the -ing group",
+            "de": "Die -ing-Gruppe lernen"
+          },
+          "text": {
+            "en": "enjoy, avoid, finish, keep, risk, consider, mind, postpone, admit, deny, give up.",
+            "de": "enjoy, avoid, finish, keep, risk, consider, mind, postpone, admit, deny, give up."
+          },
+          "example": "He avoids making mistakes."
+        },
+        {
+          "title": {
+            "en": "Learn the to group",
+            "de": "Die to-Gruppe lernen"
+          },
+          "text": {
+            "en": "decide, agree, plan, hope, want, need, afford, manage, refuse, promise, deserve, would like.",
+            "de": "decide, agree, plan, hope, want, need, afford, manage, refuse, promise, deserve, would like."
+          },
+          "example": "We can't afford to lose them."
+        },
+        {
+          "title": {
+            "en": "Both",
+            "de": "Beides"
+          },
+          "text": {
+            "en": "start, begin, continue, like, love, hate. Avoid two -ing forms: starting to work.",
+            "de": "start, begin, continue, like, love, hate. Zwei -ing-Formen vermeiden: starting to work."
+          },
+          "example": "We're starting to work on it."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "We risk losing the client.",
+          "mark": [
+            "risk losing"
+          ],
+          "why": {
+            "en": "risk is in the -ing group.",
+            "de": "risk gehört zur -ing-Gruppe."
+          }
+        },
+        "wrong": {
+          "sentence": "We risk to lose the client.",
+          "mark": [
+            "risk to lose"
+          ],
+          "why": {
+            "en": "risk does not take to.",
+            "de": "risk nimmt kein to."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Plan or decision -> to; activity -> -ing",
+          "de": "Plan oder Entscheidung -> to; Tätigkeit -> -ing"
+        },
+        {
+          "en": "-ing: enjoy, avoid, risk, mind, consider",
+          "de": "-ing: enjoy, avoid, risk, mind, consider"
+        },
+        {
+          "en": "to: decide, afford, manage, refuse, would like",
+          "de": "to: decide, afford, manage, refuse, would like"
+        }
+      ],
       "use": "Some verbs are followed by a gerund, others by an infinitive, some by both with almost the same meaning. Learn them in groups.",
       "form": "+ -ing: enjoy, avoid, finish, keep, risk, suggest, recommend, consider, postpone, delay, admit, deny, imagine, mind, practise, involve, can't help, miss, quit, give up, can't stand / + to: decide, agree, plan, hope, expect, want, need, afford, manage, refuse, promise, offer, fail, aim, intend, arrange, learn, tend, seem, appear, deserve, would like, strive, resolve (= decide) / both: begin, start, continue, like, love, hate, prefer",
       "note": "Avoid two -ing forms in a row: We are starting to work (not starting working). would like / would love / would prefer always take to: I would like to apply. Tip: plan, decision or purpose -> to; after a preposition -> -ing.",
@@ -748,51 +1464,111 @@
       "pairs": [
         {
           "front": "enjoy",
-          "back": "enjoy doing"
+          "back": "enjoy doing",
+          "tip": {
+            "en": "Plan or goal -> to, activity -> -ing. Which one is it?",
+            "de": "Plan oder Ziel -> to, Tätigkeit -> -ing. Was ist es?"
+          },
+          "step": 1
         },
         {
           "front": "decide",
-          "back": "decide to do"
+          "back": "decide to do",
+          "tip": {
+            "en": "Plan or goal -> to, activity -> -ing. Which one is it?",
+            "de": "Plan oder Ziel -> to, Tätigkeit -> -ing. Was ist es?"
+          },
+          "step": 2
         },
         {
           "front": "avoid",
-          "back": "avoid doing"
+          "back": "avoid doing",
+          "tip": {
+            "en": "Plan or goal -> to, activity -> -ing. Which one is it?",
+            "de": "Plan oder Ziel -> to, Tätigkeit -> -ing. Was ist es?"
+          },
+          "step": 1
         },
         {
           "front": "afford",
-          "back": "afford to do"
+          "back": "afford to do",
+          "tip": {
+            "en": "Plan or goal -> to, activity -> -ing. Which one is it?",
+            "de": "Plan oder Ziel -> to, Tätigkeit -> -ing. Was ist es?"
+          },
+          "step": 2
         },
         {
           "front": "risk",
-          "back": "risk doing"
+          "back": "risk doing",
+          "tip": {
+            "en": "Plan or goal -> to, activity -> -ing. Which one is it?",
+            "de": "Plan oder Ziel -> to, Tätigkeit -> -ing. Was ist es?"
+          },
+          "step": 1
         },
         {
           "front": "refuse",
-          "back": "refuse to do"
+          "back": "refuse to do",
+          "tip": {
+            "en": "Plan or goal -> to, activity -> -ing. Which one is it?",
+            "de": "Plan oder Ziel -> to, Tätigkeit -> -ing. Was ist es?"
+          },
+          "step": 2
         },
         {
           "front": "consider",
-          "back": "consider doing"
+          "back": "consider doing",
+          "tip": {
+            "en": "Plan or goal -> to, activity -> -ing. Which one is it?",
+            "de": "Plan oder Ziel -> to, Tätigkeit -> -ing. Was ist es?"
+          },
+          "step": 1
         },
         {
           "front": "manage",
-          "back": "manage to do"
+          "back": "manage to do",
+          "tip": {
+            "en": "Plan or goal -> to, activity -> -ing. Which one is it?",
+            "de": "Plan oder Ziel -> to, Tätigkeit -> -ing. Was ist es?"
+          },
+          "step": 2
         },
         {
           "front": "deserve",
-          "back": "deserve to do"
+          "back": "deserve to do",
+          "tip": {
+            "en": "Plan or goal -> to, activity -> -ing. Which one is it?",
+            "de": "Plan oder Ziel -> to, Tätigkeit -> -ing. Was ist es?"
+          },
+          "step": 2
         },
         {
           "front": "postpone",
-          "back": "postpone doing"
+          "back": "postpone doing",
+          "tip": {
+            "en": "Plan or goal -> to, activity -> -ing. Which one is it?",
+            "de": "Plan oder Ziel -> to, Tätigkeit -> -ing. Was ist es?"
+          },
+          "step": 1
         },
         {
           "front": "would like",
-          "back": "would like to do"
+          "back": "would like to do",
+          "tip": {
+            "en": "Plan or goal -> to, activity -> -ing. Which one is it?",
+            "de": "Plan oder Ziel -> to, Tätigkeit -> -ing. Was ist es?"
+          },
+          "step": 2
         },
         {
           "front": "give up",
-          "back": "give up doing"
+          "back": "give up doing",
+          "tip": {
+            "en": "Plan or goal -> to, activity -> -ing. Which one is it?",
+            "de": "Plan oder Ziel -> to, Tätigkeit -> -ing. Was ist es?"
+          },
+          "step": 1
         }
       ],
       "examples": [
@@ -827,7 +1603,12 @@
             "expanding",
             "expand"
           ],
-          "hint": "(expand)"
+          "hint": "(expand)",
+          "tip": {
+            "en": "Plan or goal -> to, activity -> -ing. Which one is it?",
+            "de": "Plan oder Ziel -> to, Tätigkeit -> -ing. Was ist es?"
+          },
+          "step": 2
         },
         {
           "sentence": "We cannot afford ___ this client.",
@@ -838,7 +1619,12 @@
             "losing",
             "lose"
           ],
-          "hint": "(lose)"
+          "hint": "(lose)",
+          "tip": {
+            "en": "afford: a plan or goal – or an activity?",
+            "de": "afford: ein Plan oder Ziel – oder eine Tätigkeit?"
+          },
+          "step": 2
         },
         {
           "sentence": "They refused ___ the terms again.",
@@ -849,7 +1635,12 @@
             "negotiating",
             "negotiate"
           ],
-          "hint": "(negotiate)"
+          "hint": "(negotiate)",
+          "tip": {
+            "en": "refuse: a plan or goal – or an activity?",
+            "de": "refuse: ein Plan oder Ziel – oder eine Tätigkeit?"
+          },
+          "step": 2
         },
         {
           "sentence": "If we delay the delivery, we risk ___ our biggest customer.",
@@ -860,7 +1651,12 @@
             "to lose",
             "lose"
           ],
-          "hint": "(lose)"
+          "hint": "(lose)",
+          "tip": {
+            "en": "risk: a plan or goal – or an activity?",
+            "de": "risk: ein Plan oder Ziel – oder eine Tätigkeit?"
+          },
+          "step": 1
         },
         {
           "sentence": "Would you mind ___ the window?",
@@ -871,7 +1667,12 @@
             "to close",
             "close"
           ],
-          "hint": "(close)"
+          "hint": "(close)",
+          "tip": {
+            "en": "mind: a plan or goal – or an activity?",
+            "de": "mind: ein Plan oder Ziel – oder eine Tätigkeit?"
+          },
+          "step": 1
         },
         {
           "sentence": "We finally managed ___ the deal.",
@@ -882,7 +1683,12 @@
             "closing",
             "close"
           ],
-          "hint": "(close)"
+          "hint": "(close)",
+          "tip": {
+            "en": "manage: a plan or goal – or an activity?",
+            "de": "manage: ein Plan oder Ziel – oder eine Tätigkeit?"
+          },
+          "step": 2
         },
         {
           "sentence": "We're starting ___ on the new project.",
@@ -893,7 +1699,12 @@
             "working",
             "work"
           ],
-          "hint": "(work)"
+          "hint": "(work)",
+          "tip": {
+            "en": "starting + ? – avoid two -ing forms.",
+            "de": "starting + ? – zwei -ing-Formen vermeiden."
+          },
+          "step": 3
         },
         {
           "sentence": "Our team deserves ___ a bonus.",
@@ -904,7 +1715,12 @@
             "getting",
             "get"
           ],
-          "hint": "(get)"
+          "hint": "(get)",
+          "tip": {
+            "en": "deserve: a plan or goal – or an activity?",
+            "de": "deserve: ein Plan oder Ziel – oder eine Tätigkeit?"
+          },
+          "step": 2
         },
         {
           "sentence": "We can finally start ___ again.",
@@ -916,7 +1732,12 @@
             "win",
             "won"
           ],
-          "hint": "(win)"
+          "hint": "(win)",
+          "tip": {
+            "en": "start takes both.",
+            "de": "start nimmt beides."
+          },
+          "step": 3
         }
       ],
       "translate": [
@@ -929,7 +1750,12 @@
             "I have decided to resign.",
             "I decided to resign.",
             "I've decided to resign."
-          ]
+          ],
+          "tip": {
+            "en": "beschließen = decide.",
+            "de": "beschließen = decide."
+          },
+          "step": 2
         },
         {
           "de": "Sie hat aufgehört zu rauchen.",
@@ -940,20 +1766,35 @@
             "She gave up smoking.",
             "She's stopped smoking.",
             "She quit smoking."
-          ]
+          ],
+          "tip": {
+            "en": "aufhören = stop doing.",
+            "de": "aufhören = stop doing."
+          },
+          "step": 1
         },
         {
           "de": "Ich würde gern bezahlen.",
           "answer": [
             "I would like to pay.",
             "I'd like to pay."
-          ]
+          ],
+          "tip": {
+            "en": "gern = would like.",
+            "de": "gern = would like."
+          },
+          "step": 2
         },
         {
           "de": "Er vermeidet es, Fehler zu machen.",
           "answer": [
             "He avoids making mistakes."
-          ]
+          ],
+          "tip": {
+            "en": "vermeiden = avoid.",
+            "de": "vermeiden = avoid."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -962,49 +1803,91 @@
           "correct": [
             "We risk losing the client."
           ],
-          "why": "risk + gerund"
+          "why": "risk + gerund",
+          "tip": {
+            "en": "risk: a plan or goal – or an activity?",
+            "de": "risk: ein Plan oder Ziel – oder eine Tätigkeit?"
+          },
+          "step": 1,
+          "whyDe": "risk + Gerundium"
         },
         {
           "wrong": "He avoided to answer.",
           "correct": [
             "He avoided answering."
           ],
-          "why": "avoid + gerund"
+          "why": "avoid + gerund",
+          "tip": {
+            "en": "avoid: a plan or goal – or an activity?",
+            "de": "avoid: ein Plan oder Ziel – oder eine Tätigkeit?"
+          },
+          "step": 1,
+          "whyDe": "avoid + Gerundium"
         },
         {
           "wrong": "We decided hiring more staff.",
           "correct": [
             "We decided to hire more staff."
           ],
-          "why": "decide + infinitive"
+          "why": "decide + infinitive",
+          "tip": {
+            "en": "decide: a plan or goal – or an activity?",
+            "de": "decide: ein Plan oder Ziel – oder eine Tätigkeit?"
+          },
+          "step": 2,
+          "whyDe": "decide + Infinitiv"
         },
         {
           "wrong": "They refused paying the fee.",
           "correct": [
             "They refused to pay the fee."
           ],
-          "why": "refuse + infinitive"
+          "why": "refuse + infinitive",
+          "tip": {
+            "en": "refuse: a plan or goal – or an activity?",
+            "de": "refuse: ein Plan oder Ziel – oder eine Tätigkeit?"
+          },
+          "step": 2,
+          "whyDe": "refuse + Infinitiv"
         },
         {
           "wrong": "We need changing our strategy.",
           "correct": [
             "We need to change our strategy."
           ],
-          "why": "need + infinitive"
+          "why": "need + infinitive",
+          "tip": {
+            "en": "need: a plan or goal – or an activity?",
+            "de": "need: ein Plan oder Ziel – oder eine Tätigkeit?"
+          },
+          "step": 2,
+          "whyDe": "need + Infinitiv"
         },
         {
           "wrong": "We deserve being given a chance.",
           "correct": [
             "We deserve to be given a chance."
           ],
-          "why": "deserve + infinitive"
+          "why": "deserve + infinitive",
+          "tip": {
+            "en": "deserve: a plan or goal – or an activity?",
+            "de": "deserve: ein Plan oder Ziel – oder eine Tätigkeit?"
+          },
+          "step": 2,
+          "whyDe": "deserve + Infinitiv"
         },
         {
           "wrong": "I would like applying for the job.",
           "correct": [
             "I would like to apply for the job."
           ],
-          "why": "would like + infinitive"
+          "why": "would like + infinitive",
+          "tip": {
+            "en": "would like: a plan or goal – or an activity?",
+            "de": "would like: ein Plan oder Ziel – oder eine Tätigkeit?"
+          },
+          "step": 2,
+          "whyDe": "would like + Infinitiv"
         }
       ]
     },
@@ -1012,6 +1895,88 @@
       "id": "gerund-or-infinitive-meaning",
       "learnType": "compare",
       "name": "remember, forget, stop, try ...: different meanings",
+      "intro": {
+        "en": "remember, forget, stop and try change their meaning: -ing looks back at something done, to looks ahead at a task or a goal.",
+        "de": "remember, forget, stop und try ändern ihre Bedeutung: -ing blickt zurück auf etwas Getanes, to blickt nach vorne auf eine Aufgabe oder ein Ziel."
+      },
+      "build": {
+        "text": {
+          "en": "remember / forget + -ing = past action. + to = task. stop + -ing = quit; stop to = pause in order to. try + -ing = experiment; try to = make an effort.",
+          "de": "remember / forget + -ing = Vergangenes. + to = Aufgabe. stop + -ing = aufhören; stop to = anhalten, um zu. try + -ing = ausprobieren; try to = sich bemühen."
+        },
+        "example": "Remember to send it. / I remember meeting her."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "remember, forget",
+            "de": "remember, forget"
+          },
+          "text": {
+            "en": "-ing: the memory of a past action. to: a task you must do (or forgot to do).",
+            "de": "-ing: die Erinnerung an etwas Vergangenes. to: eine Aufgabe, die man erledigen muss (oder vergaß)."
+          },
+          "example": "Don't forget to lock the door."
+        },
+        {
+          "title": {
+            "en": "stop, try",
+            "de": "stop, try"
+          },
+          "text": {
+            "en": "stop + -ing = quit. stop to = pause to do something. try + -ing = test a solution. try to = make an effort.",
+            "de": "stop + -ing = aufhören. stop to = anhalten, um etwas zu tun. try + -ing = eine Lösung testen. try to = sich anstrengen."
+          },
+          "example": "He stopped smoking."
+        },
+        {
+          "title": {
+            "en": "regret, go on, mean",
+            "de": "regret, go on, mean"
+          },
+          "text": {
+            "en": "regret to inform = formal bad news. go on + -ing = continue; go on to = move on. mean + -ing = involve; mean to = intend.",
+            "de": "regret to inform = förmlich schlechte Nachricht. go on + -ing = weitermachen; go on to = übergehen zu. mean + -ing = bedeuten; mean to = vorhaben."
+          },
+          "example": "I meant to tell you."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Please remember to send the file tomorrow.",
+          "mark": [
+            "remember to send"
+          ],
+          "why": {
+            "en": "A task in the future -> to.",
+            "de": "Eine Aufgabe in der Zukunft -> to."
+          }
+        },
+        "wrong": {
+          "sentence": "Please remember sending the file tomorrow.",
+          "mark": [
+            "remember sending"
+          ],
+          "why": {
+            "en": "-ing would mean a memory of the past.",
+            "de": "-ing hieße eine Erinnerung an Vergangenes."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "-ing looks back, to looks ahead",
+          "de": "-ing blickt zurück, to blickt nach vorne"
+        },
+        {
+          "en": "stop + -ing = quit; stop to = pause in order to",
+          "de": "stop + -ing = aufhören; stop to = anhalten, um zu"
+        },
+        {
+          "en": "try + -ing = test; try to = make an effort",
+          "de": "try + -ing = ausprobieren; try to = sich bemühen"
+        }
+      ],
       "use": "Some verbs change their meaning: remember, forget, regret, stop, try, go on and mean.",
       "form": "remember / forget + -ing = a past action / + to = a task (not) done / regret + -ing = sorry about the past; regret to inform = formal bad news / stop + -ing = cease; stop to = pause in order to / try + -ing = experiment; try to = make an effort / go on + -ing = continue; go on to = move on to something new / mean + -ing = involve; mean to = intend",
       "note": "forget + -ing (forgot that you already did it) is the meaning tested in class. In everyday English it is most common in negative sentences: I'll never forget meeting her.",
@@ -1068,7 +2033,12 @@
             "attaching",
             "attach"
           ],
-          "hint": "(attach - do not forget)"
+          "hint": "(attach - do not forget)",
+          "tip": {
+            "en": "A task – don't forget it.",
+            "de": "Eine Aufgabe – nicht vergessen."
+          },
+          "step": 0
         },
         {
           "sentence": "I remember ___ the client at the trade fair in 2022.",
@@ -1079,7 +2049,12 @@
             "to meet",
             "meet"
           ],
-          "hint": "(meet - past)"
+          "hint": "(meet - past)",
+          "tip": {
+            "en": "A memory from 2022.",
+            "de": "Eine Erinnerung aus 2022."
+          },
+          "step": 0
         },
         {
           "sentence": "We regret ___ you that your application was unsuccessful.",
@@ -1090,7 +2065,12 @@
             "informing",
             "inform"
           ],
-          "hint": "(inform - formal)"
+          "hint": "(inform - formal)",
+          "tip": {
+            "en": "Formal bad news.",
+            "de": "Förmlich schlechte Nachricht."
+          },
+          "step": 2
         },
         {
           "sentence": "If the app crashes, try ___ the cache first.",
@@ -1101,7 +2081,12 @@
             "to clear",
             "clear"
           ],
-          "hint": "(clear - experiment)"
+          "hint": "(clear - experiment)",
+          "tip": {
+            "en": "Test a solution.",
+            "de": "Eine Lösung testen."
+          },
+          "step": 1
         },
         {
           "sentence": "After the break, the speaker went on ___ about pricing.",
@@ -1112,7 +2097,12 @@
             "talking",
             "talk"
           ],
-          "hint": "(talk - moved on to a new topic)"
+          "hint": "(talk - moved on to a new topic)",
+          "tip": {
+            "en": "Moved on to a new topic.",
+            "de": "Ging zu einem neuen Thema über."
+          },
+          "step": 2
         },
         {
           "sentence": "She forgot ___ the supplier, so the order was never placed.",
@@ -1123,7 +2113,12 @@
             "calling",
             "call"
           ],
-          "hint": "(call)"
+          "hint": "(call)",
+          "tip": {
+            "en": "A task that was not done.",
+            "de": "Eine Aufgabe, die nicht erledigt wurde."
+          },
+          "step": 0
         },
         {
           "sentence": "He forgot ___ the invoice, so he sent it a second time.",
@@ -1134,7 +2129,12 @@
             "to send",
             "send"
           ],
-          "hint": "(send - forgot that he had done it)"
+          "hint": "(send - forgot that he had done it)",
+          "tip": {
+            "en": "He forgot that he had already done it.",
+            "de": "Er vergaß, dass er es schon getan hatte."
+          },
+          "step": 0
         },
         {
           "sentence": "The speaker went on ___ for another hour.",
@@ -1145,7 +2145,12 @@
             "to talk",
             "talk"
           ],
-          "hint": "(talk - continued)"
+          "hint": "(talk - continued)",
+          "tip": {
+            "en": "Continued the same activity.",
+            "de": "Machte mit derselben Tätigkeit weiter."
+          },
+          "step": 2
         },
         {
           "sentence": "The new job means ___ a lot.",
@@ -1156,7 +2161,12 @@
             "to travel",
             "travel"
           ],
-          "hint": "(travel - involves)"
+          "hint": "(travel - involves)",
+          "tip": {
+            "en": "mean = involve.",
+            "de": "mean = bedeuten, mit sich bringen."
+          },
+          "step": 2
         },
         {
           "sentence": "We never stopped ___ new ideas.",
@@ -1167,7 +2177,12 @@
             "to develop",
             "develop"
           ],
-          "hint": "(develop - always continued)"
+          "hint": "(develop - always continued)",
+          "tip": {
+            "en": "stop = quit an activity.",
+            "de": "stop = mit etwas aufhören."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -1177,7 +2192,12 @@
             "Don't forget to lock the door.",
             "Do not forget to lock the door.",
             "Remember to lock the door."
-          ]
+          ],
+          "tip": {
+            "en": "A task: don't forget + ?",
+            "de": "Eine Aufgabe: don't forget + ?"
+          },
+          "step": 0
         },
         {
           "de": "Ich erinnere mich, dass ich ihn getroffen habe.",
@@ -1185,7 +2205,12 @@
             "I remember meeting him.",
             "I remember that I met him.",
             "I remember having met him."
-          ]
+          ],
+          "tip": {
+            "en": "A memory: remember + ?",
+            "de": "Eine Erinnerung: remember + ?"
+          },
+          "step": 0
         },
         {
           "de": "Er hat aufgehört zu rauchen.",
@@ -1195,7 +2220,12 @@
             "He's stopped smoking.",
             "He gave up smoking.",
             "He has given up smoking."
-          ]
+          ],
+          "tip": {
+            "en": "aufhören = stop + ?",
+            "de": "aufhören = stop + ?"
+          },
+          "step": 1
         },
         {
           "de": "Ich wollte dir das sagen.",
@@ -1204,7 +2234,12 @@
             "I meant to tell you.",
             "I wanted to tell you that.",
             "I wanted to tell you."
-          ]
+          ],
+          "tip": {
+            "en": "wollte = intended: mean + ?",
+            "de": "wollte = vorhatte: mean + ?"
+          },
+          "step": 2
         }
       ],
       "fixes": [
@@ -1213,21 +2248,39 @@
           "correct": [
             "Please remember to send the file tomorrow."
           ],
-          "why": "future task -> remember to"
+          "why": "future task -> remember to",
+          "tip": {
+            "en": "tomorrow = a task.",
+            "de": "tomorrow = eine Aufgabe."
+          },
+          "step": 0,
+          "whyDe": "Aufgabe in der Zukunft -> remember to"
         },
         {
           "wrong": "We regret informing you that the course is full.",
           "correct": [
             "We regret to inform you that the course is full."
           ],
-          "why": "formal bad news -> regret to"
+          "why": "formal bad news -> regret to",
+          "tip": {
+            "en": "Formal bad news.",
+            "de": "Förmlich schlechte Nachricht."
+          },
+          "step": 2,
+          "whyDe": "förmlich schlechte Nachricht -> regret to"
         },
         {
           "wrong": "I meant calling you, but I forgot.",
           "correct": [
             "I meant to call you, but I forgot."
           ],
-          "why": "mean = intend -> to"
+          "why": "mean = intend -> to",
+          "tip": {
+            "en": "meant = intended.",
+            "de": "meant = vorhatte."
+          },
+          "step": 2,
+          "whyDe": "mean = vorhaben -> to"
         }
       ],
       "choices": [
@@ -1241,6 +2294,15 @@
           "why": "a memory of a past action -> -ing",
           "reasons": [
             "a task -> to"
+          ],
+          "tip": {
+            "en": "A memory or a task?",
+            "de": "Eine Erinnerung oder eine Aufgabe?"
+          },
+          "step": 0,
+          "whyDe": "Erinnerung an Vergangenes -> -ing",
+          "reasonsDe": [
+            "eine Aufgabe -> to"
           ]
         },
         {
@@ -1253,6 +2315,15 @@
           "why": "pause in order to do something -> to",
           "reasons": [
             "cease an activity -> -ing"
+          ],
+          "tip": {
+            "en": "Did you quit, or pause in order to do something?",
+            "de": "Aufgehört oder angehalten, um etwas zu tun?"
+          },
+          "step": 1,
+          "whyDe": "anhalten, um etwas zu tun -> to",
+          "reasonsDe": [
+            "mit etwas aufhören -> -ing"
           ]
         },
         {
@@ -1265,6 +2336,15 @@
           "why": "make an effort that failed -> to",
           "reasons": [
             "experiment -> -ing"
+          ],
+          "tip": {
+            "en": "An effort that failed or an experiment?",
+            "de": "Eine vergebliche Mühe oder ein Experiment?"
+          },
+          "step": 1,
+          "whyDe": "vergebliche Mühe -> to",
+          "reasonsDe": [
+            "Experiment -> -ing"
           ]
         }
       ]
@@ -1273,6 +2353,77 @@
       "id": "used-to-or-be-used-to",
       "learnType": "compare",
       "name": "used to, be used to, get used to",
+      "intro": {
+        "en": "used to, be used to and get used to look alike but mean different things: früher, gewohnt sein and sich gewöhnen.",
+        "de": "used to, be used to und get used to sehen gleich aus, bedeuten aber Verschiedenes: früher, gewohnt sein und sich gewöhnen."
+      },
+      "build": {
+        "text": {
+          "en": "used to + base form = früher. be used to + -ing = gewohnt sein. get used to + -ing = sich gewöhnen.",
+          "de": "used to + Grundform = früher. be used to + -ing = gewohnt sein. get used to + -ing = sich gewöhnen."
+        },
+        "example": "I used to work nights. / I am used to working nights."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "used to + verb",
+            "de": "used to + Verb"
+          },
+          "text": {
+            "en": "A past habit that is over: I used to live in Paris. No be in front.",
+            "de": "Eine frühere Gewohnheit, die vorbei ist: I used to live in Paris. Kein be davor."
+          },
+          "example": "He used to live in Rome."
+        },
+        {
+          "title": {
+            "en": "be / get used to + -ing",
+            "de": "be / get used to + -ing"
+          },
+          "text": {
+            "en": "With be or get, to is a preposition: I am used to working. You'll get used to it.",
+            "de": "Mit be oder get ist to eine Präposition: I am used to working. You'll get used to it."
+          },
+          "example": "We are used to the noise."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I am used to getting up early.",
+          "mark": [
+            "am used to getting"
+          ],
+          "why": {
+            "en": "be used to + -ing = gewohnt sein.",
+            "de": "be used to + -ing = gewohnt sein."
+          }
+        },
+        "wrong": {
+          "sentence": "I am used to get up early.",
+          "mark": [
+            "am used to get"
+          ],
+          "why": {
+            "en": "With be, to is a preposition – it needs -ing.",
+            "de": "Mit be ist to eine Präposition – braucht -ing."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "used to + verb = früher (over now)",
+          "de": "used to + Verb = früher (jetzt vorbei)"
+        },
+        {
+          "en": "be used to + -ing = gewohnt sein",
+          "de": "be used to + -ing = gewohnt sein"
+        },
+        {
+          "en": "get used to + -ing = sich gewöhnen",
+          "de": "get used to + -ing = sich gewöhnen"
+        }
+      ],
       "use": "used to + infinitive: a past habit or state that is no longer true. be used to + -ing: be familiar with, accustomed to. get / become used to + -ing: become accustomed to.",
       "form": "used to + base form / be used to + -ing / get used to + -ing",
       "compare": {
@@ -1316,7 +2467,12 @@
             "am used",
             "use"
           ],
-          "hint": "(past)"
+          "hint": "(past)",
+          "tip": {
+            "en": "früher – but I moved.",
+            "de": "früher – aber ich bin umgezogen."
+          },
+          "step": 0
         },
         {
           "sentence": "She is used ___ long hours.",
@@ -1327,7 +2483,12 @@
             "to work",
             "working"
           ],
-          "hint": "(work)"
+          "hint": "(work)",
+          "tip": {
+            "en": "is used to = gewohnt sein.",
+            "de": "is used to = gewohnt sein."
+          },
+          "step": 1
         },
         {
           "sentence": "It took me months to get used to ___ on the left.",
@@ -1338,7 +2499,12 @@
             "drive",
             "drove"
           ],
-          "hint": "(drive)"
+          "hint": "(drive)",
+          "tip": {
+            "en": "get used to = sich gewöhnen.",
+            "de": "get used to = sich gewöhnen."
+          },
+          "step": 1
         },
         {
           "sentence": "We ___ used to the noise now.",
@@ -1349,7 +2515,12 @@
             "were",
             "use"
           ],
-          "hint": "(be - present)"
+          "hint": "(be - present)",
+          "tip": {
+            "en": "gewohnt sein now.",
+            "de": "jetzt gewohnt sein."
+          },
+          "step": 1
         },
         {
           "sentence": "He used ___ a lot, but now he doesn't.",
@@ -1360,7 +2531,12 @@
             "to travelling",
             "travelling"
           ],
-          "hint": "(travel)"
+          "hint": "(travel)",
+          "tip": {
+            "en": "früher – but not now.",
+            "de": "früher – aber jetzt nicht."
+          },
+          "step": 0
         },
         {
           "sentence": "Are you used to ___ up so early?",
@@ -1371,7 +2547,12 @@
             "get",
             "got"
           ],
-          "hint": "(get)"
+          "hint": "(get)",
+          "tip": {
+            "en": "be used to = gewohnt sein.",
+            "de": "be used to = gewohnt sein."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -1382,20 +2563,35 @@
             "I'm used to working alone.",
             "I am used to working on my own.",
             "I'm used to working on my own."
-          ]
+          ],
+          "tip": {
+            "en": "gewohnt sein = be used to.",
+            "de": "gewohnt sein = be used to."
+          },
+          "step": 1
         },
         {
           "de": "Früher hat er in Rom gelebt.",
           "answer": [
             "He used to live in Rome."
-          ]
+          ],
+          "tip": {
+            "en": "Früher = used to + verb.",
+            "de": "Früher = used to + Verb."
+          },
+          "step": 0
         },
         {
           "de": "Du wirst dich daran gewöhnen.",
           "answer": [
             "You'll get used to it.",
             "You will get used to it."
-          ]
+          ],
+          "tip": {
+            "en": "sich gewöhnen = get used to.",
+            "de": "sich gewöhnen = get used to."
+          },
+          "step": 1
         },
         {
           "de": "Wir haben uns an das Wetter gewöhnt.",
@@ -1404,7 +2600,12 @@
             "We've got used to the weather.",
             "We have gotten used to the weather.",
             "We got used to the weather."
-          ]
+          ],
+          "tip": {
+            "en": "haben uns gewöhnt = have got used to.",
+            "de": "haben uns gewöhnt = have got used to."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -1413,21 +2614,39 @@
           "correct": [
             "I am used to getting up early."
           ],
-          "why": "be used to + gerund"
+          "why": "be used to + gerund",
+          "tip": {
+            "en": "be used to + which form?",
+            "de": "be used to + welche Form?"
+          },
+          "step": 1,
+          "whyDe": "be used to + Gerundium"
         },
         {
           "wrong": "I'm used to live in the city when I was young.",
           "correct": [
             "I used to live in the city when I was young."
           ],
-          "why": "past habit -> used to + verb"
+          "why": "past habit -> used to + verb",
+          "tip": {
+            "en": "when I was young = früher.",
+            "de": "when I was young = früher."
+          },
+          "step": 0,
+          "whyDe": "frühere Gewohnheit -> used to + Verb"
         },
         {
           "wrong": "We are getting used to work from home.",
           "correct": [
             "We are getting used to working from home."
           ],
-          "why": "get used to + gerund"
+          "why": "get used to + gerund",
+          "tip": {
+            "en": "get used to + which form?",
+            "de": "get used to + welche Form?"
+          },
+          "step": 1,
+          "whyDe": "get used to + Gerundium"
         }
       ],
       "choices": [
@@ -1441,6 +2660,15 @@
           "why": "past habit, no longer true -> used to + verb",
           "reasons": [
             "accustomed to -> be used to + -ing"
+          ],
+          "tip": {
+            "en": "now I work for a startup = over.",
+            "de": "now I work for a startup = vorbei."
+          },
+          "step": 0,
+          "whyDe": "frühere Gewohnheit, vorbei -> used to + Verb",
+          "reasonsDe": [
+            "gewohnt sein -> be used to + -ing"
           ]
         },
         {
@@ -1453,6 +2681,15 @@
           "why": "accustomed to it now -> be used to + -ing",
           "reasons": [
             "past habit -> used to + verb"
+          ],
+          "tip": {
+            "en": "Don't worry = I'm accustomed to it.",
+            "de": "Don't worry = ich bin es gewohnt."
+          },
+          "step": 1,
+          "whyDe": "jetzt gewohnt -> be used to + -ing",
+          "reasonsDe": [
+            "frühere Gewohnheit -> used to + Verb"
           ]
         }
       ]
@@ -1461,6 +2698,77 @@
       "id": "suggest-and-recommend",
       "learnType": "rule",
       "name": "suggest and recommend",
+      "intro": {
+        "en": "German says Ich schlage dir vor zu ... – English cannot say suggest you to. suggest and recommend take -ing or a that-clause.",
+        "de": "Deutsch sagt Ich schlage dir vor zu ... – Englisch kann nicht suggest you to sagen. suggest und recommend nehmen -ing oder einen that-Satz."
+      },
+      "build": {
+        "text": {
+          "en": "suggest / recommend + -ing. Or: suggest / recommend (that) + person + base form. Never: suggest someone to.",
+          "de": "suggest / recommend + -ing. Oder: suggest / recommend (that) + Person + Grundform. Nie: suggest someone to."
+        },
+        "example": "I suggest meeting on Monday."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "+ -ing",
+            "de": "+ -ing"
+          },
+          "text": {
+            "en": "I suggest taking a break. They recommended hiring a lawyer.",
+            "de": "I suggest taking a break. They recommended hiring a lawyer."
+          },
+          "example": "She recommended booking the hotel."
+        },
+        {
+          "title": {
+            "en": "+ that-clause",
+            "de": "+ that-Satz"
+          },
+          "text": {
+            "en": "I suggest (that) we meet. I recommend (that) he accept / accepts / should accept.",
+            "de": "I suggest (that) we meet. I recommend (that) he accept / accepts / should accept."
+          },
+          "example": "I suggest that we start tomorrow."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I suggest that you call the client.",
+          "mark": [
+            "that you call"
+          ],
+          "why": {
+            "en": "suggest + that-clause.",
+            "de": "suggest + that-Satz."
+          }
+        },
+        "wrong": {
+          "sentence": "I suggest you to call the client.",
+          "mark": [
+            "you to call"
+          ],
+          "why": {
+            "en": "German logic – suggest never takes person + to.",
+            "de": "Deutsche Logik – suggest nimmt nie Person + to."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "suggest / recommend + -ing",
+          "de": "suggest / recommend + -ing"
+        },
+        {
+          "en": "or + that + person + verb",
+          "de": "oder + that + Person + Verb"
+        },
+        {
+          "en": "Never suggest / recommend someone to",
+          "de": "Nie suggest / recommend someone to"
+        }
+      ],
       "use": "suggest and recommend take a gerund or a that-clause - never object + to.",
       "form": "I suggest meeting on Monday. / I suggest (that) we meet on Monday. / I recommend overhauling the strategy. / I recommend (that) we overhaul it.",
       "examples": [
@@ -1491,7 +2799,12 @@
             "to reduce",
             "reduce"
           ],
-          "hint": "(reduce)"
+          "hint": "(reduce)",
+          "tip": {
+            "en": "suggest + ? (no person).",
+            "de": "suggest + ? (keine Person)."
+          },
+          "step": 0
         },
         {
           "sentence": "I recommend ___ the contract carefully.",
@@ -1502,7 +2815,12 @@
             "to read",
             "you to read"
           ],
-          "hint": "(read)"
+          "hint": "(read)",
+          "tip": {
+            "en": "recommend + ? (no person).",
+            "de": "recommend + ? (keine Person)."
+          },
+          "step": 0
         },
         {
           "sentence": "She suggested that we ___ earlier.",
@@ -1514,7 +2832,12 @@
             "to start",
             "starting"
           ],
-          "hint": "(start)"
+          "hint": "(start)",
+          "tip": {
+            "en": "that-clause: we + verb.",
+            "de": "that-Satz: we + Verb."
+          },
+          "step": 1
         },
         {
           "sentence": "I suggest ___ a short break.",
@@ -1525,7 +2848,12 @@
             "to take",
             "you to take"
           ],
-          "hint": "(take)"
+          "hint": "(take)",
+          "tip": {
+            "en": "suggest + ? (no person).",
+            "de": "suggest + ? (keine Person)."
+          },
+          "step": 0
         },
         {
           "sentence": "They recommended ___ a lawyer.",
@@ -1536,7 +2864,12 @@
             "to hire",
             "us to hire"
           ],
-          "hint": "(hire)"
+          "hint": "(hire)",
+          "tip": {
+            "en": "recommend + ? (no person).",
+            "de": "recommend + ? (keine Person)."
+          },
+          "step": 0
         },
         {
           "sentence": "I recommend that he ___ the offer.",
@@ -1549,7 +2882,12 @@
             "to accept",
             "accepting"
           ],
-          "hint": "(accept)"
+          "hint": "(accept)",
+          "tip": {
+            "en": "that-clause: he + verb. Several fit.",
+            "de": "that-Satz: he + Verb. Mehrere passen."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -1559,7 +2897,12 @@
             "I suggest that we start tomorrow.",
             "I suggest we start tomorrow.",
             "I suggest starting tomorrow."
-          ]
+          ],
+          "tip": {
+            "en": "vorschlagen, dass = suggest that.",
+            "de": "vorschlagen, dass = suggest that."
+          },
+          "step": 1
         },
         {
           "de": "Sie empfahl, das Hotel zu buchen.",
@@ -1567,7 +2910,12 @@
             "She recommended booking the hotel.",
             "She recommended that we book the hotel.",
             "She recommended that we booked the hotel."
-          ]
+          ],
+          "tip": {
+            "en": "empfehlen zu = recommend + -ing.",
+            "de": "empfehlen zu = recommend + -ing."
+          },
+          "step": 0
         },
         {
           "de": "Er hat vorgeschlagen, eine Pause zu machen.",
@@ -1576,7 +2924,12 @@
             "He suggested having a break.",
             "He suggested that we take a break.",
             "He suggested we take a break."
-          ]
+          ],
+          "tip": {
+            "en": "vorschlagen zu = suggest + -ing.",
+            "de": "vorschlagen zu = suggest + -ing."
+          },
+          "step": 0
         },
         {
           "de": "Ich empfehle, früh zu buchen.",
@@ -1584,7 +2937,12 @@
             "I recommend booking early.",
             "I recommend that you book early.",
             "I recommend you book early."
-          ]
+          ],
+          "tip": {
+            "en": "empfehlen zu = recommend + -ing.",
+            "de": "empfehlen zu = recommend + -ing."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -1595,7 +2953,13 @@
             "I suggest that we meet on Monday.",
             "I suggest we meet on Monday."
           ],
-          "why": "suggest + gerund / that-clause"
+          "why": "suggest + gerund / that-clause",
+          "tip": {
+            "en": "suggest + to?",
+            "de": "suggest + to?"
+          },
+          "step": 0,
+          "whyDe": "suggest + Gerundium / that-Satz"
         },
         {
           "wrong": "I suggest you to call the client.",
@@ -1604,7 +2968,13 @@
             "I suggest you call the client.",
             "I suggest calling the client."
           ],
-          "why": "never suggest + object + to"
+          "why": "never suggest + object + to",
+          "tip": {
+            "en": "suggest + person + to?",
+            "de": "suggest + Person + to?"
+          },
+          "step": 1,
+          "whyDe": "nie suggest + Objekt + to"
         },
         {
           "wrong": "I recommend you to check the figures.",
@@ -1613,7 +2983,13 @@
             "I recommend you check the figures.",
             "I recommend checking the figures."
           ],
-          "why": "never recommend + object + to"
+          "why": "never recommend + object + to",
+          "tip": {
+            "en": "recommend + person + to?",
+            "de": "recommend + Person + to?"
+          },
+          "step": 1,
+          "whyDe": "nie recommend + Objekt + to"
         }
       ]
     }
