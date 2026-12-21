@@ -1,0 +1,575 @@
+{
+  "format": "explain-it-grammar-library",
+  "id": "advanced-structures",
+  "version": 1,
+  "title": "Advanced Structures (C1)",
+  "language": "Englisch",
+  "topics": [
+    {
+      "id": "inversion",
+      "learnType": "rule",
+      "name": "Inversion after negative adverbials",
+      "use": "In formal English, a negative or limiting expression at the start of a sentence is followed by question word order (auxiliary + subject). It adds emphasis. Typical openers: never, rarely, seldom, hardly ... when, no sooner ... than, not only ... but also, under no circumstances, only then / only when, little.",
+      "form": "Opener + auxiliary (do / does / did, have, be, can ...) + subject + verb. Never have I seen ... Not only did she ... but she also ... Hardly had we arrived when ... No sooner had we arrived than ...",
+      "note": "Without the opener at the start there is no inversion: I have never seen ... = Never have I seen ... Inversion is formal; in everyday speech the normal word order is more common.",
+      "exceptions": [
+        "Only after a time expression: Only then did I understand. Only when ... the inversion is in the main clause: Only when I read the letter did I understand.",
+        "hardly / scarcely go with when, no sooner goes with than."
+      ],
+      "examples": [
+        {
+          "sentence": "Never have I seen such a beautiful sunset.",
+          "translation": "Noch nie habe ich so einen schönen Sonnenuntergang gesehen."
+        },
+        {
+          "sentence": "Rarely do we get complaints about delivery.",
+          "translation": "Selten bekommen wir Beschwerden über die Lieferung."
+        },
+        {
+          "sentence": "Not only did she win the race, but she also broke the record.",
+          "translation": "Sie gewann nicht nur das Rennen, sondern brach auch den Rekord."
+        },
+        {
+          "sentence": "Under no circumstances should you share your password.",
+          "translation": "Unter keinen Umständen solltest du dein Passwort weitergeben."
+        },
+        {
+          "sentence": "Hardly had we sat down when the phone rang.",
+          "translation": "Kaum hatten wir uns hingesetzt, klingelte das Telefon."
+        },
+        {
+          "sentence": "Only then did I realise my mistake.",
+          "translation": "Erst dann erkannte ich meinen Fehler."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "Never ___ I heard such nonsense.",
+          "answer": [
+            "have"
+          ],
+          "options": [
+            "I have",
+            "had I"
+          ],
+          "hint": "(have)"
+        },
+        {
+          "sentence": "Rarely ___ he arrive on time.",
+          "answer": [
+            "does"
+          ],
+          "options": [
+            "he does",
+            "is"
+          ],
+          "hint": "(Hilfsverb, present)"
+        },
+        {
+          "sentence": "Not only ___ he forget the meeting, but he also lost the files.",
+          "answer": [
+            "did"
+          ],
+          "options": [
+            "he did",
+            "has"
+          ],
+          "hint": "(Hilfsverb, past)"
+        },
+        {
+          "sentence": "No sooner had the film started ___ the lights went on.",
+          "answer": [
+            "than"
+          ],
+          "options": [
+            "when",
+            "then"
+          ],
+          "hint": "(No sooner ...)"
+        },
+        {
+          "sentence": "Hardly had I closed the door ___ someone knocked.",
+          "answer": [
+            "when"
+          ],
+          "options": [
+            "than",
+            "then"
+          ],
+          "hint": "(Hardly ...)"
+        },
+        {
+          "sentence": "Under no circumstances ___ you open this door.",
+          "answer": [
+            "should",
+            "must"
+          ],
+          "options": [
+            "you should",
+            "you must"
+          ],
+          "hint": "(should / must)"
+        },
+        {
+          "sentence": "Little ___ they know what was waiting for them.",
+          "answer": [
+            "did"
+          ],
+          "options": [
+            "they did",
+            "do"
+          ],
+          "hint": "(Hilfsverb, past)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Noch nie habe ich so gelacht.",
+          "answer": [
+            "Never have I laughed so much.",
+            "Never have I laughed so hard.",
+            "Never before have I laughed so much.",
+            "I have never laughed so much.",
+            "I've never laughed so much.",
+            "I have never laughed so hard.",
+            "I've never laughed so hard."
+          ]
+        },
+        {
+          "de": "Selten sieht man so etwas.",
+          "answer": [
+            "Rarely does one see something like that.",
+            "Rarely do you see something like that.",
+            "Rarely do you see anything like that.",
+            "Rarely does one see anything like that.",
+            "Seldom do you see something like that.",
+            "You rarely see something like that.",
+            "You rarely see anything like that.",
+            "One rarely sees something like that."
+          ]
+        },
+        {
+          "de": "Kaum waren wir zu Hause, fing es an zu regnen.",
+          "answer": [
+            "Hardly had we got home when it started to rain.",
+            "Hardly had we got home when it started raining.",
+            "Hardly had we gotten home when it started to rain.",
+            "Hardly had we arrived home when it started to rain.",
+            "No sooner had we got home than it started to rain.",
+            "No sooner had we got home than it started raining.",
+            "Scarcely had we got home when it started to rain.",
+            "Hardly had we got home when it began to rain."
+          ]
+        },
+        {
+          "de": "Erst dann verstand ich das Problem.",
+          "answer": [
+            "Only then did I understand the problem.",
+            "Only then did I realise the problem.",
+            "Only then did I realize the problem."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Never I have seen such a mess.",
+          "correct": [
+            "Never have I seen such a mess."
+          ],
+          "why": "Never at the start -> auxiliary + subject"
+        },
+        {
+          "wrong": "Not only she speaks French, but she also speaks Arabic.",
+          "correct": [
+            "Not only does she speak French, but she also speaks Arabic."
+          ],
+          "why": "Not only at the start -> does + subject + infinitive"
+        },
+        {
+          "wrong": "No sooner had we left when it started to snow.",
+          "correct": [
+            "No sooner had we left than it started to snow."
+          ],
+          "why": "no sooner ... than"
+        },
+        {
+          "wrong": "Rarely we eat out during the week.",
+          "correct": [
+            "Rarely do we eat out during the week.",
+            "We rarely eat out during the week."
+          ],
+          "why": "Rarely at the start -> do + subject"
+        }
+      ]
+    },
+    {
+      "id": "cleft-sentences",
+      "learnType": "rule",
+      "name": "Cleft sentences: It is ... that / What ... is",
+      "use": "A cleft sentence splits one statement into two parts to put the focus on one piece of information: It was Anna who found the mistake. What I need is a holiday. It is used to correct, contrast or emphasise.",
+      "form": "It + be + focus + that / who + rest of the sentence. What + subject + verb + be + focus. The thing (that) / The reason (why) / All (that) + clause + be + focus.",
+      "note": "In an It-cleft, who is for people and that for anything. In a What-cleft the verb is normally singular: What we need is more staff.",
+      "exceptions": [
+        "The verb in an It-cleft agrees with the focus, not with it: It is the managers who are responsible.",
+        "What ... do is + infinitive (with or without to): What she did was (to) call the police."
+      ],
+      "examples": [
+        {
+          "sentence": "It was Anna who found the mistake, not Ben.",
+          "translation": "Anna hat den Fehler gefunden, nicht Ben."
+        },
+        {
+          "sentence": "It's the price that worries me.",
+          "translation": "Was mich beunruhigt, ist der Preis."
+        },
+        {
+          "sentence": "What I need is a long holiday.",
+          "translation": "Was ich brauche, ist ein langer Urlaub."
+        },
+        {
+          "sentence": "What we did was call the hotel directly.",
+          "translation": "Wir haben einfach direkt im Hotel angerufen."
+        },
+        {
+          "sentence": "The reason why I called is to invite you.",
+          "translation": "Ich rufe an, weil ich dich einladen möchte."
+        },
+        {
+          "sentence": "All I want is a quiet evening.",
+          "translation": "Alles, was ich will, ist ein ruhiger Abend."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "It was my sister ___ told me the news.",
+          "answer": [
+            "who",
+            "that"
+          ],
+          "options": [
+            "which",
+            "what"
+          ],
+          "hint": "(who / that)"
+        },
+        {
+          "sentence": "___ I really like about this city is the food.",
+          "answer": [
+            "What"
+          ],
+          "options": [
+            "That",
+            "Which"
+          ],
+          "hint": "(What-cleft)"
+        },
+        {
+          "sentence": "It ___ in 2019 that we first met.",
+          "answer": [
+            "was"
+          ],
+          "options": [
+            "is",
+            "were"
+          ],
+          "hint": "(be, past)"
+        },
+        {
+          "sentence": "What she did ___ call the manager.",
+          "answer": [
+            "was"
+          ],
+          "options": [
+            "did",
+            "is to"
+          ],
+          "hint": "(be, past)"
+        },
+        {
+          "sentence": "It is the managers who ___ responsible for safety.",
+          "answer": [
+            "are"
+          ],
+          "options": [
+            "is",
+            "be"
+          ],
+          "hint": "(is / are)"
+        },
+        {
+          "sentence": "___ I want is some peace and quiet.",
+          "answer": [
+            "All",
+            "What"
+          ],
+          "options": [
+            "That",
+            "Which"
+          ],
+          "hint": "(alles, was)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Was mich stört, ist der Lärm.",
+          "answer": [
+            "What bothers me is the noise.",
+            "What annoys me is the noise.",
+            "What disturbs me is the noise.",
+            "It's the noise that bothers me.",
+            "It is the noise that bothers me.",
+            "It's the noise that annoys me.",
+            "It is the noise that annoys me."
+          ]
+        },
+        {
+          "de": "Es war Tom, der angerufen hat.",
+          "answer": [
+            "It was Tom who called.",
+            "It was Tom that called.",
+            "It was Tom who phoned.",
+            "It was Tom who rang."
+          ]
+        },
+        {
+          "de": "Was wir brauchen, ist mehr Zeit.",
+          "answer": [
+            "What we need is more time.",
+            "All we need is more time."
+          ]
+        },
+        {
+          "de": "Es war im Juni, dass wir umgezogen sind.",
+          "answer": [
+            "It was in June that we moved.",
+            "It was in June that we moved house."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "It was Paul which broke the window.",
+          "correct": [
+            "It was Paul who broke the window.",
+            "It was Paul that broke the window."
+          ],
+          "why": "person -> who / that"
+        },
+        {
+          "wrong": "What I need it is a coffee.",
+          "correct": [
+            "What I need is a coffee."
+          ],
+          "why": "What-cleft: no extra it"
+        },
+        {
+          "wrong": "That I like most is the beach.",
+          "correct": [
+            "What I like most is the beach."
+          ],
+          "why": "What-cleft starts with What"
+        },
+        {
+          "wrong": "It were the students who complained.",
+          "correct": [
+            "It was the students who complained."
+          ],
+          "why": "It is / It was - always singular after it"
+        }
+      ]
+    },
+    {
+      "id": "participle-clauses",
+      "learnType": "rule",
+      "name": "Participle clauses",
+      "use": "A participle clause shortens a clause and makes a text more formal and compact. Present participle (-ing) = active / at the same time; past participle (-ed / 3rd form) = passive; having + past participle = one action before another. The subject of the participle must be the subject of the main clause.",
+      "form": "-ing + rest, main clause (Walking home, I met Tom). Past participle + rest, main clause (Built in 1890, the house ...). Having + past participle, main clause (Having finished, she left). Also after a noun: the man sitting next to me, a car made in Japan.",
+      "note": "Dangling participle: Walking home, the rain started is wrong - the rain was not walking. Write Walking home, I got caught in the rain.",
+      "exceptions": [
+        "Not + participle for the negative: Not knowing the way, we took a taxi.",
+        "Conjunctions can stay for clarity: After finishing the report, she went home. While waiting, he read a book."
+      ],
+      "examples": [
+        {
+          "sentence": "Walking along the beach, we found a bottle with a message.",
+          "translation": "Als wir am Strand spazieren gingen, fanden wir eine Flaschenpost."
+        },
+        {
+          "sentence": "Built in 1890, the station is now a museum.",
+          "translation": "Der Bahnhof, der 1890 gebaut wurde, ist heute ein Museum."
+        },
+        {
+          "sentence": "Having finished her work, she went for a run.",
+          "translation": "Nachdem sie ihre Arbeit beendet hatte, ging sie laufen."
+        },
+        {
+          "sentence": "Not knowing what to say, he left the room.",
+          "translation": "Da er nicht wusste, was er sagen sollte, verließ er den Raum."
+        },
+        {
+          "sentence": "The woman sitting next to me was reading a novel.",
+          "translation": "Die Frau, die neben mir saß, las einen Roman."
+        },
+        {
+          "sentence": "Most of the cars made in this factory are exported.",
+          "translation": "Die meisten in dieser Fabrik gebauten Autos werden exportiert."
+        }
+      ],
+      "gaps": [
+        {
+          "sentence": "___ the door, she saw a large parcel.",
+          "answer": [
+            "Opening"
+          ],
+          "options": [
+            "Opened",
+            "Open"
+          ],
+          "hint": "(open, active)"
+        },
+        {
+          "sentence": "___ in 1920, the bridge needs repairs.",
+          "answer": [
+            "Built"
+          ],
+          "options": [
+            "Building",
+            "Having built"
+          ],
+          "hint": "(build, passive)"
+        },
+        {
+          "sentence": "___ the e-mail, he called his boss.",
+          "answer": [
+            "Having read"
+          ],
+          "options": [
+            "Read",
+            "Had read"
+          ],
+          "hint": "(read, earlier action)"
+        },
+        {
+          "sentence": "___ knowing anyone at the party, I left early.",
+          "answer": [
+            "Not"
+          ],
+          "options": [
+            "No",
+            "Don't"
+          ],
+          "hint": "(Verneinung)"
+        },
+        {
+          "sentence": "The man ___ to the manager is my uncle.",
+          "answer": [
+            "talking"
+          ],
+          "options": [
+            "talked",
+            "talks"
+          ],
+          "hint": "(talk, active)"
+        },
+        {
+          "sentence": "The documents ___ yesterday have disappeared.",
+          "answer": [
+            "delivered"
+          ],
+          "options": [
+            "delivering",
+            "deliver"
+          ],
+          "hint": "(deliver, passive)"
+        },
+        {
+          "sentence": "___ by the noise, the baby started to cry.",
+          "answer": [
+            "Woken"
+          ],
+          "options": [
+            "Waking",
+            "Woke"
+          ],
+          "hint": "(wake, passive)"
+        }
+      ],
+      "translate": [
+        {
+          "de": "Nachdem er gegessen hatte, ging er schlafen.",
+          "answer": [
+            "Having eaten, he went to bed.",
+            "Having eaten, he went to sleep.",
+            "After eating, he went to bed.",
+            "After eating, he went to sleep.",
+            "After he had eaten, he went to bed.",
+            "After he had eaten, he went to sleep."
+          ]
+        },
+        {
+          "de": "Die Frau, die am Fenster steht, ist meine Chefin.",
+          "answer": [
+            "The woman standing at the window is my boss.",
+            "The woman standing by the window is my boss.",
+            "The woman who is standing at the window is my boss.",
+            "The woman who is standing by the window is my boss.",
+            "The woman standing at the window is my manager."
+          ]
+        },
+        {
+          "de": "Da ich müde war, ging ich früh nach Hause.",
+          "answer": [
+            "Being tired, I went home early.",
+            "Feeling tired, I went home early.",
+            "As I was tired, I went home early.",
+            "Because I was tired, I went home early.",
+            "Since I was tired, I went home early."
+          ]
+        },
+        {
+          "de": "Das Haus, das 1900 gebaut wurde, steht leer.",
+          "answer": [
+            "The house built in 1900 is empty.",
+            "The house, built in 1900, is empty.",
+            "Built in 1900, the house is empty.",
+            "The house which was built in 1900 is empty.",
+            "The house that was built in 1900 is empty.",
+            "The house built in 1900 stands empty."
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "wrong": "Walking to work, the rain started.",
+          "correct": [
+            "Walking to work, I got caught in the rain.",
+            "While I was walking to work, the rain started.",
+            "As I was walking to work, the rain started."
+          ],
+          "why": "the subject of the participle must be the subject of the main clause"
+        },
+        {
+          "wrong": "Wrote in 1850, the book is still popular.",
+          "correct": [
+            "Written in 1850, the book is still popular."
+          ],
+          "why": "passive -> past participle"
+        },
+        {
+          "wrong": "Having finish the test, she handed it in.",
+          "correct": [
+            "Having finished the test, she handed it in."
+          ],
+          "why": "having + past participle"
+        },
+        {
+          "wrong": "Don't knowing the answer, I said nothing.",
+          "correct": [
+            "Not knowing the answer, I said nothing."
+          ],
+          "why": "negative participle: not + -ing"
+        }
+      ]
+    }
+  ]
+}

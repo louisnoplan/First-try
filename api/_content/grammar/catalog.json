@@ -153,6 +153,13 @@
       "order": 4,
       "section": "extra",
       "mode": "grammar"
+    },
+    {
+      "id": "advanced-structures",
+      "title": "Advanced Structures (C1)",
+      "order": 5,
+      "section": "extra",
+      "mode": "grammar"
     }
   ]
 }
