@@ -273,7 +273,7 @@ export async function downloadAll(
       // Ohne Verbindung oder Code bringt es nichts, weiterzumachen
       if (e instanceof AiRequestError && ['offline', 'timeout', 'no-code', 'unauthorized', 'forbidden'].includes(e.kind)) break;
     }
-    onProgress(done, todo.length);
+    onProgress(done + failed.length, todo.length);
   }
   return { done, failed };
 }

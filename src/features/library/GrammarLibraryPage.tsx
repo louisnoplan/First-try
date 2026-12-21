@@ -145,10 +145,10 @@ function LibraryList() {
         <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
           {all.progress ? (
             <>
-              <p className="text-sm font-medium">
+              <p className="text-sm font-medium" role="status">
                 Lade Kapitel {Math.min(all.progress.done + 1, all.progress.total)} von {all.progress.total} …
               </p>
-              <ProgressBar value={all.progress.done} total={all.progress.total} className="mt-2 h-2" />
+              <ProgressBar value={all.progress.done} total={all.progress.total} className="mt-2 h-2" label={`${all.progress.done} von ${all.progress.total} Kapiteln geladen`} />
               <Button variant="ghost" className="mt-2" onClick={all.cancel}>
                 Abbrechen
               </Button>
@@ -223,10 +223,10 @@ function ChapterList({
               <div className={card}>
                 <Link to={chapterPath(r.id)} className="block transition active:scale-[0.99]">
                   {head}
-                  <ProgressBar value={p!.secure} secondary={p!.learning} total={p!.total} className="mt-3 h-1.5" />
+                  <ProgressBar value={p!.secure} secondary={p!.learning} total={p!.total} className="mt-3 h-1.5" label={`${p!.secure} von ${p!.total} Themen sicher`} />
                 </Link>
                 {state === 'update' && r.entry && (
-                  <Button variant="secondary" className="mt-3 min-h-10! text-sm" loading={busy.has(r.id)} disabled={disabled} onClick={() => void onLoad(r.entry!, true)}>
+                  <Button variant="secondary" className="mt-3 min-h-10! text-sm" loading={busy.has(r.id)} disabled={disabled} aria-label={`${r.title} aktualisieren`} onClick={() => void onLoad(r.entry!, true)}>
                     <Icon name="refresh" className="size-4" />
                     Aktualisieren
                   </Button>
@@ -235,7 +235,7 @@ function ChapterList({
             ) : (
               <div className={card}>
                 {head}
-                <Button variant="secondary" className="mt-3 min-h-10! text-sm" loading={busy.has(r.id)} disabled={disabled || !r.entry} onClick={() => void onLoad(r.entry!, false)}>
+                <Button variant="secondary" className="mt-3 min-h-10! text-sm" loading={busy.has(r.id)} disabled={disabled || !r.entry} aria-label={`${r.title} laden`} onClick={() => void onLoad(r.entry!, false)}>
                   <Icon name="download" className="size-4" />
                   Laden
                 </Button>

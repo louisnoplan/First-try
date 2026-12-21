@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "advanced-structures",
-  "version": 1,
+  "version": 2,
   "title": "Advanced Structures (C1)",
   "language": "Englisch",
   "topics": [
@@ -52,7 +52,7 @@
             "I have",
             "had I"
           ],
-          "hint": "(have)"
+          "hint": "(Hilfsverb, present perfect)"
         },
         {
           "sentence": "Rarely ___ he arrive on time.",
