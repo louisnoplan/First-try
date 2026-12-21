@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "nouns",
-  "version": 2,
+  "version": 3,
   "title": "Nouns",
   "language": "Englisch",
   "topics": [
@@ -9,6 +9,101 @@
       "id": "mass-nouns",
       "learnType": "rule",
       "name": "Mass nouns: the five rules",
+      "intro": {
+        "en": "Some English nouns cannot be counted: information, advice, feedback, news. They follow their own rules – even when the German word is plural.",
+        "de": "Manche englischen Nomen kann man nicht zählen: information, advice, feedback, news. Sie haben eigene Regeln – auch wenn das deutsche Wort im Plural steht."
+      },
+      "build": {
+        "text": {
+          "en": "No plural, no a / an. Singular verb (is, has). Quantity with much, little, some or a unit word.",
+          "de": "Kein Plural, kein a / an. Verb im Singular (is, has). Menge mit much, little, some oder einem Zählwort."
+        },
+        "example": "The information is useful."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "No -s, no a / an",
+            "de": "Kein -s, kein a / an"
+          },
+          "text": {
+            "en": "information, advice, feedback never get -s and never a / an. Use some or nothing.",
+            "de": "information, advice, feedback bekommen nie -s und nie a / an. Nimm some oder nichts."
+          },
+          "example": "We need some advice."
+        },
+        {
+          "title": {
+            "en": "Singular verb",
+            "de": "Verb im Singular"
+          },
+          "text": {
+            "en": "The verb is singular: is, has, was. Refer back with this, that, it.",
+            "de": "Das Verb steht im Singular: is, has, was. Rückbezug mit this, that, it."
+          },
+          "example": "The equipment is new. It works well."
+        },
+        {
+          "title": {
+            "en": "much, little, less",
+            "de": "much, little, less"
+          },
+          "text": {
+            "en": "Quantity words for mass nouns: much, little, less, an amount of – not many or few.",
+            "de": "Mengenwörter für nicht zählbare Nomen: much, little, less, an amount of – nicht many oder few."
+          },
+          "example": "How much research have you done?"
+        },
+        {
+          "title": {
+            "en": "German does not help",
+            "de": "Deutsch hilft nicht"
+          },
+          "text": {
+            "en": "die Informationen is plural in German – information is always singular in English.",
+            "de": "die Informationen ist im Deutschen Plural – information ist im Englischen immer Singular."
+          },
+          "example": "This information is outdated."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "The information is outdated.",
+          "mark": [
+            "information",
+            "is"
+          ],
+          "why": {
+            "en": "Mass noun: no -s, singular verb.",
+            "de": "Nicht zählbar: kein -s, Verb im Singular."
+          }
+        },
+        "wrong": {
+          "sentence": "The informations are outdated.",
+          "mark": [
+            "informations",
+            "are"
+          ],
+          "why": {
+            "en": "information has no plural, so no -s and no are.",
+            "de": "information hat keinen Plural, also kein -s und kein are."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "information, advice, news: no -s, no a / an",
+          "de": "information, advice, news: kein -s, kein a / an"
+        },
+        {
+          "en": "Singular verb and it: The advice was good. I followed it.",
+          "de": "Verb im Singular und it: The advice was good. I followed it."
+        },
+        {
+          "en": "much / little / less – not many / few",
+          "de": "much / little / less – nicht many / few"
+        }
+      ],
       "use": "Mass (uncountable) nouns name things English does not count: substances, abstract ideas and many business words - information, advice, feedback, news, evidence, progress, research, work, equipment, furniture, luggage, accommodation, software, traffic.",
       "form": "1. no plural (no -s, no number before them). 2. singular verb. 3. this / that / it, not these / those / they. 4. much, little, less, an amount of - not many, few, a number of. 5. never a / an: use some, any or a unit word.",
       "signalWords": [
@@ -66,7 +161,12 @@
             "These",
             "Those"
           ],
-          "hint": "(this / these)"
+          "hint": "(this / these)",
+          "tip": {
+            "en": "information is a mass noun – it needs a singular word.",
+            "de": "information ist nicht zählbar – es braucht ein Wort im Singular."
+          },
+          "step": 1
         },
         {
           "sentence": "The equipment in our lab ___ very expensive.",
@@ -77,7 +177,12 @@
             "are",
             "were"
           ],
-          "hint": "(be, present)"
+          "hint": "(be, present)",
+          "tip": {
+            "en": "equipment cannot be counted. Singular or plural verb?",
+            "de": "equipment kann man nicht zählen. Verb im Singular oder Plural?"
+          },
+          "step": 1
         },
         {
           "sentence": "How ___ research have you done on the topic?",
@@ -87,7 +192,12 @@
           "options": [
             "many",
             "few"
-          ]
+          ],
+          "tip": {
+            "en": "research cannot be counted. Which question word fits?",
+            "de": "research kann man nicht zählen. Welches Fragewort passt?"
+          },
+          "step": 2
         },
         {
           "sentence": "We need ___ software for the new laptops.",
@@ -98,7 +208,12 @@
             "a",
             "an"
           ],
-          "hint": "(a / some)"
+          "hint": "(a / some)",
+          "tip": {
+            "en": "software is a mass noun – a / an is not possible.",
+            "de": "software ist nicht zählbar – a / an geht nicht."
+          },
+          "step": 0
         },
         {
           "sentence": "The advice she gave me was good, and I followed ___.",
@@ -108,7 +223,12 @@
           "options": [
             "them",
             "they"
-          ]
+          ],
+          "tip": {
+            "en": "advice is singular. Which pronoun refers back to it?",
+            "de": "advice ist Singular. Welches Pronomen bezieht sich darauf?"
+          },
+          "step": 1
         },
         {
           "sentence": "There ___ very little information about the new tax rules.",
@@ -119,7 +239,12 @@
             "are",
             "were"
           ],
-          "hint": "(be, present)"
+          "hint": "(be, present)",
+          "tip": {
+            "en": "information is singular – so the verb is too.",
+            "de": "information ist Singular – also auch das Verb."
+          },
+          "step": 1
         },
         {
           "sentence": "We have made ___ progress this week.",
@@ -130,7 +255,12 @@
             "few",
             "a few"
           ],
-          "hint": "(little / few)"
+          "hint": "(little / few)",
+          "tip": {
+            "en": "progress cannot be counted. few or little?",
+            "de": "progress kann man nicht zählen. few oder little?"
+          },
+          "step": 2
         },
         {
           "sentence": "Our luggage ___ been lost.",
@@ -141,7 +271,12 @@
             "have",
             "are"
           ],
-          "hint": "(have, present perfect)"
+          "hint": "(have, present perfect)",
+          "tip": {
+            "en": "luggage is a mass noun. Singular helper verb.",
+            "de": "luggage ist nicht zählbar. Hilfsverb im Singular."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -152,7 +287,12 @@
             "The information is out of date.",
             "This information is outdated.",
             "This information is out of date."
-          ]
+          ],
+          "tip": {
+            "en": "Informationen = information, always singular.",
+            "de": "Informationen = information, immer Singular."
+          },
+          "step": 3
         },
         {
           "de": "Hast du Neuigkeiten?",
@@ -160,7 +300,12 @@
             "Do you have any news?",
             "Have you got any news?",
             "Is there any news?"
-          ]
+          ],
+          "tip": {
+            "en": "Neuigkeiten = news, no a / an. Question with Do you have any ...?",
+            "de": "Neuigkeiten = news, ohne a / an. Frage mit Do you have any ...?"
+          },
+          "step": 0
         },
         {
           "de": "Wir haben viel Erfahrung mit Kunden aus Asien.",
@@ -169,7 +314,12 @@
             "We have a lot of experience with customers from Asia.",
             "We have much experience with clients from Asia.",
             "We have lots of experience with clients from Asia."
-          ]
+          ],
+          "tip": {
+            "en": "Erfahrung = experience, no -s here. viel = a lot of.",
+            "de": "Erfahrung = experience, hier ohne -s. viel = a lot of."
+          },
+          "step": 0
         },
         {
           "de": "Die neuen Möbel sind schon da.",
@@ -177,7 +327,12 @@
             "The new furniture is already here.",
             "The new furniture has already arrived.",
             "The new furniture is here already."
-          ]
+          ],
+          "tip": {
+            "en": "Möbel = furniture: one word, singular verb.",
+            "de": "Möbel = furniture: ein Wort, Verb im Singular."
+          },
+          "step": 1
         },
         {
           "de": "Wir haben Fortschritte gemacht.",
@@ -187,7 +342,12 @@
             "We made progress.",
             "We have made some progress.",
             "We've made some progress."
-          ]
+          ],
+          "tip": {
+            "en": "Fortschritte = progress, no -s.",
+            "de": "Fortschritte = progress, ohne -s."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -196,35 +356,65 @@
           "correct": [
             "We got interesting feedback from the client."
           ],
-          "why": "mass noun: no a / an"
+          "why": "mass noun: no a / an",
+          "tip": {
+            "en": "Look at the word before feedback.",
+            "de": "Schau auf das Wort vor feedback."
+          },
+          "step": 0,
+          "whyDe": "feedback ist nicht zählbar: kein a / an"
         },
         {
           "wrong": "These information is outdated.",
           "correct": [
             "This information is outdated."
           ],
-          "why": "mass noun: singular determiner"
+          "why": "mass noun: singular determiner",
+          "tip": {
+            "en": "Look at the word before information.",
+            "de": "Schau auf das Wort vor information."
+          },
+          "step": 1,
+          "whyDe": "nicht zählbar: Begleitwort im Singular"
         },
         {
           "wrong": "Our equipment are very modern.",
           "correct": [
             "Our equipment is very modern."
           ],
-          "why": "mass noun: singular verb"
+          "why": "mass noun: singular verb",
+          "tip": {
+            "en": "Check the verb after equipment.",
+            "de": "Prüf das Verb nach equipment."
+          },
+          "step": 1,
+          "whyDe": "nicht zählbar: Verb im Singular"
         },
         {
           "wrong": "We need more informations.",
           "correct": [
             "We need more information."
           ],
-          "why": "mass noun: no plural"
+          "why": "mass noun: no plural",
+          "tip": {
+            "en": "Check the ending of information.",
+            "de": "Prüf die Endung von information."
+          },
+          "step": 0,
+          "whyDe": "nicht zählbar: kein Plural"
         },
         {
           "wrong": "How many luggage do you have?",
           "correct": [
             "How much luggage do you have?"
           ],
-          "why": "mass noun: much, not many"
+          "why": "mass noun: much, not many",
+          "tip": {
+            "en": "Check the question word before luggage.",
+            "de": "Prüf das Fragewort vor luggage."
+          },
+          "step": 2,
+          "whyDe": "nicht zählbar: much, nicht many"
         }
       ],
       "choices": [
@@ -238,6 +428,15 @@
           "why": "knowledge is a mass noun -> a lot of / much",
           "reasons": [
             "countable noun -> many"
+          ],
+          "tip": {
+            "en": "Can you count knowledge?",
+            "de": "Kann man knowledge zählen?"
+          },
+          "step": 2,
+          "whyDe": "knowledge ist nicht zählbar -> a lot of / much",
+          "reasonsDe": [
+            "zählbares Nomen -> many"
           ]
         },
         {
@@ -250,6 +449,15 @@
           "why": "advice is a mass noun -> no plural",
           "reasons": [
             "countable noun -> plural -s"
+          ],
+          "tip": {
+            "en": "Can advice have a plural?",
+            "de": "Kann advice einen Plural haben?"
+          },
+          "step": 0,
+          "whyDe": "advice ist nicht zählbar -> kein Plural",
+          "reasonsDe": [
+            "zählbares Nomen -> Plural-s"
           ]
         }
       ]
@@ -258,6 +466,77 @@
       "id": "unit-words",
       "learnType": "memo",
       "name": "Counting mass nouns: unit words",
+      "intro": {
+        "en": "You cannot say an advice or two informations. To count a mass noun, you put a countable word in front of it.",
+        "de": "Man kann nicht an advice oder two informations sagen. Um ein nicht zählbares Nomen zu zählen, stellst du ein zählbares Wort davor."
+      },
+      "build": {
+        "text": {
+          "en": "a piece of / an item of + mass noun. Or a countable word with a similar meaning (work -> a job).",
+          "de": "a piece of / an item of + nicht zählbares Nomen. Oder ein zählbares Wort mit ähnlicher Bedeutung (work -> a job)."
+        },
+        "example": "Let me give you a piece of advice."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "piece of / item of",
+            "de": "piece of / item of"
+          },
+          "text": {
+            "en": "The unit word gets the number or -s, the mass noun stays the same.",
+            "de": "Das Zählwort bekommt die Zahl oder das -s, das Nomen bleibt gleich."
+          },
+          "example": "two pieces of information"
+        },
+        {
+          "title": {
+            "en": "Partner words",
+            "de": "Partnerwörter"
+          },
+          "text": {
+            "en": "Some mass nouns have a countable partner: work -> a job, a task; time -> an hour.",
+            "de": "Manche Nomen haben ein zählbares Partnerwort: work -> a job, a task; time -> an hour."
+          },
+          "example": "We have three tasks left."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Can I give you a piece of advice?",
+          "mark": [
+            "a piece of advice"
+          ],
+          "why": {
+            "en": "The unit word piece makes advice countable.",
+            "de": "Das Zählwort piece macht advice zählbar."
+          }
+        },
+        "wrong": {
+          "sentence": "Can I give you an advice?",
+          "mark": [
+            "an advice"
+          ],
+          "why": {
+            "en": "advice cannot take a / an.",
+            "de": "advice kann kein a / an haben."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "a piece of / an item of + mass noun",
+          "de": "a piece of / an item of + nicht zählbares Nomen"
+        },
+        {
+          "en": "The -s goes on the unit word: two pieces of news",
+          "de": "Das -s kommt ans Zählwort: two pieces of news"
+        },
+        {
+          "en": "Partner words: work -> job, task; time -> hour",
+          "de": "Partnerwörter: work -> job, task; time -> hour"
+        }
+      ],
       "use": "To count a mass noun, use a countable unit word: a piece of advice, two items of news, three hours of time.",
       "form": "a piece of / an item of / a bit of + mass noun; or a countable noun with a similar meaning (work -> a job, a task).",
       "note": "You cannot say an advice or two informations - but you can say a piece of advice and two pieces of information.",
@@ -291,39 +570,84 @@
       "pairs": [
         {
           "front": "advice",
-          "back": "a piece of advice"
+          "back": "a piece of advice",
+          "tip": {
+            "en": "Use the classic unit word for advice.",
+            "de": "Nimm das typische Zählwort für advice."
+          },
+          "step": 0
         },
         {
           "front": "work",
-          "back": "a job / a task"
+          "back": "a job / a task",
+          "tip": {
+            "en": "Arbeit as a countable thing: Job or Aufgabe.",
+            "de": "Arbeit als zählbares Ding: Job oder Aufgabe."
+          },
+          "step": 1
         },
         {
           "front": "time",
-          "back": "an hour / a day"
+          "back": "an hour / a day",
+          "tip": {
+            "en": "A unit of time you can count.",
+            "de": "Eine Zeiteinheit, die man zählen kann."
+          },
+          "step": 1
         },
         {
           "front": "knowledge",
-          "back": "a skill"
+          "back": "a skill",
+          "tip": {
+            "en": "Knowledge you can count = Fähigkeit.",
+            "de": "Wissen, das man zählen kann = Fähigkeit."
+          },
+          "step": 1
         },
         {
           "front": "training",
-          "back": "a course / a seminar"
+          "back": "a course / a seminar",
+          "tip": {
+            "en": "Training you can count: a single event.",
+            "de": "Training, das man zählen kann: eine einzelne Veranstaltung."
+          },
+          "step": 1
         },
         {
           "front": "accommodation",
-          "back": "a room / a place to stay"
+          "back": "a room / a place to stay",
+          "tip": {
+            "en": "Somewhere to sleep, countable.",
+            "de": "Ein Ort zum Schlafen, zählbar."
+          },
+          "step": 1
         },
         {
           "front": "news",
-          "back": "an item of news / a news report"
+          "back": "an item of news / a news report",
+          "tip": {
+            "en": "One piece of news.",
+            "de": "Eine einzelne Nachricht."
+          },
+          "step": 0
         },
         {
           "front": "equipment",
-          "back": "a piece of equipment / a tool"
+          "back": "a piece of equipment / a tool",
+          "tip": {
+            "en": "One piece of equipment, or a countable tool.",
+            "de": "Ein einzelnes Gerät oder Werkzeug."
+          },
+          "step": 0
         },
         {
           "front": "money",
-          "back": "a euro / a dollar"
+          "back": "a euro / a dollar",
+          "tip": {
+            "en": "Money you can count: the currency unit.",
+            "de": "Geld, das man zählen kann: die Währungseinheit."
+          },
+          "step": 1
         }
       ],
       "examples": [
@@ -357,7 +681,12 @@
           "options": [
             "peace",
             "lot"
-          ]
+          ],
+          "tip": {
+            "en": "Which word means one part of something?",
+            "de": "Welches Wort heißt: ein Teil von etwas?"
+          },
+          "step": 0
         },
         {
           "sentence": "The police found two new pieces of ___.",
@@ -367,7 +696,12 @@
           "options": [
             "evidences",
             "an evidence"
-          ]
+          ],
+          "tip": {
+            "en": "The unit word already has the -s.",
+            "de": "Das Zählwort hat schon das -s."
+          },
+          "step": 0
         },
         {
           "sentence": "Every ___ of furniture in the office is new.",
@@ -378,7 +712,12 @@
           "options": [
             "pieces",
             "furnitures"
-          ]
+          ],
+          "tip": {
+            "en": "Every needs a singular unit word.",
+            "de": "Nach every kommt ein Zählwort im Singular."
+          },
+          "step": 0
         },
         {
           "sentence": "We still have three ___ to finish today.",
@@ -390,7 +729,12 @@
             "works",
             "a work"
           ],
-          "hint": "(work -> countable word)"
+          "hint": "(work -> countable word)",
+          "tip": {
+            "en": "work cannot be counted – use its countable partner word.",
+            "de": "work kann man nicht zählen – nimm das zählbare Partnerwort."
+          },
+          "step": 1
         },
         {
           "sentence": "I'm looking for ___ in Munich for two weeks.",
@@ -403,7 +747,12 @@
             "an accommodation",
             "accommodations"
           ],
-          "hint": "(BrE)"
+          "hint": "(BrE)",
+          "tip": {
+            "en": "Unterkunft is a mass noun in English: no a / an, no -s.",
+            "de": "Unterkunft ist im Englischen nicht zählbar: kein a / an, kein -s."
+          },
+          "step": 1
         },
         {
           "sentence": "Two important ___ of news came in this morning.",
@@ -414,7 +763,12 @@
           "options": [
             "news",
             "newses"
-          ]
+          ],
+          "tip": {
+            "en": "The unit word needs the -s, not news.",
+            "de": "Das Zählwort braucht das -s, nicht news."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -427,7 +781,12 @@
             "Could you give me some advice?",
             "Can you give me advice?",
             "Could you give me advice?"
-          ]
+          ],
+          "tip": {
+            "en": "Rat = advice. Make it countable with a unit word.",
+            "de": "Rat = advice. Mach es mit einem Zählwort zählbar."
+          },
+          "step": 0
         },
         {
           "de": "Mir fehlen noch zwei Informationen.",
@@ -436,7 +795,12 @@
             "I am still missing two pieces of information.",
             "I'm still missing two pieces of information.",
             "Two pieces of information are still missing."
-          ]
+          ],
+          "tip": {
+            "en": "Informationen zählen: pieces of + information.",
+            "de": "Informationen zählen: pieces of + information."
+          },
+          "step": 0
         },
         {
           "de": "Wir haben drei Möbelstücke bestellt.",
@@ -446,7 +810,12 @@
             "We ordered three pieces of furniture.",
             "We have ordered three items of furniture.",
             "We ordered three items of furniture."
-          ]
+          ],
+          "tip": {
+            "en": "Möbelstücke: the unit word gets the number.",
+            "de": "Möbelstücke: das Zählwort bekommt die Zahl."
+          },
+          "step": 0
         },
         {
           "de": "Ich habe heute noch viele Aufgaben.",
@@ -456,7 +825,12 @@
             "I still have lots of tasks to do today.",
             "I still have a lot of tasks to do today.",
             "I've still got a lot of tasks today."
-          ]
+          ],
+          "tip": {
+            "en": "Aufgaben = countable tasks, not work.",
+            "de": "Aufgaben = zählbare tasks, nicht work."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -467,14 +841,26 @@
             "Could you give me some advice on pricing?",
             "Could you give me advice on pricing?"
           ],
-          "why": "count advice with a unit word"
+          "why": "count advice with a unit word",
+          "tip": {
+            "en": "Look at an before advice.",
+            "de": "Schau auf an vor advice."
+          },
+          "step": 0,
+          "whyDe": "advice mit Zählwort zählen"
         },
         {
           "wrong": "She gave me one advice that changed my career.",
           "correct": [
             "She gave me a piece of advice that changed my career."
           ],
-          "why": "one advice -> a piece of advice"
+          "why": "one advice -> a piece of advice",
+          "tip": {
+            "en": "one advice is not possible.",
+            "de": "one advice geht nicht."
+          },
+          "step": 0,
+          "whyDe": "one advice -> a piece of advice"
         },
         {
           "wrong": "I bought a new furniture for my flat.",
@@ -483,7 +869,13 @@
             "I bought new furniture for my flat.",
             "I bought some new furniture for my flat."
           ],
-          "why": "furniture: no a / an"
+          "why": "furniture: no a / an",
+          "tip": {
+            "en": "furniture cannot take a / an.",
+            "de": "furniture kann kein a / an haben."
+          },
+          "step": 0,
+          "whyDe": "furniture: kein a / an"
         },
         {
           "wrong": "We have two new works for you.",
@@ -491,7 +883,13 @@
             "We have two new jobs for you.",
             "We have two new tasks for you."
           ],
-          "why": "work is a mass noun -> jobs / tasks"
+          "why": "work is a mass noun -> jobs / tasks",
+          "tip": {
+            "en": "Can work have a plural?",
+            "de": "Kann work einen Plural haben?"
+          },
+          "step": 1,
+          "whyDe": "work ist nicht zählbar -> jobs / tasks"
         }
       ]
     },
@@ -499,6 +897,88 @@
       "id": "number-or-amount",
       "learnType": "compare",
       "name": "Number or amount? Many or much? Fewer or less?",
+      "intro": {
+        "en": "German eine Menge has two English versions: a number of for things you can count, an amount of for things you cannot. many / much and fewer / less work the same way.",
+        "de": "Deutsch eine Menge hat zwei englische Versionen: a number of für Zählbares, an amount of für Nicht-Zählbares. many / much und fewer / less funktionieren genauso."
+      },
+      "build": {
+        "text": {
+          "en": "Countable: a number of, many, few, fewer + plural. Mass: an amount of, much, little, less + singular. a lot of works with both.",
+          "de": "Zählbar: a number of, many, few, fewer + Plural. Nicht zählbar: an amount of, much, little, less + Singular. a lot of geht mit beiden."
+        },
+        "example": "a large number of meetings / a large amount of work"
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Ask: can I count it?",
+            "de": "Frag: Kann ich es zählen?"
+          },
+          "text": {
+            "en": "meetings, people, problems -> countable. work, time, money, news -> mass.",
+            "de": "meetings, people, problems -> zählbar. work, time, money, news -> nicht zählbar."
+          },
+          "example": "We had a lot of problems."
+        },
+        {
+          "title": {
+            "en": "Countable words",
+            "de": "Wörter für Zählbares"
+          },
+          "text": {
+            "en": "a number of, many, few, fewer – always with a plural noun.",
+            "de": "a number of, many, few, fewer – immer mit Nomen im Plural."
+          },
+          "example": "There were fewer people this year."
+        },
+        {
+          "title": {
+            "en": "Mass words",
+            "de": "Wörter für Nicht-Zählbares"
+          },
+          "text": {
+            "en": "an amount of, much, little, less – with a singular noun.",
+            "de": "an amount of, much, little, less – mit Nomen im Singular."
+          },
+          "example": "We need to spend less money."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "We have fewer meetings this year.",
+          "mark": [
+            "fewer meetings"
+          ],
+          "why": {
+            "en": "meetings can be counted -> fewer.",
+            "de": "meetings kann man zählen -> fewer."
+          }
+        },
+        "wrong": {
+          "sentence": "We have less meetings this year.",
+          "mark": [
+            "less meetings"
+          ],
+          "why": {
+            "en": "less is for mass nouns. In writing use fewer with plurals.",
+            "de": "less ist für Nicht-Zählbares. Schriftlich bei Plural fewer."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Countable: number, many, few, fewer",
+          "de": "Zählbar: number, many, few, fewer"
+        },
+        {
+          "en": "Mass: amount, much, little, less",
+          "de": "Nicht zählbar: amount, much, little, less"
+        },
+        {
+          "en": "a lot of works with both.",
+          "de": "a lot of passt zu beiden."
+        }
+      ],
       "use": "German eine Menge needs two English words: a number of with countable nouns, an amount of with mass nouns. The same split: many / much, few / little, fewer / less. a lot of works with both.",
       "form": "countable: a (large) number of, many, few, fewer + plural noun. mass: a (large) amount of, much, little, less + singular noun. both: a lot of, lots of, some, any.",
       "note": "In informal speech less is often heard with plurals (less mistakes) - in writing use fewer.",
@@ -547,7 +1027,12 @@
             "amount",
             "deal"
           ],
-          "hint": "(number / amount)"
+          "hint": "(number / amount)",
+          "tip": {
+            "en": "Can you count applications?",
+            "de": "Kann man applications zählen?"
+          },
+          "step": 0
         },
         {
           "sentence": "Quite a large ___ of work is still waiting.",
@@ -558,7 +1043,12 @@
             "number",
             "many"
           ],
-          "hint": "(number / amount)"
+          "hint": "(number / amount)",
+          "tip": {
+            "en": "Can you count work?",
+            "de": "Kann man work zählen?"
+          },
+          "step": 2
         },
         {
           "sentence": "There were ___ people at the trade fair than last year.",
@@ -569,7 +1059,12 @@
             "less",
             "little"
           ],
-          "hint": "(fewer / less)"
+          "hint": "(fewer / less)",
+          "tip": {
+            "en": "Can you count people?",
+            "de": "Kann man people zählen?"
+          },
+          "step": 1
         },
         {
           "sentence": "We need to spend ___ money on travel.",
@@ -580,7 +1075,12 @@
             "fewer",
             "few"
           ],
-          "hint": "(fewer / less)"
+          "hint": "(fewer / less)",
+          "tip": {
+            "en": "Can you count money?",
+            "de": "Kann man money zählen?"
+          },
+          "step": 2
         },
         {
           "sentence": "How ___ employees work in this department?",
@@ -590,7 +1090,12 @@
           "options": [
             "much",
             "lot"
-          ]
+          ],
+          "tip": {
+            "en": "Can you count employees?",
+            "de": "Kann man employees zählen?"
+          },
+          "step": 1
         },
         {
           "sentence": "How ___ time do we have?",
@@ -600,7 +1105,12 @@
           "options": [
             "many",
             "few"
-          ]
+          ],
+          "tip": {
+            "en": "Can you count time?",
+            "de": "Kann man time zählen?"
+          },
+          "step": 2
         },
         {
           "sentence": "Very ___ customers asked for a refund.",
@@ -611,7 +1121,12 @@
             "little",
             "less"
           ],
-          "hint": "(few / little)"
+          "hint": "(few / little)",
+          "tip": {
+            "en": "customers can be counted.",
+            "de": "customers kann man zählen."
+          },
+          "step": 1
         },
         {
           "sentence": "There was ___ interest in the new product.",
@@ -622,7 +1137,12 @@
             "few",
             "fewer"
           ],
-          "hint": "(few / little)"
+          "hint": "(few / little)",
+          "tip": {
+            "en": "interest here cannot be counted.",
+            "de": "interest kann man hier nicht zählen."
+          },
+          "step": 2
         }
       ],
       "translate": [
@@ -633,7 +1153,12 @@
             "We had a large number of problems.",
             "We had lots of problems.",
             "We had a great number of problems."
-          ]
+          ],
+          "tip": {
+            "en": "eine Menge for both kinds: the easy word.",
+            "de": "eine Menge für beide Arten: das einfache Wort."
+          },
+          "step": 0
         },
         {
           "de": "Das ist eine Menge Arbeit.",
@@ -643,19 +1168,34 @@
             "That is a large amount of work.",
             "That's a large amount of work.",
             "This is a lot of work."
-          ]
+          ],
+          "tip": {
+            "en": "Arbeit is a mass noun; eine Menge for both.",
+            "de": "Arbeit ist nicht zählbar; eine Menge für beide."
+          },
+          "step": 0
         },
         {
           "de": "Wir brauchen weniger Meetings.",
           "answer": [
             "We need fewer meetings."
-          ]
+          ],
+          "tip": {
+            "en": "Meetings can be counted. weniger = ?",
+            "de": "Meetings kann man zählen. weniger = ?"
+          },
+          "step": 1
         },
         {
           "de": "Wie viel Geld brauchst du?",
           "answer": [
             "How much money do you need?"
-          ]
+          ],
+          "tip": {
+            "en": "Geld cannot be counted. wie viel = ?",
+            "de": "Geld kann man nicht zählen. wie viel = ?"
+          },
+          "step": 2
         },
         {
           "de": "Es gibt nur wenige Informationen.",
@@ -667,7 +1207,12 @@
             "There's not much information.",
             "There is only a little information.",
             "There's only a little information."
-          ]
+          ],
+          "tip": {
+            "en": "Informationen is a mass noun: very ... information.",
+            "de": "Informationen ist nicht zählbar: very ... information."
+          },
+          "step": 2
         }
       ],
       "fixes": [
@@ -676,28 +1221,52 @@
           "correct": [
             "We've had too much bad news this year."
           ],
-          "why": "news is a mass noun -> much"
+          "why": "news is a mass noun -> much",
+          "tip": {
+            "en": "Can news be counted?",
+            "de": "Kann man news zählen?"
+          },
+          "step": 2,
+          "whyDe": "news ist nicht zählbar -> much"
         },
         {
           "wrong": "I have a large amount of meetings this week.",
           "correct": [
             "I have a large number of meetings this week."
           ],
-          "why": "meetings is countable -> number"
+          "why": "meetings is countable -> number",
+          "tip": {
+            "en": "Can meetings be counted?",
+            "de": "Kann man meetings zählen?"
+          },
+          "step": 1,
+          "whyDe": "meetings ist zählbar -> number"
         },
         {
           "wrong": "We have a large amount of unsold sunglasses in stock.",
           "correct": [
             "We have a large number of unsold sunglasses in stock."
           ],
-          "why": "sunglasses is plural-only -> number"
+          "why": "sunglasses is plural-only -> number",
+          "tip": {
+            "en": "sunglasses is plural.",
+            "de": "sunglasses steht im Plural."
+          },
+          "step": 1,
+          "whyDe": "sunglasses gibt es nur im Plural -> number"
         },
         {
           "wrong": "We sold an enormous amount of headphones.",
           "correct": [
             "We sold an enormous number of headphones."
           ],
-          "why": "plural-only noun -> number"
+          "why": "plural-only noun -> number",
+          "tip": {
+            "en": "headphones is plural.",
+            "de": "headphones steht im Plural."
+          },
+          "step": 1,
+          "whyDe": "nur Plural -> number"
         },
         {
           "wrong": "Few news about the merger has reached us.",
@@ -705,7 +1274,13 @@
             "Little news about the merger has reached us.",
             "Few pieces of news about the merger have reached us."
           ],
-          "why": "news is a mass noun -> little"
+          "why": "news is a mass noun -> little",
+          "tip": {
+            "en": "Can news be counted?",
+            "de": "Kann man news zählen?"
+          },
+          "step": 2,
+          "whyDe": "news ist nicht zählbar -> little"
         }
       ],
       "choices": [
@@ -719,6 +1294,15 @@
           "why": "problems are countable -> number",
           "reasons": [
             "mass noun -> amount"
+          ],
+          "tip": {
+            "en": "Can problems be counted?",
+            "de": "Kann man problems zählen?"
+          },
+          "step": 1,
+          "whyDe": "problems sind zählbar -> number",
+          "reasonsDe": [
+            "nicht zählbares Nomen -> amount"
           ]
         },
         {
@@ -731,6 +1315,15 @@
           "why": "paperwork is a mass noun -> amount",
           "reasons": [
             "countable noun -> number"
+          ],
+          "tip": {
+            "en": "Can paperwork be counted?",
+            "de": "Kann man paperwork zählen?"
+          },
+          "step": 2,
+          "whyDe": "paperwork ist nicht zählbar -> amount",
+          "reasonsDe": [
+            "zählbares Nomen -> number"
           ]
         },
         {
@@ -743,6 +1336,15 @@
           "why": "complaints are countable -> fewer",
           "reasons": [
             "mass noun -> less"
+          ],
+          "tip": {
+            "en": "Can complaints be counted?",
+            "de": "Kann man complaints zählen?"
+          },
+          "step": 1,
+          "whyDe": "complaints sind zählbar -> fewer",
+          "reasonsDe": [
+            "nicht zählbares Nomen -> less"
           ]
         },
         {
@@ -755,6 +1357,15 @@
           "why": "time is a mass noun -> less",
           "reasons": [
             "countable noun -> fewer"
+          ],
+          "tip": {
+            "en": "Can time be counted?",
+            "de": "Kann man time zählen?"
+          },
+          "step": 2,
+          "whyDe": "time ist nicht zählbar -> less",
+          "reasonsDe": [
+            "zählbares Nomen -> fewer"
           ]
         }
       ]
@@ -763,6 +1374,78 @@
       "id": "singular-nouns-in-s",
       "learnType": "rule",
       "name": "Looks plural, but is singular",
+      "intro": {
+        "en": "Some nouns end in -s but are singular: news and subjects like economics, physics, politics. They take is, has, was.",
+        "de": "Manche Nomen enden auf -s, sind aber Singular: news und Fächer wie economics, physics, politics. Sie nehmen is, has, was."
+      },
+      "build": {
+        "text": {
+          "en": "news / economics / physics / politics + is, has, was.",
+          "de": "news / economics / physics / politics + is, has, was."
+        },
+        "example": "The news is good."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "The -s is not a plural",
+            "de": "Das -s ist kein Plural"
+          },
+          "text": {
+            "en": "news and subject names look plural but take a singular verb.",
+            "de": "news und Fachnamen sehen nach Plural aus, nehmen aber ein Verb im Singular."
+          },
+          "example": "Economics is my main subject."
+        },
+        {
+          "title": {
+            "en": "statistics: subject or figures?",
+            "de": "statistics: Fach oder Zahlen?"
+          },
+          "text": {
+            "en": "The subject is singular. The figures (the data) are plural.",
+            "de": "Das Fach ist Singular. Die Zahlen (die Daten) sind Plural."
+          },
+          "example": "The statistics show a drop."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "The news is good.",
+          "mark": [
+            "news",
+            "is"
+          ],
+          "why": {
+            "en": "news is singular despite the -s.",
+            "de": "news ist Singular trotz -s."
+          }
+        },
+        "wrong": {
+          "sentence": "The news are good.",
+          "mark": [
+            "are"
+          ],
+          "why": {
+            "en": "The -s in news is not a plural.",
+            "de": "Das -s in news ist kein Plural."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "news, economics, physics, politics -> is / has",
+          "de": "news, economics, physics, politics -> is / has"
+        },
+        {
+          "en": "statistics as a subject -> is",
+          "de": "statistics als Fach -> is"
+        },
+        {
+          "en": "statistics as figures -> are / show",
+          "de": "statistics als Zahlen -> are / show"
+        }
+      ],
       "use": "Some nouns end in -s but are singular: news, measles and subjects such as economics, physics, politics, mathematics, statistics. They take a singular verb.",
       "form": "news / economics / physics / politics + is, has, was. Exceptions: statistics = figures -> plural (The statistics are clear). the economics of ... = financial side -> usually plural.",
       "note": "Subject or figures? Statistics is difficult (subject). The statistics show a drop (figures).",
@@ -802,7 +1485,12 @@
             "are",
             "were"
           ],
-          "hint": "(is / are)"
+          "hint": "(is / are)",
+          "tip": {
+            "en": "news looks plural – but is it?",
+            "de": "news sieht nach Plural aus – ist es das?"
+          },
+          "step": 0
         },
         {
           "sentence": "Economics ___ a compulsory subject in the first semester.",
@@ -813,7 +1501,12 @@
             "are",
             "were"
           ],
-          "hint": "(is / are)"
+          "hint": "(is / are)",
+          "tip": {
+            "en": "Economics is a subject name.",
+            "de": "Economics ist ein Fachname."
+          },
+          "step": 0
         },
         {
           "sentence": "The statistics ___ that sales dropped in the third quarter.",
@@ -824,7 +1517,12 @@
             "shows",
             "is showing"
           ],
-          "hint": "(show / shows)"
+          "hint": "(show / shows)",
+          "tip": {
+            "en": "Here statistics means the figures.",
+            "de": "Hier heißt statistics die Zahlen."
+          },
+          "step": 1
         },
         {
           "sentence": "Mathematics ___ never been my strength.",
@@ -835,7 +1533,12 @@
             "have",
             "are"
           ],
-          "hint": "(has / have)"
+          "hint": "(has / have)",
+          "tip": {
+            "en": "Mathematics is a subject name.",
+            "de": "Mathematics ist ein Fachname."
+          },
+          "step": 0
         },
         {
           "sentence": "Statistics ___ a difficult subject for many students.",
@@ -846,7 +1549,12 @@
             "are",
             "were"
           ],
-          "hint": "(is / are - the subject)"
+          "hint": "(is / are - the subject)",
+          "tip": {
+            "en": "Here statistics is the subject.",
+            "de": "Hier ist statistics das Fach."
+          },
+          "step": 1
         },
         {
           "sentence": "No news ___ good news.",
@@ -857,7 +1565,12 @@
             "are",
             "were"
           ],
-          "hint": "(is / are)"
+          "hint": "(is / are)",
+          "tip": {
+            "en": "news is singular.",
+            "de": "news ist Singular."
+          },
+          "step": 0
         },
         {
           "sentence": "Physics ___ taught in the first year.",
@@ -868,7 +1581,12 @@
             "are",
             "were"
           ],
-          "hint": "(is / are)"
+          "hint": "(is / are)",
+          "tip": {
+            "en": "Physics is a subject name.",
+            "de": "Physics ist ein Fachname."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -876,7 +1594,12 @@
           "de": "Die Nachrichten sind schlecht.",
           "answer": [
             "The news is bad."
-          ]
+          ],
+          "tip": {
+            "en": "Nachrichten = news, singular verb.",
+            "de": "Nachrichten = news, Verb im Singular."
+          },
+          "step": 0
         },
         {
           "de": "Politik interessiert mich nicht.",
@@ -885,7 +1608,12 @@
             "Politics does not interest me.",
             "I'm not interested in politics.",
             "I am not interested in politics."
-          ]
+          ],
+          "tip": {
+            "en": "Politik = politics, a singular subject.",
+            "de": "Politik = politics, ein Thema im Singular."
+          },
+          "step": 0
         },
         {
           "de": "Die Statistiken zeigen einen Anstieg.",
@@ -893,7 +1621,12 @@
             "The statistics show an increase.",
             "The statistics show a rise.",
             "The figures show an increase."
-          ]
+          ],
+          "tip": {
+            "en": "Statistiken here = the figures.",
+            "de": "Statistiken heißt hier die Zahlen."
+          },
+          "step": 1
         },
         {
           "de": "Mathe ist mein Lieblingsfach.",
@@ -902,7 +1635,12 @@
             "Math is my favorite subject.",
             "Mathematics is my favourite subject.",
             "Mathematics is my favorite subject."
-          ]
+          ],
+          "tip": {
+            "en": "Mathe = maths, one subject.",
+            "de": "Mathe = maths, ein Fach."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -911,28 +1649,52 @@
           "correct": [
             "The news is good."
           ],
-          "why": "looks plural, is singular"
+          "why": "looks plural, is singular",
+          "tip": {
+            "en": "Check the verb after news.",
+            "de": "Prüf das Verb nach news."
+          },
+          "step": 0,
+          "whyDe": "sieht nach Plural aus, ist Singular"
         },
         {
           "wrong": "Economics are difficult.",
           "correct": [
             "Economics is difficult."
           ],
-          "why": "subject name: singular"
+          "why": "subject name: singular",
+          "tip": {
+            "en": "Check the verb after Economics.",
+            "de": "Prüf das Verb nach Economics."
+          },
+          "step": 0,
+          "whyDe": "Fachname: Singular"
         },
         {
           "wrong": "The statistics clearly shows a decline.",
           "correct": [
             "The statistics clearly show a decline."
           ],
-          "why": "statistics = figures -> plural"
+          "why": "statistics = figures -> plural",
+          "tip": {
+            "en": "Here statistics means the figures.",
+            "de": "Hier heißt statistics die Zahlen."
+          },
+          "step": 1,
+          "whyDe": "statistics = Zahlen -> Plural"
         },
         {
           "wrong": "Physics are my best subject.",
           "correct": [
             "Physics is my best subject."
           ],
-          "why": "subject name: singular"
+          "why": "subject name: singular",
+          "tip": {
+            "en": "Check the verb after Physics.",
+            "de": "Prüf das Verb nach Physics."
+          },
+          "step": 0,
+          "whyDe": "Fachname: Singular"
         }
       ]
     },
@@ -940,6 +1702,88 @@
       "id": "countable-or-mass-meaning",
       "learnType": "compare",
       "name": "Countable or mass: two meanings",
+      "intro": {
+        "en": "Some nouns change their meaning: a business is a company, business is trade. an experience is an event, experience is know-how.",
+        "de": "Manche Nomen ändern ihre Bedeutung: a business ist eine Firma, business ist Handel. an experience ist ein Erlebnis, experience ist Erfahrung."
+      },
+      "build": {
+        "text": {
+          "en": "a / an or plural = one thing or event. No article = the material or the general idea.",
+          "de": "a / an oder Plural = ein Ding oder Ereignis. Kein Artikel = das Material oder die allgemeine Idee."
+        },
+        "example": "I had an experience. / I have experience."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "One thing: countable",
+            "de": "Ein Ding: zählbar"
+          },
+          "text": {
+            "en": "a paper = an article or a newspaper. a business = a company.",
+            "de": "a paper = ein Artikel oder eine Zeitung. a business = eine Firma."
+          },
+          "example": "I run a small business."
+        },
+        {
+          "title": {
+            "en": "The idea: mass",
+            "de": "Die Idee: nicht zählbar"
+          },
+          "text": {
+            "en": "paper = the material. business = trade. time = Zeit in general.",
+            "de": "paper = das Material. business = Handel. time = Zeit allgemein."
+          },
+          "example": "Time is money."
+        },
+        {
+          "title": {
+            "en": "experience",
+            "de": "experience"
+          },
+          "text": {
+            "en": "an experience = ein Erlebnis. experience without a / an = Erfahrung.",
+            "de": "an experience = ein Erlebnis. experience ohne a / an = Erfahrung."
+          },
+          "example": "She has a lot of experience."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "She has experience in sales.",
+          "mark": [
+            "has experience"
+          ],
+          "why": {
+            "en": "Erfahrung: no article.",
+            "de": "Erfahrung: kein Artikel."
+          }
+        },
+        "wrong": {
+          "sentence": "She has an experience in sales.",
+          "mark": [
+            "an experience"
+          ],
+          "why": {
+            "en": "an experience is one event, not Erfahrung.",
+            "de": "an experience ist ein Erlebnis, nicht Erfahrung."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "a / an = one thing or event",
+          "de": "a / an = ein Ding oder Ereignis"
+        },
+        {
+          "en": "No article = material or general idea",
+          "de": "Kein Artikel = Material oder allgemeine Idee"
+        },
+        {
+          "en": "an experience = Erlebnis, experience = Erfahrung",
+          "de": "an experience = Erlebnis, experience = Erfahrung"
+        }
+      ],
       "use": "Some nouns are countable with one meaning and uncountable with another: a business (a company) / business (trade), a paper (a document) / paper (the material).",
       "form": "a / an + noun = one item or instance. No article = the substance or the general idea.",
       "note": "experience: an experience = ein Erlebnis; experience (no article) = Erfahrung.",
@@ -999,7 +1843,12 @@
           "options": [
             "the",
             "Ø"
-          ]
+          ],
+          "tip": {
+            "en": "One nice event: we had ... great time.",
+            "de": "Ein schönes Ereignis: we had ... great time."
+          },
+          "step": 0
         },
         {
           "sentence": "Time ___ money.",
@@ -1010,7 +1859,12 @@
             "are",
             "were"
           ],
-          "hint": "(is / are)"
+          "hint": "(is / are)",
+          "tip": {
+            "en": "Time in general is one thing.",
+            "de": "Zeit allgemein ist eine Sache."
+          },
+          "step": 1
         },
         {
           "sentence": "I need ___ paper on climate risk for my thesis.",
@@ -1021,7 +1875,12 @@
             "Ø",
             "some"
           ],
-          "hint": "(= an article)"
+          "hint": "(= an article)",
+          "tip": {
+            "en": "Here paper means one article.",
+            "de": "Hier heißt paper ein Artikel."
+          },
+          "step": 0
         },
         {
           "sentence": "Light ___ faster than sound.",
@@ -1031,7 +1890,12 @@
           "options": [
             "travel",
             "are travelling"
-          ]
+          ],
+          "tip": {
+            "en": "Light in general – which verb form?",
+            "de": "Licht allgemein – welche Verbform?"
+          },
+          "step": 1
         },
         {
           "sentence": "Could you switch off ___ light, please?",
@@ -1042,7 +1906,12 @@
             "Ø",
             "a"
           ],
-          "hint": "(the lamp in this room)"
+          "hint": "(the lamp in this room)",
+          "tip": {
+            "en": "One specific lamp in this room.",
+            "de": "Eine bestimmte Lampe in diesem Raum."
+          },
+          "step": 0
         },
         {
           "sentence": "Coffee ___ grown in Brazil and Vietnam.",
@@ -1053,7 +1922,12 @@
             "are",
             "were"
           ],
-          "hint": "(is / are)"
+          "hint": "(is / are)",
+          "tip": {
+            "en": "Coffee in general is a mass noun.",
+            "de": "Kaffee allgemein ist nicht zählbar."
+          },
+          "step": 1
         },
         {
           "sentence": "The library has all the ___ of Shakespeare.",
@@ -1064,7 +1938,12 @@
             "work",
             "working"
           ],
-          "hint": "(work - his books and plays)"
+          "hint": "(work - his books and plays)",
+          "tip": {
+            "en": "Shakespeare wrote many single books and plays.",
+            "de": "Shakespeare schrieb viele einzelne Bücher und Stücke."
+          },
+          "step": 0
         },
         {
           "sentence": "I have too much ___ this week.",
@@ -1075,7 +1954,12 @@
             "works",
             "a work"
           ],
-          "hint": "(work = Arbeit)"
+          "hint": "(work = Arbeit)",
+          "tip": {
+            "en": "Arbeit in general – mass noun.",
+            "de": "Arbeit allgemein – nicht zählbar."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -1086,7 +1970,12 @@
             "She has lots of experience.",
             "She has much experience.",
             "She's got a lot of experience."
-          ]
+          ],
+          "tip": {
+            "en": "Erfahrung = no article.",
+            "de": "Erfahrung = kein Artikel."
+          },
+          "step": 2
         },
         {
           "de": "Das war ein tolles Erlebnis.",
@@ -1094,14 +1983,24 @@
             "That was a great experience.",
             "It was a great experience.",
             "That was an amazing experience."
-          ]
+          ],
+          "tip": {
+            "en": "Erlebnis = one event.",
+            "de": "Erlebnis = ein Ereignis."
+          },
+          "step": 2
         },
         {
           "de": "Ich brauche Papier.",
           "answer": [
             "I need paper.",
             "I need some paper."
-          ]
+          ],
+          "tip": {
+            "en": "Papier = the material.",
+            "de": "Papier = das Material."
+          },
+          "step": 1
         },
         {
           "de": "Er hat eine eigene Firma.",
@@ -1110,7 +2009,12 @@
             "He has his own company.",
             "He runs his own business.",
             "He owns his own business."
-          ]
+          ],
+          "tip": {
+            "en": "Firma = one business.",
+            "de": "Firma = ein business."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -1119,7 +2023,13 @@
           "correct": [
             "She has experience in marketing."
           ],
-          "why": "experience = Erfahrung -> no article"
+          "why": "experience = Erfahrung -> no article",
+          "tip": {
+            "en": "Does she mean an event or know-how?",
+            "de": "Meint sie ein Ereignis oder Erfahrung?"
+          },
+          "step": 2,
+          "whyDe": "experience = Erfahrung -> kein Artikel"
         },
         {
           "wrong": "I need a paper to print the slides.",
@@ -1127,21 +2037,39 @@
             "I need paper to print the slides.",
             "I need some paper to print the slides."
           ],
-          "why": "paper = the material -> no article"
+          "why": "paper = the material -> no article",
+          "tip": {
+            "en": "Paper as material or as one document?",
+            "de": "Papier als Material oder als ein Dokument?"
+          },
+          "step": 1,
+          "whyDe": "paper = Material -> kein Artikel"
         },
         {
           "wrong": "Her quality are teamwork and patience.",
           "correct": [
             "Her qualities are teamwork and patience."
           ],
-          "why": "qualities = Eigenschaften -> countable"
+          "why": "qualities = Eigenschaften -> countable",
+          "tip": {
+            "en": "Eigenschaften can be counted.",
+            "de": "Eigenschaften kann man zählen."
+          },
+          "step": 0,
+          "whyDe": "qualities = Eigenschaften -> zählbar"
         },
         {
           "wrong": "Knowledges is power.",
           "correct": [
             "Knowledge is power."
           ],
-          "why": "knowledge as a general idea -> mass noun"
+          "why": "knowledge as a general idea -> mass noun",
+          "tip": {
+            "en": "knowledge as a general idea.",
+            "de": "knowledge als allgemeine Idee."
+          },
+          "step": 1,
+          "whyDe": "knowledge allgemein -> nicht zählbar"
         }
       ],
       "choices": [
@@ -1155,6 +2083,15 @@
           "why": "experience = Erfahrung -> mass noun, no article",
           "reasons": [
             "an event -> countable"
+          ],
+          "tip": {
+            "en": "Erfahrung or an event?",
+            "de": "Erfahrung oder ein Ereignis?"
+          },
+          "step": 2,
+          "whyDe": "experience = Erfahrung -> nicht zählbar, kein Artikel",
+          "reasonsDe": [
+            "ein Ereignis -> zählbar"
           ]
         },
         {
@@ -1167,6 +2104,15 @@
           "why": "an experience = one event -> countable",
           "reasons": [
             "Erfahrung -> mass noun"
+          ],
+          "tip": {
+            "en": "Here it is one single event.",
+            "de": "Hier ist es ein einzelnes Ereignis."
+          },
+          "step": 2,
+          "whyDe": "an experience = ein Ereignis -> zählbar",
+          "reasonsDe": [
+            "Erfahrung -> nicht zählbar"
           ]
         },
         {
@@ -1179,6 +2125,15 @@
           "why": "a business = one company -> countable",
           "reasons": [
             "commercial activity -> mass noun"
+          ],
+          "tip": {
+            "en": "A company you can own.",
+            "de": "Eine Firma, die man besitzen kann."
+          },
+          "step": 0,
+          "whyDe": "a business = eine Firma -> zählbar",
+          "reasonsDe": [
+            "Handel -> nicht zählbar"
           ]
         }
       ]
@@ -1187,6 +2142,90 @@
       "id": "collective-nouns",
       "learnType": "compare",
       "name": "Collective nouns: singular or plural?",
+      "intro": {
+        "en": "Words like team, staff, board or government name a group. Is the group one unit or many people? That decides singular or plural.",
+        "de": "Wörter wie team, staff, board oder government nennen eine Gruppe. Ist sie eine Einheit oder viele Menschen? Das entscheidet über Singular oder Plural."
+      },
+      "build": {
+        "text": {
+          "en": "One unit -> is, has, it, its. Members as individuals (BrE) -> are, have, they, their. police is always plural.",
+          "de": "Eine Einheit -> is, has, it, its. Mitglieder einzeln (BrE) -> are, have, they, their. police ist immer Plural."
+        },
+        "example": "The board has made its decision."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "One unit",
+            "de": "Eine Einheit"
+          },
+          "text": {
+            "en": "The group decides or acts together: singular verb, it, its.",
+            "de": "Die Gruppe entscheidet oder handelt gemeinsam: Verb im Singular, it, its."
+          },
+          "example": "The company has raised its prices."
+        },
+        {
+          "title": {
+            "en": "Many members (BrE)",
+            "de": "Viele Mitglieder (BrE)"
+          },
+          "text": {
+            "en": "Clues like all, cheering, not in agreement show individuals: plural.",
+            "de": "Hinweise wie all, cheering, not in agreement zeigen Einzelne: Plural."
+          },
+          "example": "The staff are working from home."
+        },
+        {
+          "title": {
+            "en": "police and consistency",
+            "de": "police und Einheitlichkeit"
+          },
+          "text": {
+            "en": "police is always plural. Don't mix singular and plural in one sentence.",
+            "de": "police ist immer Plural. Mische Singular und Plural nicht in einem Satz."
+          },
+          "example": "The police are here. They'll be quick."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "The company has announced its results.",
+          "mark": [
+            "has",
+            "its"
+          ],
+          "why": {
+            "en": "One unit: singular verb and its.",
+            "de": "Eine Einheit: Verb im Singular und its."
+          }
+        },
+        "wrong": {
+          "sentence": "The company have announced its results.",
+          "mark": [
+            "have",
+            "its"
+          ],
+          "why": {
+            "en": "have (plural) and its (singular) don't match.",
+            "de": "have (Plural) und its (Singular) passen nicht zusammen."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "One unit -> is / has / its",
+          "de": "Eine Einheit -> is / has / its"
+        },
+        {
+          "en": "Individuals (BrE) -> are / have / their",
+          "de": "Einzelne (BrE) -> are / have / their"
+        },
+        {
+          "en": "police is always plural.",
+          "de": "police ist immer Plural."
+        }
+      ],
       "use": "A collective noun names a group: team, staff, board, management, government, audience, company, committee, family. Singular verb when the group acts as one unit, plural verb (mainly BrE) when the members act as individuals. police is always plural.",
       "form": "unit -> has, is, it, its. members (BrE) -> have, are, they, their. Be consistent within a sentence.",
       "signalWords": [
@@ -1239,7 +2278,12 @@
             "have",
             "are"
           ],
-          "hint": "(has / have - the management as one unit)"
+          "hint": "(has / have - the management as one unit)",
+          "tip": {
+            "en": "The management decides as one unit.",
+            "de": "Die Geschäftsleitung entscheidet als eine Einheit."
+          },
+          "step": 0
         },
         {
           "sentence": "After the keynote, the audience ___ leaving the hall in small groups.",
@@ -1250,7 +2294,12 @@
             "was",
             "is"
           ],
-          "hint": "(was / were - BrE rule for the course test)"
+          "hint": "(was / were - BrE rule for the course test)",
+          "tip": {
+            "en": "In small groups = many individuals.",
+            "de": "In small groups = viele Einzelne."
+          },
+          "step": 1
         },
         {
           "sentence": "The police ___ looking for two witnesses.",
@@ -1261,7 +2310,12 @@
             "is",
             "was"
           ],
-          "hint": "(is / are)"
+          "hint": "(is / are)",
+          "tip": {
+            "en": "police is special.",
+            "de": "police ist besonders."
+          },
+          "step": 2
         },
         {
           "sentence": "Our department ___ the largest and most productive in the company.",
@@ -1272,7 +2326,12 @@
             "are",
             "were"
           ],
-          "hint": "(is / are)"
+          "hint": "(is / are)",
+          "tip": {
+            "en": "One department as a unit.",
+            "de": "Eine Abteilung als Einheit."
+          },
+          "step": 0
         },
         {
           "sentence": "The jury ___ still not in agreement.",
@@ -1283,7 +2342,12 @@
             "is",
             "was"
           ],
-          "hint": "(is / are - BrE rule)"
+          "hint": "(is / are - BrE rule)",
+          "tip": {
+            "en": "Not in agreement = the members disagree.",
+            "de": "Not in agreement = die Mitglieder sind uneinig."
+          },
+          "step": 1
         },
         {
           "sentence": "The committee has published ___ report.",
@@ -1294,7 +2358,12 @@
             "their",
             "it's"
           ],
-          "hint": "(its / their)"
+          "hint": "(its / their)",
+          "tip": {
+            "en": "has shows one unit. Possessive for it?",
+            "de": "has zeigt eine Einheit. Possessiv zu it?"
+          },
+          "step": 0
         },
         {
           "sentence": "The crowd ___ all waving flags.",
@@ -1305,7 +2374,12 @@
             "was",
             "is"
           ],
-          "hint": "(was / were - BrE rule)"
+          "hint": "(was / were - BrE rule)",
+          "tip": {
+            "en": "all waving = many individuals.",
+            "de": "all waving = viele Einzelne."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -1314,14 +2388,24 @@
           "answer": [
             "The police are already here.",
             "The police are here already."
-          ]
+          ],
+          "tip": {
+            "en": "Polizei – always plural.",
+            "de": "Polizei – immer Plural."
+          },
+          "step": 2
         },
         {
           "de": "Der Vorstand hat seine Entscheidung getroffen.",
           "answer": [
             "The board has made its decision.",
             "The board has taken its decision."
-          ]
+          ],
+          "tip": {
+            "en": "Der Vorstand decides as one unit.",
+            "de": "Der Vorstand entscheidet als eine Einheit."
+          },
+          "step": 0
         },
         {
           "de": "Die Belegschaft ist heute im Homeoffice.",
@@ -1330,7 +2414,12 @@
             "The staff is working from home today.",
             "The staff are at home today.",
             "The staff members are working from home today."
-          ]
+          ],
+          "tip": {
+            "en": "Belegschaft working individually: plural.",
+            "de": "Belegschaft arbeitet einzeln: Plural."
+          },
+          "step": 1
         },
         {
           "de": "Die Firma hat ihre Preise erhöht.",
@@ -1339,7 +2428,12 @@
             "The company has increased its prices.",
             "The company raised its prices.",
             "The company increased its prices."
-          ]
+          ],
+          "tip": {
+            "en": "The company as one unit: singular, its.",
+            "de": "Die Firma als Einheit: Singular, its."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -1348,28 +2442,52 @@
           "correct": [
             "The police are investigating the case. They will publish a statement soon."
           ],
-          "why": "police is always plural"
+          "why": "police is always plural",
+          "tip": {
+            "en": "police is special.",
+            "de": "police ist besonders."
+          },
+          "step": 2,
+          "whyDe": "police ist immer Plural"
         },
         {
           "wrong": "The police is here. It'll be quick.",
           "correct": [
             "The police are here. They'll be quick."
           ],
-          "why": "police is always plural"
+          "why": "police is always plural",
+          "tip": {
+            "en": "police is special.",
+            "de": "police ist besonders."
+          },
+          "step": 2,
+          "whyDe": "police ist immer Plural"
         },
         {
           "wrong": "The company have announced its results.",
           "correct": [
             "The company has announced its results."
           ],
-          "why": "do not mix singular and plural"
+          "why": "do not mix singular and plural",
+          "tip": {
+            "en": "have and its don't match.",
+            "de": "have und its passen nicht zusammen."
+          },
+          "step": 2,
+          "whyDe": "nicht Singular und Plural mischen"
         },
         {
           "wrong": "The company have announced their results; it plans to expand.",
           "correct": [
             "The company has announced its results; it plans to expand."
           ],
-          "why": "be consistent: all singular"
+          "why": "be consistent: all singular",
+          "tip": {
+            "en": "The sentence mixes have, their and it.",
+            "de": "Der Satz mischt have, their und it."
+          },
+          "step": 2,
+          "whyDe": "einheitlich: alles im Singular"
         }
       ],
       "choices": [
@@ -1383,6 +2501,15 @@
           "why": "all / cheering -> individual members -> plural (BrE)",
           "reasons": [
             "one unit -> singular"
+          ],
+          "tip": {
+            "en": "all cheering – unit or individuals?",
+            "de": "all cheering – Einheit oder Einzelne?"
+          },
+          "step": 1,
+          "whyDe": "all / cheering -> einzelne Mitglieder -> Plural (BrE)",
+          "reasonsDe": [
+            "eine Einheit -> Singular"
           ]
         },
         {
@@ -1395,6 +2522,15 @@
           "why": "the group acts as one unit -> singular",
           "reasons": [
             "individual members -> plural (BrE)"
+          ],
+          "tip": {
+            "en": "One clear decision by the group.",
+            "de": "Eine klare Entscheidung der Gruppe."
+          },
+          "step": 0,
+          "whyDe": "die Gruppe handelt als Einheit -> Singular",
+          "reasonsDe": [
+            "einzelne Mitglieder -> Plural (BrE)"
           ]
         },
         {
@@ -1407,6 +2543,15 @@
           "why": "police is always plural",
           "reasons": [
             "one unit -> singular"
+          ],
+          "tip": {
+            "en": "police is special.",
+            "de": "police ist besonders."
+          },
+          "step": 2,
+          "whyDe": "police ist immer Plural",
+          "reasonsDe": [
+            "eine Einheit -> Singular"
           ]
         }
       ]
@@ -1415,6 +2560,88 @@
       "id": "plural-only-nouns",
       "learnType": "rule",
       "name": "Plural-only nouns",
+      "intro": {
+        "en": "Some nouns only exist in the plural: glasses, jeans, clothes, goods, premises, thanks. They always take a plural verb.",
+        "de": "Manche Nomen gibt es nur im Plural: glasses, jeans, clothes, goods, premises, thanks. Sie nehmen immer ein Verb im Plural."
+      },
+      "build": {
+        "text": {
+          "en": "Plural verb (are, were). No a / an. To count: a pair of / two pairs of.",
+          "de": "Verb im Plural (are, were). Kein a / an. Zum Zählen: a pair of / two pairs of."
+        },
+        "example": "The goods are here. / a pair of scissors"
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Always plural",
+            "de": "Immer Plural"
+          },
+          "text": {
+            "en": "scissors, glasses, jeans, goods, premises, clothes: are, were.",
+            "de": "scissors, glasses, jeans, goods, premises, clothes: are, were."
+          },
+          "example": "My jeans are too big."
+        },
+        {
+          "title": {
+            "en": "a pair of",
+            "de": "a pair of"
+          },
+          "text": {
+            "en": "No a / an. For tools and clothes with two parts: a pair of.",
+            "de": "Kein a / an. Für Werkzeug und Kleidung mit zwei Teilen: a pair of."
+          },
+          "example": "I need a new pair of headphones."
+        },
+        {
+          "title": {
+            "en": "Watch out",
+            "de": "Achtung"
+          },
+          "text": {
+            "en": "premises is one building, but plural. a saving (amount saved) and an asset exist.",
+            "de": "premises ist ein Gebäude, aber Plural. a saving (eingesparter Betrag) und an asset gibt es."
+          },
+          "example": "The premises are closed."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "My jeans are too big.",
+          "mark": [
+            "jeans are"
+          ],
+          "why": {
+            "en": "jeans is plural-only.",
+            "de": "jeans gibt es nur im Plural."
+          }
+        },
+        "wrong": {
+          "sentence": "My jeans is too big.",
+          "mark": [
+            "is"
+          ],
+          "why": {
+            "en": "German Jeans is singular – English jeans is not.",
+            "de": "Deutsch Jeans ist Singular – englisch jeans nicht."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "glasses, jeans, goods, premises -> are / were",
+          "de": "glasses, jeans, goods, premises -> are / were"
+        },
+        {
+          "en": "Count with a pair of",
+          "de": "Zählen mit a pair of"
+        },
+        {
+          "en": "premises = one place, still plural",
+          "de": "premises = ein Ort, trotzdem Plural"
+        }
+      ],
       "use": "Some nouns exist only in the plural: scissors, glasses, sunglasses, headphones, trousers, jeans, clothes, premises, thanks, goods, savings, earnings, belongings, outskirts.",
       "form": "Always plural verb (are, were, go). No a / an. Pair words: a pair of / two pairs of. Quantity: many, few, a number of.",
       "note": "premises means one building or site but is still plural: The premises are closed.",
@@ -1458,7 +2685,12 @@
             "is",
             "was"
           ],
-          "hint": "(is / are)"
+          "hint": "(is / are)",
+          "tip": {
+            "en": "premises only exists in the plural.",
+            "de": "premises gibt es nur im Plural."
+          },
+          "step": 0
         },
         {
           "sentence": "Our thanks ___ to everyone who supported the launch.",
@@ -1469,7 +2701,12 @@
             "goes",
             "is going"
           ],
-          "hint": "(go / goes)"
+          "hint": "(go / goes)",
+          "tip": {
+            "en": "thanks is plural – which verb form?",
+            "de": "thanks ist Plural – welche Verbform?"
+          },
+          "step": 0
         },
         {
           "sentence": "I bought two ___ of jeans.",
@@ -1479,7 +2716,12 @@
           "options": [
             "pair",
             "piece"
-          ]
+          ],
+          "tip": {
+            "en": "Two of them – the pair word needs -s.",
+            "de": "Zwei davon – das Paarwort braucht -s."
+          },
+          "step": 1
         },
         {
           "sentence": "The goods ___ damaged during transport.",
@@ -1490,7 +2732,12 @@
             "was",
             "is"
           ],
-          "hint": "(was / were)"
+          "hint": "(was / were)",
+          "tip": {
+            "en": "goods is plural-only.",
+            "de": "goods gibt es nur im Plural."
+          },
+          "step": 0
         },
         {
           "sentence": "Where ___ my glasses?",
@@ -1501,7 +2748,12 @@
             "is",
             "was"
           ],
-          "hint": "(is / are)"
+          "hint": "(is / are)",
+          "tip": {
+            "en": "glasses is plural-only.",
+            "de": "glasses gibt es nur im Plural."
+          },
+          "step": 0
         },
         {
           "sentence": "We moved to the ___ of the city.",
@@ -1511,7 +2763,12 @@
           "options": [
             "outskirt",
             "outskirt's"
-          ]
+          ],
+          "tip": {
+            "en": "The edge of a city – plural-only word.",
+            "de": "Der Rand einer Stadt – Wort nur im Plural."
+          },
+          "step": 0
         },
         {
           "sentence": "We achieved a ___ of 10% on energy costs.",
@@ -1522,7 +2779,12 @@
             "savings",
             "savings'"
           ],
-          "hint": "(an amount saved)"
+          "hint": "(an amount saved)",
+          "tip": {
+            "en": "One amount saved: a ... of 10%.",
+            "de": "Ein eingesparter Betrag: a ... of 10%."
+          },
+          "step": 2
         }
       ],
       "translate": [
@@ -1531,7 +2793,12 @@
           "answer": [
             "The goods have arrived.",
             "The goods arrived."
-          ]
+          ],
+          "tip": {
+            "en": "Waren = goods, plural.",
+            "de": "Waren = goods, Plural."
+          },
+          "step": 0
         },
         {
           "de": "Ich brauche eine neue Brille.",
@@ -1539,7 +2806,12 @@
             "I need new glasses.",
             "I need a new pair of glasses.",
             "I need some new glasses."
-          ]
+          ],
+          "tip": {
+            "en": "Brille = glasses, no a / an.",
+            "de": "Brille = glasses, kein a / an."
+          },
+          "step": 1
         },
         {
           "de": "Das Firmengelände ist am Wochenende geschlossen.",
@@ -1548,14 +2820,24 @@
             "The premises are closed on weekends.",
             "The premises are closed at weekends.",
             "The company premises are closed at the weekend."
-          ]
+          ],
+          "tip": {
+            "en": "Firmengelände = premises, plural verb.",
+            "de": "Firmengelände = premises, Verb im Plural."
+          },
+          "step": 2
         },
         {
           "de": "Meine Jeans ist zu groß.",
           "answer": [
             "My jeans are too big.",
             "My jeans are too large."
-          ]
+          ],
+          "tip": {
+            "en": "Jeans – plural in English.",
+            "de": "Jeans – im Englischen Plural."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -1564,7 +2846,13 @@
           "correct": [
             "The premises are closed."
           ],
-          "why": "plural-only noun"
+          "why": "plural-only noun",
+          "tip": {
+            "en": "premises is plural-only.",
+            "de": "premises gibt es nur im Plural."
+          },
+          "step": 2,
+          "whyDe": "nur im Plural"
         },
         {
           "wrong": "Can I borrow a scissors?",
@@ -1572,21 +2860,39 @@
             "Can I borrow a pair of scissors?",
             "Can I borrow your scissors?"
           ],
-          "why": "pair word: a pair of"
+          "why": "pair word: a pair of",
+          "tip": {
+            "en": "scissors cannot take a.",
+            "de": "scissors kann kein a haben."
+          },
+          "step": 1,
+          "whyDe": "Paarwort: a pair of"
         },
         {
           "wrong": "The goods was delivered with a scissors in the box.",
           "correct": [
             "The goods were delivered with a pair of scissors in the box."
           ],
-          "why": "plural-only noun + pair word"
+          "why": "plural-only noun + pair word",
+          "tip": {
+            "en": "Two problems: the verb and a scissors.",
+            "de": "Zwei Fehler: das Verb und a scissors."
+          },
+          "step": 1,
+          "whyDe": "nur Plural + Paarwort"
         },
         {
           "wrong": "Her clothes is in the suitcase.",
           "correct": [
             "Her clothes are in the suitcase."
           ],
-          "why": "plural-only noun"
+          "why": "plural-only noun",
+          "tip": {
+            "en": "clothes is plural-only.",
+            "de": "clothes gibt es nur im Plural."
+          },
+          "step": 0,
+          "whyDe": "nur im Plural"
         },
         {
           "wrong": "Our assets is our people.",
@@ -1594,7 +2900,13 @@
             "Our people are our greatest asset."
           ],
           "why": "assets is not plural-only: an asset exists",
-          "task": "Rewrite with the singular an asset: Our people are our greatest ..."
+          "task": "Rewrite with the singular an asset: Our people are our greatest ...",
+          "tip": {
+            "en": "Use asset in the singular.",
+            "de": "Nimm asset im Singular."
+          },
+          "step": 2,
+          "whyDe": "assets gibt es auch im Singular: an asset"
         }
       ]
     },
@@ -1602,6 +2914,77 @@
       "id": "amounts-as-one-unit",
       "learnType": "rule",
       "name": "Amounts, distances, sums and periods",
+      "intro": {
+        "en": "An amount of money, a distance or a period of time counts as one unit. So it takes a singular verb, even with a plural noun.",
+        "de": "Ein Geldbetrag, eine Strecke oder eine Zeitspanne zählt als eine Einheit. Deshalb steht das Verb im Singular, auch bei einem Nomen im Plural."
+      },
+      "build": {
+        "text": {
+          "en": "Number + plural noun + is / has / was.",
+          "de": "Zahl + Nomen im Plural + is / has / was."
+        },
+        "example": "Ten thousand euros is a lot of money."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "One sum, one distance, one period",
+            "de": "Eine Summe, Strecke, Spanne"
+          },
+          "text": {
+            "en": "Fifty euros is one price. Two weeks is one period.",
+            "de": "Fifty euros ist ein Preis. Two weeks ist eine Zeitspanne."
+          },
+          "example": "Two weeks is enough time."
+        },
+        {
+          "title": {
+            "en": "German is different",
+            "de": "Deutsch ist anders"
+          },
+          "text": {
+            "en": "Zwei Stunden sind ... -> Two hours is ...",
+            "de": "Zwei Stunden sind ... -> Two hours is ..."
+          },
+          "example": "Three hours is not enough."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Ten thousand euros is a lot.",
+          "mark": [
+            "euros is"
+          ],
+          "why": {
+            "en": "The sum is one unit.",
+            "de": "Die Summe ist eine Einheit."
+          }
+        },
+        "wrong": {
+          "sentence": "Ten thousand euros are a lot.",
+          "mark": [
+            "are"
+          ],
+          "why": {
+            "en": "A sum of money takes a singular verb.",
+            "de": "Ein Geldbetrag nimmt ein Verb im Singular."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Money, distance, time = one unit",
+          "de": "Geld, Strecke, Zeit = eine Einheit"
+        },
+        {
+          "en": "Fifty euros is ..., Two weeks is ...",
+          "de": "Fifty euros is ..., Two weeks is ..."
+        },
+        {
+          "en": "Not like German sind",
+          "de": "Nicht wie deutsch sind"
+        }
+      ],
       "use": "An amount, a distance, a sum of money or a period of time is treated as one unit and takes a singular verb, even though the noun is plural.",
       "form": "Ten thousand euros is ... / Five hundred meters is ... / Two weeks is ...",
       "note": "Think: one sum, one distance, one period -> is.",
@@ -1633,7 +3016,12 @@
             "are",
             "were"
           ],
-          "hint": "(is / are)"
+          "hint": "(is / are)",
+          "tip": {
+            "en": "One price = one unit.",
+            "de": "Ein Preis = eine Einheit."
+          },
+          "step": 0
         },
         {
           "sentence": "Three hours ___ not enough for the exam.",
@@ -1644,7 +3032,12 @@
             "are",
             "were"
           ],
-          "hint": "(is / are)"
+          "hint": "(is / are)",
+          "tip": {
+            "en": "One period of time.",
+            "de": "Eine Zeitspanne."
+          },
+          "step": 0
         },
         {
           "sentence": "Two hundred kilometres ___ a long way to commute.",
@@ -1655,7 +3048,12 @@
             "are",
             "were"
           ],
-          "hint": "(is / are)"
+          "hint": "(is / are)",
+          "tip": {
+            "en": "One distance.",
+            "de": "Eine Strecke."
+          },
+          "step": 0
         },
         {
           "sentence": "Five years ___ a long time to wait.",
@@ -1666,7 +3064,12 @@
             "are",
             "were"
           ],
-          "hint": "(is / are)"
+          "hint": "(is / are)",
+          "tip": {
+            "en": "One period of time.",
+            "de": "Eine Zeitspanne."
+          },
+          "step": 0
         },
         {
           "sentence": "A million dollars ___ been invested.",
@@ -1677,7 +3080,12 @@
             "have",
             "are"
           ],
-          "hint": "(has / have)"
+          "hint": "(has / have)",
+          "tip": {
+            "en": "One sum of money.",
+            "de": "Ein Geldbetrag."
+          },
+          "step": 0
         },
         {
           "sentence": "Ten days ___ the maximum we can offer.",
@@ -1688,7 +3096,12 @@
             "are",
             "were"
           ],
-          "hint": "(is / are)"
+          "hint": "(is / are)",
+          "tip": {
+            "en": "One period of time.",
+            "de": "Eine Zeitspanne."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -1696,7 +3109,12 @@
           "de": "Fünfzig Euro sind zu viel.",
           "answer": [
             "Fifty euros is too much."
-          ]
+          ],
+          "tip": {
+            "en": "One sum: singular verb.",
+            "de": "Eine Summe: Verb im Singular."
+          },
+          "step": 1
         },
         {
           "de": "Drei Tage sind genug.",
@@ -1704,7 +3122,12 @@
             "Three days is enough.",
             "Three days is enough time.",
             "Three days is plenty."
-          ]
+          ],
+          "tip": {
+            "en": "One period: singular verb.",
+            "de": "Eine Zeitspanne: Verb im Singular."
+          },
+          "step": 1
         },
         {
           "de": "Zehn Kilometer sind keine große Entfernung.",
@@ -1714,7 +3137,12 @@
             "Ten kilometres isn't a long distance.",
             "Ten kilometers isn't a long distance.",
             "Ten kilometres is not a great distance."
-          ]
+          ],
+          "tip": {
+            "en": "One distance: singular verb.",
+            "de": "Eine Strecke: Verb im Singular."
+          },
+          "step": 1
         },
         {
           "de": "Zwei Stunden sind zu kurz.",
@@ -1722,7 +3150,12 @@
             "Two hours is too short.",
             "Two hours is not long enough.",
             "Two hours isn't long enough."
-          ]
+          ],
+          "tip": {
+            "en": "One period: singular verb.",
+            "de": "Eine Zeitspanne: Verb im Singular."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -1731,21 +3164,39 @@
           "correct": [
             "Ten thousand euros is a lot."
           ],
-          "why": "sum of money = one unit"
+          "why": "sum of money = one unit",
+          "tip": {
+            "en": "A sum of money is one unit.",
+            "de": "Ein Geldbetrag ist eine Einheit."
+          },
+          "step": 0,
+          "whyDe": "Geldbetrag = eine Einheit"
         },
         {
           "wrong": "Two weeks are enough time for the project.",
           "correct": [
             "Two weeks is enough time for the project."
           ],
-          "why": "period of time = one unit"
+          "why": "period of time = one unit",
+          "tip": {
+            "en": "Two weeks = one period.",
+            "de": "Two weeks = eine Zeitspanne."
+          },
+          "step": 0,
+          "whyDe": "Zeitspanne = eine Einheit"
         },
         {
           "wrong": "Five hundred meters are a short walk.",
           "correct": [
             "Five hundred meters is a short walk."
           ],
-          "why": "distance = one unit"
+          "why": "distance = one unit",
+          "tip": {
+            "en": "Five hundred meters = one distance.",
+            "de": "Five hundred meters = eine Strecke."
+          },
+          "step": 0,
+          "whyDe": "Strecke = eine Einheit"
         }
       ]
     },
@@ -1753,6 +3204,99 @@
       "id": "plural-forms",
       "learnType": "form",
       "name": "Plural forms",
+      "intro": {
+        "en": "Most nouns just add -s. But some change their ending or have a special plural – like companies, shelves, women or crises.",
+        "de": "Die meisten Nomen bekommen einfach -s. Manche ändern aber die Endung oder haben einen besonderen Plural – wie companies, shelves, women oder crises."
+      },
+      "build": {
+        "text": {
+          "en": "+ -s / -es after s, sh, ch, x / consonant + y -> -ies / some -f -> -ves / irregular forms.",
+          "de": "+ -s / -es nach s, sh, ch, x / Konsonant + y -> -ies / manche -f -> -ves / unregelmäßige Formen."
+        },
+        "example": "tax -> taxes, company -> companies"
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "-s and -es",
+            "de": "-s und -es"
+          },
+          "text": {
+            "en": "After s, ss, sh, ch, x: -es (taxes, branches). Otherwise -s.",
+            "de": "Nach s, ss, sh, ch, x: -es (taxes, branches). Sonst -s."
+          },
+          "example": "Several branches had to close."
+        },
+        {
+          "title": {
+            "en": "-y and -f",
+            "de": "-y und -f"
+          },
+          "text": {
+            "en": "Consonant + y -> -ies (cities), but vowel + y -> -s (days). Some -f -> -ves (shelves), but roofs.",
+            "de": "Konsonant + y -> -ies (cities), aber Vokal + y -> -s (days). Manche -f -> -ves (shelves), aber roofs."
+          },
+          "example": "Small companies grow fast."
+        },
+        {
+          "title": {
+            "en": "Irregular",
+            "de": "Unregelmäßig"
+          },
+          "text": {
+            "en": "men, women, children, people. Greek / Latin: crisis -> crises, criterion -> criteria, medium -> media.",
+            "de": "men, women, children, people. Griechisch / Latein: crisis -> crises, criterion -> criteria, medium -> media."
+          },
+          "example": "We discussed two analyses."
+        },
+        {
+          "title": {
+            "en": "Same form",
+            "de": "Gleiche Form"
+          },
+          "text": {
+            "en": "series, species, means, sheep, aircraft stay the same.",
+            "de": "series, species, means, sheep, aircraft bleiben gleich."
+          },
+          "example": "Two aircraft landed."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "We visited three cities.",
+          "mark": [
+            "cities"
+          ],
+          "why": {
+            "en": "Consonant + y -> -ies.",
+            "de": "Konsonant + y -> -ies."
+          }
+        },
+        "wrong": {
+          "sentence": "We visited three citys.",
+          "mark": [
+            "citys"
+          ],
+          "why": {
+            "en": "After a consonant, y changes to -ies.",
+            "de": "Nach einem Konsonanten wird y zu -ies."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "-es after s, sh, ch, x",
+          "de": "-es nach s, sh, ch, x"
+        },
+        {
+          "en": "Consonant + y -> -ies, vowel + y -> -s",
+          "de": "Konsonant + y -> -ies, Vokal + y -> -s"
+        },
+        {
+          "en": "Learn irregular: women, people, crises, criteria",
+          "de": "Unregelmäßige lernen: women, people, crises, criteria"
+        }
+      ],
       "use": "Most nouns add -s. Some add -es, change -y to -ies or -f to -ves; some are irregular or keep Greek / Latin plurals.",
       "form": "+ -s (reports) / -es after -s, -ss, -sh, -ch, -x (taxes, branches, businesses) / consonant + y -> -ies (companies; but days, keys) / some -f, -fe -> -ves (halves, lives, shelves; but chiefs, roofs) / irregular: men, women, children, people, feet, teeth / analysis -> analyses, crisis -> crises, criterion -> criteria, phenomenon -> phenomena, medium -> media, curriculum -> curricula / same form: series, species, means, sheep, aircraft.",
       "note": "data is often used as a mass noun: the data is ...",
@@ -1788,7 +3332,12 @@
             "taxs",
             "taxies"
           ],
-          "hint": "(tax)"
+          "hint": "(tax)",
+          "tip": {
+            "en": "tax ends in x.",
+            "de": "tax endet auf x."
+          },
+          "step": 0
         },
         {
           "sentence": "Both ___ grew by 5%.",
@@ -1799,7 +3348,12 @@
             "companys",
             "company's"
           ],
-          "hint": "(company)"
+          "hint": "(company)",
+          "tip": {
+            "en": "company: consonant before y.",
+            "de": "company: Konsonant vor y."
+          },
+          "step": 1
         },
         {
           "sentence": "The ___ in the warehouse are full.",
@@ -1810,7 +3364,12 @@
             "shelfs",
             "shelfes"
           ],
-          "hint": "(shelf)"
+          "hint": "(shelf)",
+          "tip": {
+            "en": "shelf is one of the -f -> -ves words.",
+            "de": "shelf gehört zu den -f -> -ves Wörtern."
+          },
+          "step": 1
         },
         {
           "sentence": "Three ___ applied for the job.",
@@ -1821,7 +3380,12 @@
             "womans",
             "womens"
           ],
-          "hint": "(woman)"
+          "hint": "(woman)",
+          "tip": {
+            "en": "woman has an irregular plural.",
+            "de": "woman hat einen unregelmäßigen Plural."
+          },
+          "step": 2
         },
         {
           "sentence": "The economic ___ of 2008 and 2020 were very different.",
@@ -1832,7 +3396,12 @@
             "crisises",
             "crisis"
           ],
-          "hint": "(crisis)"
+          "hint": "(crisis)",
+          "tip": {
+            "en": "crisis is Greek: -is -> -es.",
+            "de": "crisis ist griechisch: -is -> -es."
+          },
+          "step": 2
         },
         {
           "sentence": "Which ___ do you use for the ranking?",
@@ -1843,7 +3412,12 @@
             "criterions",
             "criterias"
           ],
-          "hint": "(criterion)"
+          "hint": "(criterion)",
+          "tip": {
+            "en": "criterion is Greek: -on -> -a.",
+            "de": "criterion ist griechisch: -on -> -a."
+          },
+          "step": 2
         },
         {
           "sentence": "We stayed there for three ___.",
@@ -1854,7 +3428,12 @@
             "daies",
             "dayes"
           ],
-          "hint": "(day)"
+          "hint": "(day)",
+          "tip": {
+            "en": "day: vowel before y.",
+            "de": "day: Vokal vor y."
+          },
+          "step": 1
         },
         {
           "sentence": "The ___ often report on our products.",
@@ -1865,7 +3444,12 @@
             "mediums",
             "medias"
           ],
-          "hint": "(medium)"
+          "hint": "(medium)",
+          "tip": {
+            "en": "medium is Latin: -um -> -a.",
+            "de": "medium ist lateinisch: -um -> -a."
+          },
+          "step": 2
         },
         {
           "sentence": "Two ___ landed at the same time.",
@@ -1876,7 +3460,12 @@
             "aircrafts",
             "aircraftes"
           ],
-          "hint": "(aircraft)"
+          "hint": "(aircraft)",
+          "tip": {
+            "en": "Some words keep the same form in the plural.",
+            "de": "Manche Wörter bleiben im Plural gleich."
+          },
+          "step": 3
         }
       ],
       "translate": [
@@ -1885,7 +3474,12 @@
           "answer": [
             "We have three new branches.",
             "We've got three new branches."
-          ]
+          ],
+          "tip": {
+            "en": "branch ends in ch.",
+            "de": "branch endet auf ch."
+          },
+          "step": 0
         },
         {
           "de": "Viele Leute arbeiten von zu Hause.",
@@ -1893,7 +3487,12 @@
             "Many people work from home.",
             "A lot of people work from home.",
             "Lots of people work from home."
-          ]
+          ],
+          "tip": {
+            "en": "Leute = irregular plural of person.",
+            "de": "Leute = unregelmäßiger Plural von person."
+          },
+          "step": 2
         },
         {
           "de": "Die Kinder sind in der Schule.",
@@ -1901,13 +3500,23 @@
             "The children are at school.",
             "The children are in school.",
             "The kids are at school."
-          ]
+          ],
+          "tip": {
+            "en": "Kinder = irregular plural.",
+            "de": "Kinder = unregelmäßiger Plural."
+          },
+          "step": 2
         },
         {
           "de": "Diese Phänomene sind neu.",
           "answer": [
             "These phenomena are new."
-          ]
+          ],
+          "tip": {
+            "en": "phenomenon is Greek: -on -> -a.",
+            "de": "phenomenon ist griechisch: -on -> -a."
+          },
+          "step": 2
         }
       ],
       "fixes": [
@@ -1916,28 +3525,52 @@
           "correct": [
             "We visited three cities."
           ],
-          "why": "consonant + y -> -ies"
+          "why": "consonant + y -> -ies",
+          "tip": {
+            "en": "Look at the ending of city.",
+            "de": "Schau auf die Endung von city."
+          },
+          "step": 1,
+          "whyDe": "Konsonant + y -> -ies"
         },
         {
           "wrong": "I have two analysis to finish.",
           "correct": [
             "I have two analyses to finish."
           ],
-          "why": "analysis -> analyses"
+          "why": "analysis -> analyses",
+          "tip": {
+            "en": "analysis is Greek.",
+            "de": "analysis ist griechisch."
+          },
+          "step": 2,
+          "whyDe": "analysis -> analyses"
         },
         {
           "wrong": "All the persons in the room agreed.",
           "correct": [
             "All the people in the room agreed."
           ],
-          "why": "person -> people"
+          "why": "person -> people",
+          "tip": {
+            "en": "person has a special plural.",
+            "de": "person hat einen besonderen Plural."
+          },
+          "step": 2,
+          "whyDe": "person -> people"
         },
         {
           "wrong": "The roves were damaged in the storm.",
           "correct": [
             "The roofs were damaged in the storm."
           ],
-          "why": "roof -> roofs (no -ves)"
+          "why": "roof -> roofs (no -ves)",
+          "tip": {
+            "en": "roof is an exception to -f -> -ves.",
+            "de": "roof ist eine Ausnahme von -f -> -ves."
+          },
+          "step": 1,
+          "whyDe": "roof -> roofs (kein -ves)"
         }
       ]
     }

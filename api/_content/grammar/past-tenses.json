@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "past-tenses",
-  "version": 1,
+  "version": 2,
   "title": "Past Tenses",
   "language": "Englisch",
   "topics": [
@@ -9,6 +9,90 @@
       "id": "past-simple",
       "learnType": "form",
       "name": "Past simple: finished past time",
+      "intro": {
+        "en": "The past simple tells a finished story: something happened at a time that is over – yesterday, last week, in 2009, two days ago.",
+        "de": "Das past simple erzählt eine abgeschlossene Geschichte: Etwas ist zu einer Zeit passiert, die vorbei ist – gestern, letzte Woche, 2009, vor zwei Tagen."
+      },
+      "build": {
+        "text": {
+          "en": "Regular verbs + -ed (asked). Irregular: 2nd form (went, saw). be: was / were. Same form for all persons.",
+          "de": "Regelmäßige Verben + -ed (asked). Unregelmäßige: 2. Form (went, saw). be: was / were. Gleiche Form für alle Personen."
+        },
+        "example": "They cancelled the flight two days ago."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Finished time",
+            "de": "Abgeschlossene Zeit"
+          },
+          "text": {
+            "en": "yesterday, last week, in 2009, on Monday, ... ago: the time is over -> past simple.",
+            "de": "yesterday, last week, in 2009, on Monday, ... ago: die Zeit ist vorbei -> past simple."
+          },
+          "example": "We signed the contract last Friday."
+        },
+        {
+          "title": {
+            "en": "German Perfekt",
+            "de": "Deutsches Perfekt"
+          },
+          "text": {
+            "en": "Ich habe sie gestern gesehen = I saw her yesterday. haben + Partizip with a finished time -> past simple.",
+            "de": "Ich habe sie gestern gesehen = I saw her yesterday. haben + Partizip mit abgeschlossener Zeit -> past simple."
+          },
+          "example": "I met him two years ago."
+        },
+        {
+          "title": {
+            "en": "vor = ago",
+            "de": "vor = ago"
+          },
+          "text": {
+            "en": "vor zwei Tagen = two days ago. ago comes after the time.",
+            "de": "vor zwei Tagen = two days ago. ago steht nach der Zeitangabe."
+          },
+          "example": "We met two days ago."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I saw her yesterday.",
+          "mark": [
+            "saw",
+            "yesterday"
+          ],
+          "why": {
+            "en": "yesterday is finished -> past simple.",
+            "de": "yesterday ist vorbei -> past simple."
+          }
+        },
+        "wrong": {
+          "sentence": "I have seen her yesterday.",
+          "mark": [
+            "have seen",
+            "yesterday"
+          ],
+          "why": {
+            "en": "German says habe gesehen – English cannot use have with a finished time.",
+            "de": "Deutsch sagt habe gesehen – Englisch kann have nicht mit abgeschlossener Zeit verwenden."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Finished time -> past simple",
+          "de": "Abgeschlossene Zeit -> past simple"
+        },
+        {
+          "en": "Ich habe ... gestern = I ... yesterday (no have)",
+          "de": "Ich habe ... gestern = I ... yesterday (ohne have)"
+        },
+        {
+          "en": "vor zwei Tagen = two days ago",
+          "de": "vor zwei Tagen = two days ago"
+        }
+      ],
       "use": "Use the past simple for an action or state completed at a specific time in the past, with little or no link to the present: a finished time (named or clearly meant), a sequence of finished actions, historical facts and people who are dead.",
       "form": "regular: verb + -ed (asked, cancelled) / irregular: second form (went, ate, forgot - see Irregular Verbs) / be: was / were",
       "signalWords": [
@@ -54,7 +138,12 @@
             "have signed",
             "sign"
           ],
-          "hint": "(sign)"
+          "hint": "(sign)",
+          "tip": {
+            "en": "last Friday is finished.",
+            "de": "last Friday ist vorbei."
+          },
+          "step": 0
         },
         {
           "sentence": "The meeting ___ at 9 a.m. yesterday.",
@@ -66,7 +155,12 @@
             "has started",
             "starts"
           ],
-          "hint": "(start)"
+          "hint": "(start)",
+          "tip": {
+            "en": "yesterday is finished.",
+            "de": "yesterday ist vorbei."
+          },
+          "step": 0
         },
         {
           "sentence": "I ___ him at the trade fair two years ago.",
@@ -77,7 +171,12 @@
             "have met",
             "meet"
           ],
-          "hint": "(meet)"
+          "hint": "(meet)",
+          "tip": {
+            "en": "two years ago. meet is irregular.",
+            "de": "two years ago. meet ist unregelmäßig."
+          },
+          "step": 0
         },
         {
           "sentence": "Steve Jobs ___ Apple in 1976.",
@@ -89,7 +188,12 @@
             "has founded",
             "found"
           ],
-          "hint": "(found)"
+          "hint": "(found)",
+          "tip": {
+            "en": "History: in 1976.",
+            "de": "Geschichte: 1976."
+          },
+          "step": 0
         },
         {
           "sentence": "What time ___ you leave the office yesterday?",
@@ -99,7 +203,12 @@
           "options": [
             "have",
             "do"
-          ]
+          ],
+          "tip": {
+            "en": "Question about a finished time.",
+            "de": "Frage nach einer abgeschlossenen Zeit."
+          },
+          "step": 0
         },
         {
           "sentence": "We ___ a great time at the conference last week.",
@@ -110,7 +219,12 @@
             "have had",
             "have"
           ],
-          "hint": "(have)"
+          "hint": "(have)",
+          "tip": {
+            "en": "last week. have is irregular.",
+            "de": "last week. have ist unregelmäßig."
+          },
+          "step": 0
         },
         {
           "sentence": "She ___ to Madrid the day before yesterday.",
@@ -121,7 +235,12 @@
             "has flown",
             "flied"
           ],
-          "hint": "(fly)"
+          "hint": "(fly)",
+          "tip": {
+            "en": "the day before yesterday. fly is irregular.",
+            "de": "vorgestern. fly ist unregelmäßig."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -129,21 +248,36 @@
           "de": "Ich habe sie gestern gesehen.",
           "answer": [
             "I saw her yesterday."
-          ]
+          ],
+          "tip": {
+            "en": "gestern -> no have.",
+            "de": "gestern -> kein have."
+          },
+          "step": 1
         },
         {
           "de": "Wir haben uns vor zwei Jahren kennengelernt.",
           "answer": [
             "We met two years ago.",
             "We got to know each other two years ago."
-          ]
+          ],
+          "tip": {
+            "en": "vor zwei Jahren = ... ago.",
+            "de": "vor zwei Jahren = ... ago."
+          },
+          "step": 2
         },
         {
           "de": "Wann hast du angefangen?",
           "answer": [
             "When did you start?",
             "When did you begin?"
-          ]
+          ],
+          "tip": {
+            "en": "Wann? = finished time. Question with did.",
+            "de": "Wann? = abgeschlossene Zeit. Frage mit did."
+          },
+          "step": 0
         },
         {
           "de": "Letzte Woche war ich in London.",
@@ -151,7 +285,12 @@
             "Last week I was in London.",
             "I was in London last week.",
             "Last week, I was in London."
-          ]
+          ],
+          "tip": {
+            "en": "Letzte Woche: was / were.",
+            "de": "Letzte Woche: was / were."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -160,28 +299,52 @@
           "correct": [
             "I saw her yesterday."
           ],
-          "why": "finished time -> past simple"
+          "why": "finished time -> past simple",
+          "tip": {
+            "en": "yesterday is finished.",
+            "de": "yesterday ist vorbei."
+          },
+          "step": 1,
+          "whyDe": "abgeschlossene Zeit -> past simple"
         },
         {
           "wrong": "We have met in 2022.",
           "correct": [
             "We met in 2022."
           ],
-          "why": "finished time -> past simple"
+          "why": "finished time -> past simple",
+          "tip": {
+            "en": "in 2022 is finished.",
+            "de": "2022 ist vorbei."
+          },
+          "step": 1,
+          "whyDe": "abgeschlossene Zeit -> past simple"
         },
         {
           "wrong": "Before two days we met.",
           "correct": [
             "We met two days ago."
           ],
-          "why": "German vor = ago after the time"
+          "why": "German vor = ago after the time",
+          "tip": {
+            "en": "vor = ?",
+            "de": "vor = ?"
+          },
+          "step": 2,
+          "whyDe": "deutsch vor = ago nach der Zeitangabe"
         },
         {
           "wrong": "He has started a while ago but didn't finish yet.",
           "correct": [
             "He started a while ago but hasn't finished yet."
           ],
-          "why": "a while ago -> past simple; not ... yet -> present perfect"
+          "why": "a while ago -> past simple; not ... yet -> present perfect",
+          "tip": {
+            "en": "a while ago is finished – but yet means up to now.",
+            "de": "a while ago ist vorbei – aber yet heißt bis jetzt."
+          },
+          "step": 0,
+          "whyDe": "a while ago -> past simple; not ... yet -> present perfect"
         }
       ]
     },
@@ -189,6 +352,89 @@
       "id": "past-simple-forms",
       "learnType": "form",
       "name": "Past simple: -ed spelling, negatives and questions",
+      "intro": {
+        "en": "Questions and negatives in the past need did – and then the verb goes back to its base form. Regular verbs follow a few spelling rules for -ed.",
+        "de": "Fragen und Verneinungen in der Vergangenheit brauchen did – danach geht das Verb zurück in die Grundform. Für -ed gibt es ein paar Schreibregeln."
+      },
+      "build": {
+        "text": {
+          "en": "Negative: didn't + base form. Question: Did + subject + base form? be: was / were, no did.",
+          "de": "Verneinung: didn't + Grundform. Frage: Did + Subjekt + Grundform? be: was / were, kein did."
+        },
+        "example": "Did you sign the deal?"
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "did + base form",
+            "de": "did + Grundform"
+          },
+          "text": {
+            "en": "The past is in did – so sign, not signed: We didn't sign. Did you sign?",
+            "de": "Die Vergangenheit steckt in did – also sign, nicht signed: We didn't sign. Did you sign?"
+          },
+          "example": "We didn't hear back."
+        },
+        {
+          "title": {
+            "en": "be without did",
+            "de": "be ohne did"
+          },
+          "text": {
+            "en": "Were you there? It wasn't expensive. Never did you were.",
+            "de": "Were you there? It wasn't expensive. Nie did you were."
+          },
+          "example": "Were you in the office?"
+        },
+        {
+          "title": {
+            "en": "-ed spelling",
+            "de": "-ed-Schreibung"
+          },
+          "text": {
+            "en": "agree -> agreed. try -> tried, but play -> played. stop -> stopped, plan -> planned. BrE cancelled.",
+            "de": "agree -> agreed. try -> tried, aber play -> played. stop -> stopped, plan -> planned. BrE cancelled."
+          },
+          "example": "The bus stopped outside."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Did you sign the deal?",
+          "mark": [
+            "Did",
+            "sign"
+          ],
+          "why": {
+            "en": "Past in did, verb in the base form.",
+            "de": "Vergangenheit in did, Verb in Grundform."
+          }
+        },
+        "wrong": {
+          "sentence": "Did you signed the deal?",
+          "mark": [
+            "signed"
+          ],
+          "why": {
+            "en": "The past is shown twice.",
+            "de": "Die Vergangenheit steht doppelt."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "didn't / Did + base form",
+          "de": "didn't / Did + Grundform"
+        },
+        {
+          "en": "be: was / were – no did",
+          "de": "be: was / were – kein did"
+        },
+        {
+          "en": "tried, stopped, planned, cancelled (BrE)",
+          "de": "tried, stopped, planned, cancelled (BrE)"
+        }
+      ],
       "use": "Negatives and questions use did + base form. be uses was / were without did. Regular verbs add -ed with some spelling rules.",
       "form": "negative: did not (didn't) + base form / question: did + subject + base form / be: was / were (no did) / spelling: agree -> agreed; try -> tried (but play -> played); stop -> stopped, plan -> planned, prefer -> preferred; BrE cancelled, travelled / AmE canceled, traveled",
       "examples": [
@@ -223,7 +469,12 @@
             "keeped",
             "have kept"
           ],
-          "hint": "(keep)"
+          "hint": "(keep)",
+          "tip": {
+            "en": "keep is irregular.",
+            "de": "keep ist unregelmäßig."
+          },
+          "step": 0
         },
         {
           "sentence": "She ___ to call him back.",
@@ -234,7 +485,12 @@
             "tryed",
             "trieed"
           ],
-          "hint": "(try)"
+          "hint": "(try)",
+          "tip": {
+            "en": "try: consonant + y.",
+            "de": "try: Konsonant + y."
+          },
+          "step": 2
         },
         {
           "sentence": "The bus ___ right in front of the office.",
@@ -245,7 +501,12 @@
             "stoped",
             "stopt"
           ],
-          "hint": "(stop)"
+          "hint": "(stop)",
+          "tip": {
+            "en": "stop: short vowel + one consonant.",
+            "de": "stop: kurzer Vokal + ein Konsonant."
+          },
+          "step": 2
         },
         {
           "sentence": "They ___ the event because of the strike.",
@@ -257,7 +518,12 @@
             "cancel",
             "canceld"
           ],
-          "hint": "(cancel)"
+          "hint": "(cancel)",
+          "tip": {
+            "en": "cancel: BrE doubles the l, AmE does not.",
+            "de": "cancel: BrE verdoppelt das l, AmE nicht."
+          },
+          "step": 2
         },
         {
           "sentence": "He ___ have time for lunch.",
@@ -269,7 +535,12 @@
             "doesn't",
             "hasn't"
           ],
-          "hint": "(negative)"
+          "hint": "(negative)",
+          "tip": {
+            "en": "Negative in the past.",
+            "de": "Verneinung in der Vergangenheit."
+          },
+          "step": 0
         },
         {
           "sentence": "___ you at the party on Saturday?",
@@ -280,7 +551,12 @@
             "Did",
             "Was"
           ],
-          "hint": "(be)"
+          "hint": "(be)",
+          "tip": {
+            "en": "be – no did. You.",
+            "de": "be – kein did. You."
+          },
+          "step": 1
         },
         {
           "sentence": "We ___ golf with the clients after the meeting.",
@@ -291,7 +567,12 @@
             "plaied",
             "plaid"
           ],
-          "hint": "(play)"
+          "hint": "(play)",
+          "tip": {
+            "en": "play: vowel + y.",
+            "de": "play: Vokal + y."
+          },
+          "step": 2
         },
         {
           "sentence": "I ___ with you completely.",
@@ -302,7 +583,12 @@
             "agreeed",
             "agred"
           ],
-          "hint": "(agree, past)"
+          "hint": "(agree, past)",
+          "tip": {
+            "en": "agree already ends in e.",
+            "de": "agree endet schon auf e."
+          },
+          "step": 2
         }
       ],
       "translate": [
@@ -311,7 +597,12 @@
           "answer": [
             "We didn't sign the contract.",
             "We did not sign the contract."
-          ]
+          ],
+          "tip": {
+            "en": "Negative: didn't + base form.",
+            "de": "Verneinung: didn't + Grundform."
+          },
+          "step": 0
         },
         {
           "de": "Hast du gestern angerufen?",
@@ -319,14 +610,24 @@
             "Did you call yesterday?",
             "Did you phone yesterday?",
             "Did you ring yesterday?"
-          ]
+          ],
+          "tip": {
+            "en": "Question: Did + base form.",
+            "de": "Frage: Did + Grundform."
+          },
+          "step": 0
         },
         {
           "de": "Es war nicht teuer.",
           "answer": [
             "It wasn't expensive.",
             "It was not expensive."
-          ]
+          ],
+          "tip": {
+            "en": "be negative: no did.",
+            "de": "be verneint: kein did."
+          },
+          "step": 1
         },
         {
           "de": "Sie hat es versucht.",
@@ -335,7 +636,12 @@
             "She tried it.",
             "She has tried.",
             "She's tried."
-          ]
+          ],
+          "tip": {
+            "en": "try: consonant + y.",
+            "de": "try: Konsonant + y."
+          },
+          "step": 2
         }
       ],
       "fixes": [
@@ -344,28 +650,52 @@
           "correct": [
             "We did not sign the contract."
           ],
-          "why": "did + base form"
+          "why": "did + base form",
+          "tip": {
+            "en": "The past is shown twice.",
+            "de": "Die Vergangenheit steht doppelt."
+          },
+          "step": 0,
+          "whyDe": "did + Grundform"
         },
         {
           "wrong": "Did you signed the deal?",
           "correct": [
             "Did you sign the deal?"
           ],
-          "why": "did + base form"
+          "why": "did + base form",
+          "tip": {
+            "en": "The past is shown twice.",
+            "de": "Die Vergangenheit steht doppelt."
+          },
+          "step": 0,
+          "whyDe": "did + Grundform"
         },
         {
           "wrong": "Did you were at home?",
           "correct": [
             "Were you at home?"
           ],
-          "why": "be: was / were, no did"
+          "why": "be: was / were, no did",
+          "tip": {
+            "en": "be does not need did.",
+            "de": "be braucht kein did."
+          },
+          "step": 1,
+          "whyDe": "be: was / were, kein did"
         },
         {
           "wrong": "They planed the trip.",
           "correct": [
             "They planned the trip."
           ],
-          "why": "double the consonant after a short stressed vowel"
+          "why": "double the consonant after a short stressed vowel",
+          "tip": {
+            "en": "plan: short vowel + one consonant.",
+            "de": "plan: kurzer Vokal + ein Konsonant."
+          },
+          "step": 2,
+          "whyDe": "Konsonant nach kurzem betontem Vokal verdoppeln"
         }
       ]
     },
@@ -373,6 +703,88 @@
       "id": "past-progressive",
       "learnType": "form",
       "name": "Past progressive",
+      "intro": {
+        "en": "The past progressive shows what was going on at a moment in the past – often the background when something else happened.",
+        "de": "Das past progressive zeigt, was zu einem Moment in der Vergangenheit gerade lief – oft der Hintergrund, als etwas anderes passierte."
+      },
+      "build": {
+        "text": {
+          "en": "was / were + -ing. Negative: wasn't / weren't + -ing. Question: Were you working?",
+          "de": "was / were + -ing. Verneinung: wasn't / weren't + -ing. Frage: Were you working?"
+        },
+        "example": "At 9 a.m. we were still negotiating."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "At a past moment",
+            "de": "Zu einem Zeitpunkt"
+          },
+          "text": {
+            "en": "At 8 p.m. last night, all morning: the action was in progress.",
+            "de": "At 8 p.m. last night, all morning: die Handlung lief gerade."
+          },
+          "example": "It was raining all day."
+        },
+        {
+          "title": {
+            "en": "Background and while",
+            "de": "Hintergrund und while"
+          },
+          "text": {
+            "en": "The longer action: was / were + -ing. While: two actions at the same time.",
+            "de": "Die längere Handlung: was / were + -ing. While: zwei Handlungen gleichzeitig."
+          },
+          "example": "While he was sleeping, she was working."
+        },
+        {
+          "title": {
+            "en": "Not with state verbs",
+            "de": "Nicht mit Zustandsverben"
+          },
+          "text": {
+            "en": "know, own, need stay simple: I knew, not I was knowing.",
+            "de": "know, own, need bleiben simple: I knew, nicht I was knowing."
+          },
+          "example": "I knew the answer."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I was preparing the slides when the client called.",
+          "mark": [
+            "was preparing"
+          ],
+          "why": {
+            "en": "The longer background action.",
+            "de": "Die längere Hintergrund-Handlung."
+          }
+        },
+        "wrong": {
+          "sentence": "I was knowing the answer.",
+          "mark": [
+            "was knowing"
+          ],
+          "why": {
+            "en": "know is a state verb.",
+            "de": "know ist ein Zustandsverb."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "was / were + -ing",
+          "de": "was / were + -ing"
+        },
+        {
+          "en": "In progress at a past moment or as background",
+          "de": "Lief gerade zu einem Zeitpunkt oder als Hintergrund"
+        },
+        {
+          "en": "State verbs stay simple: I knew",
+          "de": "Zustandsverben bleiben simple: I knew"
+        }
+      ],
       "use": "Use the past progressive for an action in progress at a certain time in the past, for a background action interrupted by a shorter one, and for two actions in progress at the same time.",
       "form": "was / were + -ing. Negative: wasn't / weren't + -ing. Question: Were you working?",
       "signalWords": [
@@ -412,7 +824,12 @@
             "wrote",
             "were writing"
           ],
-          "hint": "(write)"
+          "hint": "(write)",
+          "tip": {
+            "en": "At 8 p.m. last night = in progress. I.",
+            "de": "At 8 p.m. last night = lief gerade. I."
+          },
+          "step": 0
         },
         {
           "sentence": "They ___ lunch when the fire alarm went off.",
@@ -423,7 +840,12 @@
             "had",
             "was having"
           ],
-          "hint": "(have)"
+          "hint": "(have)",
+          "tip": {
+            "en": "Background when the alarm went off. They.",
+            "de": "Hintergrund, als der Alarm losging. They."
+          },
+          "step": 1
         },
         {
           "sentence": "While she ___ the report, her phone rang twice.",
@@ -434,7 +856,12 @@
             "read",
             "is reading"
           ],
-          "hint": "(read)"
+          "hint": "(read)",
+          "tip": {
+            "en": "While = background. She.",
+            "de": "While = Hintergrund. She."
+          },
+          "step": 1
         },
         {
           "sentence": "What ___ you doing at ten o'clock yesterday?",
@@ -444,7 +871,12 @@
           "options": [
             "did",
             "was"
-          ]
+          ],
+          "tip": {
+            "en": "At ten o'clock = in progress. You.",
+            "de": "At ten o'clock = lief gerade. You."
+          },
+          "step": 0
         },
         {
           "sentence": "We ___ paying attention, so we missed the point.",
@@ -456,7 +888,12 @@
             "didn't",
             "wasn't"
           ],
-          "hint": "(negative)"
+          "hint": "(negative)",
+          "tip": {
+            "en": "Background, negative. We.",
+            "de": "Hintergrund, verneint. We."
+          },
+          "step": 1
         },
         {
           "sentence": "I ___ the answer, but I was too nervous to say it.",
@@ -467,7 +904,12 @@
             "was knowing",
             "knowed"
           ],
-          "hint": "(know)"
+          "hint": "(know)",
+          "tip": {
+            "en": "know is a state verb.",
+            "de": "know ist ein Zustandsverb."
+          },
+          "step": 2
         }
       ],
       "translate": [
@@ -480,21 +922,36 @@
             "I was on the phone when you arrived.",
             "I was making a phone call when you arrived.",
             "I was making a phone call when you came."
-          ]
+          ],
+          "tip": {
+            "en": "gerade telefoniert = background.",
+            "de": "gerade telefoniert = Hintergrund."
+          },
+          "step": 1
         },
         {
           "de": "Was hast du gestern um acht gemacht?",
           "answer": [
             "What were you doing at eight yesterday?",
             "What were you doing yesterday at eight?"
-          ]
+          ],
+          "tip": {
+            "en": "um acht = in progress. Question.",
+            "de": "um acht = lief gerade. Frage."
+          },
+          "step": 0
         },
         {
           "de": "Es regnete den ganzen Tag.",
           "answer": [
             "It was raining all day.",
             "It rained all day."
-          ]
+          ],
+          "tip": {
+            "en": "den ganzen Tag = in progress.",
+            "de": "den ganzen Tag = lief gerade."
+          },
+          "step": 0
         },
         {
           "de": "Während er schlief, arbeitete sie.",
@@ -502,7 +959,12 @@
             "While he was sleeping, she was working.",
             "While he slept, she worked.",
             "While he was sleeping, she worked."
-          ]
+          ],
+          "tip": {
+            "en": "Während: two actions at the same time.",
+            "de": "Während: zwei Handlungen gleichzeitig."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -511,21 +973,39 @@
           "correct": [
             "I knew the answer."
           ],
-          "why": "state verb"
+          "why": "state verb",
+          "tip": {
+            "en": "know is a state verb.",
+            "de": "know ist ein Zustandsverb."
+          },
+          "step": 2,
+          "whyDe": "Zustandsverb"
         },
         {
           "wrong": "At 10 a.m. yesterday we negotiated still.",
           "correct": [
             "At 10 a.m. yesterday we were still negotiating."
           ],
-          "why": "in progress at a past time"
+          "why": "in progress at a past time",
+          "tip": {
+            "en": "At 10 a.m. = in progress.",
+            "de": "At 10 a.m. = lief gerade."
+          },
+          "step": 0,
+          "whyDe": "lief zu einem Zeitpunkt in der Vergangenheit"
         },
         {
           "wrong": "While I checked the figures, the phone was ringing.",
           "correct": [
             "While I was checking the figures, the phone rang."
           ],
-          "why": "background = progressive, short action = simple"
+          "why": "background = progressive, short action = simple",
+          "tip": {
+            "en": "Which action is the background, which is short?",
+            "de": "Welche Handlung ist Hintergrund, welche kurz?"
+          },
+          "step": 1,
+          "whyDe": "Hintergrund = progressive, kurze Handlung = simple"
         }
       ]
     },
@@ -533,6 +1013,90 @@
       "id": "simple-or-progressive-past",
       "learnType": "compare",
       "name": "Was doing or did? Background and event",
+      "intro": {
+        "en": "In a story, the past progressive sets the scene and the past simple tells what happened. Background long, event short.",
+        "de": "In einer Geschichte setzt das past progressive die Szene, das past simple erzählt, was passierte. Hintergrund lang, Ereignis kurz."
+      },
+      "build": {
+        "text": {
+          "en": "Background (was going on): was / were + -ing. Event (happened): past simple. Sequence of events: past simple.",
+          "de": "Hintergrund (lief gerade): was / were + -ing. Ereignis (passierte): past simple. Abfolge von Ereignissen: past simple."
+        },
+        "example": "We were having dinner when the power went out."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Background + event",
+            "de": "Hintergrund + Ereignis"
+          },
+          "text": {
+            "en": "The longer action was going on, a short action interrupted it.",
+            "de": "Die längere Handlung lief, eine kurze unterbrach sie."
+          },
+          "example": "The phone rang while I was talking."
+        },
+        {
+          "title": {
+            "en": "One after the other",
+            "de": "Eins nach dem anderen"
+          },
+          "text": {
+            "en": "A sequence of actions: all past simple. She opened the door, looked around and left.",
+            "de": "Eine Abfolge von Handlungen: alles past simple. She opened the door, looked around and left."
+          },
+          "example": "He stood up and left."
+        },
+        {
+          "title": {
+            "en": "When I arrived ...",
+            "de": "When I arrived ..."
+          },
+          "text": {
+            "en": "... the meeting started (after I came). ... was starting (just beginning). ... had started (before I came).",
+            "de": "... the meeting started (nachdem ich kam). ... was starting (fing gerade an). ... had started (bevor ich kam)."
+          },
+          "example": "When I arrived, the meeting started."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I was watching TV when my sister called.",
+          "mark": [
+            "was watching",
+            "called"
+          ],
+          "why": {
+            "en": "Background progressive, short event simple.",
+            "de": "Hintergrund progressive, kurzes Ereignis simple."
+          }
+        },
+        "wrong": {
+          "sentence": "I watched TV when my sister was calling.",
+          "mark": [
+            "watched",
+            "was calling"
+          ],
+          "why": {
+            "en": "The forms are swapped: the call is the short event.",
+            "de": "Die Formen sind vertauscht: der Anruf ist das kurze Ereignis."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Background -> was / were + -ing",
+          "de": "Hintergrund -> was / were + -ing"
+        },
+        {
+          "en": "Short event or sequence -> past simple",
+          "de": "Kurzes Ereignis oder Abfolge -> past simple"
+        },
+        {
+          "en": "Earlier event -> had + participle",
+          "de": "Früheres Ereignis -> had + Partizip"
+        }
+      ],
       "use": "The past progressive sets the scene (what was going on); the past simple tells what happened - the short action that interrupts, or the next step in a sequence.",
       "form": "background: was / were + -ing / event: past simple. When I arrived, the meeting started (after I arrived). When I arrived, the meeting was starting (it was just beginning).",
       "compare": {
@@ -576,7 +1140,12 @@
             "checked",
             "have checked"
           ],
-          "hint": "(check)"
+          "hint": "(check)",
+          "tip": {
+            "en": "The longer action when the boss came in.",
+            "de": "Die längere Handlung, als der Chef reinkam."
+          },
+          "step": 0
         },
         {
           "sentence": "When the boss came in, everybody ___ up.",
@@ -587,7 +1156,12 @@
             "was standing",
             "has stood"
           ],
-          "hint": "(stand - reaction)"
+          "hint": "(stand - reaction)",
+          "tip": {
+            "en": "A reaction: one action after the other. stand is irregular.",
+            "de": "Eine Reaktion: eins nach dem anderen. stand ist unregelmäßig."
+          },
+          "step": 1
         },
         {
           "sentence": "The phone ___ while I was talking to the client.",
@@ -598,7 +1172,12 @@
             "was ringing",
             "has rung"
           ],
-          "hint": "(ring - short action)"
+          "hint": "(ring - short action)",
+          "tip": {
+            "en": "The short action. ring is irregular.",
+            "de": "Die kurze Handlung. ring ist unregelmäßig."
+          },
+          "step": 0
         },
         {
           "sentence": "She was driving to the airport when she ___ the news.",
@@ -609,7 +1188,12 @@
             "was hearing",
             "has heard"
           ],
-          "hint": "(hear)"
+          "hint": "(hear)",
+          "tip": {
+            "en": "The short event during the drive. hear is irregular.",
+            "de": "Das kurze Ereignis während der Fahrt. hear ist unregelmäßig."
+          },
+          "step": 0
         },
         {
           "sentence": "When I arrived, the meeting ___.",
@@ -620,7 +1204,12 @@
             "has started",
             "starts"
           ],
-          "hint": "(start - one event after the other)"
+          "hint": "(start - one event after the other)",
+          "tip": {
+            "en": "First I arrived, then this happened.",
+            "de": "Erst kam ich, dann passierte das."
+          },
+          "step": 2
         },
         {
           "sentence": "Sorry, I didn't answer - I ___ a shower.",
@@ -631,7 +1220,12 @@
             "had",
             "have had"
           ],
-          "hint": "(have - in progress)"
+          "hint": "(have - in progress)",
+          "tip": {
+            "en": "In progress when you called.",
+            "de": "Lief gerade, als du angerufen hast."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -641,14 +1235,24 @@
             "I was working when he called.",
             "I was working when he phoned.",
             "I was working when he rang."
-          ]
+          ],
+          "tip": {
+            "en": "gerade gearbeitet = background.",
+            "de": "gerade gearbeitet = Hintergrund."
+          },
+          "step": 0
         },
         {
           "de": "Als sie ankam, fing das Meeting an.",
           "answer": [
             "When she arrived, the meeting started.",
             "When she arrived, the meeting began."
-          ]
+          ],
+          "tip": {
+            "en": "First she arrived, then it started.",
+            "de": "Erst kam sie, dann fing es an."
+          },
+          "step": 2
         },
         {
           "de": "Wir haben gerade gegessen, als das Telefon klingelte.",
@@ -656,7 +1260,12 @@
             "We were eating when the phone rang.",
             "We were having dinner when the phone rang.",
             "We were having lunch when the phone rang."
-          ]
+          ],
+          "tip": {
+            "en": "gerade gegessen = background.",
+            "de": "gerade gegessen = Hintergrund."
+          },
+          "step": 0
         },
         {
           "de": "Er stand auf und ging.",
@@ -664,7 +1273,12 @@
             "He stood up and left.",
             "He got up and left.",
             "He stood up and went."
-          ]
+          ],
+          "tip": {
+            "en": "Two actions one after the other.",
+            "de": "Zwei Handlungen nacheinander."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -674,21 +1288,39 @@
             "When I arrived, the meeting started.",
             "When I arrived, the meeting had started."
           ],
-          "why": "short action = past simple; earlier action = past perfect"
+          "why": "short action = past simple; earlier action = past perfect",
+          "tip": {
+            "en": "Arriving is a short action.",
+            "de": "Ankommen ist eine kurze Handlung."
+          },
+          "step": 2,
+          "whyDe": "kurze Handlung = past simple; frühere Handlung = past perfect"
         },
         {
           "wrong": "I watched TV when my sister was calling.",
           "correct": [
             "I was watching TV when my sister called."
           ],
-          "why": "background = progressive, short action = simple"
+          "why": "background = progressive, short action = simple",
+          "tip": {
+            "en": "Which one is the background?",
+            "de": "Was ist der Hintergrund?"
+          },
+          "step": 0,
+          "whyDe": "Hintergrund = progressive, kurze Handlung = simple"
         },
         {
           "wrong": "While we drove home, it was starting to snow.",
           "correct": [
             "While we were driving home, it started to snow."
           ],
-          "why": "background = progressive, short action = simple"
+          "why": "background = progressive, short action = simple",
+          "tip": {
+            "en": "Which one is the background?",
+            "de": "Was ist der Hintergrund?"
+          },
+          "step": 0,
+          "whyDe": "Hintergrund = progressive, kurze Handlung = simple"
         }
       ],
       "choices": [
@@ -702,6 +1334,15 @@
           "why": "earlier action -> past perfect",
           "reasons": [
             "in progress at that moment"
+          ],
+          "tip": {
+            "en": "already = before I arrived.",
+            "de": "already = bevor ich ankam."
+          },
+          "step": 2,
+          "whyDe": "frühere Handlung -> past perfect",
+          "reasonsDe": [
+            "lief gerade in dem Moment"
           ]
         },
         {
@@ -714,6 +1355,15 @@
           "why": "background action -> past progressive",
           "reasons": [
             "short finished action"
+          ],
+          "tip": {
+            "en": "The longer action when the bell rang.",
+            "de": "Die längere Handlung, als es klingelte."
+          },
+          "step": 0,
+          "whyDe": "Hintergrund -> past progressive",
+          "reasonsDe": [
+            "kurze abgeschlossene Handlung"
           ]
         },
         {
@@ -726,6 +1376,15 @@
           "why": "sequence of finished actions -> past simple",
           "reasons": [
             "background action"
+          ],
+          "tip": {
+            "en": "and then: one after the other.",
+            "de": "and then: eins nach dem anderen."
+          },
+          "step": 1,
+          "whyDe": "Abfolge abgeschlossener Handlungen -> past simple",
+          "reasonsDe": [
+            "Hintergrund-Handlung"
           ]
         }
       ]
@@ -734,6 +1393,88 @@
       "id": "past-perfect",
       "learnType": "form",
       "name": "Past perfect: the past of the past",
+      "intro": {
+        "en": "The past perfect goes one step further back: it shows what had already happened before another past event.",
+        "de": "Das past perfect geht einen Schritt weiter zurück: Es zeigt, was schon passiert war, bevor etwas anderes in der Vergangenheit geschah."
+      },
+      "build": {
+        "text": {
+          "en": "had + 3rd form, for all persons. Negative: hadn't. Question: Had you ...? Progressive: had been + -ing.",
+          "de": "had + 3. Form, für alle Personen. Verneinung: hadn't. Frage: Had you ...? Verlaufsform: had been + -ing."
+        },
+        "example": "When I arrived, the meeting had already started."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Earlier past",
+            "de": "Frühere Vergangenheit"
+          },
+          "text": {
+            "en": "Two past events: the earlier one gets had + 3rd form.",
+            "de": "Zwei Ereignisse in der Vergangenheit: das frühere bekommt had + 3. Form."
+          },
+          "example": "We lost the client because we had missed deadlines."
+        },
+        {
+          "title": {
+            "en": "Signal words",
+            "de": "Signalwörter"
+          },
+          "text": {
+            "en": "by the time, already, before, after, never ... before.",
+            "de": "by the time, already, before, after, never ... before."
+          },
+          "example": "By the time we arrived, it had left."
+        },
+        {
+          "title": {
+            "en": "had been + -ing",
+            "de": "had been + -ing"
+          },
+          "text": {
+            "en": "For a longer activity up to a past moment: We had been waiting for two hours.",
+            "de": "Für eine längere Tätigkeit bis zu einem Zeitpunkt: We had been waiting for two hours."
+          },
+          "example": "We had been waiting when she arrived."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "When I arrived, the train had already left.",
+          "mark": [
+            "had already left"
+          ],
+          "why": {
+            "en": "The train left first.",
+            "de": "Der Zug fuhr zuerst ab."
+          }
+        },
+        "wrong": {
+          "sentence": "When I arrived, the train already left.",
+          "mark": [
+            "already left"
+          ],
+          "why": {
+            "en": "Without had, it sounds like both happened at the same time.",
+            "de": "Ohne had klingt es, als wäre beides gleichzeitig passiert."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "had + 3rd form = before another past event",
+          "de": "had + 3. Form = vor einem anderen Ereignis"
+        },
+        {
+          "en": "by the time, already, before",
+          "de": "by the time, already, before"
+        },
+        {
+          "en": "had been + -ing for a longer activity",
+          "de": "had been + -ing für eine längere Tätigkeit"
+        }
+      ],
       "use": "The past perfect shows that something happened before another past event. Use it only when the order of events matters or is not clear from the context.",
       "form": "had + past participle (all persons): I had signed, she had left. Negative: hadn't + past participle. Question: Had you met him before? Progressive: had been + -ing.",
       "signalWords": [
@@ -779,7 +1520,12 @@
             "left",
             "has left"
           ],
-          "hint": "(leave)"
+          "hint": "(leave)",
+          "tip": {
+            "en": "By the time = it happened earlier. leave is irregular.",
+            "de": "By the time = es passierte früher. leave ist unregelmäßig."
+          },
+          "step": 1
         },
         {
           "sentence": "She was nervous because she ___ a presentation before.",
@@ -792,7 +1538,12 @@
             "never gave",
             "has never given"
           ],
-          "hint": "(never give)"
+          "hint": "(never give)",
+          "tip": {
+            "en": "never ... before the presentation.",
+            "de": "never ... vor der Präsentation."
+          },
+          "step": 1
         },
         {
           "sentence": "We ___ for two hours when the client finally arrived.",
@@ -803,7 +1554,12 @@
             "have been waiting",
             "were waited"
           ],
-          "hint": "(wait - progressive)"
+          "hint": "(wait - progressive)",
+          "tip": {
+            "en": "A longer activity up to a past moment.",
+            "de": "Eine längere Tätigkeit bis zu einem Zeitpunkt."
+          },
+          "step": 2
         },
         {
           "sentence": "___ you met her before the interview?",
@@ -813,7 +1569,12 @@
           "options": [
             "Have",
             "Did"
-          ]
+          ],
+          "tip": {
+            "en": "Question about something before the interview.",
+            "de": "Frage nach etwas vor dem Interview."
+          },
+          "step": 0
         },
         {
           "sentence": "After he ___ the contract, he sent it back.",
@@ -824,7 +1585,12 @@
             "has signed",
             "was signing"
           ],
-          "hint": "(sign)"
+          "hint": "(sign)",
+          "tip": {
+            "en": "After = he signed first.",
+            "de": "After = er unterschrieb zuerst."
+          },
+          "step": 1
         },
         {
           "sentence": "The shop was closed because the owner ___ on holiday.",
@@ -835,7 +1601,12 @@
             "has gone",
             "had went"
           ],
-          "hint": "(go)"
+          "hint": "(go)",
+          "tip": {
+            "en": "The owner left first. go is irregular.",
+            "de": "Der Besitzer ging zuerst. go ist unregelmäßig."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -846,7 +1617,12 @@
             "When I arrived, he had already gone.",
             "When I got there, he had already left.",
             "When I got there, he had already gone."
-          ]
+          ],
+          "tip": {
+            "en": "schon gegangen, before I arrived.",
+            "de": "schon gegangen, bevor ich kam."
+          },
+          "step": 0
         },
         {
           "de": "Ich hatte ihn noch nie gesehen.",
@@ -855,14 +1631,24 @@
             "I had never seen him before.",
             "I'd never seen him before.",
             "I'd never seen him."
-          ]
+          ],
+          "tip": {
+            "en": "noch nie: had + never.",
+            "de": "noch nie: had + never."
+          },
+          "step": 1
         },
         {
           "de": "Sie hatte den Bericht schon geschrieben.",
           "answer": [
             "She had already written the report.",
             "She'd already written the report."
-          ]
+          ],
+          "tip": {
+            "en": "hatte geschrieben = had + 3rd form.",
+            "de": "hatte geschrieben = had + 3. Form."
+          },
+          "step": 0
         },
         {
           "de": "Wir hatten zwei Stunden gewartet.",
@@ -871,7 +1657,12 @@
             "We had been waiting for two hours.",
             "We had waited two hours.",
             "We'd been waiting for two hours."
-          ]
+          ],
+          "tip": {
+            "en": "hatten gewartet = had + 3rd form.",
+            "de": "hatten gewartet = had + 3. Form."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -880,21 +1671,39 @@
           "correct": [
             "When I arrived, the train had already left."
           ],
-          "why": "earlier past action -> past perfect"
+          "why": "earlier past action -> past perfect",
+          "tip": {
+            "en": "Which happened first?",
+            "de": "Was passierte zuerst?"
+          },
+          "step": 0,
+          "whyDe": "frühere Handlung -> past perfect"
         },
         {
           "wrong": "She had went home before the call.",
           "correct": [
             "She had gone home before the call."
           ],
-          "why": "had + past participle"
+          "why": "had + past participle",
+          "tip": {
+            "en": "had + which form?",
+            "de": "had + welche Form?"
+          },
+          "step": 0,
+          "whyDe": "had + Partizip (3. Form)"
         },
         {
           "wrong": "We lost the deal because we have made mistakes.",
           "correct": [
             "We lost the deal because we had made mistakes."
           ],
-          "why": "earlier past -> past perfect, not present perfect"
+          "why": "earlier past -> past perfect, not present perfect",
+          "tip": {
+            "en": "We are in the past – which helper?",
+            "de": "Wir sind in der Vergangenheit – welches Hilfsverb?"
+          },
+          "step": 0,
+          "whyDe": "frühere Vergangenheit -> past perfect, nicht present perfect"
         }
       ]
     },
@@ -902,6 +1711,88 @@
       "id": "used-to-and-would",
       "learnType": "compare",
       "name": "Past habits: used to and would",
+      "intro": {
+        "en": "früher in German becomes used to in English: something was true or happened regularly in the past – but not any more.",
+        "de": "früher wird im Englischen zu used to: Etwas war in der Vergangenheit so oder passierte regelmäßig – aber jetzt nicht mehr."
+      },
+      "build": {
+        "text": {
+          "en": "used to + base form. Negative: didn't use to. Question: Did you use to ...? would + base form: repeated actions only.",
+          "de": "used to + Grundform. Verneinung: didn't use to. Frage: Did you use to ...? would + Grundform: nur wiederholte Handlungen."
+        },
+        "example": "I used to work in sales."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "used to",
+            "de": "used to"
+          },
+          "text": {
+            "en": "A past habit or state that is over: I used to live in Berlin.",
+            "de": "Eine frühere Gewohnheit oder ein Zustand, der vorbei ist: I used to live in Berlin."
+          },
+          "example": "This building used to be a factory."
+        },
+        {
+          "title": {
+            "en": "didn't use to",
+            "de": "didn't use to"
+          },
+          "text": {
+            "en": "After did the -d goes: didn't use to, Did you use to ...?",
+            "de": "Nach did fällt das -d weg: didn't use to, Did you use to ...?"
+          },
+          "example": "He didn't use to smoke."
+        },
+        {
+          "title": {
+            "en": "would",
+            "de": "would"
+          },
+          "text": {
+            "en": "Only for repeated actions, not for states: Every Friday we would go out.",
+            "de": "Nur für wiederholte Handlungen, nicht für Zustände: Every Friday we would go out."
+          },
+          "example": "Every summer we would visit Kiel."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "We didn't use to have an office.",
+          "mark": [
+            "didn't use to"
+          ],
+          "why": {
+            "en": "After didn't: use without -d.",
+            "de": "Nach didn't: use ohne -d."
+          }
+        },
+        "wrong": {
+          "sentence": "We didn't used to have an office.",
+          "mark": [
+            "didn't used to"
+          ],
+          "why": {
+            "en": "The past is shown twice: didn't and -d.",
+            "de": "Die Vergangenheit steht doppelt: didn't und -d."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "früher = used to + base form",
+          "de": "früher = used to + Grundform"
+        },
+        {
+          "en": "didn't use to, Did you use to ...?",
+          "de": "didn't use to, Did you use to ...?"
+        },
+        {
+          "en": "would only for repeated actions",
+          "de": "would nur für wiederholte Handlungen"
+        }
+      ],
       "use": "used to + base form: a past habit or state that is no longer true. would + base form: a repeated past action (not a state), more literary.",
       "form": "used to + base form / didn't use to + base form / Did ... use to + base form? / would + base form (actions only)",
       "note": "Do not confuse with be / get used to + -ing (= be accustomed to): I'm used to working late. (see Gerund and Infinitive)",
@@ -946,7 +1837,12 @@
             "use",
             "was used"
           ],
-          "hint": "(use to)"
+          "hint": "(use to)",
+          "tip": {
+            "en": "A past habit, now over.",
+            "de": "Eine frühere Gewohnheit, jetzt vorbei."
+          },
+          "step": 0
         },
         {
           "sentence": "We didn't ___ to have an HR department.",
@@ -957,7 +1853,12 @@
             "used",
             "using"
           ],
-          "hint": "(use to - negative)"
+          "hint": "(use to - negative)",
+          "tip": {
+            "en": "After didn't – no -d.",
+            "de": "Nach didn't – kein -d."
+          },
+          "step": 1
         },
         {
           "sentence": "___ you use to work for a bank?",
@@ -967,7 +1868,12 @@
           "options": [
             "Were",
             "Do"
-          ]
+          ],
+          "tip": {
+            "en": "Question in the past.",
+            "de": "Frage in der Vergangenheit."
+          },
+          "step": 1
         },
         {
           "sentence": "This building ___ to be a factory.",
@@ -978,7 +1884,12 @@
             "use",
             "would"
           ],
-          "hint": "(state)"
+          "hint": "(state)",
+          "tip": {
+            "en": "A state in the past.",
+            "de": "Ein Zustand in der Vergangenheit."
+          },
+          "step": 2
         },
         {
           "sentence": "Every summer we ___ visit our grandparents in Kiel.",
@@ -990,7 +1901,12 @@
             "are used to",
             "use to"
           ],
-          "hint": "(repeated past action)"
+          "hint": "(repeated past action)",
+          "tip": {
+            "en": "A repeated action. Two answers work.",
+            "de": "Eine wiederholte Handlung. Zwei Antworten gehen."
+          },
+          "step": 2
         },
         {
           "sentence": "She ___ have long hair when she was a student.",
@@ -1001,7 +1917,12 @@
             "would",
             "was used to"
           ],
-          "hint": "(state - no longer true)"
+          "hint": "(state - no longer true)",
+          "tip": {
+            "en": "A state (long hair) – no longer true.",
+            "de": "Ein Zustand (lange Haare) – nicht mehr wahr."
+          },
+          "step": 2
         }
       ],
       "translate": [
@@ -1009,7 +1930,12 @@
           "de": "Früher habe ich in Berlin gewohnt.",
           "answer": [
             "I used to live in Berlin."
-          ]
+          ],
+          "tip": {
+            "en": "früher wohnen = a state.",
+            "de": "früher wohnen = ein Zustand."
+          },
+          "step": 0
         },
         {
           "de": "Er hat früher nicht geraucht.",
@@ -1017,14 +1943,24 @@
             "He didn't use to smoke.",
             "He did not use to smoke.",
             "He never used to smoke."
-          ]
+          ],
+          "tip": {
+            "en": "früher nicht – negative.",
+            "de": "früher nicht – verneint."
+          },
+          "step": 1
         },
         {
           "de": "Hast du früher Fußball gespielt?",
           "answer": [
             "Did you use to play football?",
             "Did you use to play soccer?"
-          ]
+          ],
+          "tip": {
+            "en": "früher – question.",
+            "de": "früher – Frage."
+          },
+          "step": 1
         },
         {
           "de": "Das war früher eine Bank.",
@@ -1032,7 +1968,12 @@
             "That used to be a bank.",
             "This used to be a bank.",
             "It used to be a bank."
-          ]
+          ],
+          "tip": {
+            "en": "früher eine Bank = a state.",
+            "de": "früher eine Bank = ein Zustand."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -1041,21 +1982,39 @@
           "correct": [
             "I used to work in sales, but now I work in marketing."
           ],
-          "why": "used to + base form"
+          "why": "used to + base form",
+          "tip": {
+            "en": "A past habit: which form of use?",
+            "de": "Eine frühere Gewohnheit: welche Form von use?"
+          },
+          "step": 0,
+          "whyDe": "used to + Grundform"
         },
         {
           "wrong": "We didn't used to have an office.",
           "correct": [
             "We didn't use to have an office."
           ],
-          "why": "didn't use to"
+          "why": "didn't use to",
+          "tip": {
+            "en": "After didn't – which form?",
+            "de": "Nach didn't – welche Form?"
+          },
+          "step": 1,
+          "whyDe": "didn't use to"
         },
         {
           "wrong": "This building would be a hotel.",
           "correct": [
             "This building used to be a hotel."
           ],
-          "why": "states: only used to"
+          "why": "states: only used to",
+          "tip": {
+            "en": "be a hotel is a state.",
+            "de": "be a hotel ist ein Zustand."
+          },
+          "step": 2,
+          "whyDe": "Zustände: nur used to"
         }
       ],
       "choices": [
@@ -1069,6 +2028,15 @@
           "why": "live is a state -> only used to",
           "reasons": [
             "would: repeated actions only"
+          ],
+          "tip": {
+            "en": "live is a state.",
+            "de": "live ist ein Zustand."
+          },
+          "step": 2,
+          "whyDe": "live ist ein Zustand -> nur used to",
+          "reasonsDe": [
+            "would: nur wiederholte Handlungen"
           ]
         },
         {
@@ -1081,6 +2049,15 @@
           "why": "got used to + -ing = became accustomed to",
           "reasons": [
             "used to + base form: past habit"
+          ],
+          "tip": {
+            "en": "working follows – it means getting accustomed.",
+            "de": "working folgt – es heißt sich gewöhnen."
+          },
+          "step": 0,
+          "whyDe": "got used to + -ing = sich gewöhnt haben",
+          "reasonsDe": [
+            "used to + Grundform: frühere Gewohnheit"
           ]
         }
       ]

@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "passive",
-  "version": 2,
+  "version": 3,
   "title": "Passive",
   "language": "Englisch",
   "topics": [
@@ -9,6 +9,88 @@
       "id": "passive-forms",
       "learnType": "form",
       "name": "The passive in all tenses",
+      "intro": {
+        "en": "The passive puts the action or the result in focus, not the person who does it. You always build it with be in the right tense + past participle.",
+        "de": "Das Passiv stellt die Handlung oder das Ergebnis in den Mittelpunkt, nicht die Person, die handelt. Gebildet wird es immer mit be in der richtigen Zeit + Partizip (3. Form)."
+      },
+      "build": {
+        "text": {
+          "en": "be (in the right tense) + past participle: is made, is being made, was made, has been made, had been made, will be made.",
+          "de": "be (in der richtigen Zeit) + Partizip: is made, is being made, was made, has been made, had been made, will be made."
+        },
+        "example": "The company was founded in 1985."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Only be changes",
+            "de": "Nur be ändert sich"
+          },
+          "text": {
+            "en": "The participle stays the same. The tense is shown by be: is / was / has been / will be + made.",
+            "de": "Das Partizip bleibt gleich. Die Zeit zeigt be: is / was / has been / will be + made."
+          },
+          "example": "The invoices are sent every Friday."
+        },
+        {
+          "title": {
+            "en": "Progressive passive",
+            "de": "Verlaufsform im Passiv"
+          },
+          "text": {
+            "en": "Happening right now: is / are being + participle. Back then: was / were being + participle.",
+            "de": "Gerade im Gange: is / are being + Partizip. Damals im Gange: was / were being + Partizip."
+          },
+          "example": "The office is being renovated at the moment."
+        },
+        {
+          "title": {
+            "en": "Perfect and future",
+            "de": "Perfekt und Zukunft"
+          },
+          "text": {
+            "en": "has / have been + participle, had been + participle, will be + participle.",
+            "de": "has / have been + Partizip, had been + Partizip, will be + Partizip."
+          },
+          "example": "Three new stores have been opened this year."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "The road is being repaired at the moment.",
+          "mark": [
+            "is being repaired"
+          ],
+          "why": {
+            "en": "Right now: is being + participle.",
+            "de": "Gerade: is being + Partizip."
+          }
+        },
+        "wrong": {
+          "sentence": "The house was build in 1990.",
+          "mark": [
+            "build"
+          ],
+          "why": {
+            "en": "The passive needs the past participle: built.",
+            "de": "Das Passiv braucht das Partizip: built."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "be + past participle",
+          "de": "be + Partizip"
+        },
+        {
+          "en": "The tense is in be: is / was / has been / will be",
+          "de": "Die Zeit steckt in be: is / was / has been / will be"
+        },
+        {
+          "en": "Right now: is being + participle",
+          "de": "Gerade: is being + Partizip"
+        }
+      ],
       "use": "The passive puts the action or the thing affected in focus, not the person who does it. It is formed with be in the right tense + past participle.",
       "form": "present simple: is / are made. present progressive: is / are being made. past simple: was / were made. past progressive: was / were being made. present perfect: has / have been made. past perfect: had been made. future: will be made / is going to be made.",
       "signalWords": [
@@ -50,7 +132,12 @@
             "are making",
             "made"
           ],
-          "hint": "(make, present simple passive)"
+          "hint": "(make, present simple passive)",
+          "tip": {
+            "en": "Present simple of be + participle.",
+            "de": "Present simple von be + Partizip."
+          },
+          "step": 0
         },
         {
           "sentence": "The new bridge ___ right now.",
@@ -61,7 +148,12 @@
             "is building",
             "is built"
           ],
-          "hint": "(build, present progressive passive)"
+          "hint": "(build, present progressive passive)",
+          "tip": {
+            "en": "Happening right now.",
+            "de": "Gerade im Gange."
+          },
+          "step": 1
         },
         {
           "sentence": "The meeting ___ last Monday.",
@@ -73,7 +165,12 @@
             "cancelled",
             "has cancelled"
           ],
-          "hint": "(cancel, past simple passive)"
+          "hint": "(cancel, past simple passive)",
+          "tip": {
+            "en": "Last Monday: past simple of be.",
+            "de": "Last Monday: past simple von be."
+          },
+          "step": 0
         },
         {
           "sentence": "Three new stores ___ this year.",
@@ -84,7 +181,12 @@
             "have opened been",
             "were being opened"
           ],
-          "hint": "(open, present perfect passive)"
+          "hint": "(open, present perfect passive)",
+          "tip": {
+            "en": "This year: present perfect of be.",
+            "de": "This year: present perfect von be."
+          },
+          "step": 2
         },
         {
           "sentence": "The decision ___ before we arrived.",
@@ -95,7 +197,12 @@
             "had made",
             "was making"
           ],
-          "hint": "(make, past perfect passive)"
+          "hint": "(make, past perfect passive)",
+          "tip": {
+            "en": "Before another past event.",
+            "de": "Vor einem anderen Ereignis in der Vergangenheit."
+          },
+          "step": 2
         },
         {
           "sentence": "The winner ___ tomorrow.",
@@ -106,7 +213,12 @@
             "will announce",
             "will announced"
           ],
-          "hint": "(announce, future passive)"
+          "hint": "(announce, future passive)",
+          "tip": {
+            "en": "Tomorrow: future of be.",
+            "de": "Tomorrow: Zukunft von be."
+          },
+          "step": 2
         },
         {
           "sentence": "When I called, the system ___.",
@@ -117,7 +229,12 @@
             "was updating",
             "has been updated"
           ],
-          "hint": "(update, past progressive passive)"
+          "hint": "(update, past progressive passive)",
+          "tip": {
+            "en": "In progress back then.",
+            "de": "Damals im Gange."
+          },
+          "step": 1
         },
         {
           "sentence": "English ___ all over the world.",
@@ -128,7 +245,12 @@
             "is speaking",
             "speaks"
           ],
-          "hint": "(speak, present simple passive)"
+          "hint": "(speak, present simple passive)",
+          "tip": {
+            "en": "A general fact.",
+            "de": "Eine allgemeine Tatsache."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -138,21 +260,36 @@
             "The car is being repaired.",
             "The car is being repaired at the moment.",
             "The car is being fixed."
-          ]
+          ],
+          "tip": {
+            "en": "gerade: is being + participle.",
+            "de": "gerade: is being + Partizip."
+          },
+          "step": 1
         },
         {
           "de": "Die Firma wurde 2010 verkauft.",
           "answer": [
             "The company was sold in 2010.",
             "The firm was sold in 2010."
-          ]
+          ],
+          "tip": {
+            "en": "Past simple of be + participle.",
+            "de": "Past simple von be + Partizip."
+          },
+          "step": 0
         },
         {
           "de": "Der Bericht ist schon geschrieben worden.",
           "answer": [
             "The report has already been written.",
             "The report has been written already."
-          ]
+          ],
+          "tip": {
+            "en": "Present perfect: has been + participle.",
+            "de": "Present perfect: has been + Partizip."
+          },
+          "step": 2
         },
         {
           "de": "Die Preise werden erhöht.",
@@ -163,7 +300,12 @@
             "The prices will be raised.",
             "Prices are going to be raised.",
             "Prices are raised."
-          ]
+          ],
+          "tip": {
+            "en": "Happening now – progressive.",
+            "de": "Passiert jetzt – Verlaufsform."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -172,7 +314,13 @@
           "correct": [
             "The house was built in 1990."
           ],
-          "why": "past participle: built"
+          "why": "past participle: built",
+          "tip": {
+            "en": "Is that the past participle?",
+            "de": "Ist das das Partizip?"
+          },
+          "step": 0,
+          "whyDe": "Partizip von build: built"
         },
         {
           "wrong": "The new software is install next week.",
@@ -181,21 +329,39 @@
             "The new software is being installed next week.",
             "The new software is going to be installed next week."
           ],
-          "why": "future passive: will be + past participle"
+          "why": "future passive: will be + past participle",
+          "tip": {
+            "en": "Next week – which tense of be?",
+            "de": "Next week – welche Zeit von be?"
+          },
+          "step": 2,
+          "whyDe": "Zukunft im Passiv: will be + Partizip"
         },
         {
           "wrong": "The documents have been send yesterday.",
           "correct": [
             "The documents were sent yesterday."
           ],
-          "why": "yesterday -> past simple; participle sent"
+          "why": "yesterday -> past simple; participle sent",
+          "tip": {
+            "en": "yesterday – which tense? And the participle?",
+            "de": "yesterday – welche Zeit? Und das Partizip?"
+          },
+          "step": 0,
+          "whyDe": "yesterday -> past simple; Partizip sent"
         },
         {
           "wrong": "The road is repairing at the moment.",
           "correct": [
             "The road is being repaired at the moment."
           ],
-          "why": "progressive passive: is being + past participle"
+          "why": "progressive passive: is being + past participle",
+          "tip": {
+            "en": "The road doesn't repair itself.",
+            "de": "Die Straße repariert sich nicht selbst."
+          },
+          "step": 1,
+          "whyDe": "Verlaufsform im Passiv: is being + Partizip"
         }
       ]
     },
@@ -203,6 +369,88 @@
       "id": "active-or-passive",
       "learnType": "compare",
       "name": "Active or passive?",
+      "intro": {
+        "en": "Active: who does it is important. Passive: what happens or the result is important – or the doer is unknown. Add by + doer only if it matters.",
+        "de": "Aktiv: wichtig ist, wer es tut. Passiv: wichtig ist, was passiert oder das Ergebnis – oder der Täter ist unbekannt. by + Täter nur, wenn es wichtig ist."
+      },
+      "build": {
+        "text": {
+          "en": "Active: Our team tested the app. Passive: The app was tested (by our team). Only verbs with an object can be passive.",
+          "de": "Aktiv: Our team tested the app. Passiv: The app was tested (by our team). Nur Verben mit Objekt haben ein Passiv."
+        },
+        "example": "My bike was stolen last night."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "When passive?",
+            "de": "Wann Passiv?"
+          },
+          "text": {
+            "en": "Result more important than the doer, doer unknown or obvious, formal or technical texts.",
+            "de": "Ergebnis wichtiger als der Täter, Täter unbekannt oder klar, formelle oder technische Texte."
+          },
+          "example": "The survey was carried out in May."
+        },
+        {
+          "title": {
+            "en": "man = passive",
+            "de": "man = Passiv"
+          },
+          "text": {
+            "en": "German man often becomes a passive: Man hat mir gesagt -> I was told. Doer with by, not from.",
+            "de": "Deutsches man wird oft Passiv: Man hat mir gesagt -> I was told. Täter mit by, nicht from."
+          },
+          "example": "I was told that the meeting was cancelled."
+        },
+        {
+          "title": {
+            "en": "No object, no passive",
+            "de": "Kein Objekt, kein Passiv"
+          },
+          "text": {
+            "en": "happen, arrive, die have no object – so no passive: It happened (never was happened).",
+            "de": "happen, arrive, die haben kein Objekt – also kein Passiv: It happened (nie was happened)."
+          },
+          "example": "The accident happened on the motorway."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "The letter was written by my manager.",
+          "mark": [
+            "by"
+          ],
+          "why": {
+            "en": "The doer in a passive: by.",
+            "de": "Der Täter im Passiv: by."
+          }
+        },
+        "wrong": {
+          "sentence": "The meeting was happened yesterday.",
+          "mark": [
+            "was happened"
+          ],
+          "why": {
+            "en": "happen has no object -> no passive.",
+            "de": "happen hat kein Objekt -> kein Passiv."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Doer important -> active; result important -> passive",
+          "de": "Täter wichtig -> Aktiv; Ergebnis wichtig -> Passiv"
+        },
+        {
+          "en": "man hat mir gesagt = I was told",
+          "de": "man hat mir gesagt = I was told"
+        },
+        {
+          "en": "No object -> no passive (happen, arrive)",
+          "de": "Kein Objekt -> kein Passiv (happen, arrive)"
+        }
+      ],
       "use": "Use the passive when the action or result is more important than the person who does it, when the doer is unknown or obvious, or in formal and technical texts. Add by + agent only if the doer is important.",
       "form": "active: subject does the action (Our team tested the app). passive: the object becomes the subject (The app was tested by our team). Only verbs with an object can be passive.",
       "note": "German passive with man or werden: Man hat mir gesagt = I was told. Verbs without an object (arrive, happen, die) have no passive: The accident happened (not was happened).",
@@ -248,7 +496,12 @@
             "analysed",
             "were analysing"
           ],
-          "hint": "(analyse, past)"
+          "hint": "(analyse, past)",
+          "tip": {
+            "en": "Did the samples do it – or was it done to them?",
+            "de": "Haben die Proben es getan – oder wurde es mit ihnen gemacht?"
+          },
+          "step": 0
         },
         {
           "sentence": "Our CEO ___ the new strategy yesterday.",
@@ -259,7 +512,12 @@
             "was presented",
             "has been presented"
           ],
-          "hint": "(present, past)"
+          "hint": "(present, past)",
+          "tip": {
+            "en": "The CEO is the doer.",
+            "de": "Der CEO ist der Handelnde."
+          },
+          "step": 0
         },
         {
           "sentence": "I ___ a new job last week.",
@@ -270,7 +528,12 @@
             "offered",
             "was offering"
           ],
-          "hint": "(offer, past - man hat mir ... angeboten)"
+          "hint": "(offer, past - man hat mir ... angeboten)",
+          "tip": {
+            "en": "man hat mir angeboten.",
+            "de": "man hat mir angeboten."
+          },
+          "step": 1
         },
         {
           "sentence": "The accident ___ on the motorway.",
@@ -281,7 +544,12 @@
             "was happened",
             "has been happened"
           ],
-          "hint": "(happen, past)"
+          "hint": "(happen, past)",
+          "tip": {
+            "en": "Does happen have an object?",
+            "de": "Hat happen ein Objekt?"
+          },
+          "step": 2
         },
         {
           "sentence": "Visitors ___ to wear a helmet.",
@@ -292,7 +560,12 @@
             "ask",
             "are asking"
           ],
-          "hint": "(ask, present - Besucher werden gebeten)"
+          "hint": "(ask, present - Besucher werden gebeten)",
+          "tip": {
+            "en": "Besucher werden gebeten.",
+            "de": "Besucher werden gebeten."
+          },
+          "step": 1
         },
         {
           "sentence": "We ___ about the delay.",
@@ -303,7 +576,12 @@
             "didn't inform",
             "weren't informing"
           ],
-          "hint": "(not inform, past - man hat uns nicht informiert)"
+          "hint": "(not inform, past - man hat uns nicht informiert)",
+          "tip": {
+            "en": "man hat uns nicht informiert.",
+            "de": "man hat uns nicht informiert."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -313,20 +591,35 @@
             "We were invited.",
             "We have been invited.",
             "We've been invited."
-          ]
+          ],
+          "tip": {
+            "en": "man -> passive.",
+            "de": "man -> Passiv."
+          },
+          "step": 1
         },
         {
           "de": "Hier wird Englisch gesprochen.",
           "answer": [
             "English is spoken here."
-          ]
+          ],
+          "tip": {
+            "en": "A general fact, no doer.",
+            "de": "Eine allgemeine Tatsache, kein Täter."
+          },
+          "step": 0
         },
         {
           "de": "Das Bild wurde von einem Kind gemalt.",
           "answer": [
             "The picture was painted by a child.",
             "The painting was painted by a child."
-          ]
+          ],
+          "tip": {
+            "en": "The doer with by.",
+            "de": "Der Täter mit by."
+          },
+          "step": 1
         },
         {
           "de": "Was ist mit deinem Auto passiert?",
@@ -334,7 +627,12 @@
             "What happened to your car?",
             "What has happened to your car?",
             "What's happened to your car?"
-          ]
+          ],
+          "tip": {
+            "en": "Does happen have an object?",
+            "de": "Hat happen ein Objekt?"
+          },
+          "step": 2
         }
       ],
       "fixes": [
@@ -343,21 +641,39 @@
           "correct": [
             "The meeting happened yesterday."
           ],
-          "why": "happen has no passive"
+          "why": "happen has no passive",
+          "tip": {
+            "en": "Does happen have an object?",
+            "de": "Hat happen ein Objekt?"
+          },
+          "step": 2,
+          "whyDe": "happen hat kein Passiv"
         },
         {
           "wrong": "I was said that the price will rise.",
           "correct": [
             "I was told that the price will rise."
           ],
-          "why": "tell + person -> I was told"
+          "why": "tell + person -> I was told",
+          "tip": {
+            "en": "Which verb takes a person as object?",
+            "de": "Welches Verb nimmt eine Person als Objekt?"
+          },
+          "step": 1,
+          "whyDe": "tell + Person -> I was told"
         },
         {
           "wrong": "The letter was written from my manager.",
           "correct": [
             "The letter was written by my manager."
           ],
-          "why": "agent: by"
+          "why": "agent: by",
+          "tip": {
+            "en": "Which word introduces the doer?",
+            "de": "Welches Wort leitet den Täter ein?"
+          },
+          "step": 1,
+          "whyDe": "Täter im Passiv: by"
         }
       ],
       "choices": [
@@ -371,6 +687,15 @@
           "why": "the rule is the focus, no doer -> passive",
           "reasons": [
             "the doer is the subject -> active"
+          ],
+          "tip": {
+            "en": "Who does it – or is the rule the focus?",
+            "de": "Wer tut es – oder steht die Regel im Mittelpunkt?"
+          },
+          "step": 0,
+          "whyDe": "die Regel im Mittelpunkt, kein Täter -> Passiv",
+          "reasonsDe": [
+            "der Täter ist Subjekt -> Aktiv"
           ]
         },
         {
@@ -383,6 +708,15 @@
           "why": "arrive has no object -> no passive",
           "reasons": [
             "verbs with an object can be passive"
+          ],
+          "tip": {
+            "en": "Does arrive have an object?",
+            "de": "Hat arrive ein Objekt?"
+          },
+          "step": 2,
+          "whyDe": "arrive hat kein Objekt -> kein Passiv",
+          "reasonsDe": [
+            "Verben mit Objekt können Passiv sein"
           ]
         },
         {
@@ -395,6 +729,15 @@
           "why": "doer unimportant, formal text -> passive",
           "reasons": [
             "doer important -> active"
+          ],
+          "tip": {
+            "en": "Is the doer important in a report?",
+            "de": "Ist der Täter in einem Bericht wichtig?"
+          },
+          "step": 0,
+          "whyDe": "Täter unwichtig, formeller Text -> Passiv",
+          "reasonsDe": [
+            "Täter wichtig -> Aktiv"
           ]
         }
       ]
@@ -403,6 +746,77 @@
       "id": "passive-with-modals",
       "learnType": "form",
       "name": "Passive with modal verbs",
+      "intro": {
+        "en": "After must, can, should, may the passive is simply be + past participle. For the past: have been + past participle.",
+        "de": "Nach must, can, should, may ist das Passiv einfach be + Partizip. Für die Vergangenheit: have been + Partizip."
+      },
+      "build": {
+        "text": {
+          "en": "modal + be + past participle: must be signed. Past: modal + have been + past participle: should have been sent.",
+          "de": "Modalverb + be + Partizip: must be signed. Vergangenheit: Modalverb + have been + Partizip: should have been sent."
+        },
+        "example": "The form must be signed by both parties."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Present and future",
+            "de": "Gegenwart und Zukunft"
+          },
+          "text": {
+            "en": "must / can / should / may + be + participle. Also after have to, need to: has to be paid.",
+            "de": "must / can / should / may + be + Partizip. Auch nach have to, need to: has to be paid."
+          },
+          "example": "This problem can be solved quickly."
+        },
+        {
+          "title": {
+            "en": "Past",
+            "de": "Vergangenheit"
+          },
+          "text": {
+            "en": "should / could / must + have been + participle: it should have been done (but it wasn't).",
+            "de": "should / could / must + have been + Partizip: it should have been done (aber es wurde nicht gemacht)."
+          },
+          "example": "The invoice should have been paid last week."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "This can be done online.",
+          "mark": [
+            "be done"
+          ],
+          "why": {
+            "en": "modal + be + past participle.",
+            "de": "Modalverb + be + Partizip."
+          }
+        },
+        "wrong": {
+          "sentence": "The report must finished by Friday.",
+          "mark": [
+            "must finished"
+          ],
+          "why": {
+            "en": "The be is missing.",
+            "de": "Das be fehlt."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "modal + be + past participle",
+          "de": "Modalverb + be + Partizip"
+        },
+        {
+          "en": "Past: modal + have been + past participle",
+          "de": "Vergangenheit: Modalverb + have been + Partizip"
+        },
+        {
+          "en": "Also: has to be paid, needs to be repaired",
+          "de": "Auch: has to be paid, needs to be repaired"
+        }
+      ],
       "use": "After a modal verb, the passive is be + past participle; for the past it is have been + past participle.",
       "form": "modal + be + past participle: must be signed, can be done, should be checked, may be delayed. modal + have been + past participle (past): should have been sent, could have been avoided, must have been lost.",
       "note": "Also after going to, have to, need to: needs to be repaired, has to be paid.",
@@ -438,7 +852,12 @@
             "changed",
             "being changed"
           ],
-          "hint": "(change)"
+          "hint": "(change)",
+          "tip": {
+            "en": "What comes between must and the participle?",
+            "de": "Was steht zwischen must und dem Partizip?"
+          },
+          "step": 0
         },
         {
           "sentence": "The flight may ___ because of the storm.",
@@ -449,7 +868,12 @@
             "delayed",
             "delay"
           ],
-          "hint": "(delay)"
+          "hint": "(delay)",
+          "tip": {
+            "en": "What comes between may and the participle?",
+            "de": "Was steht zwischen may und dem Partizip?"
+          },
+          "step": 0
         },
         {
           "sentence": "The files should ___ before the meeting - now it's too late.",
@@ -460,7 +884,12 @@
             "be sent",
             "had been sent"
           ],
-          "hint": "(send, past)"
+          "hint": "(send, past)",
+          "tip": {
+            "en": "Too late now – past.",
+            "de": "Jetzt zu spät – Vergangenheit."
+          },
+          "step": 1
         },
         {
           "sentence": "This mistake could ___ easily.",
@@ -471,7 +900,12 @@
             "be avoid",
             "avoided"
           ],
-          "hint": "(avoid, past)"
+          "hint": "(avoid, past)",
+          "tip": {
+            "en": "Past – and the full participle.",
+            "de": "Vergangenheit – und das volle Partizip."
+          },
+          "step": 1
         },
         {
           "sentence": "Tickets can ___ online.",
@@ -482,7 +916,12 @@
             "buy",
             "be buyed"
           ],
-          "hint": "(buy)"
+          "hint": "(buy)",
+          "tip": {
+            "en": "be + the past participle of buy.",
+            "de": "be + Partizip von buy."
+          },
+          "step": 0
         },
         {
           "sentence": "The rent has to ___ by the 3rd of each month.",
@@ -493,7 +932,12 @@
             "pay",
             "been paid"
           ],
-          "hint": "(pay)"
+          "hint": "(pay)",
+          "tip": {
+            "en": "After has to: be + participle.",
+            "de": "Nach has to: be + Partizip."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -506,7 +950,12 @@
             "That has to be done today.",
             "It must be done today.",
             "It has to be done today."
-          ]
+          ],
+          "tip": {
+            "en": "must + be + participle of do.",
+            "de": "must + be + Partizip von do."
+          },
+          "step": 0
         },
         {
           "de": "Der Vertrag kann gekündigt werden.",
@@ -514,7 +963,12 @@
             "The contract can be terminated.",
             "The contract can be cancelled.",
             "The contract can be canceled."
-          ]
+          ],
+          "tip": {
+            "en": "can + be + participle.",
+            "de": "can + be + Partizip."
+          },
+          "step": 0
         },
         {
           "de": "Das hätte früher gesagt werden sollen.",
@@ -522,7 +976,12 @@
             "That should have been said earlier.",
             "This should have been said earlier.",
             "It should have been said earlier."
-          ]
+          ],
+          "tip": {
+            "en": "should + have been + participle.",
+            "de": "should + have been + Partizip."
+          },
+          "step": 1
         },
         {
           "de": "Die Daten müssen geprüft werden.",
@@ -531,7 +990,12 @@
             "The data has to be checked.",
             "The data needs to be checked.",
             "The data have to be checked."
-          ]
+          ],
+          "tip": {
+            "en": "must + be + participle.",
+            "de": "must + be + Partizip."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -540,21 +1004,39 @@
           "correct": [
             "The report must be finished by Friday."
           ],
-          "why": "modal + be + past participle"
+          "why": "modal + be + past participle",
+          "tip": {
+            "en": "Something is missing after must.",
+            "de": "Nach must fehlt etwas."
+          },
+          "step": 0,
+          "whyDe": "Modalverb + be + Partizip"
         },
         {
           "wrong": "This can be do online.",
           "correct": [
             "This can be done online."
           ],
-          "why": "past participle: done"
+          "why": "past participle: done",
+          "tip": {
+            "en": "Is that the past participle?",
+            "de": "Ist das das Partizip?"
+          },
+          "step": 0,
+          "whyDe": "Partizip von do: done"
         },
         {
           "wrong": "The goods should have be delivered yesterday.",
           "correct": [
             "The goods should have been delivered yesterday."
           ],
-          "why": "past: have been + past participle"
+          "why": "past: have been + past participle",
+          "tip": {
+            "en": "have + which form of be?",
+            "de": "have + welche Form von be?"
+          },
+          "step": 1,
+          "whyDe": "Vergangenheit: have been + Partizip"
         }
       ]
     },
@@ -562,6 +1044,88 @@
       "id": "it-is-said-that",
       "learnType": "form",
       "name": "It is said that ... / He is said to ...",
+      "intro": {
+        "en": "It is said that ... / He is said to ... report opinions without saying whose they are – typical of news. German: Man sagt, dass ... / Er soll ... sein.",
+        "de": "It is said that ... / He is said to ... geben Meinungen wieder, ohne zu sagen, wessen – typisch für Nachrichten. Deutsch: Man sagt, dass ... / Er soll ... sein."
+      },
+      "build": {
+        "text": {
+          "en": "It + is said / believed / expected + that-clause. Or: subject + is said + to-infinitive. Past: to have + past participle.",
+          "de": "It + is said / believed / expected + that-Satz. Oder: Subjekt + is said + to-Infinitiv. Vergangenheit: to have + Partizip."
+        },
+        "example": "The company is said to be for sale."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "It ... that",
+            "de": "It ... that"
+          },
+          "text": {
+            "en": "It is said / believed / expected / thought + that + full clause.",
+            "de": "It is said / believed / expected / thought + that + ganzer Satz."
+          },
+          "example": "It is expected that prices will fall."
+        },
+        {
+          "title": {
+            "en": "Subject ... to",
+            "de": "Subjekt ... to"
+          },
+          "text": {
+            "en": "The person or thing is the subject: He is said to be ill. Never: He is said that ...",
+            "de": "Die Person oder Sache ist Subjekt: He is said to be ill. Nie: He is said that ..."
+          },
+          "example": "He is known to be a tough negotiator."
+        },
+        {
+          "title": {
+            "en": "Past",
+            "de": "Vergangenheit"
+          },
+          "text": {
+            "en": "For something earlier: to have + past participle.",
+            "de": "Für etwas Früheres: to have + Partizip."
+          },
+          "example": "The company is believed to have lost millions."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "The thieves are believed to have escaped.",
+          "mark": [
+            "to have escaped"
+          ],
+          "why": {
+            "en": "Subject + passive + to have + participle.",
+            "de": "Subjekt + Passiv + to have + Partizip."
+          }
+        },
+        "wrong": {
+          "sentence": "The CEO is said that he will resign.",
+          "mark": [
+            "is said that"
+          ],
+          "why": {
+            "en": "With a person as subject: to-infinitive, not that.",
+            "de": "Mit einer Person als Subjekt: to-Infinitiv, nicht that."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "It is said that + clause",
+          "de": "It is said that + Satz"
+        },
+        {
+          "en": "He is said to + infinitive (Er soll ...)",
+          "de": "He is said to + Infinitiv (Er soll ...)"
+        },
+        {
+          "en": "Past: to have + past participle",
+          "de": "Vergangenheit: to have + Partizip"
+        }
+      ],
       "use": "With reporting verbs (say, believe, expect, think, know, report, consider) the passive reports general opinions without naming who holds them - typical of news and formal texts.",
       "form": "It + passive + that-clause: It is said that the CEO will resign. Subject + passive + to-infinitive: The CEO is said to be ill. Past: The company is believed to have lost millions (to have + past participle).",
       "note": "German: Man sagt, dass ... / Er soll krank sein. -> He is said to be ill.",
@@ -597,7 +1161,12 @@
             "expects",
             "is expecting"
           ],
-          "hint": "(expect)"
+          "hint": "(expect)",
+          "tip": {
+            "en": "It + passive of expect.",
+            "de": "It + Passiv von expect."
+          },
+          "step": 0
         },
         {
           "sentence": "The new model is said ___ very fast.",
@@ -608,7 +1177,12 @@
             "being",
             "be"
           ],
-          "hint": "(be)"
+          "hint": "(be)",
+          "tip": {
+            "en": "Subject + is said + ...",
+            "de": "Subjekt + is said + ..."
+          },
+          "step": 1
         },
         {
           "sentence": "The CEO is believed ___ the company last year.",
@@ -619,7 +1193,12 @@
             "to leave",
             "having left"
           ],
-          "hint": "(leave, past)"
+          "hint": "(leave, past)",
+          "tip": {
+            "en": "Last year – earlier than now.",
+            "de": "Last year – früher als jetzt."
+          },
+          "step": 2
         },
         {
           "sentence": "It ___ that the fire started in the kitchen.",
@@ -630,7 +1209,12 @@
             "thinks",
             "is thinking"
           ],
-          "hint": "(think)"
+          "hint": "(think)",
+          "tip": {
+            "en": "It + passive of think.",
+            "de": "It + Passiv von think."
+          },
+          "step": 0
         },
         {
           "sentence": "He is known ___ a very tough negotiator.",
@@ -641,7 +1225,12 @@
             "being",
             "that he is"
           ],
-          "hint": "(be)"
+          "hint": "(be)",
+          "tip": {
+            "en": "Subject + is known + ...",
+            "de": "Subjekt + is known + ..."
+          },
+          "step": 1
         },
         {
           "sentence": "The bank ___ to have lost two billion euros.",
@@ -652,7 +1241,12 @@
             "reports",
             "is reporting"
           ],
-          "hint": "(report)"
+          "hint": "(report)",
+          "tip": {
+            "en": "Subject + passive of report.",
+            "de": "Subjekt + Passiv von report."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -662,7 +1256,12 @@
             "He is said to be very rich.",
             "He's said to be very rich.",
             "It is said that he is very rich."
-          ]
+          ],
+          "tip": {
+            "en": "Er soll ... sein -> subject + passive + to.",
+            "de": "Er soll ... sein -> Subjekt + Passiv + to."
+          },
+          "step": 1
         },
         {
           "de": "Man erwartet, dass der Umsatz steigt.",
@@ -671,7 +1270,12 @@
             "It is expected that sales will increase.",
             "Sales are expected to rise.",
             "Sales are expected to increase."
-          ]
+          ],
+          "tip": {
+            "en": "Man erwartet -> It + passive + that.",
+            "de": "Man erwartet -> It + Passiv + that."
+          },
+          "step": 0
         },
         {
           "de": "Die Firma soll Millionen verloren haben.",
@@ -679,7 +1283,12 @@
             "The company is said to have lost millions.",
             "The company is believed to have lost millions.",
             "The company is reported to have lost millions."
-          ]
+          ],
+          "tip": {
+            "en": "Past: to have + participle.",
+            "de": "Vergangenheit: to have + Partizip."
+          },
+          "step": 2
         },
         {
           "de": "Sie gilt als die beste Anwältin der Stadt.",
@@ -688,7 +1297,12 @@
             "She is considered the best lawyer in the city.",
             "She is considered to be the best lawyer in town.",
             "She is considered the best lawyer in town."
-          ]
+          ],
+          "tip": {
+            "en": "gilt als -> is considered + to.",
+            "de": "gilt als -> is considered + to."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -698,7 +1312,13 @@
             "The CEO is said to be going to resign.",
             "It is said that the CEO will resign."
           ],
-          "why": "subject + is said + to-infinitive, or It is said that"
+          "why": "subject + is said + to-infinitive, or It is said that",
+          "tip": {
+            "en": "Person as subject – that or to?",
+            "de": "Person als Subjekt – that oder to?"
+          },
+          "step": 1,
+          "whyDe": "Subjekt + is said + to-Infinitiv, oder It is said that"
         },
         {
           "wrong": "It is believed the thieves to have escaped.",
@@ -707,14 +1327,26 @@
             "It is believed that the thieves have escaped.",
             "It is believed that the thieves escaped."
           ],
-          "why": "It ... that + clause, or subject ... to-infinitive"
+          "why": "It ... that + clause, or subject ... to-infinitive",
+          "tip": {
+            "en": "Subject ... to – who is the subject?",
+            "de": "Subjekt ... to – wer ist das Subjekt?"
+          },
+          "step": 1,
+          "whyDe": "It ... that + Satz, oder Subjekt ... to-Infinitiv"
         },
         {
           "wrong": "The company is reported to lose money last year.",
           "correct": [
             "The company is reported to have lost money last year."
           ],
-          "why": "past: to have + past participle"
+          "why": "past: to have + past participle",
+          "tip": {
+            "en": "Last year – earlier.",
+            "de": "Last year – früher."
+          },
+          "step": 2,
+          "whyDe": "Vergangenheit: to have + Partizip"
         }
       ]
     },
@@ -722,6 +1354,88 @@
       "id": "have-something-done",
       "learnType": "form",
       "name": "have / get something done",
+      "intro": {
+        "en": "lassen in the sense of \"someone does it for me\" is have / get + object + past participle: I had my car repaired. The object comes before the participle.",
+        "de": "lassen im Sinn von \"jemand macht es für mich\" heißt have / get + Objekt + Partizip: I had my car repaired. Das Objekt steht vor dem Partizip."
+      },
+      "build": {
+        "text": {
+          "en": "have / get + object + past participle. get is more informal. Also for bad experiences: She had her phone stolen.",
+          "de": "have / get + Objekt + Partizip. get ist lockerer. Auch für schlechte Erlebnisse: She had her phone stolen."
+        },
+        "example": "We had the windows cleaned last week."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "A service",
+            "de": "Eine Dienstleistung"
+          },
+          "text": {
+            "en": "Someone else does it for you: have / get + object + participle. Not let or make.",
+            "de": "Jemand anders macht es für dich: have / get + Objekt + Partizip. Nicht let oder make."
+          },
+          "example": "I'm having my laptop repaired."
+        },
+        {
+          "title": {
+            "en": "Word order",
+            "de": "Wortstellung"
+          },
+          "text": {
+            "en": "Object first, then the participle. I had repaired my car = I did it myself.",
+            "de": "Erst das Objekt, dann das Partizip. I had repaired my car = ich habe es selbst gemacht."
+          },
+          "example": "You should get your eyes tested."
+        },
+        {
+          "title": {
+            "en": "Bad experiences",
+            "de": "Schlechte Erlebnisse"
+          },
+          "text": {
+            "en": "The same form for things that happen to you: He had his bike stolen.",
+            "de": "Dieselbe Form für Dinge, die einem passieren: He had his bike stolen."
+          },
+          "example": "She had her passport stolen in Rome."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I had my car repaired at the garage.",
+          "mark": [
+            "my car repaired"
+          ],
+          "why": {
+            "en": "Object before the participle.",
+            "de": "Objekt vor dem Partizip."
+          }
+        },
+        "wrong": {
+          "sentence": "We let paint the office.",
+          "mark": [
+            "let paint"
+          ],
+          "why": {
+            "en": "lassen as a service is have / get + object + participle.",
+            "de": "lassen als Dienstleistung ist have / get + Objekt + Partizip."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "have / get + object + past participle",
+          "de": "have / get + Objekt + Partizip"
+        },
+        {
+          "en": "Object before the participle",
+          "de": "Objekt vor dem Partizip"
+        },
+        {
+          "en": "Also: He had his bike stolen.",
+          "de": "Auch: He had his bike stolen."
+        }
+      ],
       "use": "Use have / get + object + past participle when someone else does a service for you.",
       "form": "have + object + past participle: I had my car repaired. We are having the office painted. get (more informal): I need to get my hair cut. Also for bad experiences: She had her phone stolen.",
       "note": "Word order: object before the past participle. I had repaired my car = I did it myself.",
@@ -758,7 +1472,12 @@
             "make",
             "let"
           ],
-          "hint": "(lassen)"
+          "hint": "(lassen)",
+          "tip": {
+            "en": "lassen as a service – not let or make.",
+            "de": "lassen als Dienstleistung – nicht let oder make."
+          },
+          "step": 0
         },
         {
           "sentence": "We had ___ installed last month.",
@@ -769,7 +1488,12 @@
             "installed a new kitchen",
             "a new kitchen to"
           ],
-          "hint": "(object before the participle)"
+          "hint": "(object before the participle)",
+          "tip": {
+            "en": "Object first, then the participle.",
+            "de": "Erst Objekt, dann Partizip."
+          },
+          "step": 1
         },
         {
           "sentence": "She is having her flat ___.",
@@ -780,7 +1504,12 @@
             "paint",
             "to paint"
           ],
-          "hint": "(paint)"
+          "hint": "(paint)",
+          "tip": {
+            "en": "The past participle.",
+            "de": "Das Partizip."
+          },
+          "step": 0
         },
         {
           "sentence": "Where did you get your hair ___?",
@@ -791,7 +1520,12 @@
             "cutted",
             "to cut"
           ],
-          "hint": "(cut)"
+          "hint": "(cut)",
+          "tip": {
+            "en": "Irregular – same form in all three.",
+            "de": "Unregelmäßig – alle drei Formen gleich."
+          },
+          "step": 0
         },
         {
           "sentence": "We're going to have the contract ___ by a lawyer.",
@@ -802,7 +1536,12 @@
             "check",
             "checking"
           ],
-          "hint": "(check)"
+          "hint": "(check)",
+          "tip": {
+            "en": "The past participle.",
+            "de": "Das Partizip."
+          },
+          "step": 0
         },
         {
           "sentence": "He had his bike ___ last night.",
@@ -813,7 +1552,12 @@
             "stole",
             "steal"
           ],
-          "hint": "(steal - a bad experience)"
+          "hint": "(steal - a bad experience)",
+          "tip": {
+            "en": "A bad experience – past participle.",
+            "de": "Ein schlechtes Erlebnis – Partizip."
+          },
+          "step": 2
         }
       ],
       "translate": [
@@ -826,7 +1570,12 @@
             "I am getting my hair cut.",
             "I have my hair cut.",
             "I get my hair cut."
-          ]
+          ],
+          "tip": {
+            "en": "Right now: having + object + participle.",
+            "de": "Gerade: having + Objekt + Partizip."
+          },
+          "step": 0
         },
         {
           "de": "Wir haben das Dach reparieren lassen.",
@@ -835,7 +1584,12 @@
             "We have had the roof repaired.",
             "We've had the roof repaired.",
             "We got the roof repaired."
-          ]
+          ],
+          "tip": {
+            "en": "Past: had + object + participle.",
+            "de": "Vergangenheit: had + Objekt + Partizip."
+          },
+          "step": 1
         },
         {
           "de": "Du solltest das prüfen lassen.",
@@ -844,7 +1598,12 @@
             "You should get that checked.",
             "You should have it checked.",
             "You should get it checked."
-          ]
+          ],
+          "tip": {
+            "en": "should have + object + participle.",
+            "de": "should have + Objekt + Partizip."
+          },
+          "step": 0
         },
         {
           "de": "Sie lässt die Präsentation übersetzen.",
@@ -853,7 +1612,12 @@
             "She's having the presentation translated.",
             "She is getting the presentation translated.",
             "She has the presentation translated."
-          ]
+          ],
+          "tip": {
+            "en": "Right now: having + object + participle.",
+            "de": "Gerade: having + Objekt + Partizip."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -862,7 +1626,13 @@
           "correct": [
             "I had my car repaired at the garage."
           ],
-          "why": "object before the past participle"
+          "why": "object before the past participle",
+          "tip": {
+            "en": "Who did the repair? Check the word order.",
+            "de": "Wer hat repariert? Wortstellung prüfen."
+          },
+          "step": 1,
+          "whyDe": "Objekt vor dem Partizip"
         },
         {
           "wrong": "We let paint the office.",
@@ -870,28 +1640,55 @@
             "We had the office painted.",
             "We got the office painted."
           ],
-          "why": "lassen (service) = have / get + object + past participle"
+          "why": "lassen (service) = have / get + object + past participle",
+          "tip": {
+            "en": "lassen as a service.",
+            "de": "lassen als Dienstleistung."
+          },
+          "step": 0,
+          "whyDe": "lassen (Dienstleistung) = have / get + Objekt + Partizip"
         },
         {
           "wrong": "She is having her nails do.",
           "correct": [
             "She is having her nails done."
           ],
-          "why": "past participle: done"
+          "why": "past participle: done",
+          "tip": {
+            "en": "Is that the past participle?",
+            "de": "Ist das das Partizip?"
+          },
+          "step": 0,
+          "whyDe": "Partizip von do: done"
         }
       ],
       "order": [
         {
           "sentence": "We had our office redesigned last year.",
-          "de": "Wir haben letztes Jahr unser Büro neu gestalten lassen."
+          "de": "Wir haben letztes Jahr unser Büro neu gestalten lassen.",
+          "tip": {
+            "en": "had + object + participle.",
+            "de": "had + Objekt + Partizip."
+          },
+          "step": 1
         },
         {
           "sentence": "I am getting my phone repaired.",
-          "de": "Ich lasse mein Handy reparieren."
+          "de": "Ich lasse mein Handy reparieren.",
+          "tip": {
+            "en": "getting + object + participle.",
+            "de": "getting + Objekt + Partizip."
+          },
+          "step": 0
         },
         {
           "sentence": "She had her passport stolen in Rome.",
-          "de": "Ihr wurde in Rom der Pass gestohlen."
+          "de": "Ihr wurde in Rom der Pass gestohlen.",
+          "tip": {
+            "en": "A bad experience.",
+            "de": "Ein schlechtes Erlebnis."
+          },
+          "step": 2
         }
       ]
     }

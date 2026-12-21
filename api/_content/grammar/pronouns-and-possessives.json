@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "pronouns-and-possessives",
-  "version": 1,
+  "version": 2,
   "title": "Pronouns and Possessives",
   "language": "Englisch",
   "topics": [
@@ -9,6 +9,88 @@
       "id": "pronoun-forms",
       "learnType": "memo",
       "name": "Pronoun forms",
+      "intro": {
+        "en": "Every person has five forms in English: I, me, my, mine, myself. Which one you need depends on its job in the sentence.",
+        "de": "Jede Person hat im Englischen fünf Formen: I, me, my, mine, myself. Welche du brauchst, hängt von ihrer Aufgabe im Satz ab."
+      },
+      "build": {
+        "text": {
+          "en": "subject – object – determiner – pronoun – reflexive: I – me – my – mine – myself, we – us – our – ours – ourselves.",
+          "de": "Subjekt – Objekt – Begleiter – Pronomen – Reflexiv: I – me – my – mine – myself, we – us – our – ours – ourselves."
+        },
+        "example": "This laptop is mine."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Before a noun or alone",
+            "de": "Vor einem Nomen oder allein"
+          },
+          "text": {
+            "en": "my, your, her, our, their stand before a noun. mine, yours, hers, ours, theirs stand alone.",
+            "de": "my, your, her, our, their stehen vor einem Nomen. mine, yours, hers, ours, theirs stehen allein."
+          },
+          "example": "This is my desk. It's mine."
+        },
+        {
+          "title": {
+            "en": "Never an apostrophe",
+            "de": "Nie ein Apostroph"
+          },
+          "text": {
+            "en": "its, hers, ours, yours, theirs, whose: no possessive form has an apostrophe.",
+            "de": "its, hers, ours, yours, theirs, whose: keine Besitzform hat einen Apostroph."
+          },
+          "example": "The cat hurt its paw."
+        },
+        {
+          "title": {
+            "en": "Reflexive: -self / -selves",
+            "de": "Reflexiv: -self / -selves"
+          },
+          "text": {
+            "en": "Singular -self, plural -selves: myself, ourselves, themselves.",
+            "de": "Singular -self, Plural -selves: myself, ourselves, themselves."
+          },
+          "example": "We booked it ourselves."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Is this pen yours?",
+          "mark": [
+            "yours"
+          ],
+          "why": {
+            "en": "Possessive pronoun, no apostrophe.",
+            "de": "Besitzpronomen, ohne Apostroph."
+          }
+        },
+        "wrong": {
+          "sentence": "Is this pen your's?",
+          "mark": [
+            "your's"
+          ],
+          "why": {
+            "en": "Possessive pronouns never take an apostrophe.",
+            "de": "Besitzpronomen haben nie einen Apostroph."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "my + noun, mine alone",
+          "de": "my + Nomen, mine allein"
+        },
+        {
+          "en": "No apostrophe: its, hers, ours, theirs",
+          "de": "Kein Apostroph: its, hers, ours, theirs"
+        },
+        {
+          "en": "-self singular, -selves plural",
+          "de": "-self Singular, -selves Plural"
+        }
+      ],
       "use": "Each person has five forms: subject, object, possessive determiner, possessive pronoun and reflexive. Possessive determiners stand before a noun (my laptop), possessive pronouns stand alone (The laptop is mine).",
       "form": "I - me - my - mine - myself / you - you - your - yours - yourself, yourselves / he - him - his - his - himself / she - her - her - hers - herself / it - it - its - itself / we - us - our - ours - ourselves / they - them - their - theirs - themselves / who - whom - whose",
       "note": "No possessive form ever takes an apostrophe: its, hers, ours, yours, theirs, whose.",
@@ -50,43 +132,93 @@
       "pairs": [
         {
           "front": "I (object)",
-          "back": "me"
+          "back": "me",
+          "tip": {
+            "en": "Object form.",
+            "de": "Objektform."
+          },
+          "step": 0
         },
         {
           "front": "she (possessive pronoun)",
-          "back": "hers"
+          "back": "hers",
+          "tip": {
+            "en": "Stands alone, no apostrophe.",
+            "de": "Steht allein, kein Apostroph."
+          },
+          "step": 1
         },
         {
           "front": "we (reflexive)",
-          "back": "ourselves"
+          "back": "ourselves",
+          "tip": {
+            "en": "Plural: -selves.",
+            "de": "Plural: -selves."
+          },
+          "step": 2
         },
         {
           "front": "they (possessive determiner)",
-          "back": "their"
+          "back": "their",
+          "tip": {
+            "en": "Before a noun.",
+            "de": "Vor einem Nomen."
+          },
+          "step": 0
         },
         {
           "front": "who (object)",
-          "back": "whom"
+          "back": "whom",
+          "tip": {
+            "en": "Formal object form.",
+            "de": "Förmliche Objektform."
+          },
+          "step": 0
         },
         {
           "front": "it (possessive determiner)",
-          "back": "its"
+          "back": "its",
+          "tip": {
+            "en": "Before a noun, no apostrophe.",
+            "de": "Vor einem Nomen, kein Apostroph."
+          },
+          "step": 1
         },
         {
           "front": "you, plural (reflexive)",
-          "back": "yourselves"
+          "back": "yourselves",
+          "tip": {
+            "en": "Plural: -selves.",
+            "de": "Plural: -selves."
+          },
+          "step": 2
         },
         {
           "front": "he (object)",
-          "back": "him"
+          "back": "him",
+          "tip": {
+            "en": "Object form.",
+            "de": "Objektform."
+          },
+          "step": 0
         },
         {
           "front": "we (possessive pronoun)",
-          "back": "ours"
+          "back": "ours",
+          "tip": {
+            "en": "Stands alone.",
+            "de": "Steht allein."
+          },
+          "step": 0
         },
         {
           "front": "they (object)",
-          "back": "them"
+          "back": "them",
+          "tip": {
+            "en": "Object form.",
+            "de": "Objektform."
+          },
+          "step": 0
         }
       ],
       "examples": [
@@ -121,7 +253,12 @@
             "her's",
             "her"
           ],
-          "hint": "(she)"
+          "hint": "(she)",
+          "tip": {
+            "en": "It stands alone, for she. No apostrophe.",
+            "de": "Es steht allein, für she. Kein Apostroph."
+          },
+          "step": 1
         },
         {
           "sentence": "The decision is ___, not ours.",
@@ -132,7 +269,12 @@
             "their's",
             "their"
           ],
-          "hint": "(they)"
+          "hint": "(they)",
+          "tip": {
+            "en": "It stands alone, for they.",
+            "de": "Es steht allein, für they."
+          },
+          "step": 1
         },
         {
           "sentence": "Please send ___ the file.",
@@ -143,7 +285,12 @@
             "we",
             "our"
           ],
-          "hint": "(we)"
+          "hint": "(we)",
+          "tip": {
+            "en": "Object form of we.",
+            "de": "Objektform von we."
+          },
+          "step": 0
         },
         {
           "sentence": "___ phone is ringing?",
@@ -154,7 +301,12 @@
             "Who's",
             "Whom"
           ],
-          "hint": "(who - possessive)"
+          "hint": "(who - possessive)",
+          "tip": {
+            "en": "Possessive question word.",
+            "de": "Besitz-Fragewort."
+          },
+          "step": 1
         },
         {
           "sentence": "We booked the trip ___.",
@@ -165,7 +317,12 @@
             "ourself",
             "us"
           ],
-          "hint": "(we - reflexive)"
+          "hint": "(we - reflexive)",
+          "tip": {
+            "en": "Reflexive of we – plural ending.",
+            "de": "Reflexiv von we – Pluralendung."
+          },
+          "step": 2
         },
         {
           "sentence": "The cat hurt ___ paw.",
@@ -176,7 +333,12 @@
             "it's",
             "its'"
           ],
-          "hint": "(it)"
+          "hint": "(it)",
+          "tip": {
+            "en": "Belonging to it – no apostrophe.",
+            "de": "Gehört zu it – kein Apostroph."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -188,7 +350,12 @@
             "That's not yours, it's mine.",
             "It's not yours, it's mine.",
             "That is not yours, it is mine."
-          ]
+          ],
+          "tip": {
+            "en": "deiner / meiner stand alone.",
+            "de": "deiner / meiner stehen allein."
+          },
+          "step": 0
         },
         {
           "de": "Die Firma hat ihre Preise gesenkt.",
@@ -199,21 +366,36 @@
             "The company cut its prices.",
             "The company has reduced its prices.",
             "The company reduced its prices."
-          ]
+          ],
+          "tip": {
+            "en": "Die Firma = it. Possessive of it?",
+            "de": "Die Firma = it. Besitzform von it?"
+          },
+          "step": 1
         },
         {
           "de": "Kannst du uns helfen?",
           "answer": [
             "Can you help us?",
             "Could you help us?"
-          ]
+          ],
+          "tip": {
+            "en": "uns = object form.",
+            "de": "uns = Objektform."
+          },
+          "step": 0
         },
         {
           "de": "Unsere Ergebnisse sind besser als ihre.",
           "answer": [
             "Our results are better than theirs.",
             "Our results are better than hers."
-          ]
+          ],
+          "tip": {
+            "en": "ihre (alone) for they.",
+            "de": "ihre (allein) für they."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -222,21 +404,39 @@
           "correct": [
             "Is this pen yours?"
           ],
-          "why": "possessive pronouns: no apostrophe"
+          "why": "possessive pronouns: no apostrophe",
+          "tip": {
+            "en": "Look at the apostrophe.",
+            "de": "Schau auf den Apostroph."
+          },
+          "step": 1,
+          "whyDe": "Besitzpronomen: kein Apostroph"
         },
         {
           "wrong": "The idea was her's.",
           "correct": [
             "The idea was hers."
           ],
-          "why": "possessive pronouns: no apostrophe"
+          "why": "possessive pronouns: no apostrophe",
+          "tip": {
+            "en": "Look at the apostrophe.",
+            "de": "Schau auf den Apostroph."
+          },
+          "step": 1,
+          "whyDe": "Besitzpronomen: kein Apostroph"
         },
         {
           "wrong": "The house is our's.",
           "correct": [
             "The house is ours."
           ],
-          "why": "possessive pronouns: no apostrophe"
+          "why": "possessive pronouns: no apostrophe",
+          "tip": {
+            "en": "Look at the apostrophe.",
+            "de": "Schau auf den Apostroph."
+          },
+          "step": 1,
+          "whyDe": "Besitzpronomen: kein Apostroph"
         }
       ]
     },
@@ -244,6 +444,88 @@
       "id": "subject-or-object-case",
       "learnType": "compare",
       "name": "I or me? Subject or object case",
+      "intro": {
+        "en": "I or me? With two people in the sentence it gets tricky. A simple test helps: leave out the other person and listen.",
+        "de": "I oder me? Mit zwei Personen im Satz wird es knifflig. Ein einfacher Test hilft: Lass die andere Person weg und hör hin."
+      },
+      "build": {
+        "text": {
+          "en": "Subject: I, he, she, we, they. Object (after verbs and prepositions): me, him, her, us, them. Name yourself last.",
+          "de": "Subjekt: I, he, she, we, they. Objekt (nach Verben und Präpositionen): me, him, her, us, them. Dich selbst nennst du zuletzt."
+        },
+        "example": "Sam and I will present."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "The test",
+            "de": "Der Test"
+          },
+          "text": {
+            "en": "Remove the other person: Sam and (I / me) will present -> I will present.",
+            "de": "Lass die andere Person weg: Sam and (I / me) will present -> I will present."
+          },
+          "example": "Our boss invited Sam and me."
+        },
+        {
+          "title": {
+            "en": "After prepositions",
+            "de": "Nach Präpositionen"
+          },
+          "text": {
+            "en": "between, for, to, with + object form: between you and me.",
+            "de": "between, for, to, with + Objektform: between you and me."
+          },
+          "example": "Send it to Max and me."
+        },
+        {
+          "title": {
+            "en": "as / than",
+            "de": "as / than"
+          },
+          "text": {
+            "en": "Finish the sentence in your head: taller than I (am).",
+            "de": "Ergänze den Satz im Kopf: taller than I (am)."
+          },
+          "example": "He is taller than I am."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Sam and I will present.",
+          "mark": [
+            "Sam and I"
+          ],
+          "why": {
+            "en": "Subject of will present -> I, and yourself last.",
+            "de": "Subjekt von will present -> I, und du zuletzt."
+          }
+        },
+        "wrong": {
+          "sentence": "Me and Sam will present.",
+          "mark": [
+            "Me and Sam"
+          ],
+          "why": {
+            "en": "me is an object form, and you go last.",
+            "de": "me ist eine Objektform, und du kommst zuletzt."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Test: leave out the other person.",
+          "de": "Test: die andere Person weglassen."
+        },
+        {
+          "en": "After prepositions: me, him, us",
+          "de": "Nach Präpositionen: me, him, us"
+        },
+        {
+          "en": "Name yourself last: Sam and I",
+          "de": "Dich zuletzt nennen: Sam and I"
+        }
+      ],
       "use": "Subject case (I, he, she, we, they) for the subject of a verb. Object case (me, him, her, us, them) after verbs and prepositions. Mention the other person first and yourself last.",
       "form": "Test: remove the other person. Renaldo and (she / her) are ... -> She is ... -> she. A copy to Anwar and (I / me) -> a copy to me -> me. as / than: finish the sentence: ... as well as I (do).",
       "note": "In informal English, me is common after as / than (better than me). For the course test use the full form: than he (does), as well as I (do).",
@@ -292,7 +574,12 @@
             "I",
             "myself"
           ],
-          "hint": "(I / me)"
+          "hint": "(I / me)",
+          "tip": {
+            "en": "After between: object form.",
+            "de": "Nach between: Objektform."
+          },
+          "step": 1
         },
         {
           "sentence": "The CFO and ___ will present the figures.",
@@ -303,7 +590,12 @@
             "me",
             "myself"
           ],
-          "hint": "(I / me)"
+          "hint": "(I / me)",
+          "tip": {
+            "en": "Remove the CFO: ... will present.",
+            "de": "Lass den CFO weg: ... will present."
+          },
+          "step": 0
         },
         {
           "sentence": "Nobody knows the market better than ___.",
@@ -315,7 +607,12 @@
             "him",
             "himself"
           ],
-          "hint": "(he / him - formal, for the course test)"
+          "hint": "(he / him - formal, for the course test)",
+          "tip": {
+            "en": "Finish the sentence: better than ... (knows it).",
+            "de": "Ergänze den Satz: better than ... (knows it)."
+          },
+          "step": 2
         },
         {
           "sentence": "The manager spoke to Lisa and ___ after the meeting.",
@@ -326,7 +623,12 @@
             "myself",
             "I"
           ],
-          "hint": "(me / myself / I)"
+          "hint": "(me / myself / I)",
+          "tip": {
+            "en": "After to: object form.",
+            "de": "Nach to: Objektform."
+          },
+          "step": 1
         },
         {
           "sentence": "Tina and ___ are the new team leaders.",
@@ -337,7 +639,12 @@
             "her",
             "herself"
           ],
-          "hint": "(she / her)"
+          "hint": "(she / her)",
+          "tip": {
+            "en": "Remove Tina: ... is the new leader.",
+            "de": "Lass Tina weg: ... is the new leader."
+          },
+          "step": 0
         },
         {
           "sentence": "Could you send a copy to Max and ___?",
@@ -348,7 +655,12 @@
             "I",
             "myself"
           ],
-          "hint": "(I / me)"
+          "hint": "(I / me)",
+          "tip": {
+            "en": "After to: object form.",
+            "de": "Nach to: Objektform."
+          },
+          "step": 1
         },
         {
           "sentence": "Let's keep this between ___ and the client.",
@@ -359,7 +671,12 @@
             "we",
             "ourselves"
           ],
-          "hint": "(we / us)"
+          "hint": "(we / us)",
+          "tip": {
+            "en": "After between: object form.",
+            "de": "Nach between: Objektform."
+          },
+          "step": 1
         },
         {
           "sentence": "___ and they will share the costs.",
@@ -370,7 +687,12 @@
             "Us",
             "Ourselves"
           ],
-          "hint": "(we / us)"
+          "hint": "(we / us)",
+          "tip": {
+            "en": "Subject of will share.",
+            "de": "Subjekt von will share."
+          },
+          "step": 0
         },
         {
           "sentence": "My brother is as tall as ___.",
@@ -382,7 +704,12 @@
             "me",
             "myself"
           ],
-          "hint": "(I / me - formal, for the course test)"
+          "hint": "(I / me - formal, for the course test)",
+          "tip": {
+            "en": "Finish the sentence: as tall as ... (is).",
+            "de": "Ergänze den Satz: as tall as ... (is)."
+          },
+          "step": 2
         },
         {
           "sentence": "Mia, Leo and ___ organised the event.",
@@ -393,7 +720,12 @@
             "me",
             "myself"
           ],
-          "hint": "(I / me)"
+          "hint": "(I / me)",
+          "tip": {
+            "en": "Remove Mia and Leo: ... organised.",
+            "de": "Lass Mia und Leo weg: ... organised."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -403,7 +735,12 @@
             "My colleague and I work together.",
             "My colleague and I are working together.",
             "My co-worker and I work together."
-          ]
+          ],
+          "tip": {
+            "en": "ich as subject – and yourself last.",
+            "de": "ich als Subjekt – und du zuletzt."
+          },
+          "step": 0
         },
         {
           "de": "Sie hat uns beide eingeladen.",
@@ -413,7 +750,12 @@
             "She has invited both of us.",
             "She has invited us both.",
             "She's invited both of us."
-          ]
+          ],
+          "tip": {
+            "en": "uns = object of invited.",
+            "de": "uns = Objekt von invited."
+          },
+          "step": 1
         },
         {
           "de": "Er ist größer als ich.",
@@ -423,7 +765,12 @@
             "He is taller than I.",
             "He is taller than me.",
             "He's taller than me."
-          ]
+          ],
+          "tip": {
+            "en": "als ich = than + full form.",
+            "de": "als ich = than + volle Form."
+          },
+          "step": 2
         },
         {
           "de": "Das bleibt unter uns.",
@@ -433,7 +780,12 @@
             "This is between us.",
             "That is between us.",
             "Keep this between us."
-          ]
+          ],
+          "tip": {
+            "en": "unter uns = between + object form.",
+            "de": "unter uns = between + Objektform."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -442,28 +794,52 @@
           "correct": [
             "Between you and me, the numbers are bad."
           ],
-          "why": "object case after a preposition"
+          "why": "object case after a preposition",
+          "tip": {
+            "en": "After between: which form?",
+            "de": "Nach between: welche Form?"
+          },
+          "step": 1,
+          "whyDe": "Objektform nach einer Präposition"
         },
         {
           "wrong": "Renaldo and her are executives.",
           "correct": [
             "Renaldo and she are executives."
           ],
-          "why": "subject case"
+          "why": "subject case",
+          "tip": {
+            "en": "Remove Renaldo: ... is an executive.",
+            "de": "Lass Renaldo weg: ... is an executive."
+          },
+          "step": 0,
+          "whyDe": "Subjektform"
         },
         {
           "wrong": "Me and Sam will present.",
           "correct": [
             "Sam and I will present."
           ],
-          "why": "subject case; yourself last"
+          "why": "subject case; yourself last",
+          "tip": {
+            "en": "Subject form – and who comes last?",
+            "de": "Subjektform – und wer kommt zuletzt?"
+          },
+          "step": 0,
+          "whyDe": "Subjektform; du selbst zuletzt"
         },
         {
           "wrong": "I and Tom wrote the report.",
           "correct": [
             "Tom and I wrote the report."
           ],
-          "why": "yourself last"
+          "why": "yourself last",
+          "tip": {
+            "en": "Who should come last?",
+            "de": "Wer sollte zuletzt kommen?"
+          },
+          "step": 0,
+          "whyDe": "du selbst zuletzt"
         }
       ],
       "choices": [
@@ -477,6 +853,15 @@
           "why": "subject of are -> subject case (She is ...)",
           "reasons": [
             "object case: after verbs and prepositions"
+          ],
+          "tip": {
+            "en": "Remove Renaldo: ... is an executive.",
+            "de": "Lass Renaldo weg: ... is an executive."
+          },
+          "step": 0,
+          "whyDe": "Subjekt von are -> Subjektform (She is ...)",
+          "reasonsDe": [
+            "Objektform: nach Verben und Präpositionen"
           ]
         },
         {
@@ -489,6 +874,15 @@
           "why": "after the preposition for -> object case",
           "reasons": [
             "subject case: subject of a verb"
+          ],
+          "tip": {
+            "en": "After for: which form?",
+            "de": "Nach for: welche Form?"
+          },
+          "step": 1,
+          "whyDe": "nach der Präposition for -> Objektform",
+          "reasonsDe": [
+            "Subjektform: Subjekt eines Verbs"
           ]
         },
         {
@@ -501,6 +895,15 @@
           "why": "subject case, yourself last",
           "reasons": [
             "object case and wrong order"
+          ],
+          "tip": {
+            "en": "Subject form, and yourself last.",
+            "de": "Subjektform, und du zuletzt."
+          },
+          "step": 0,
+          "whyDe": "Subjektform, du selbst zuletzt",
+          "reasonsDe": [
+            "Objektform und falsche Reihenfolge"
           ]
         }
       ]
@@ -509,6 +912,77 @@
       "id": "who-or-whom",
       "learnType": "compare",
       "name": "Who or whom?",
+      "intro": {
+        "en": "who and whom both mean wer / wen. who is the subject, whom the object. Answer the question with he or him – then you know.",
+        "de": "who und whom heißen beide wer / wen. who ist das Subjekt, whom das Objekt. Beantworte die Frage mit he oder him – dann weißt du es."
+      },
+      "build": {
+        "text": {
+          "en": "he -> who. him -> whom. Directly after a preposition always whom: to whom, with whom.",
+          "de": "he -> who. him -> whom. Direkt nach einer Präposition immer whom: to whom, with whom."
+        },
+        "example": "Whom did you call? (You called him.)"
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "The he / him test",
+            "de": "Der he / him-Test"
+          },
+          "text": {
+            "en": "Who signed? – He signed -> who. Whom did they choose? – They chose him -> whom.",
+            "de": "Who signed? – He signed -> who. Whom did they choose? – They chose him -> whom."
+          },
+          "example": "Who wrote this report?"
+        },
+        {
+          "title": {
+            "en": "After prepositions",
+            "de": "Nach Präpositionen"
+          },
+          "text": {
+            "en": "to whom, with whom, for whom. whom is formal; for the course test use it.",
+            "de": "to whom, with whom, for whom. whom ist förmlich; im Kurstest nimm es."
+          },
+          "example": "To whom should I send it?"
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "With whom did you negotiate?",
+          "mark": [
+            "With whom"
+          ],
+          "why": {
+            "en": "Directly after with -> whom.",
+            "de": "Direkt nach with -> whom."
+          }
+        },
+        "wrong": {
+          "sentence": "With who did you negotiate?",
+          "mark": [
+            "With who"
+          ],
+          "why": {
+            "en": "After a preposition, who is not possible.",
+            "de": "Nach einer Präposition geht who nicht."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "he -> who, him -> whom",
+          "de": "he -> who, him -> whom"
+        },
+        {
+          "en": "After a preposition: whom",
+          "de": "Nach einer Präposition: whom"
+        },
+        {
+          "en": "whom is formal – use it in the test.",
+          "de": "whom ist förmlich – im Test benutzen."
+        }
+      ],
       "use": "who is the subject form, whom the object form. Test: replace with he / him. he = who, him = whom. Directly after a preposition always whom: to whom, with whom, for whom.",
       "form": "Who called? (he called) / Whom did you call? (you called him) / To whom should I send it?",
       "note": "whom is formal. In everyday English Who do you trust? is normal and not wrong. For the course test (class exercise) use the formal rule: Whom do you trust with your data?",
@@ -553,7 +1027,12 @@
             "Who",
             "Whose"
           ],
-          "hint": "(who / whom - formal, for the course test)"
+          "hint": "(who / whom - formal, for the course test)",
+          "tip": {
+            "en": "Answer: We should invite him.",
+            "de": "Antwort: We should invite him."
+          },
+          "step": 0
         },
         {
           "sentence": "___ is going to lead the project?",
@@ -564,7 +1043,12 @@
             "Whom",
             "Whose"
           ],
-          "hint": "(who / whom)"
+          "hint": "(who / whom)",
+          "tip": {
+            "en": "Answer: He is going to lead it.",
+            "de": "Antwort: He is going to lead it."
+          },
+          "step": 0
         },
         {
           "sentence": "With ___ did you discuss the offer?",
@@ -575,7 +1059,12 @@
             "who",
             "whose"
           ],
-          "hint": "(who / whom)"
+          "hint": "(who / whom)",
+          "tip": {
+            "en": "Directly after with.",
+            "de": "Direkt nach with."
+          },
+          "step": 1
         },
         {
           "sentence": "___ did you meet at the fair?",
@@ -586,7 +1075,12 @@
             "Who's",
             "Whose"
           ],
-          "hint": "(who / whom - formal)"
+          "hint": "(who / whom - formal)",
+          "tip": {
+            "en": "Answer: I met him.",
+            "de": "Antwort: I met him."
+          },
+          "step": 0
         },
         {
           "sentence": "The person to ___ I spoke was very helpful.",
@@ -597,7 +1091,12 @@
             "who",
             "which"
           ],
-          "hint": "(who / whom)"
+          "hint": "(who / whom)",
+          "tip": {
+            "en": "Directly after to.",
+            "de": "Direkt nach to."
+          },
+          "step": 1
         },
         {
           "sentence": "___ wrote this report?",
@@ -608,7 +1107,12 @@
             "Whom",
             "Who's"
           ],
-          "hint": "(who / whom)"
+          "hint": "(who / whom)",
+          "tip": {
+            "en": "Answer: He wrote it.",
+            "de": "Antwort: He wrote it."
+          },
+          "step": 0
         },
         {
           "sentence": "Tell me with whom you work and for ___ you work.",
@@ -619,7 +1123,12 @@
             "who",
             "which"
           ],
-          "hint": "(who / whom)"
+          "hint": "(who / whom)",
+          "tip": {
+            "en": "Directly after for.",
+            "de": "Direkt nach for."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -629,7 +1138,12 @@
             "Who called?",
             "Who has called?",
             "Who rang?"
-          ]
+          ],
+          "tip": {
+            "en": "Answer: He called.",
+            "de": "Antwort: He called."
+          },
+          "step": 0
         },
         {
           "de": "Wen hast du eingeladen?",
@@ -638,7 +1152,12 @@
             "Whom have you invited?",
             "Who did you invite?",
             "Who have you invited?"
-          ]
+          ],
+          "tip": {
+            "en": "Answer: I invited him.",
+            "de": "Antwort: I invited him."
+          },
+          "step": 0
         },
         {
           "de": "Mit wem hast du gesprochen?",
@@ -649,7 +1168,12 @@
             "Who did you talk to?",
             "To whom did you speak?",
             "Who did you speak with?"
-          ]
+          ],
+          "tip": {
+            "en": "mit wem: preposition first.",
+            "de": "mit wem: Präposition zuerst."
+          },
+          "step": 1
         },
         {
           "de": "Für wen ist das?",
@@ -659,7 +1183,12 @@
             "Who's this for?",
             "For whom is that?",
             "Who is that for?"
-          ]
+          ],
+          "tip": {
+            "en": "für wen: preposition first.",
+            "de": "für wen: Präposition zuerst."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -668,21 +1197,39 @@
           "correct": [
             "Who is responsible for this?"
           ],
-          "why": "subject -> who"
+          "why": "subject -> who",
+          "tip": {
+            "en": "Answer: He is responsible.",
+            "de": "Antwort: He is responsible."
+          },
+          "step": 0,
+          "whyDe": "Subjekt -> who"
         },
         {
           "wrong": "With who did you negotiate?",
           "correct": [
             "With whom did you negotiate?"
           ],
-          "why": "directly after a preposition -> whom"
+          "why": "directly after a preposition -> whom",
+          "tip": {
+            "en": "Directly after with.",
+            "de": "Direkt nach with."
+          },
+          "step": 1,
+          "whyDe": "direkt nach einer Präposition -> whom"
         },
         {
           "wrong": "To who should I send the invoice?",
           "correct": [
             "To whom should I send the invoice?"
           ],
-          "why": "directly after a preposition -> whom"
+          "why": "directly after a preposition -> whom",
+          "tip": {
+            "en": "Directly after to.",
+            "de": "Direkt nach to."
+          },
+          "step": 1,
+          "whyDe": "direkt nach einer Präposition -> whom"
         }
       ],
       "choices": [
@@ -696,6 +1243,15 @@
           "why": "the CEO promoted him -> object -> whom (formal)",
           "reasons": [
             "subject form"
+          ],
+          "tip": {
+            "en": "Answer: The CEO promoted him.",
+            "de": "Antwort: The CEO promoted him."
+          },
+          "step": 0,
+          "whyDe": "the CEO promoted him -> Objekt -> whom (förmlich)",
+          "reasonsDe": [
+            "Subjektform"
           ]
         },
         {
@@ -708,6 +1264,15 @@
           "why": "he called -> subject -> who",
           "reasons": [
             "object form"
+          ],
+          "tip": {
+            "en": "Answer: He called the press.",
+            "de": "Antwort: He called the press."
+          },
+          "step": 0,
+          "whyDe": "he called -> Subjekt -> who",
+          "reasonsDe": [
+            "Objektform"
           ]
         }
       ]
@@ -716,6 +1281,88 @@
       "id": "reflexive-pronouns",
       "learnType": "rule",
       "name": "Reflexive pronouns",
+      "intro": {
+        "en": "myself, yourself, themselves: use them only when the subject and the object are the same person – or for emphasis. Not as a polite word for me.",
+        "de": "myself, yourself, themselves: nur wenn Subjekt und Objekt dieselbe Person sind – oder zur Betonung. Nicht als höfliches Wort für me."
+      },
+      "build": {
+        "text": {
+          "en": "Same person: She taught herself. Emphasis: The CEO herself called. Otherwise: me, him, us.",
+          "de": "Dieselbe Person: She taught herself. Betonung: The CEO herself called. Sonst: me, him, us."
+        },
+        "example": "He cut himself."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Same person",
+            "de": "Dieselbe Person"
+          },
+          "text": {
+            "en": "Subject and object are the same: He hurt himself. We enjoyed ourselves.",
+            "de": "Subjekt und Objekt sind gleich: He hurt himself. We enjoyed ourselves."
+          },
+          "example": "She taught herself Spanish."
+        },
+        {
+          "title": {
+            "en": "Emphasis",
+            "de": "Betonung"
+          },
+          "text": {
+            "en": "selbst = -self: I did it myself. The boss herself called.",
+            "de": "selbst = -self: I did it myself. The boss herself called."
+          },
+          "example": "The managers themselves agreed."
+        },
+        {
+          "title": {
+            "en": "Not a polite me",
+            "de": "Kein höfliches me"
+          },
+          "text": {
+            "en": "send it to Tom or me – not myself. theirselves and hisself do not exist.",
+            "de": "send it to Tom or me – nicht myself. theirselves und hisself gibt es nicht."
+          },
+          "example": "Contact Mr Ito or me."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Ask Tom or me.",
+          "mark": [
+            "me"
+          ],
+          "why": {
+            "en": "Different people -> object form.",
+            "de": "Verschiedene Personen -> Objektform."
+          }
+        },
+        "wrong": {
+          "sentence": "Ask Tom or myself.",
+          "mark": [
+            "myself"
+          ],
+          "why": {
+            "en": "myself only when I am also the subject.",
+            "de": "myself nur, wenn ich auch das Subjekt bin."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "-self: same person or emphasis",
+          "de": "-self: dieselbe Person oder Betonung"
+        },
+        {
+          "en": "Not instead of me: Tom or me",
+          "de": "Nicht statt me: Tom or me"
+        },
+        {
+          "en": "themselves, himself – not theirselves",
+          "de": "themselves, himself – nicht theirselves"
+        }
+      ],
       "use": "Use a reflexive pronoun only when subject and object are the same person, or for emphasis. Never use it as a polite replacement for me.",
       "form": "same person: She taught herself Spanish. / emphasis: The CEO herself called. / not: to Anwar, Tom and myself -> to Anwar, Tom and me",
       "examples": [
@@ -746,7 +1393,12 @@
             "him",
             "hisself"
           ],
-          "hint": "(he)"
+          "hint": "(he)",
+          "tip": {
+            "en": "He and the object are the same person.",
+            "de": "He und das Objekt sind dieselbe Person."
+          },
+          "step": 0
         },
         {
           "sentence": "Please send the forms to Ms Lee or ___.",
@@ -757,7 +1409,12 @@
             "myself",
             "I"
           ],
-          "hint": "(I / me / myself)"
+          "hint": "(I / me / myself)",
+          "tip": {
+            "en": "Different person from the subject.",
+            "de": "Eine andere Person als das Subjekt."
+          },
+          "step": 2
         },
         {
           "sentence": "The managers ___ admitted the mistake.",
@@ -768,7 +1425,12 @@
             "theirselves",
             "them"
           ],
-          "hint": "(emphasis)"
+          "hint": "(emphasis)",
+          "tip": {
+            "en": "Emphasis: the managers – nobody else.",
+            "de": "Betonung: die Manager – niemand sonst."
+          },
+          "step": 1
         },
         {
           "sentence": "Did you build the website ___?",
@@ -780,7 +1442,12 @@
             "you",
             "your"
           ],
-          "hint": "(you)"
+          "hint": "(you)",
+          "tip": {
+            "en": "Same person as you.",
+            "de": "Dieselbe Person wie you."
+          },
+          "step": 0
         },
         {
           "sentence": "Contact Mr Ito or ___ if you have questions.",
@@ -791,7 +1458,12 @@
             "myself",
             "I"
           ],
-          "hint": "(I / me / myself)"
+          "hint": "(I / me / myself)",
+          "tip": {
+            "en": "Different person – not the subject.",
+            "de": "Andere Person – nicht das Subjekt."
+          },
+          "step": 2
         },
         {
           "sentence": "The machine switches ___ off at night.",
@@ -802,7 +1474,12 @@
             "it",
             "its"
           ],
-          "hint": "(it)"
+          "hint": "(it)",
+          "tip": {
+            "en": "The machine does it to the machine.",
+            "de": "Die Maschine macht es mit sich selbst."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -813,7 +1490,12 @@
             "He has hurt himself.",
             "He's hurt himself.",
             "He injured himself."
-          ]
+          ],
+          "tip": {
+            "en": "sich = same person as er.",
+            "de": "sich = dieselbe Person wie er."
+          },
+          "step": 0
         },
         {
           "de": "Ich habe es selbst gemacht.",
@@ -822,14 +1504,24 @@
             "I made it myself.",
             "I have done it myself.",
             "I've done it myself."
-          ]
+          ],
+          "tip": {
+            "en": "selbst = emphasis.",
+            "de": "selbst = Betonung."
+          },
+          "step": 1
         },
         {
           "de": "Schick es an Anna oder mich.",
           "answer": [
             "Send it to Anna or me.",
             "Send it to Anna or to me."
-          ]
+          ],
+          "tip": {
+            "en": "mich here is not the subject.",
+            "de": "mich ist hier nicht das Subjekt."
+          },
+          "step": 2
         },
         {
           "de": "Die Chefin selbst hat angerufen.",
@@ -837,7 +1529,12 @@
             "The boss herself called.",
             "The boss herself phoned.",
             "The manager herself called."
-          ]
+          ],
+          "tip": {
+            "en": "selbst = emphasis on the boss.",
+            "de": "selbst = Betonung auf der Chefin."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -846,28 +1543,52 @@
           "correct": [
             "Please send the file to Anwar, Tom and me."
           ],
-          "why": "reflexive only for the same person"
+          "why": "reflexive only for the same person",
+          "tip": {
+            "en": "Am I the subject here?",
+            "de": "Bin ich hier das Subjekt?"
+          },
+          "step": 2,
+          "whyDe": "Reflexiv nur bei derselben Person"
         },
         {
           "wrong": "My colleague and myself will attend.",
           "correct": [
             "My colleague and I will attend."
           ],
-          "why": "subject case, not reflexive"
+          "why": "subject case, not reflexive",
+          "tip": {
+            "en": "It is the subject of will attend.",
+            "de": "Es ist das Subjekt von will attend."
+          },
+          "step": 2,
+          "whyDe": "Subjektform, nicht reflexiv"
         },
         {
           "wrong": "If you have questions, ask Tom or myself.",
           "correct": [
             "If you have questions, ask Tom or me."
           ],
-          "why": "object case, not reflexive"
+          "why": "object case, not reflexive",
+          "tip": {
+            "en": "Am I the subject here?",
+            "de": "Bin ich hier das Subjekt?"
+          },
+          "step": 2,
+          "whyDe": "Objektform, nicht reflexiv"
         },
         {
           "wrong": "They did it theirselves.",
           "correct": [
             "They did it themselves."
           ],
-          "why": "theirselves does not exist"
+          "why": "theirselves does not exist",
+          "tip": {
+            "en": "This word does not exist.",
+            "de": "Dieses Wort gibt es nicht."
+          },
+          "step": 2,
+          "whyDe": "theirselves gibt es nicht"
         }
       ]
     },
@@ -875,6 +1596,99 @@
       "id": "pronoun-agreement",
       "learnType": "rule",
       "name": "Pronoun agreement and clear reference",
+      "intro": {
+        "en": "A pronoun must match the noun it stands for: singular with singular, plural with plural. And it must be clear which noun you mean.",
+        "de": "Ein Pronomen muss zum Nomen passen, für das es steht: Singular zu Singular, Plural zu Plural. Und es muss klar sein, welches Nomen gemeint ist."
+      },
+      "build": {
+        "text": {
+          "en": "each, everyone, a person -> he or she (or they). Companies, teams as a unit -> it / its. neither ... nor: verb follows the nearer subject.",
+          "de": "each, everyone, a person -> he or she (oder they). Firmen, Teams als Einheit -> it / its. neither ... nor: Verb richtet sich nach dem näheren Subjekt."
+        },
+        "example": "Each department has its budget."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Singular words",
+            "de": "Wörter im Singular"
+          },
+          "text": {
+            "en": "each, everyone, someone, a customer are singular: its, his or her.",
+            "de": "each, everyone, someone, a customer sind Singular: its, his or her."
+          },
+          "example": "Each of the groups has its room."
+        },
+        {
+          "title": {
+            "en": "Companies and teams",
+            "de": "Firmen und Teams"
+          },
+          "text": {
+            "en": "A company is it / its. A team acting as one unit: its.",
+            "de": "Eine Firma ist it / its. Ein Team als Einheit: its."
+          },
+          "example": "Siemens announced its strategy."
+        },
+        {
+          "title": {
+            "en": "neither ... nor",
+            "de": "neither ... nor"
+          },
+          "text": {
+            "en": "The verb agrees with the subject closer to it.",
+            "de": "Das Verb richtet sich nach dem Subjekt, das näher steht."
+          },
+          "example": "Neither the CEO nor the managers were told."
+        },
+        {
+          "title": {
+            "en": "Be clear and consistent",
+            "de": "Klar und einheitlich"
+          },
+          "text": {
+            "en": "Don't switch between their and he. If he could mean two people, name the person.",
+            "de": "Nicht zwischen their und he wechseln. Kann he zwei Personen meinen, nenn die Person."
+          },
+          "example": "The manager was late."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Siemens announced its strategy.",
+          "mark": [
+            "its"
+          ],
+          "why": {
+            "en": "A company is it.",
+            "de": "Eine Firma ist it."
+          }
+        },
+        "wrong": {
+          "sentence": "Siemens announced their strategy.",
+          "mark": [
+            "their"
+          ],
+          "why": {
+            "en": "In the course test, a company is singular: its.",
+            "de": "Im Kurstest ist eine Firma Singular: its."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "each / everyone -> singular",
+          "de": "each / everyone -> Singular"
+        },
+        {
+          "en": "Company, team as unit -> it / its",
+          "de": "Firma, Team als Einheit -> it / its"
+        },
+        {
+          "en": "neither ... nor: nearer subject decides",
+          "de": "neither ... nor: näheres Subjekt entscheidet"
+        }
+      ],
       "use": "A pronoun agrees with the noun it refers to (its antecedent) in number and person, and it must point clearly to one antecedent.",
       "form": "singular: a person, each, everyone, someone, anyone, no one, either, neither -> he or she (or singular they). each of + plural -> its. collective noun as a unit -> it / its. companies -> it / its. neither ... nor: verb agrees with the nearer subject.",
       "note": "Singular they is widely accepted today - but be consistent: he or she ... he or she, or they ... they. For the course test: a team acting as one unit -> its (their occurs in informal BrE).",
@@ -910,7 +1724,12 @@
             "their",
             "it's"
           ],
-          "hint": "(its / their)"
+          "hint": "(its / their)",
+          "tip": {
+            "en": "Each of ... is singular.",
+            "de": "Each of ... ist Singular."
+          },
+          "step": 0
         },
         {
           "sentence": "The audit team presented ___ findings to the board.",
@@ -921,7 +1740,12 @@
             "their",
             "it's"
           ],
-          "hint": "(its / their - the team as one unit)"
+          "hint": "(its / their - the team as one unit)",
+          "tip": {
+            "en": "The team acts as one unit.",
+            "de": "Das Team handelt als Einheit."
+          },
+          "step": 1
         },
         {
           "sentence": "Neither the manager nor the employees ___ happy with the plan.",
@@ -932,7 +1756,12 @@
             "was",
             "is"
           ],
-          "hint": "(was / were)"
+          "hint": "(was / were)",
+          "tip": {
+            "en": "Which subject is closer to the verb?",
+            "de": "Welches Subjekt steht näher am Verb?"
+          },
+          "step": 2
         },
         {
           "sentence": "Neither the employees nor the manager ___ happy with the plan.",
@@ -943,7 +1772,12 @@
             "were",
             "are"
           ],
-          "hint": "(was / were)"
+          "hint": "(was / were)",
+          "tip": {
+            "en": "Which subject is closer to the verb?",
+            "de": "Welches Subjekt steht näher am Verb?"
+          },
+          "step": 2
         },
         {
           "sentence": "Our supplier has increased ___ prices.",
@@ -954,7 +1788,12 @@
             "their",
             "it's"
           ],
-          "hint": "(its / their)"
+          "hint": "(its / their)",
+          "tip": {
+            "en": "A supplier company = it.",
+            "de": "Eine Lieferfirma = it."
+          },
+          "step": 1
         },
         {
           "sentence": "Everyone should bring ___ own laptop.",
@@ -965,7 +1804,12 @@
           "options": [
             "its",
             "they"
-          ]
+          ],
+          "tip": {
+            "en": "Everyone is singular – two forms work.",
+            "de": "Everyone ist Singular – zwei Formen gehen."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -974,7 +1818,12 @@
           "answer": [
             "Each department has its own budget.",
             "Every department has its own budget."
-          ]
+          ],
+          "tip": {
+            "en": "Jede = each, singular.",
+            "de": "Jede = each, Singular."
+          },
+          "step": 0
         },
         {
           "de": "Die Firma hat ihren Sitz in Wien.",
@@ -982,7 +1831,12 @@
             "The company has its headquarters in Vienna.",
             "The company has its head office in Vienna.",
             "The company is based in Vienna."
-          ]
+          ],
+          "tip": {
+            "en": "Die Firma = it.",
+            "de": "Die Firma = it."
+          },
+          "step": 1
         },
         {
           "de": "Weder Tom noch ich wussten es.",
@@ -990,7 +1844,12 @@
             "Neither Tom nor I knew.",
             "Neither Tom nor I knew it.",
             "Neither Tom nor I knew about it."
-          ]
+          ],
+          "tip": {
+            "en": "Which subject is closer to the verb?",
+            "de": "Welches Subjekt steht näher am Verb?"
+          },
+          "step": 2
         },
         {
           "de": "Jeder hat seine Meinung.",
@@ -1000,7 +1859,12 @@
             "Everyone has their own opinion.",
             "Everybody has their opinion.",
             "Everyone has his or her own opinion."
-          ]
+          ],
+          "tip": {
+            "en": "Jeder = everyone, singular.",
+            "de": "Jeder = everyone, Singular."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -1009,14 +1873,26 @@
           "correct": [
             "Each group has its meeting on Monday."
           ],
-          "why": "each = singular"
+          "why": "each = singular",
+          "tip": {
+            "en": "Each group is singular.",
+            "de": "Each group ist Singular."
+          },
+          "step": 0,
+          "whyDe": "each = Singular"
         },
         {
           "wrong": "The team sent us their choice.",
           "correct": [
             "The team sent us its choice."
           ],
-          "why": "team as one unit (course test)"
+          "why": "team as one unit (course test)",
+          "tip": {
+            "en": "The team as one unit.",
+            "de": "Das Team als Einheit."
+          },
+          "step": 1,
+          "whyDe": "Team als Einheit (Kurstest)"
         },
         {
           "wrong": "A customer should check their invoice before he pays.",
@@ -1025,7 +1901,13 @@
             "A customer should check their invoice before they pay."
           ],
           "why": "be consistent",
-          "task": "Use a consistent form."
+          "task": "Use a consistent form.",
+          "tip": {
+            "en": "their and he don't match.",
+            "de": "their und he passen nicht zusammen."
+          },
+          "step": 3,
+          "whyDe": "einheitlich bleiben"
         },
         {
           "wrong": "When the CEO met the manager, he was late.",
@@ -1034,21 +1916,39 @@
             "When the CEO met the manager, the CEO was late."
           ],
           "why": "unclear reference: name the person",
-          "task": "Make the reference clear."
+          "task": "Make the reference clear.",
+          "tip": {
+            "en": "Who was late – the CEO or the manager?",
+            "de": "Wer war zu spät – der CEO oder der Manager?"
+          },
+          "step": 3,
+          "whyDe": "unklarer Bezug: Person nennen"
         },
         {
           "wrong": "Siemens announced their new strategy yesterday.",
           "correct": [
             "Siemens announced its new strategy yesterday."
           ],
-          "why": "companies are normally it"
+          "why": "companies are normally it",
+          "tip": {
+            "en": "Siemens is a company.",
+            "de": "Siemens ist eine Firma."
+          },
+          "step": 1,
+          "whyDe": "Firmen sind normalerweise it"
         },
         {
           "wrong": "Neither the CEO nor the managers was informed.",
           "correct": [
             "Neither the CEO nor the managers were informed."
           ],
-          "why": "neither ... nor: verb agrees with the nearer subject"
+          "why": "neither ... nor: verb agrees with the nearer subject",
+          "tip": {
+            "en": "Which subject is closer to the verb?",
+            "de": "Welches Subjekt steht näher am Verb?"
+          },
+          "step": 2,
+          "whyDe": "neither ... nor: Verb richtet sich nach dem näheren Subjekt"
         }
       ]
     },
@@ -1056,6 +1956,99 @@
       "id": "possessive-s",
       "learnType": "form",
       "name": "Possessive nouns: 's or '?",
+      "intro": {
+        "en": "The apostrophe shows who something belongs to: the manager's report. Where it goes depends on the plural: manager's or managers'.",
+        "de": "Der Apostroph zeigt, wem etwas gehört: the manager's report. Wo er steht, hängt vom Plural ab: manager's oder managers'."
+      },
+      "build": {
+        "text": {
+          "en": "Singular + 's. Plural in -s + '. Irregular plural + 's (children's). Time: two weeks' notice.",
+          "de": "Singular + 's. Plural auf -s + '. Unregelmäßiger Plural + 's (children's). Zeit: two weeks' notice."
+        },
+        "example": "the company's profits / the shareholders' meeting"
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "One or many?",
+            "de": "Einer oder viele?"
+          },
+          "text": {
+            "en": "One manager: manager's. Many managers: managers'.",
+            "de": "Ein Manager: manager's. Viele Manager: managers'."
+          },
+          "example": "the managers' offices"
+        },
+        {
+          "title": {
+            "en": "Irregular plurals",
+            "de": "Unregelmäßiger Plural"
+          },
+          "text": {
+            "en": "No -s at the end: add 's – children's, people's, women's.",
+            "de": "Kein -s am Ende: 's anhängen – children's, people's, women's."
+          },
+          "example": "The children's department"
+        },
+        {
+          "title": {
+            "en": "Time and pairs",
+            "de": "Zeit und Paare"
+          },
+          "text": {
+            "en": "a day's work, three months' rent. Shared: Anna and Ben's flat.",
+            "de": "a day's work, three months' rent. Gemeinsam: Anna and Ben's flat."
+          },
+          "example": "two weeks' notice"
+        },
+        {
+          "title": {
+            "en": "Things: of",
+            "de": "Dinge: of"
+          },
+          "text": {
+            "en": "For things use of: the door of the office, not the office's door.",
+            "de": "Für Dinge nimm of: the door of the office, nicht the office's door."
+          },
+          "example": "the end of the year"
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "the children's toys",
+          "mark": [
+            "children's"
+          ],
+          "why": {
+            "en": "Irregular plural + 's.",
+            "de": "Unregelmäßiger Plural + 's."
+          }
+        },
+        "wrong": {
+          "sentence": "the childrens' toys",
+          "mark": [
+            "childrens'"
+          ],
+          "why": {
+            "en": "children is already plural – just add 's.",
+            "de": "children ist schon Plural – nur 's anhängen."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "One: manager's. Many: managers'.",
+          "de": "Einer: manager's. Viele: managers'."
+        },
+        {
+          "en": "Irregular plural: children's, people's",
+          "de": "Unregelmäßiger Plural: children's, people's"
+        },
+        {
+          "en": "Things: the door of the office",
+          "de": "Dinge: the door of the office"
+        }
+      ],
       "use": "The apostrophe shows that something belongs to someone. 's is typical for people, organisations, animals, places and time. For things, use an of-phrase.",
       "form": "singular + 's: the manager's report / plural in -s + ': the managers' offices / irregular plural + 's: children's, people's / names in -s: Williams's or Williams' / compounds: my brother-in-law's office / joint: Tom and Jerry's company / separate: Tom's and Jerry's cars / time: a day's work, two weeks' notice",
       "note": "Things: the door of the office, the end of the year (not the office's door). For people and groups 's is more natural: the public's concerns.",
@@ -1095,7 +2088,12 @@
             "companys",
             "companies'"
           ],
-          "hint": "(the policy of the company)"
+          "hint": "(the policy of the company)",
+          "tip": {
+            "en": "One company.",
+            "de": "Eine Firma."
+          },
+          "step": 0
         },
         {
           "sentence": "the ___ offices",
@@ -1106,7 +2104,12 @@
             "managers",
             "manager's"
           ],
-          "hint": "(the offices of the managers)"
+          "hint": "(the offices of the managers)",
+          "tip": {
+            "en": "Many managers.",
+            "de": "Viele Manager."
+          },
+          "step": 0
         },
         {
           "sentence": "the ___ opinions",
@@ -1117,7 +2120,12 @@
             "peoples'",
             "peoples"
           ],
-          "hint": "(the opinions of the people)"
+          "hint": "(the opinions of the people)",
+          "tip": {
+            "en": "people is already plural.",
+            "de": "people ist schon Plural."
+          },
+          "step": 1
         },
         {
           "sentence": "I need two ___ notice.",
@@ -1128,7 +2136,12 @@
             "weeks",
             "week's"
           ],
-          "hint": "(a notice of two weeks)"
+          "hint": "(a notice of two weeks)",
+          "tip": {
+            "en": "Two weeks – plural in -s.",
+            "de": "Zwei Wochen – Plural auf -s."
+          },
+          "step": 2
         },
         {
           "sentence": "This is my ___ office.",
@@ -1139,7 +2152,12 @@
             "brothers-in-law",
             "brother's-in-law"
           ],
-          "hint": "(the office of my brother-in-law)"
+          "hint": "(the office of my brother-in-law)",
+          "tip": {
+            "en": "The 's goes at the very end.",
+            "de": "Das 's kommt ganz ans Ende."
+          },
+          "step": 0
         },
         {
           "sentence": "The ___ toilets are on the left.",
@@ -1150,7 +2168,12 @@
             "womens'",
             "womens"
           ],
-          "hint": "(the toilets for women)"
+          "hint": "(the toilets for women)",
+          "tip": {
+            "en": "women is already plural.",
+            "de": "women ist schon Plural."
+          },
+          "step": 1
         },
         {
           "sentence": "Anna and ___ flat is near the station.",
@@ -1161,7 +2184,12 @@
             "Bens",
             "Ben"
           ],
-          "hint": "(one flat that belongs to both)"
+          "hint": "(one flat that belongs to both)",
+          "tip": {
+            "en": "One flat for both: 's only once, at the end.",
+            "de": "Eine Wohnung für beide: 's nur einmal, am Ende."
+          },
+          "step": 2
         },
         {
           "sentence": "It was a good ___ work.",
@@ -1172,7 +2200,12 @@
             "days",
             "days'"
           ],
-          "hint": "(the work of one day)"
+          "hint": "(the work of one day)",
+          "tip": {
+            "en": "One day.",
+            "de": "Ein Tag."
+          },
+          "step": 2
         },
         {
           "sentence": "Ms ___ shares are worth more than ours.",
@@ -1184,7 +2217,12 @@
             "Williams",
             "William's"
           ],
-          "hint": "(the shares of Ms Williams)"
+          "hint": "(the shares of Ms Williams)",
+          "tip": {
+            "en": "A name ending in -s: two forms work.",
+            "de": "Ein Name auf -s: zwei Formen gehen."
+          },
+          "step": 0
         },
         {
           "sentence": "Her targets are not the same as our ___.",
@@ -1195,7 +2233,12 @@
             "CEOs",
             "CEOs'"
           ],
-          "hint": "(the targets of our CEO)"
+          "hint": "(the targets of our CEO)",
+          "tip": {
+            "en": "One CEO.",
+            "de": "Ein CEO."
+          },
+          "step": 0
         },
         {
           "sentence": "We still owe three ___ rent.",
@@ -1206,7 +2249,12 @@
             "months",
             "month's"
           ],
-          "hint": "(the rent for three months)"
+          "hint": "(the rent for three months)",
+          "tip": {
+            "en": "Three months – plural in -s.",
+            "de": "Drei Monate – Plural auf -s."
+          },
+          "step": 2
         },
         {
           "sentence": "Many products are rated by ___ reviews.",
@@ -1217,7 +2265,12 @@
             "online shopper's",
             "online shoppers"
           ],
-          "hint": "(the reviews of online shoppers)"
+          "hint": "(the reviews of online shoppers)",
+          "tip": {
+            "en": "Many shoppers.",
+            "de": "Viele Käufer."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -1229,7 +2282,12 @@
             "This is my boss's office.",
             "That is my boss' office.",
             "This is my boss' office."
-          ]
+          ],
+          "tip": {
+            "en": "One boss: ends in -s, add 's.",
+            "de": "Eine Chefin: endet auf -s, 's anhängen."
+          },
+          "step": 0
         },
         {
           "de": "Die Meinungen der Kunden sind wichtig.",
@@ -1237,7 +2295,12 @@
             "The customers' opinions are important.",
             "Customers' opinions are important.",
             "The opinions of the customers are important."
-          ]
+          ],
+          "tip": {
+            "en": "Many customers.",
+            "de": "Viele Kunden."
+          },
+          "step": 0
         },
         {
           "de": "Der Gewinn der Firma ist gestiegen.",
@@ -1247,14 +2310,24 @@
             "The company's profit has increased.",
             "The company's profits have risen.",
             "The company's profit increased."
-          ]
+          ],
+          "tip": {
+            "en": "One company.",
+            "de": "Eine Firma."
+          },
+          "step": 0
         },
         {
           "de": "Das Spielzeug der Kinder liegt überall.",
           "answer": [
             "The children's toys are everywhere.",
             "The children's toys are lying everywhere."
-          ]
+          ],
+          "tip": {
+            "en": "children is irregular.",
+            "de": "children ist unregelmäßig."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -1263,7 +2336,13 @@
           "correct": [
             "the children's toys"
           ],
-          "why": "irregular plural + 's"
+          "why": "irregular plural + 's",
+          "tip": {
+            "en": "children is already plural.",
+            "de": "children ist schon Plural."
+          },
+          "step": 1,
+          "whyDe": "unregelmäßiger Plural + 's"
         },
         {
           "wrong": "the concerns of the public",
@@ -1271,21 +2350,39 @@
             "the public's concerns"
           ],
           "why": "'s for people / groups (more natural)",
-          "task": "Rewrite with 's."
+          "task": "Rewrite with 's.",
+          "tip": {
+            "en": "The public is a group of people.",
+            "de": "The public ist eine Gruppe von Menschen."
+          },
+          "step": 3,
+          "whyDe": "'s bei Personen / Gruppen (natürlicher)"
         },
         {
           "wrong": "the office's door",
           "correct": [
             "the door of the office"
           ],
-          "why": "things: of-phrase"
+          "why": "things: of-phrase",
+          "tip": {
+            "en": "An office is a thing.",
+            "de": "Ein Büro ist ein Ding."
+          },
+          "step": 3,
+          "whyDe": "Dinge: of-Ausdruck"
         },
         {
           "wrong": "All the employee's cars are in the garage.",
           "correct": [
             "All the employees' cars are in the garage."
           ],
-          "why": "plural in -s + '"
+          "why": "plural in -s + '",
+          "tip": {
+            "en": "All = many employees.",
+            "de": "All = viele Mitarbeiter."
+          },
+          "step": 0,
+          "whyDe": "Plural auf -s + '"
         }
       ]
     },
@@ -1293,6 +2390,88 @@
       "id": "apostrophe-traps",
       "learnType": "compare",
       "name": "it's or its? who's or whose? Plurals",
+      "intro": {
+        "en": "it's or its, who's or whose? The apostrophe means a letter is missing – it is a short form, not a possessive. Plurals never get one.",
+        "de": "it's oder its, who's oder whose? Der Apostroph heißt: Hier fehlt ein Buchstabe – eine Kurzform, kein Besitz. Plurale bekommen nie einen."
+      },
+      "build": {
+        "text": {
+          "en": "it's = it is / it has, its = belonging to it. who's = who is, whose = belonging to whom. Plurals: CEOs, KPIs.",
+          "de": "it's = it is / it has, its = gehört zu it. who's = who is, whose = wem gehört. Plural: CEOs, KPIs."
+        },
+        "example": "It's late. / The firm changed its name."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "The long-form test",
+            "de": "Der Langform-Test"
+          },
+          "text": {
+            "en": "Say it is / who is / you are. If the sentence still works, use the apostrophe.",
+            "de": "Sag it is / who is / you are. Funktioniert der Satz noch, nimm den Apostroph."
+          },
+          "example": "It's been a difficult year."
+        },
+        {
+          "title": {
+            "en": "Possessives: no apostrophe",
+            "de": "Besitz: kein Apostroph"
+          },
+          "text": {
+            "en": "its, whose, your, their show belonging – never an apostrophe.",
+            "de": "its, whose, your, their zeigen Besitz – nie ein Apostroph."
+          },
+          "example": "Whose laptop is this?"
+        },
+        {
+          "title": {
+            "en": "Plurals: no apostrophe",
+            "de": "Plural: kein Apostroph"
+          },
+          "text": {
+            "en": "CEOs, PDFs, the 1990s – just -s.",
+            "de": "CEOs, PDFs, the 1990s – nur -s."
+          },
+          "example": "We need three new KPIs."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "The company announced its results.",
+          "mark": [
+            "its"
+          ],
+          "why": {
+            "en": "Belonging to it -> its.",
+            "de": "Gehört zu it -> its."
+          }
+        },
+        "wrong": {
+          "sentence": "The company announced it's results.",
+          "mark": [
+            "it's"
+          ],
+          "why": {
+            "en": "it is results makes no sense.",
+            "de": "it is results ergibt keinen Sinn."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Apostrophe = short form (it is, who is)",
+          "de": "Apostroph = Kurzform (it is, who is)"
+        },
+        {
+          "en": "its, whose, your, their – no apostrophe",
+          "de": "its, whose, your, their – kein Apostroph"
+        },
+        {
+          "en": "Plurals: CEOs, KPIs – no apostrophe",
+          "de": "Plural: CEOs, KPIs – kein Apostroph"
+        }
+      ],
       "use": "Contractions have an apostrophe (it's = it is / it has). Possessive pronouns never do (its, whose, your, their). Plural forms never take an apostrophe.",
       "form": "it's = it is / it has; its = belonging to it / who's = who is / who has; whose = belonging to whom / you're = you are; your = belonging to you / they're = they are; their = belonging to them; there = place / there is / plurals: CEOs, PDFs, KPIs, the 1990s",
       "note": "Test: replace with it is / it has. If the sentence still works, write it's.",
@@ -1341,7 +2520,12 @@
             "it's",
             "its'"
           ],
-          "hint": "(its / it's)"
+          "hint": "(its / it's)",
+          "tip": {
+            "en": "Try it is results – does it work?",
+            "de": "Probier it is results – geht das?"
+          },
+          "step": 1
         },
         {
           "sentence": "___ laptop is this? It was left in the meeting room.",
@@ -1352,7 +2536,12 @@
             "Who's",
             "Whos"
           ],
-          "hint": "(who's / whose)"
+          "hint": "(who's / whose)",
+          "tip": {
+            "en": "Try who is laptop – does it work?",
+            "de": "Probier who is laptop – geht das?"
+          },
+          "step": 1
         },
         {
           "sentence": "___ been a difficult year for the industry.",
@@ -1363,7 +2552,12 @@
             "Its",
             "Its'"
           ],
-          "hint": "(its / it's)"
+          "hint": "(its / it's)",
+          "tip": {
+            "en": "Try it has been – does it work?",
+            "de": "Probier it has been – geht das?"
+          },
+          "step": 0
         },
         {
           "sentence": "___ in charge of the new project?",
@@ -1374,7 +2568,12 @@
             "Whose",
             "Whos"
           ],
-          "hint": "(who's / whose)"
+          "hint": "(who's / whose)",
+          "tip": {
+            "en": "Try who is in charge – does it work?",
+            "de": "Probier who is in charge – geht das?"
+          },
+          "step": 0
         },
         {
           "sentence": "I think ___ late for the train.",
@@ -1385,7 +2584,12 @@
             "their",
             "there"
           ],
-          "hint": "(they're / their / there)"
+          "hint": "(they're / their / there)",
+          "tip": {
+            "en": "they are late?",
+            "de": "they are late?"
+          },
+          "step": 0
         },
         {
           "sentence": "Please send me ___ address.",
@@ -1396,7 +2600,12 @@
             "you're",
             "yours"
           ],
-          "hint": "(your / you're)"
+          "hint": "(your / you're)",
+          "tip": {
+            "en": "Belonging to you.",
+            "de": "Gehört dir."
+          },
+          "step": 1
         },
         {
           "sentence": "We need three new ___ for the dashboard.",
@@ -1407,7 +2616,12 @@
             "KPI's",
             "KPIs'"
           ],
-          "hint": "(plural of KPI)"
+          "hint": "(plural of KPI)",
+          "tip": {
+            "en": "A plural.",
+            "de": "Ein Plural."
+          },
+          "step": 2
         }
       ],
       "translate": [
@@ -1416,28 +2630,48 @@
           "answer": [
             "It's too late.",
             "It is too late."
-          ]
+          ],
+          "tip": {
+            "en": "Es ist = short form.",
+            "de": "Es ist = Kurzform."
+          },
+          "step": 0
         },
         {
           "de": "Wessen Idee war das?",
           "answer": [
             "Whose idea was that?",
             "Whose idea was it?"
-          ]
+          ],
+          "tip": {
+            "en": "Wessen = belonging to whom.",
+            "de": "Wessen = wem gehört."
+          },
+          "step": 1
         },
         {
           "de": "Die Firma hat ihren Namen geändert.",
           "answer": [
             "The company has changed its name.",
             "The company changed its name."
-          ]
+          ],
+          "tip": {
+            "en": "ihren Namen = belonging to it.",
+            "de": "ihren Namen = gehört zu it."
+          },
+          "step": 1
         },
         {
           "de": "Sie sind dort drüben.",
           "answer": [
             "They're over there.",
             "They are over there."
-          ]
+          ],
+          "tip": {
+            "en": "Sie sind = short form of they are.",
+            "de": "Sie sind = Kurzform von they are."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -1446,35 +2680,65 @@
           "correct": [
             "The company announced its results."
           ],
-          "why": "its = belonging to it"
+          "why": "its = belonging to it",
+          "tip": {
+            "en": "it is results?",
+            "de": "it is results?"
+          },
+          "step": 0,
+          "whyDe": "its = gehört zu it"
         },
         {
           "wrong": "Our CEO's are attending the summit.",
           "correct": [
             "Our CEOs are attending the summit."
           ],
-          "why": "no apostrophe for plurals"
+          "why": "no apostrophe for plurals",
+          "tip": {
+            "en": "Plural or possessive?",
+            "de": "Plural oder Besitz?"
+          },
+          "step": 2,
+          "whyDe": "kein Apostroph beim Plural"
         },
         {
           "wrong": "The company's CEO's are attending the summit.",
           "correct": [
             "The company's CEOs are attending the summit."
           ],
-          "why": "no apostrophe for plurals"
+          "why": "no apostrophe for plurals",
+          "tip": {
+            "en": "The second CEO's is a plural.",
+            "de": "Das zweite CEO's ist ein Plural."
+          },
+          "step": 2,
+          "whyDe": "kein Apostroph beim Plural"
         },
         {
           "wrong": "Who's car is parked outside?",
           "correct": [
             "Whose car is parked outside?"
           ],
-          "why": "whose = belonging to whom"
+          "why": "whose = belonging to whom",
+          "tip": {
+            "en": "who is car?",
+            "de": "who is car?"
+          },
+          "step": 0,
+          "whyDe": "whose = wem gehört"
         },
         {
           "wrong": "Their going to call us tomorrow.",
           "correct": [
             "They're going to call us tomorrow."
           ],
-          "why": "they're = they are"
+          "why": "they're = they are",
+          "tip": {
+            "en": "Their going – who are going?",
+            "de": "Their going – wer geht?"
+          },
+          "step": 0,
+          "whyDe": "they're = they are"
         }
       ],
       "choices": [
@@ -1488,6 +2752,15 @@
           "why": "belonging to it -> its",
           "reasons": [
             "it is / it has -> it's"
+          ],
+          "tip": {
+            "en": "it is appeal?",
+            "de": "it is appeal?"
+          },
+          "step": 0,
+          "whyDe": "gehört zu it -> its",
+          "reasonsDe": [
+            "it is / it has -> it's"
           ]
         },
         {
@@ -1500,6 +2773,15 @@
           "why": "who is -> who's",
           "reasons": [
             "belonging to whom -> whose"
+          ],
+          "tip": {
+            "en": "Is it who is the person?",
+            "de": "Heißt es who is the person?"
+          },
+          "step": 0,
+          "whyDe": "who is -> who's",
+          "reasonsDe": [
+            "gehört zu wem -> whose"
           ]
         },
         {
@@ -1512,6 +2794,15 @@
           "why": "you are -> you're",
           "reasons": [
             "belonging to you -> your"
+          ],
+          "tip": {
+            "en": "Is it you are going?",
+            "de": "Heißt es you are going?"
+          },
+          "step": 0,
+          "whyDe": "you are -> you're",
+          "reasonsDe": [
+            "gehört dir -> your"
           ]
         }
       ]

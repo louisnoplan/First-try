@@ -26,7 +26,7 @@ const optionClass = (state: 'open' | 'chosen' | 'correct' | 'wrong' | 'dim') => 
 };
 
 /** Eine Antwortliste. Vor dem Auflösen kann die Auswahl noch geändert werden (nur bei zwei Listen). */
-function OptionList({
+export function OptionList({
   label,
   options,
   correctIndex,

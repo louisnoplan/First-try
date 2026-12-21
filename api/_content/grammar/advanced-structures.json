@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "advanced-structures",
-  "version": 2,
+  "version": 3,
   "title": "Advanced Structures (C1)",
   "language": "Englisch",
   "topics": [
@@ -9,6 +9,88 @@
       "id": "inversion",
       "learnType": "rule",
       "name": "Inversion after negative adverbials",
+      "intro": {
+        "en": "In formal English, a negative word at the start – Never, Rarely, Not only – is followed by question word order: Never have I seen ... It sounds strong and emphatic.",
+        "de": "Im formellen Englisch folgt auf ein verneinendes Wort am Satzanfang – Never, Rarely, Not only – die Frage-Wortstellung: Never have I seen ... Das klingt stark und betont."
+      },
+      "build": {
+        "text": {
+          "en": "Opener + auxiliary (do / does / did, have, be, can ...) + subject + verb. Never have I seen ... Rarely do we ... Not only did she ...",
+          "de": "Einleitung + Hilfsverb (do / does / did, have, be, can ...) + Subjekt + Verb. Never have I seen ... Rarely do we ... Not only did she ..."
+        },
+        "example": "Never have I seen such a beautiful sunset."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Question word order",
+            "de": "Frage-Wortstellung"
+          },
+          "text": {
+            "en": "After the opener, the auxiliary comes before the subject. No auxiliary? Add do / does / did.",
+            "de": "Nach der Einleitung steht das Hilfsverb vor dem Subjekt. Kein Hilfsverb? do / does / did einfügen."
+          },
+          "example": "Rarely do we get complaints about delivery."
+        },
+        {
+          "title": {
+            "en": "Fixed pairs",
+            "de": "Feste Paare"
+          },
+          "text": {
+            "en": "Hardly / Scarcely ... when. No sooner ... than. Not only ... but also.",
+            "de": "Hardly / Scarcely ... when. No sooner ... than. Not only ... but also."
+          },
+          "example": "Not only did she win, but she also broke the record."
+        },
+        {
+          "title": {
+            "en": "Only then, only when",
+            "de": "Only then, only when"
+          },
+          "text": {
+            "en": "Only then did I ... With Only when + clause, the inversion comes in the main clause. Without the opener at the start: normal order.",
+            "de": "Only then did I ... Bei Only when + Satz steht die Inversion im Hauptsatz. Ohne Einleitung am Anfang: normale Stellung."
+          },
+          "example": "Only when I read the letter did I understand."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Rarely do we eat out during the week.",
+          "mark": [
+            "do we eat"
+          ],
+          "why": {
+            "en": "Rarely first -> do + subject + verb.",
+            "de": "Rarely zuerst -> do + Subjekt + Verb."
+          }
+        },
+        "wrong": {
+          "sentence": "Never I have seen such a mess.",
+          "mark": [
+            "I have"
+          ],
+          "why": {
+            "en": "The auxiliary must come before the subject.",
+            "de": "Das Hilfsverb muss vor dem Subjekt stehen."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Negative opener + auxiliary + subject",
+          "de": "Verneinende Einleitung + Hilfsverb + Subjekt"
+        },
+        {
+          "en": "No auxiliary? do / does / did",
+          "de": "Kein Hilfsverb? do / does / did"
+        },
+        {
+          "en": "Hardly ... when, No sooner ... than",
+          "de": "Hardly ... when, No sooner ... than"
+        }
+      ],
       "use": "In formal English, a negative or limiting expression at the start of a sentence is followed by question word order (auxiliary + subject). It adds emphasis. Typical openers: never, rarely, seldom, hardly ... when, no sooner ... than, not only ... but also, under no circumstances, only then / only when, little.",
       "form": "Opener + auxiliary (do / does / did, have, be, can ...) + subject + verb. Never have I seen ... Not only did she ... but she also ... Hardly had we arrived when ... No sooner had we arrived than ...",
       "note": "Without the opener at the start there is no inversion: I have never seen ... = Never have I seen ... Inversion is formal; in everyday speech the normal word order is more common.",
@@ -52,7 +134,12 @@
             "I have",
             "had I"
           ],
-          "hint": "(Hilfsverb, present perfect)"
+          "hint": "(Hilfsverb, present perfect)",
+          "tip": {
+            "en": "Auxiliary of the present perfect, before I.",
+            "de": "Hilfsverb des present perfect, vor I."
+          },
+          "step": 0
         },
         {
           "sentence": "Rarely ___ he arrive on time.",
@@ -63,7 +150,12 @@
             "he does",
             "is"
           ],
-          "hint": "(Hilfsverb, present)"
+          "hint": "(Hilfsverb, present)",
+          "tip": {
+            "en": "Present, he: which helping verb?",
+            "de": "Gegenwart, he: welches Hilfsverb?"
+          },
+          "step": 0
         },
         {
           "sentence": "Not only ___ he forget the meeting, but he also lost the files.",
@@ -74,7 +166,12 @@
             "he did",
             "has"
           ],
-          "hint": "(Hilfsverb, past)"
+          "hint": "(Hilfsverb, past)",
+          "tip": {
+            "en": "Past: which helping verb?",
+            "de": "Vergangenheit: welches Hilfsverb?"
+          },
+          "step": 0
         },
         {
           "sentence": "No sooner had the film started ___ the lights went on.",
@@ -85,7 +182,12 @@
             "when",
             "then"
           ],
-          "hint": "(No sooner ...)"
+          "hint": "(No sooner ...)",
+          "tip": {
+            "en": "Fixed pair with No sooner.",
+            "de": "Festes Paar mit No sooner."
+          },
+          "step": 1
         },
         {
           "sentence": "Hardly had I closed the door ___ someone knocked.",
@@ -96,7 +198,12 @@
             "than",
             "then"
           ],
-          "hint": "(Hardly ...)"
+          "hint": "(Hardly ...)",
+          "tip": {
+            "en": "Fixed pair with Hardly.",
+            "de": "Festes Paar mit Hardly."
+          },
+          "step": 1
         },
         {
           "sentence": "Under no circumstances ___ you open this door.",
@@ -108,7 +215,12 @@
             "you should",
             "you must"
           ],
-          "hint": "(should / must)"
+          "hint": "(should / must)",
+          "tip": {
+            "en": "A modal before you.",
+            "de": "Ein Modalverb vor you."
+          },
+          "step": 0
         },
         {
           "sentence": "Little ___ they know what was waiting for them.",
@@ -119,7 +231,12 @@
             "they did",
             "do"
           ],
-          "hint": "(Hilfsverb, past)"
+          "hint": "(Hilfsverb, past)",
+          "tip": {
+            "en": "Past: which helping verb?",
+            "de": "Vergangenheit: welches Hilfsverb?"
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -133,7 +250,12 @@
             "I've never laughed so much.",
             "I have never laughed so hard.",
             "I've never laughed so hard."
-          ]
+          ],
+          "tip": {
+            "en": "Never + have + I.",
+            "de": "Never + have + I."
+          },
+          "step": 0
         },
         {
           "de": "Selten sieht man so etwas.",
@@ -146,7 +268,12 @@
             "You rarely see something like that.",
             "You rarely see anything like that.",
             "One rarely sees something like that."
-          ]
+          ],
+          "tip": {
+            "en": "Rarely + does + one.",
+            "de": "Rarely + does + one."
+          },
+          "step": 0
         },
         {
           "de": "Kaum waren wir zu Hause, fing es an zu regnen.",
@@ -159,7 +286,12 @@
             "No sooner had we got home than it started raining.",
             "Scarcely had we got home when it started to rain.",
             "Hardly had we got home when it began to rain."
-          ]
+          ],
+          "tip": {
+            "en": "Hardly + had + we ... when.",
+            "de": "Hardly + had + we ... when."
+          },
+          "step": 1
         },
         {
           "de": "Erst dann verstand ich das Problem.",
@@ -167,7 +299,12 @@
             "Only then did I understand the problem.",
             "Only then did I realise the problem.",
             "Only then did I realize the problem."
-          ]
+          ],
+          "tip": {
+            "en": "Only then + did + I.",
+            "de": "Only then + did + I."
+          },
+          "step": 2
         }
       ],
       "fixes": [
@@ -176,21 +313,39 @@
           "correct": [
             "Never have I seen such a mess."
           ],
-          "why": "Never at the start -> auxiliary + subject"
+          "why": "Never at the start -> auxiliary + subject",
+          "tip": {
+            "en": "Auxiliary before or after the subject?",
+            "de": "Hilfsverb vor oder nach dem Subjekt?"
+          },
+          "step": 0,
+          "whyDe": "Never am Anfang -> Hilfsverb + Subjekt"
         },
         {
           "wrong": "Not only she speaks French, but she also speaks Arabic.",
           "correct": [
             "Not only does she speak French, but she also speaks Arabic."
           ],
-          "why": "Not only at the start -> does + subject + infinitive"
+          "why": "Not only at the start -> does + subject + infinitive",
+          "tip": {
+            "en": "Not only first – no auxiliary?",
+            "de": "Not only zuerst – kein Hilfsverb?"
+          },
+          "step": 0,
+          "whyDe": "Not only am Anfang -> does + Subjekt + Infinitiv"
         },
         {
           "wrong": "No sooner had we left when it started to snow.",
           "correct": [
             "No sooner had we left than it started to snow."
           ],
-          "why": "no sooner ... than"
+          "why": "no sooner ... than",
+          "tip": {
+            "en": "Which word goes with No sooner?",
+            "de": "Welches Wort gehört zu No sooner?"
+          },
+          "step": 1,
+          "whyDe": "no sooner ... than"
         },
         {
           "wrong": "Rarely we eat out during the week.",
@@ -198,7 +353,13 @@
             "Rarely do we eat out during the week.",
             "We rarely eat out during the week."
           ],
-          "why": "Rarely at the start -> do + subject"
+          "why": "Rarely at the start -> do + subject",
+          "tip": {
+            "en": "Rarely first – no auxiliary?",
+            "de": "Rarely zuerst – kein Hilfsverb?"
+          },
+          "step": 0,
+          "whyDe": "Rarely am Anfang -> do + Subjekt"
         }
       ]
     },
@@ -206,6 +367,88 @@
       "id": "cleft-sentences",
       "learnType": "rule",
       "name": "Cleft sentences: It is ... that / What ... is",
+      "intro": {
+        "en": "A cleft sentence splits one statement in two to put one part in focus: It was Anna who found the mistake. What I need is a holiday. Useful to correct or stress something.",
+        "de": "Ein Spaltsatz teilt eine Aussage in zwei, um einen Teil hervorzuheben: It was Anna who found the mistake. What I need is a holiday. Praktisch, um etwas zu korrigieren oder zu betonen."
+      },
+      "build": {
+        "text": {
+          "en": "It + be + focus + that / who + rest. What + subject + verb + be + focus. Also: All I want is ..., The reason why ... is ...",
+          "de": "It + be + Fokus + that / who + Rest. What + Subjekt + Verb + be + Fokus. Auch: All I want is ..., The reason why ... is ..."
+        },
+        "example": "It was Anna who found the mistake, not Ben."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "It-cleft",
+            "de": "It-Spaltsatz"
+          },
+          "text": {
+            "en": "It is / It was + focus + who (people) or that (anything) + rest. After it, be is always singular.",
+            "de": "It is / It was + Fokus + who (Personen) oder that (alles) + Rest. Nach it steht be immer im Singular."
+          },
+          "example": "It's the price that worries me."
+        },
+        {
+          "title": {
+            "en": "What-cleft",
+            "de": "What-Spaltsatz"
+          },
+          "text": {
+            "en": "What + clause + is / was + focus. No extra it. What ... did was + infinitive.",
+            "de": "What + Satz + is / was + Fokus. Kein zusätzliches it. What ... did was + Infinitiv."
+          },
+          "example": "What I need is a long holiday."
+        },
+        {
+          "title": {
+            "en": "The verb after who",
+            "de": "Das Verb nach who"
+          },
+          "text": {
+            "en": "In the who / that part, the verb agrees with the focus: It is the managers who are ...",
+            "de": "Im who / that-Teil richtet sich das Verb nach dem Fokus: It is the managers who are ..."
+          },
+          "example": "It is the managers who are responsible."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "What I need is a coffee.",
+          "mark": [
+            "What I need is"
+          ],
+          "why": {
+            "en": "What + clause + is + focus.",
+            "de": "What + Satz + is + Fokus."
+          }
+        },
+        "wrong": {
+          "sentence": "It was Paul which broke the window.",
+          "mark": [
+            "which"
+          ],
+          "why": {
+            "en": "A person -> who or that.",
+            "de": "Eine Person -> who oder that."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "It is / was + focus + who / that ...",
+          "de": "It is / was + Fokus + who / that ..."
+        },
+        {
+          "en": "What + clause + is + focus",
+          "de": "What + Satz + is + Fokus"
+        },
+        {
+          "en": "After it: singular be",
+          "de": "Nach it: be im Singular"
+        }
+      ],
       "use": "A cleft sentence splits one statement into two parts to put the focus on one piece of information: It was Anna who found the mistake. What I need is a holiday. It is used to correct, contrast or emphasise.",
       "form": "It + be + focus + that / who + rest of the sentence. What + subject + verb + be + focus. The thing (that) / The reason (why) / All (that) + clause + be + focus.",
       "note": "In an It-cleft, who is for people and that for anything. In a What-cleft the verb is normally singular: What we need is more staff.",
@@ -250,7 +493,12 @@
             "which",
             "what"
           ],
-          "hint": "(who / that)"
+          "hint": "(who / that)",
+          "tip": {
+            "en": "A person is the focus.",
+            "de": "Eine Person steht im Fokus."
+          },
+          "step": 0
         },
         {
           "sentence": "___ I really like about this city is the food.",
@@ -261,7 +509,12 @@
             "That",
             "Which"
           ],
-          "hint": "(What-cleft)"
+          "hint": "(What-cleft)",
+          "tip": {
+            "en": "A cleft about things you like.",
+            "de": "Ein Spaltsatz über Dinge, die man mag."
+          },
+          "step": 1
         },
         {
           "sentence": "It ___ in 2019 that we first met.",
@@ -272,7 +525,12 @@
             "is",
             "were"
           ],
-          "hint": "(be, past)"
+          "hint": "(be, past)",
+          "tip": {
+            "en": "Past, after it.",
+            "de": "Vergangenheit, nach it."
+          },
+          "step": 0
         },
         {
           "sentence": "What she did ___ call the manager.",
@@ -283,7 +541,12 @@
             "did",
             "is to"
           ],
-          "hint": "(be, past)"
+          "hint": "(be, past)",
+          "tip": {
+            "en": "Past form of be.",
+            "de": "Vergangenheitsform von be."
+          },
+          "step": 1
         },
         {
           "sentence": "It is the managers who ___ responsible for safety.",
@@ -294,7 +557,12 @@
             "is",
             "be"
           ],
-          "hint": "(is / are)"
+          "hint": "(is / are)",
+          "tip": {
+            "en": "Agrees with the managers.",
+            "de": "Passt zu the managers."
+          },
+          "step": 2
         },
         {
           "sentence": "___ I want is some peace and quiet.",
@@ -306,7 +574,12 @@
             "That",
             "Which"
           ],
-          "hint": "(alles, was)"
+          "hint": "(alles, was)",
+          "tip": {
+            "en": "alles, was ...",
+            "de": "alles, was ..."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -320,7 +593,12 @@
             "It is the noise that bothers me.",
             "It's the noise that annoys me.",
             "It is the noise that annoys me."
-          ]
+          ],
+          "tip": {
+            "en": "Was mich stört -> What-cleft.",
+            "de": "Was mich stört -> What-Spaltsatz."
+          },
+          "step": 1
         },
         {
           "de": "Es war Tom, der angerufen hat.",
@@ -329,21 +607,36 @@
             "It was Tom that called.",
             "It was Tom who phoned.",
             "It was Tom who rang."
-          ]
+          ],
+          "tip": {
+            "en": "Person in focus.",
+            "de": "Person im Fokus."
+          },
+          "step": 0
         },
         {
           "de": "Was wir brauchen, ist mehr Zeit.",
           "answer": [
             "What we need is more time.",
             "All we need is more time."
-          ]
+          ],
+          "tip": {
+            "en": "Was wir brauchen -> What-cleft.",
+            "de": "Was wir brauchen -> What-Spaltsatz."
+          },
+          "step": 1
         },
         {
           "de": "Es war im Juni, dass wir umgezogen sind.",
           "answer": [
             "It was in June that we moved.",
             "It was in June that we moved house."
-          ]
+          ],
+          "tip": {
+            "en": "Time in focus, past.",
+            "de": "Zeit im Fokus, Vergangenheit."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -353,28 +646,52 @@
             "It was Paul who broke the window.",
             "It was Paul that broke the window."
           ],
-          "why": "person -> who / that"
+          "why": "person -> who / that",
+          "tip": {
+            "en": "A person – which word?",
+            "de": "Eine Person – welches Wort?"
+          },
+          "step": 0,
+          "whyDe": "Person -> who / that"
         },
         {
           "wrong": "What I need it is a coffee.",
           "correct": [
             "What I need is a coffee."
           ],
-          "why": "What-cleft: no extra it"
+          "why": "What-cleft: no extra it",
+          "tip": {
+            "en": "One word too many?",
+            "de": "Ein Wort zu viel?"
+          },
+          "step": 1,
+          "whyDe": "What-Spaltsatz: kein zusätzliches it"
         },
         {
           "wrong": "That I like most is the beach.",
           "correct": [
             "What I like most is the beach."
           ],
-          "why": "What-cleft starts with What"
+          "why": "What-cleft starts with What",
+          "tip": {
+            "en": "How does this cleft start?",
+            "de": "Wie beginnt dieser Spaltsatz?"
+          },
+          "step": 1,
+          "whyDe": "What-Spaltsatz beginnt mit What"
         },
         {
           "wrong": "It were the students who complained.",
           "correct": [
             "It was the students who complained."
           ],
-          "why": "It is / It was - always singular after it"
+          "why": "It is / It was - always singular after it",
+          "tip": {
+            "en": "After it: singular or plural?",
+            "de": "Nach it: Singular oder Plural?"
+          },
+          "step": 0,
+          "whyDe": "nach it immer Singular"
         }
       ]
     },
@@ -382,6 +699,88 @@
       "id": "participle-clauses",
       "learnType": "rule",
       "name": "Participle clauses",
+      "intro": {
+        "en": "A participle clause shortens a sentence and sounds more formal: Walking home, I met Tom. -ing = active, past participle = passive, Having + participle = before.",
+        "de": "Ein Partizipialsatz verkürzt einen Satz und klingt formeller: Walking home, I met Tom. -ing = aktiv, Partizip = passiv, Having + Partizip = vorher."
+      },
+      "build": {
+        "text": {
+          "en": "-ing (active, same time). Past participle (passive). Having + past participle (earlier action). Negative: Not + participle. Also after a noun: the man sitting next to me.",
+          "de": "-ing (aktiv, gleichzeitig). Partizip (passiv). Having + Partizip (frühere Handlung). Verneint: Not + Partizip. Auch nach einem Nomen: the man sitting next to me."
+        },
+        "example": "Built in 1890, the station is now a museum."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Active or passive?",
+            "de": "Aktiv oder passiv?"
+          },
+          "text": {
+            "en": "The subject does it -> -ing. It is done to the subject -> past participle.",
+            "de": "Das Subjekt tut es -> -ing. Es wird mit dem Subjekt gemacht -> Partizip."
+          },
+          "example": "Walking along the beach, we found a bottle."
+        },
+        {
+          "title": {
+            "en": "Earlier action",
+            "de": "Frühere Handlung"
+          },
+          "text": {
+            "en": "One thing finished before the next: Having + past participle. Negative: Not + participle.",
+            "de": "Eine Sache vor der nächsten erledigt: Having + Partizip. Verneint: Not + Partizip."
+          },
+          "example": "Having finished her work, she went for a run."
+        },
+        {
+          "title": {
+            "en": "Same subject!",
+            "de": "Gleiches Subjekt!"
+          },
+          "text": {
+            "en": "The participle's subject must be the main clause's subject. Walking home, the rain started is wrong – the rain wasn't walking.",
+            "de": "Das Subjekt des Partizips muss das des Hauptsatzes sein. Walking home, the rain started ist falsch – der Regen ging nicht."
+          },
+          "example": "Walking home, I got caught in the rain."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Written in 1850, the book is still popular.",
+          "mark": [
+            "Written"
+          ],
+          "why": {
+            "en": "The book was written -> past participle.",
+            "de": "Das Buch wurde geschrieben -> Partizip."
+          }
+        },
+        "wrong": {
+          "sentence": "Walking to work, the rain started.",
+          "mark": [
+            "the rain started"
+          ],
+          "why": {
+            "en": "The rain wasn't walking – same subject needed.",
+            "de": "Der Regen ging nicht – gleiches Subjekt nötig."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "-ing = active; past participle = passive",
+          "de": "-ing = aktiv; Partizip = passiv"
+        },
+        {
+          "en": "Having + participle = earlier action",
+          "de": "Having + Partizip = frühere Handlung"
+        },
+        {
+          "en": "Same subject as the main clause",
+          "de": "Gleiches Subjekt wie der Hauptsatz"
+        }
+      ],
       "use": "A participle clause shortens a clause and makes a text more formal and compact. Present participle (-ing) = active / at the same time; past participle (-ed / 3rd form) = passive; having + past participle = one action before another. The subject of the participle must be the subject of the main clause.",
       "form": "-ing + rest, main clause (Walking home, I met Tom). Past participle + rest, main clause (Built in 1890, the house ...). Having + past participle, main clause (Having finished, she left). Also after a noun: the man sitting next to me, a car made in Japan.",
       "note": "Dangling participle: Walking home, the rain started is wrong - the rain was not walking. Write Walking home, I got caught in the rain.",
@@ -425,7 +824,12 @@
             "Opened",
             "Open"
           ],
-          "hint": "(open, active)"
+          "hint": "(open, active)",
+          "tip": {
+            "en": "She did it – active.",
+            "de": "Sie hat es getan – aktiv."
+          },
+          "step": 0
         },
         {
           "sentence": "___ in 1920, the bridge needs repairs.",
@@ -436,7 +840,12 @@
             "Building",
             "Having built"
           ],
-          "hint": "(build, passive)"
+          "hint": "(build, passive)",
+          "tip": {
+            "en": "Something was done to the bridge – passive.",
+            "de": "Mit der Brücke wurde etwas gemacht – passiv."
+          },
+          "step": 0
         },
         {
           "sentence": "___ the e-mail, he called his boss.",
@@ -447,7 +856,12 @@
             "Read",
             "Had read"
           ],
-          "hint": "(read, earlier action)"
+          "hint": "(read, earlier action)",
+          "tip": {
+            "en": "One action before the other.",
+            "de": "Eine Handlung vor der anderen."
+          },
+          "step": 1
         },
         {
           "sentence": "___ knowing anyone at the party, I left early.",
@@ -458,7 +872,12 @@
             "No",
             "Don't"
           ],
-          "hint": "(Verneinung)"
+          "hint": "(Verneinung)",
+          "tip": {
+            "en": "The negative of a participle.",
+            "de": "Die Verneinung eines Partizips."
+          },
+          "step": 1
         },
         {
           "sentence": "The man ___ to the manager is my uncle.",
@@ -469,7 +888,12 @@
             "talked",
             "talks"
           ],
-          "hint": "(talk, active)"
+          "hint": "(talk, active)",
+          "tip": {
+            "en": "The man is doing it – active.",
+            "de": "Der Mann tut es – aktiv."
+          },
+          "step": 0
         },
         {
           "sentence": "The documents ___ yesterday have disappeared.",
@@ -480,7 +904,12 @@
             "delivering",
             "deliver"
           ],
-          "hint": "(deliver, passive)"
+          "hint": "(deliver, passive)",
+          "tip": {
+            "en": "Something was done to the documents – passive.",
+            "de": "Mit den Dokumenten wurde etwas gemacht – passiv."
+          },
+          "step": 0
         },
         {
           "sentence": "___ by the noise, the baby started to cry.",
@@ -491,7 +920,12 @@
             "Waking",
             "Woke"
           ],
-          "hint": "(wake, passive)"
+          "hint": "(wake, passive)",
+          "tip": {
+            "en": "The noise did it to the baby – passive, irregular.",
+            "de": "Der Lärm hat es mit dem Baby gemacht – passiv, unregelmäßig."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -504,7 +938,12 @@
             "After eating, he went to sleep.",
             "After he had eaten, he went to bed.",
             "After he had eaten, he went to sleep."
-          ]
+          ],
+          "tip": {
+            "en": "nachdem -> Having + participle.",
+            "de": "nachdem -> Having + Partizip."
+          },
+          "step": 1
         },
         {
           "de": "Die Frau, die am Fenster steht, ist meine Chefin.",
@@ -514,7 +953,12 @@
             "The woman who is standing at the window is my boss.",
             "The woman who is standing by the window is my boss.",
             "The woman standing at the window is my manager."
-          ]
+          ],
+          "tip": {
+            "en": "die steht -> -ing after the noun.",
+            "de": "die steht -> -ing nach dem Nomen."
+          },
+          "step": 0
         },
         {
           "de": "Da ich müde war, ging ich früh nach Hause.",
@@ -524,7 +968,12 @@
             "As I was tired, I went home early.",
             "Because I was tired, I went home early.",
             "Since I was tired, I went home early."
-          ]
+          ],
+          "tip": {
+            "en": "Da ich müde war -> Being ...",
+            "de": "Da ich müde war -> Being ..."
+          },
+          "step": 0
         },
         {
           "de": "Das Haus, das 1900 gebaut wurde, steht leer.",
@@ -535,7 +984,12 @@
             "The house which was built in 1900 is empty.",
             "The house that was built in 1900 is empty.",
             "The house built in 1900 stands empty."
-          ]
+          ],
+          "tip": {
+            "en": "gebaut wurde -> participle after the noun.",
+            "de": "gebaut wurde -> Partizip nach dem Nomen."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -546,28 +1000,52 @@
             "While I was walking to work, the rain started.",
             "As I was walking to work, the rain started."
           ],
-          "why": "the subject of the participle must be the subject of the main clause"
+          "why": "the subject of the participle must be the subject of the main clause",
+          "tip": {
+            "en": "Who was walking?",
+            "de": "Wer ist gegangen?"
+          },
+          "step": 2,
+          "whyDe": "Subjekt des Partizips = Subjekt des Hauptsatzes"
         },
         {
           "wrong": "Wrote in 1850, the book is still popular.",
           "correct": [
             "Written in 1850, the book is still popular."
           ],
-          "why": "passive -> past participle"
+          "why": "passive -> past participle",
+          "tip": {
+            "en": "Active or passive? Which form?",
+            "de": "Aktiv oder passiv? Welche Form?"
+          },
+          "step": 0,
+          "whyDe": "passiv -> Partizip"
         },
         {
           "wrong": "Having finish the test, she handed it in.",
           "correct": [
             "Having finished the test, she handed it in."
           ],
-          "why": "having + past participle"
+          "why": "having + past participle",
+          "tip": {
+            "en": "Having + which form?",
+            "de": "Having + welche Form?"
+          },
+          "step": 1,
+          "whyDe": "having + Partizip"
         },
         {
           "wrong": "Don't knowing the answer, I said nothing.",
           "correct": [
             "Not knowing the answer, I said nothing."
           ],
-          "why": "negative participle: not + -ing"
+          "why": "negative participle: not + -ing",
+          "tip": {
+            "en": "How do you make a participle negative?",
+            "de": "Wie verneint man ein Partizip?"
+          },
+          "step": 1,
+          "whyDe": "verneintes Partizip: not + -ing"
         }
       ]
     }

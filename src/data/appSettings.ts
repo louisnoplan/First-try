@@ -11,6 +11,7 @@ export const APP_SETTINGS: {
   reminderTime: string;
   reminderEndpoint: string;
   autoLoadedPacks: string[];
+  grammarExplainDe: boolean;
 } = {
   /** Abfragen pro Lernrunde */
   sessionSize: 20,
@@ -26,6 +27,8 @@ export const APP_SETTINGS: {
   reminderEndpoint: '',
   /** Vokabel-Pakete der Bibliothek, die schon einmal automatisch geladen wurden (danach nie wieder ungefragt) */
   autoLoadedPacks: [],
+  /** Grammatik: Erklärungen, Tipps und Begründungen auf Deutsch statt Englisch (Beispielsätze bleiben Englisch) */
+  grammarExplainDe: false,
 };
 
 export type AppSettingKey = keyof typeof APP_SETTINGS;

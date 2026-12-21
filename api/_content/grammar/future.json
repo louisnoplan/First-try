@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "future",
-  "version": 2,
+  "version": 3,
   "title": "Future",
   "language": "Englisch",
   "topics": [
@@ -9,6 +9,88 @@
       "id": "will-future",
       "learnType": "form",
       "name": "The will future",
+      "intro": {
+        "en": "German often uses the present for the future: Ich bin nächste Woche weg. English cannot – the verb itself must show the future. will is the most common way.",
+        "de": "Deutsch nimmt für die Zukunft oft das Präsens: Ich bin nächste Woche weg. Englisch geht das nicht – das Verb selbst muss die Zukunft zeigen. will ist der häufigste Weg."
+      },
+      "build": {
+        "text": {
+          "en": "will + base form, for all persons. Negative: won't. Question: Will you ...? Offers: Shall I / we ...?",
+          "de": "will + Grundform, für alle Personen. Verneinung: won't. Frage: Will you ...? Angebote: Shall I / we ...?"
+        },
+        "example": "I'll send you the figures tonight."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "The verb shows the future",
+            "de": "Das Verb zeigt die Zukunft"
+          },
+          "text": {
+            "en": "next week alone is not enough: I will be out of the office next week.",
+            "de": "next week allein reicht nicht: I will be out of the office next week."
+          },
+          "example": "I'll be in Berlin tomorrow."
+        },
+        {
+          "title": {
+            "en": "When will?",
+            "de": "Wann will?"
+          },
+          "text": {
+            "en": "Predictions and opinions, decisions made right now, promises, offers.",
+            "de": "Vorhersagen und Meinungen, spontane Entscheidungen, Versprechen, Angebote."
+          },
+          "example": "The phone's ringing – I'll get it!"
+        },
+        {
+          "title": {
+            "en": "Form",
+            "de": "Form"
+          },
+          "text": {
+            "en": "will + base form without to. No -s: She will have, not will has.",
+            "de": "will + Grundform ohne to. Kein -s: She will have, nicht will has."
+          },
+          "example": "I will call you later."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I will be out of the office next week.",
+          "mark": [
+            "will be"
+          ],
+          "why": {
+            "en": "The verb shows the future.",
+            "de": "Das Verb zeigt die Zukunft."
+          }
+        },
+        "wrong": {
+          "sentence": "I am out of the office next week.",
+          "mark": [
+            "am"
+          ],
+          "why": {
+            "en": "German Präsens logic – English needs a future form.",
+            "de": "Deutsche Präsens-Logik – Englisch braucht eine Zukunftsform."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "The verb must show the future.",
+          "de": "Das Verb muss die Zukunft zeigen."
+        },
+        {
+          "en": "will: prediction, decision now, promise, offer",
+          "de": "will: Vorhersage, spontane Entscheidung, Versprechen, Angebot"
+        },
+        {
+          "en": "will + base form – no to, no -s",
+          "de": "will + Grundform – kein to, kein -s"
+        }
+      ],
       "use": "In English the verb itself must show the future - a time word like next week is not enough. will is by far the most common future form: predictions and guesses, spontaneous decisions, promises, threats and offers, future facts.",
       "form": "will + infinitive (all persons) / negative: will not (won't) / question: Will you ...? / offers and suggestions (mainly BrE): Shall I / we ...?",
       "note": "Do not translate the German Präsens mechanically as present simple when it describes the future: Ich bin nächste Woche nicht da = I will be out of the office next week.",
@@ -46,7 +128,12 @@
             "am",
             "be"
           ],
-          "hint": "(be - future)"
+          "hint": "(be - future)",
+          "tip": {
+            "en": "next week – the verb must show the future.",
+            "de": "next week – das Verb muss die Zukunft zeigen."
+          },
+          "step": 0
         },
         {
           "sentence": "Don't worry, I ___ tell anyone.",
@@ -58,7 +145,12 @@
             "don't",
             "am not going"
           ],
-          "hint": "(promise, negative)"
+          "hint": "(promise, negative)",
+          "tip": {
+            "en": "A promise, negative.",
+            "de": "Ein Versprechen, verneint."
+          },
+          "step": 1
         },
         {
           "sentence": "The phone is ringing. - I ___ get it!",
@@ -70,7 +162,12 @@
             "am going to",
             "am getting"
           ],
-          "hint": "(spontaneous decision)"
+          "hint": "(spontaneous decision)",
+          "tip": {
+            "en": "Decided right now.",
+            "de": "Gerade eben entschieden."
+          },
+          "step": 1
         },
         {
           "sentence": "___ we meet at ten tomorrow?",
@@ -81,7 +178,12 @@
             "Will",
             "Do"
           ],
-          "hint": "(suggestion, BrE)"
+          "hint": "(suggestion, BrE)",
+          "tip": {
+            "en": "A suggestion with we (BrE).",
+            "de": "Ein Vorschlag mit we (BrE)."
+          },
+          "step": 1
         },
         {
           "sentence": "I think prices ___ next year.",
@@ -93,7 +195,12 @@
             "rise",
             "are rising"
           ],
-          "hint": "(rise - opinion)"
+          "hint": "(rise - opinion)",
+          "tip": {
+            "en": "I think = opinion about the future.",
+            "de": "I think = Meinung über die Zukunft."
+          },
+          "step": 1
         },
         {
           "sentence": "I'm sure you ___ the job.",
@@ -105,7 +212,12 @@
             "get",
             "are getting"
           ],
-          "hint": "(get - prediction)"
+          "hint": "(get - prediction)",
+          "tip": {
+            "en": "I'm sure = prediction.",
+            "de": "I'm sure = Vorhersage."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -116,7 +228,12 @@
             "I won't be in the office tomorrow.",
             "I'll be out of the office tomorrow.",
             "I will be out of the office tomorrow."
-          ]
+          ],
+          "tip": {
+            "en": "morgen – future form needed. Negative.",
+            "de": "morgen – Zukunftsform nötig. Verneint."
+          },
+          "step": 0
         },
         {
           "de": "Ich rufe dich morgen an, versprochen.",
@@ -125,7 +242,12 @@
             "I will call you tomorrow, I promise.",
             "I'll phone you tomorrow, I promise.",
             "I'll ring you tomorrow, I promise."
-          ]
+          ],
+          "tip": {
+            "en": "versprochen = promise.",
+            "de": "versprochen = Versprechen."
+          },
+          "step": 1
         },
         {
           "de": "Soll ich dir helfen?",
@@ -133,14 +255,24 @@
             "Shall I help you?",
             "Should I help you?",
             "Do you want me to help you?"
-          ]
+          ],
+          "tip": {
+            "en": "Soll ich ...? = an offer.",
+            "de": "Soll ich ...? = ein Angebot."
+          },
+          "step": 1
         },
         {
           "de": "Ich glaube, es wird funktionieren.",
           "answer": [
             "I think it will work.",
             "I think it'll work."
-          ]
+          ],
+          "tip": {
+            "en": "Ich glaube = opinion.",
+            "de": "Ich glaube = Meinung."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -149,28 +281,52 @@
           "correct": [
             "I will be out of the office next week."
           ],
-          "why": "future -> will future (not Präsens logic)"
+          "why": "future -> will future (not Präsens logic)",
+          "tip": {
+            "en": "next week – does the verb show the future?",
+            "de": "next week – zeigt das Verb die Zukunft?"
+          },
+          "step": 0,
+          "whyDe": "Zukunft -> will future (nicht Präsens-Logik)"
         },
         {
           "wrong": "Wait, I'm going to help you!",
           "correct": [
             "Wait, I'll help you!"
           ],
-          "why": "spontaneous decision -> will"
+          "why": "spontaneous decision -> will",
+          "tip": {
+            "en": "Wait – decided right now.",
+            "de": "Wait – gerade entschieden."
+          },
+          "step": 1,
+          "whyDe": "spontane Entscheidung -> will"
         },
         {
           "wrong": "She will has the results tomorrow.",
           "correct": [
             "She will have the results tomorrow."
           ],
-          "why": "will + infinitive"
+          "why": "will + infinitive",
+          "tip": {
+            "en": "After will: base form.",
+            "de": "Nach will: Grundform."
+          },
+          "step": 2,
+          "whyDe": "will + Grundform"
         },
         {
           "wrong": "I will to call you later.",
           "correct": [
             "I will call you later."
           ],
-          "why": "will + infinitive without to"
+          "why": "will + infinitive without to",
+          "tip": {
+            "en": "After will: no to.",
+            "de": "Nach will: kein to."
+          },
+          "step": 2,
+          "whyDe": "will + Grundform ohne to"
         }
       ]
     },
@@ -178,6 +334,77 @@
       "id": "going-to",
       "learnType": "form",
       "name": "be going to",
+      "intro": {
+        "en": "be going to is for plans you already have – and for things you can see coming right now: Look at those clouds!",
+        "de": "be going to ist für Pläne, die du schon hast – und für Dinge, die du gerade kommen siehst: Look at those clouds!"
+      },
+      "build": {
+        "text": {
+          "en": "am / is / are going to + base form. Negative: isn't / aren't going to. Question: Are you going to ...?",
+          "de": "am / is / are going to + Grundform. Verneinung: isn't / aren't going to. Frage: Are you going to ...?"
+        },
+        "example": "I'm going to apply."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Plans",
+            "de": "Pläne"
+          },
+          "text": {
+            "en": "Decided before speaking: I'm going to start my own business.",
+            "de": "Vor dem Sprechen entschieden: I'm going to start my own business."
+          },
+          "example": "We're going to hire two people."
+        },
+        {
+          "title": {
+            "en": "Visible signs",
+            "de": "Sichtbare Zeichen"
+          },
+          "text": {
+            "en": "You can see it coming now: Look at the sky – it's going to rain.",
+            "de": "Du siehst es jetzt kommen: Look at the sky – it's going to rain."
+          },
+          "example": "We're going to miss the deadline."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Look at the sky! It's going to rain.",
+          "mark": [
+            "'s going to rain"
+          ],
+          "why": {
+            "en": "The clouds are a visible sign.",
+            "de": "Die Wolken sind ein sichtbares Zeichen."
+          }
+        },
+        "wrong": {
+          "sentence": "Look at the sky! It will rain.",
+          "mark": [
+            "will rain"
+          ],
+          "why": {
+            "en": "With a sign you can see, use going to.",
+            "de": "Bei einem sichtbaren Zeichen nimm going to."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "am / is / are going to + base form",
+          "de": "am / is / are going to + Grundform"
+        },
+        {
+          "en": "Plans already made",
+          "de": "Pläne, die schon feststehen"
+        },
+        {
+          "en": "Visible signs: It's going to rain.",
+          "de": "Sichtbare Zeichen: It's going to rain."
+        }
+      ],
       "use": "Use be going to for intentions and plans decided before speaking, and for expectations based on signs you can already see.",
       "form": "am / is / are going to + infinitive: I'm going to apply. / We're not going to wait. / Are you going to come?",
       "examples": [
@@ -209,7 +436,12 @@
             "will start",
             "start"
           ],
-          "hint": "(start - plan decided before)"
+          "hint": "(start - plan decided before)",
+          "tip": {
+            "en": "I have decided = plan.",
+            "de": "I have decided = Plan."
+          },
+          "step": 0
         },
         {
           "sentence": "Watch out! That shelf ___ fall!",
@@ -220,7 +452,12 @@
             "will",
             "falls"
           ],
-          "hint": "(sign you can see)"
+          "hint": "(sign you can see)",
+          "tip": {
+            "en": "Watch out! You can see it coming.",
+            "de": "Watch out! Du siehst es kommen."
+          },
+          "step": 1
         },
         {
           "sentence": "We ___ hire two new people - it's in the budget.",
@@ -231,7 +468,12 @@
             "will",
             "are hiring to"
           ],
-          "hint": "(plan)"
+          "hint": "(plan)",
+          "tip": {
+            "en": "It's in the budget = plan.",
+            "de": "Es steht im Budget = Plan."
+          },
+          "step": 0
         },
         {
           "sentence": "___ you going to tell her?",
@@ -241,7 +483,12 @@
           "options": [
             "Do",
             "Will"
-          ]
+          ],
+          "tip": {
+            "en": "Question with be.",
+            "de": "Frage mit be."
+          },
+          "step": 0
         },
         {
           "sentence": "He ___ going to come - he's ill.",
@@ -253,7 +500,12 @@
             "doesn't",
             "won't"
           ],
-          "hint": "(negative)"
+          "hint": "(negative)",
+          "tip": {
+            "en": "Negative of is.",
+            "de": "Verneinung von is."
+          },
+          "step": 0
         },
         {
           "sentence": "Sales are falling. We ___ lose money this quarter.",
@@ -264,7 +516,12 @@
             "will",
             "lose"
           ],
-          "hint": "(present signs)"
+          "hint": "(present signs)",
+          "tip": {
+            "en": "Sales are falling = visible sign.",
+            "de": "Sales are falling = sichtbares Zeichen."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -275,7 +532,12 @@
             "I am going to work abroad after my studies.",
             "I'm going to work abroad after I graduate.",
             "I am going to work abroad after I graduate."
-          ]
+          ],
+          "tip": {
+            "en": "A plan for after your studies.",
+            "de": "Ein Plan für nach dem Studium."
+          },
+          "step": 0
         },
         {
           "de": "Es wird gleich regnen.",
@@ -284,7 +546,12 @@
             "It is going to rain.",
             "It's about to rain.",
             "It is about to rain."
-          ]
+          ],
+          "tip": {
+            "en": "gleich regnen = you can see it coming.",
+            "de": "gleich regnen = du siehst es kommen."
+          },
+          "step": 1
         },
         {
           "de": "Was wirst du am Wochenende machen?",
@@ -295,7 +562,12 @@
             "What are you doing on the weekend?",
             "What are you going to do this weekend?",
             "What are you doing this weekend?"
-          ]
+          ],
+          "tip": {
+            "en": "Asking about plans.",
+            "de": "Nach Plänen fragen."
+          },
+          "step": 0
         },
         {
           "de": "Wir werden die Frist verpassen.",
@@ -304,7 +576,12 @@
             "We are going to miss the deadline.",
             "We will miss the deadline.",
             "We'll miss the deadline."
-          ]
+          ],
+          "tip": {
+            "en": "You can see it coming.",
+            "de": "Du siehst es kommen."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -313,21 +590,39 @@
           "correct": [
             "I'm going to work in banking after my studies. I decided that years ago."
           ],
-          "why": "intention -> going to"
+          "why": "intention -> going to",
+          "tip": {
+            "en": "Decided years ago = plan.",
+            "de": "Vor Jahren entschieden = Plan."
+          },
+          "step": 0,
+          "whyDe": "Absicht -> going to"
         },
         {
           "wrong": "Look at the sky! It will rain.",
           "correct": [
             "Look at the sky! It's going to rain."
           ],
-          "why": "present signs -> going to"
+          "why": "present signs -> going to",
+          "tip": {
+            "en": "Look at the sky = sign.",
+            "de": "Look at the sky = Zeichen."
+          },
+          "step": 1,
+          "whyDe": "sichtbare Zeichen -> going to"
         },
         {
           "wrong": "She going to apply for the job.",
           "correct": [
             "She is going to apply for the job."
           ],
-          "why": "am / is / are going to"
+          "why": "am / is / are going to",
+          "tip": {
+            "en": "Something is missing before going.",
+            "de": "Vor going fehlt etwas."
+          },
+          "step": 0,
+          "whyDe": "am / is / are going to"
         }
       ]
     },
@@ -335,6 +630,77 @@
       "id": "will-or-going-to",
       "learnType": "compare",
       "name": "will or going to?",
+      "intro": {
+        "en": "will or going to? Often both are possible. The difference: when did you decide – and do you have a reason you can see?",
+        "de": "will oder going to? Oft geht beides. Der Unterschied: Wann hast du entschieden – und gibt es einen sichtbaren Grund?"
+      },
+      "build": {
+        "text": {
+          "en": "will = decided now, promise, opinion. going to = decided before, or visible signs.",
+          "de": "will = jetzt entschieden, Versprechen, Meinung. going to = vorher entschieden oder sichtbare Zeichen."
+        },
+        "example": "I'll call now. / I'm going to call tomorrow."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Decided now: will",
+            "de": "Jetzt entschieden: will"
+          },
+          "text": {
+            "en": "I'm hungry. – I'll make you a sandwich. Also: opinions with I think.",
+            "de": "I'm hungry. – I'll make you a sandwich. Auch: Meinungen mit I think."
+          },
+          "example": "I think the euro will get stronger."
+        },
+        {
+          "title": {
+            "en": "Decided before: going to",
+            "de": "Vorher entschieden: going to"
+          },
+          "text": {
+            "en": "We bought paint. We're going to paint the office. Also visible signs.",
+            "de": "We bought paint. We're going to paint the office. Auch sichtbare Zeichen."
+          },
+          "example": "She's pale – she's going to faint."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "The printer is empty. – I'll fill it.",
+          "mark": [
+            "I'll fill"
+          ],
+          "why": {
+            "en": "Decided at the moment of speaking.",
+            "de": "Im Moment des Sprechens entschieden."
+          }
+        },
+        "wrong": {
+          "sentence": "The printer is empty. – I'm going to fill it.",
+          "mark": [
+            "'m going to fill"
+          ],
+          "why": {
+            "en": "There was no plan before – it is a decision now.",
+            "de": "Es gab keinen Plan vorher – es ist eine spontane Entscheidung."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Decided now, promise, opinion -> will",
+          "de": "Jetzt entschieden, Versprechen, Meinung -> will"
+        },
+        {
+          "en": "Decided before -> going to",
+          "de": "Vorher entschieden -> going to"
+        },
+        {
+          "en": "Visible signs -> going to",
+          "de": "Sichtbare Zeichen -> going to"
+        }
+      ],
       "use": "Often more than one form is correct, depending on the nuance. will = a decision or promise made now, an opinion. going to = an intention you already have, or something you can see coming.",
       "form": "I will work harder (promise now) / I'm going to work harder (intention already there). It will rain (opinion) / It's going to rain (I can see the clouds).",
       "compare": {
@@ -381,7 +747,12 @@
             "am going to get",
             "get"
           ],
-          "hint": "(decision now)"
+          "hint": "(decision now)",
+          "tip": {
+            "en": "Decided right now.",
+            "de": "Gerade entschieden."
+          },
+          "step": 0
         },
         {
           "sentence": "A: Why did you buy flour? B: I ___ a cake.",
@@ -393,7 +764,12 @@
             "will bake",
             "bake"
           ],
-          "hint": "(plan)"
+          "hint": "(plan)",
+          "tip": {
+            "en": "She bought flour for a reason.",
+            "de": "Sie hat aus einem Grund Mehl gekauft."
+          },
+          "step": 1
         },
         {
           "sentence": "In my opinion, the new model ___ a success.",
@@ -404,7 +780,12 @@
             "is",
             "is being"
           ],
-          "hint": "(be - opinion)"
+          "hint": "(be - opinion)",
+          "tip": {
+            "en": "In my opinion.",
+            "de": "Meiner Meinung nach."
+          },
+          "step": 0
         },
         {
           "sentence": "She's very pale. I think she ___.",
@@ -416,7 +797,12 @@
             "will faint",
             "faints"
           ],
-          "hint": "(faint - signs now)"
+          "hint": "(faint - signs now)",
+          "tip": {
+            "en": "She's very pale = visible sign.",
+            "de": "Sie ist sehr blass = sichtbares Zeichen."
+          },
+          "step": 1
         },
         {
           "sentence": "I promise I ___ late again.",
@@ -428,7 +814,12 @@
             "am not going to be",
             "am not"
           ],
-          "hint": "(promise)"
+          "hint": "(promise)",
+          "tip": {
+            "en": "A promise, negative.",
+            "de": "Ein Versprechen, verneint."
+          },
+          "step": 0
         },
         {
           "sentence": "We ___ open a branch in Leipzig - the contract is ready.",
@@ -439,7 +830,12 @@
             "will",
             "open"
           ],
-          "hint": "(plan)"
+          "hint": "(plan)",
+          "tip": {
+            "en": "The contract is ready = plan.",
+            "de": "Der Vertrag ist fertig = Plan."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -449,7 +845,12 @@
             "I'll close the window.",
             "I will close the window.",
             "I'll shut the window."
-          ]
+          ],
+          "tip": {
+            "en": "gerade entschieden.",
+            "de": "gerade entschieden."
+          },
+          "step": 0
         },
         {
           "de": "Wir werden umziehen. (geplant)",
@@ -458,14 +859,24 @@
             "We are going to move.",
             "We're moving.",
             "We are moving."
-          ]
+          ],
+          "tip": {
+            "en": "geplant.",
+            "de": "geplant."
+          },
+          "step": 1
         },
         {
           "de": "Ich glaube, sie wird gewinnen.",
           "answer": [
             "I think she will win.",
             "I think she'll win."
-          ]
+          ],
+          "tip": {
+            "en": "Ich glaube = opinion.",
+            "de": "Ich glaube = Meinung."
+          },
+          "step": 0
         },
         {
           "de": "Pass auf, du wirst hinfallen!",
@@ -475,7 +886,12 @@
             "Look out, you're going to fall!",
             "Watch out, you are going to fall!",
             "Be careful, you're going to fall!"
-          ]
+          ],
+          "tip": {
+            "en": "Pass auf = you can see it coming.",
+            "de": "Pass auf = du siehst es kommen."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -484,21 +900,39 @@
           "correct": [
             "A: The printer is empty. B: I'll fill it."
           ],
-          "why": "spontaneous decision -> will"
+          "why": "spontaneous decision -> will",
+          "tip": {
+            "en": "Decided right now.",
+            "de": "Gerade entschieden."
+          },
+          "step": 0,
+          "whyDe": "spontane Entscheidung -> will"
         },
         {
           "wrong": "I've made up my mind. I'll quit my job.",
           "correct": [
             "I've made up my mind. I'm going to quit my job."
           ],
-          "why": "decision already made -> going to"
+          "why": "decision already made -> going to",
+          "tip": {
+            "en": "I've made up my mind = decided before.",
+            "de": "I've made up my mind = vorher entschieden."
+          },
+          "step": 1,
+          "whyDe": "Entscheidung steht schon -> going to"
         },
         {
           "wrong": "Be careful! You will drop the box!",
           "correct": [
             "Be careful! You're going to drop the box!"
           ],
-          "why": "visible signs -> going to"
+          "why": "visible signs -> going to",
+          "tip": {
+            "en": "Be careful! = visible sign.",
+            "de": "Be careful! = sichtbares Zeichen."
+          },
+          "step": 1,
+          "whyDe": "sichtbare Zeichen -> going to"
         }
       ],
       "choices": [
@@ -512,6 +946,15 @@
           "why": "decision at the moment of speaking -> will",
           "reasons": [
             "plan decided before -> going to"
+          ],
+          "tip": {
+            "en": "The phone is ringing – decided now.",
+            "de": "Das Telefon klingelt – jetzt entschieden."
+          },
+          "step": 0,
+          "whyDe": "Entscheidung im Moment des Sprechens -> will",
+          "reasonsDe": [
+            "vorher entschieden -> going to"
           ]
         },
         {
@@ -524,6 +967,15 @@
           "why": "plan decided before -> going to",
           "reasons": [
             "decision now -> will"
+          ],
+          "tip": {
+            "en": "Already booked = decided before.",
+            "de": "Schon gebucht = vorher entschieden."
+          },
+          "step": 1,
+          "whyDe": "vorher entschieden -> going to",
+          "reasonsDe": [
+            "jetzt entschieden -> will"
           ]
         }
       ]
@@ -532,6 +984,77 @@
       "id": "arrangements-and-timetables",
       "learnType": "compare",
       "name": "Present tenses for the future",
+      "intro": {
+        "en": "For the future, English also uses present tenses: the progressive for appointments in your calendar, the simple for timetables.",
+        "de": "Für die Zukunft nutzt Englisch auch Gegenwartsformen: progressive für Termine im Kalender, simple für Fahrpläne."
+      },
+      "build": {
+        "text": {
+          "en": "Arrangement with people, time, place: am / is / are + -ing. Timetable or schedule: present simple.",
+          "de": "Verabredung mit Personen, Zeit, Ort: am / is / are + -ing. Fahrplan oder Zeitplan: present simple."
+        },
+        "example": "I'm meeting Sandra today. / The flight leaves at 8.30."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "In your calendar",
+            "de": "Im Kalender"
+          },
+          "text": {
+            "en": "Fixed with other people: I'm meeting the auditors at ten. What are you doing tonight?",
+            "de": "Mit anderen fest verabredet: I'm meeting the auditors at ten. What are you doing tonight?"
+          },
+          "example": "She's visiting the client on Friday."
+        },
+        {
+          "title": {
+            "en": "Timetables",
+            "de": "Fahrpläne"
+          },
+          "text": {
+            "en": "Trains, flights, films, opening hours, the fiscal year: present simple.",
+            "de": "Züge, Flüge, Filme, Öffnungszeiten, Geschäftsjahr: present simple."
+          },
+          "example": "The shop opens at 9 a.m. tomorrow."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "The train leaves at 8.30 tomorrow.",
+          "mark": [
+            "leaves"
+          ],
+          "why": {
+            "en": "A timetable -> present simple.",
+            "de": "Ein Fahrplan -> present simple."
+          }
+        },
+        "wrong": {
+          "sentence": "The train will leave at 8.30, according to the timetable.",
+          "mark": [
+            "will leave"
+          ],
+          "why": {
+            "en": "A timetable uses the present simple, not will.",
+            "de": "Ein Fahrplan nimmt present simple, nicht will."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Calendar with people -> am / is / are + -ing",
+          "de": "Kalender mit Personen -> am / is / are + -ing"
+        },
+        {
+          "en": "Timetable -> present simple",
+          "de": "Fahrplan -> present simple"
+        },
+        {
+          "en": "What are you doing tonight?",
+          "de": "What are you doing tonight?"
+        }
+      ],
       "use": "Present progressive: a fixed arrangement, often with other people, a time and a place. Present simple: only for set schedules and timetables (and in time clauses).",
       "form": "arrangement: am / is / are + -ing (I'm meeting Sandra today.) / timetable: present simple (My flight leaves at 8.30.)",
       "compare": {
@@ -580,7 +1103,12 @@
             "meet",
             "will meet"
           ],
-          "hint": "(meet - arrangement)"
+          "hint": "(meet - arrangement)",
+          "tip": {
+            "en": "We booked a table = arrangement.",
+            "de": "Wir haben einen Tisch gebucht = Verabredung."
+          },
+          "step": 0
         },
         {
           "sentence": "The film ___ at 8 p.m.",
@@ -591,7 +1119,12 @@
             "is starting",
             "will start"
           ],
-          "hint": "(start - schedule)"
+          "hint": "(start - schedule)",
+          "tip": {
+            "en": "Cinema schedule.",
+            "de": "Kinoprogramm."
+          },
+          "step": 1
         },
         {
           "sentence": "What ___ you doing on Saturday evening?",
@@ -601,7 +1134,12 @@
           "options": [
             "do",
             "will"
-          ]
+          ],
+          "tip": {
+            "en": "Asking about plans with people.",
+            "de": "Nach Verabredungen fragen."
+          },
+          "step": 0
         },
         {
           "sentence": "Our flight ___ at 6.15 tomorrow morning.",
@@ -613,7 +1151,12 @@
             "is leaving",
             "will leave"
           ],
-          "hint": "(timetable)"
+          "hint": "(timetable)",
+          "tip": {
+            "en": "Flight timetable.",
+            "de": "Flugplan."
+          },
+          "step": 1
         },
         {
           "sentence": "She ___ the new client on Friday - it's in her calendar.",
@@ -625,7 +1168,12 @@
             "visits",
             "will visit"
           ],
-          "hint": "(visit - arrangement)"
+          "hint": "(visit - arrangement)",
+          "tip": {
+            "en": "In her calendar = arrangement.",
+            "de": "In ihrem Kalender = Verabredung."
+          },
+          "step": 0
         },
         {
           "sentence": "The shop ___ at 9 a.m. tomorrow.",
@@ -636,7 +1184,12 @@
             "is opening",
             "will open"
           ],
-          "hint": "(open - timetable)"
+          "hint": "(open - timetable)",
+          "tip": {
+            "en": "Opening hours = timetable.",
+            "de": "Öffnungszeiten = Fahrplan."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -645,7 +1198,12 @@
           "answer": [
             "I'm meeting my boss tomorrow.",
             "I am meeting my boss tomorrow."
-          ]
+          ],
+          "tip": {
+            "en": "A meeting with your boss = arrangement.",
+            "de": "Ein Treffen mit dem Chef = Verabredung."
+          },
+          "step": 0
         },
         {
           "de": "Der Zug fährt um neun.",
@@ -653,21 +1211,36 @@
             "The train leaves at nine.",
             "The train departs at nine.",
             "The train goes at nine."
-          ]
+          ],
+          "tip": {
+            "en": "Train timetable.",
+            "de": "Zugfahrplan."
+          },
+          "step": 1
         },
         {
           "de": "Was machst du heute Abend?",
           "answer": [
             "What are you doing tonight?",
             "What are you doing this evening?"
-          ]
+          ],
+          "tip": {
+            "en": "Asking about plans tonight.",
+            "de": "Nach Plänen für heute Abend fragen."
+          },
+          "step": 0
         },
         {
           "de": "Der Kurs beginnt am Montag.",
           "answer": [
             "The course starts on Monday.",
             "The course begins on Monday."
-          ]
+          ],
+          "tip": {
+            "en": "A course schedule.",
+            "de": "Ein Kursplan."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -676,21 +1249,39 @@
           "correct": [
             "I'm meeting Sandra for lunch tomorrow. We arranged it last week."
           ],
-          "why": "arrangement -> present progressive"
+          "why": "arrangement -> present progressive",
+          "tip": {
+            "en": "We arranged it = arrangement.",
+            "de": "Wir haben es verabredet = Verabredung."
+          },
+          "step": 0,
+          "whyDe": "Verabredung -> present progressive"
         },
         {
           "wrong": "The train will leave at 8.30, according to the timetable.",
           "correct": [
             "The train leaves at 8.30, according to the timetable."
           ],
-          "why": "timetable -> present simple"
+          "why": "timetable -> present simple",
+          "tip": {
+            "en": "according to the timetable.",
+            "de": "laut Fahrplan."
+          },
+          "step": 1,
+          "whyDe": "Fahrplan -> present simple"
         },
         {
           "wrong": "What do you do tomorrow evening?",
           "correct": [
             "What are you doing tomorrow evening?"
           ],
-          "why": "arrangement -> present progressive"
+          "why": "arrangement -> present progressive",
+          "tip": {
+            "en": "Asking about an arrangement.",
+            "de": "Nach einer Verabredung fragen."
+          },
+          "step": 0,
+          "whyDe": "Verabredung -> present progressive"
         }
       ],
       "choices": [
@@ -704,6 +1295,15 @@
           "why": "arranged with other people -> present progressive",
           "reasons": [
             "timetable -> present simple"
+          ],
+          "tip": {
+            "en": "With the Smiths = arrangement.",
+            "de": "Mit den Smiths = Verabredung."
+          },
+          "step": 0,
+          "whyDe": "mit anderen verabredet -> present progressive",
+          "reasonsDe": [
+            "Fahrplan -> present simple"
           ]
         },
         {
@@ -716,6 +1316,15 @@
           "why": "timetable -> present simple",
           "reasons": [
             "personal arrangement -> present progressive"
+          ],
+          "tip": {
+            "en": "A bus timetable.",
+            "de": "Ein Busfahrplan."
+          },
+          "step": 1,
+          "whyDe": "Fahrplan -> present simple",
+          "reasonsDe": [
+            "persönliche Verabredung -> present progressive"
           ]
         }
       ]
@@ -724,6 +1333,77 @@
       "id": "future-in-time-clauses",
       "learnType": "rule",
       "name": "No will after if, when, as soon as",
+      "intro": {
+        "en": "After if, when, as soon as, until and before, English uses the present for the future – no will. Only the main clause keeps will.",
+        "de": "Nach if, when, as soon as, until und before nimmt Englisch das Präsens für die Zukunft – kein will. Nur der Hauptsatz behält will."
+      },
+      "build": {
+        "text": {
+          "en": "Main clause: will + base form. Clause with if / when / as soon as / until / before / unless: present simple.",
+          "de": "Hauptsatz: will + Grundform. Nebensatz mit if / when / as soon as / until / before / unless: present simple."
+        },
+        "example": "I'll call you when I arrive."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "No will after these words",
+            "de": "Kein will nach diesen Wörtern"
+          },
+          "text": {
+            "en": "if, when, as soon as, before, after, until, unless, once, in case + present simple.",
+            "de": "if, when, as soon as, before, after, until, unless, once, in case + present simple."
+          },
+          "example": "We'll wait until everybody is here."
+        },
+        {
+          "title": {
+            "en": "The main clause keeps will",
+            "de": "Der Hauptsatz behält will"
+          },
+          "text": {
+            "en": "If they agree, we'll sign. – will is in the main clause, not after if.",
+            "de": "If they agree, we'll sign. – will steht im Hauptsatz, nicht nach if."
+          },
+          "example": "I'll let you know once I have the figures."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I will call you when I arrive.",
+          "mark": [
+            "when I arrive"
+          ],
+          "why": {
+            "en": "After when: present simple.",
+            "de": "Nach when: present simple."
+          }
+        },
+        "wrong": {
+          "sentence": "I will call you when I will arrive.",
+          "mark": [
+            "when I will arrive"
+          ],
+          "why": {
+            "en": "No will after when.",
+            "de": "Kein will nach when."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "if / when / as soon as + present simple",
+          "de": "if / when / as soon as + present simple"
+        },
+        {
+          "en": "Main clause: will",
+          "de": "Hauptsatz: will"
+        },
+        {
+          "en": "If they agree, we'll sign.",
+          "de": "If they agree, we'll sign."
+        }
+      ],
       "use": "In a dependent clause after if, when, as soon as, before, after, until, unless, once and in case, use the present simple for the future - no will. The main clause keeps will.",
       "form": "main clause: will + infinitive / dependent clause: present simple. I'll talk to my boss as soon as I'm back. If they agree tomorrow, we'll close the deal.",
       "examples": [
@@ -754,7 +1434,12 @@
             "will arrive",
             "arrived"
           ],
-          "hint": "(arrive)"
+          "hint": "(arrive)",
+          "tip": {
+            "en": "After when: no will.",
+            "de": "Nach when: kein will."
+          },
+          "step": 0
         },
         {
           "sentence": "If they ___ the price, we'll sign.",
@@ -765,7 +1450,12 @@
             "will accept",
             "accepted"
           ],
-          "hint": "(accept)"
+          "hint": "(accept)",
+          "tip": {
+            "en": "After If: no will.",
+            "de": "Nach If: kein will."
+          },
+          "step": 0
         },
         {
           "sentence": "We'll wait until everybody ___ here.",
@@ -776,7 +1466,12 @@
             "will be",
             "are"
           ],
-          "hint": "(be)"
+          "hint": "(be)",
+          "tip": {
+            "en": "After until: no will. everybody is singular.",
+            "de": "Nach until: kein will. everybody ist Singular."
+          },
+          "step": 0
         },
         {
           "sentence": "As soon as the money ___, we'll ship the goods.",
@@ -787,7 +1482,12 @@
             "will arrive",
             "arrive"
           ],
-          "hint": "(arrive)"
+          "hint": "(arrive)",
+          "tip": {
+            "en": "After As soon as: no will. the money = it.",
+            "de": "Nach As soon as: kein will. the money = it."
+          },
+          "step": 0
         },
         {
           "sentence": "I ___ you know once I have the figures.",
@@ -799,7 +1499,12 @@
             "let",
             "am letting"
           ],
-          "hint": "(let - main clause)"
+          "hint": "(let - main clause)",
+          "tip": {
+            "en": "This is the main clause.",
+            "de": "Das ist der Hauptsatz."
+          },
+          "step": 1
         },
         {
           "sentence": "Before you ___, please switch off the lights.",
@@ -810,7 +1515,12 @@
             "will leave",
             "are going to leave"
           ],
-          "hint": "(leave)"
+          "hint": "(leave)",
+          "tip": {
+            "en": "After Before: no will.",
+            "de": "Nach Before: kein will."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -822,7 +1532,12 @@
             "I'll call you when I get there.",
             "I'll phone you when I arrive.",
             "I'll ring you when I arrive."
-          ]
+          ],
+          "tip": {
+            "en": "wenn ich ankomme: no will.",
+            "de": "wenn ich ankomme: kein will."
+          },
+          "step": 0
         },
         {
           "de": "Wenn es regnet, bleiben wir zu Hause.",
@@ -831,7 +1546,12 @@
             "If it rains, we will stay at home.",
             "If it rains, we'll stay home.",
             "If it rains, we will stay home."
-          ]
+          ],
+          "tip": {
+            "en": "Wenn es regnet: no will. Main clause with will.",
+            "de": "Wenn es regnet: kein will. Hauptsatz mit will."
+          },
+          "step": 1
         },
         {
           "de": "Sobald ich fertig bin, schicke ich es dir.",
@@ -840,7 +1560,12 @@
             "As soon as I am finished, I will send it to you.",
             "As soon as I finish, I'll send it to you.",
             "As soon as I'm done, I'll send it to you."
-          ]
+          ],
+          "tip": {
+            "en": "Sobald: no will.",
+            "de": "Sobald: kein will."
+          },
+          "step": 0
         },
         {
           "de": "Wir warten, bis er kommt.",
@@ -849,7 +1574,12 @@
             "We will wait until he comes.",
             "We'll wait till he comes.",
             "We'll wait until he arrives."
-          ]
+          ],
+          "tip": {
+            "en": "bis er kommt: no will.",
+            "de": "bis er kommt: kein will."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -858,28 +1588,52 @@
           "correct": [
             "I will call you when I arrive."
           ],
-          "why": "no will after when / if / as soon as"
+          "why": "no will after when / if / as soon as",
+          "tip": {
+            "en": "Count the wills.",
+            "de": "Zähl die wills."
+          },
+          "step": 0,
+          "whyDe": "kein will nach when / if / as soon as"
         },
         {
           "wrong": "If they will agree, we'll sign.",
           "correct": [
             "If they agree, we'll sign."
           ],
-          "why": "present simple in the if-clause"
+          "why": "present simple in the if-clause",
+          "tip": {
+            "en": "Look after If.",
+            "de": "Schau nach If."
+          },
+          "step": 0,
+          "whyDe": "present simple im if-Satz"
         },
         {
           "wrong": "We'll start as soon as everyone will be here.",
           "correct": [
             "We'll start as soon as everyone is here."
           ],
-          "why": "no will after as soon as"
+          "why": "no will after as soon as",
+          "tip": {
+            "en": "Look after as soon as.",
+            "de": "Schau nach as soon as."
+          },
+          "step": 0,
+          "whyDe": "kein will nach as soon as"
         },
         {
           "wrong": "Unless you will hurry, we'll miss the train.",
           "correct": [
             "Unless you hurry, we'll miss the train."
           ],
-          "why": "no will after unless"
+          "why": "no will after unless",
+          "tip": {
+            "en": "Look after Unless.",
+            "de": "Schau nach Unless."
+          },
+          "step": 0,
+          "whyDe": "kein will nach unless"
         }
       ]
     },
@@ -887,6 +1641,88 @@
       "id": "future-progressive-and-perfect",
       "learnType": "form",
       "name": "Future progressive, future perfect, be about to",
+      "intro": {
+        "en": "Three more future forms: will be doing (in progress at a future time), will have done (finished by then) and be about to (gleich).",
+        "de": "Drei weitere Zukunftsformen: will be doing (läuft zu einem Zeitpunkt), will have done (bis dahin fertig) und be about to (gleich)."
+      },
+      "build": {
+        "text": {
+          "en": "will be + -ing. will have + 3rd form. am / is / are about to + base form.",
+          "de": "will be + -ing. will have + 3. Form. am / is / are about to + Grundform."
+        },
+        "example": "By Friday we will have finished."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "will be + -ing",
+            "de": "will be + -ing"
+          },
+          "text": {
+            "en": "In progress at a future moment: This time tomorrow I'll be flying.",
+            "de": "Läuft zu einem Zeitpunkt in der Zukunft: This time tomorrow I'll be flying."
+          },
+          "example": "Don't call at eight – I'll be having dinner."
+        },
+        {
+          "title": {
+            "en": "will have + 3rd form",
+            "de": "will have + 3. Form"
+          },
+          "text": {
+            "en": "Finished before a future point, often with by: By Friday we will have finished.",
+            "de": "Fertig vor einem Zeitpunkt, oft mit by: By Friday we will have finished."
+          },
+          "example": "By May we will have sold 500 cars."
+        },
+        {
+          "title": {
+            "en": "be about to",
+            "de": "be about to"
+          },
+          "text": {
+            "en": "Very soon, gleich: The film is about to start.",
+            "de": "Sehr bald, gleich: The film is about to start."
+          },
+          "example": "The train is about to leave."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "By Friday we will have finished the audit.",
+          "mark": [
+            "will have finished"
+          ],
+          "why": {
+            "en": "by + future point -> finished by then.",
+            "de": "by + Zeitpunkt -> bis dahin fertig."
+          }
+        },
+        "wrong": {
+          "sentence": "By Friday we will finish the audit.",
+          "mark": [
+            "will finish"
+          ],
+          "why": {
+            "en": "With by, show that it is done before then.",
+            "de": "Mit by zeigst du, dass es vorher fertig ist."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "will be + -ing: in progress then",
+          "de": "will be + -ing: läuft dann gerade"
+        },
+        {
+          "en": "will have + 3rd form: done by then",
+          "de": "will have + 3. Form: bis dahin fertig"
+        },
+        {
+          "en": "be about to = gleich",
+          "de": "be about to = gleich"
+        }
+      ],
       "use": "Future progressive: an action in progress at a future time, or something that will happen as a matter of course. Future perfect: completed before a future point (often with by). be about to: the very near future (gleich).",
       "form": "will be + -ing / will have + past participle / am, is, are about to + infinitive",
       "signalWords": [
@@ -922,7 +1758,12 @@
             "will have",
             "have"
           ],
-          "hint": "(have - in progress)"
+          "hint": "(have - in progress)",
+          "tip": {
+            "en": "At eight it will be in progress.",
+            "de": "Um acht läuft es gerade."
+          },
+          "step": 0
         },
         {
           "sentence": "By the end of the year we ___ 500 new cars.",
@@ -933,7 +1774,12 @@
             "will sell",
             "sell"
           ],
-          "hint": "(sell - completed by then)"
+          "hint": "(sell - completed by then)",
+          "tip": {
+            "en": "By the end of the year = done by then.",
+            "de": "By the end of the year = bis dahin fertig."
+          },
+          "step": 1
         },
         {
           "sentence": "Sit down, the film is ___ to start.",
@@ -944,7 +1790,12 @@
             "going",
             "near"
           ],
-          "hint": "(gleich)"
+          "hint": "(gleich)",
+          "tip": {
+            "en": "gleich.",
+            "de": "gleich."
+          },
+          "step": 2
         },
         {
           "sentence": "This time next week we ___ on a beach.",
@@ -955,7 +1806,12 @@
             "will lie",
             "lie"
           ],
-          "hint": "(lie - in progress)"
+          "hint": "(lie - in progress)",
+          "tip": {
+            "en": "This time next week = in progress.",
+            "de": "This time next week = läuft gerade."
+          },
+          "step": 0
         },
         {
           "sentence": "___ you have finished the slides by noon?",
@@ -965,7 +1821,12 @@
           "options": [
             "Do",
             "Are"
-          ]
+          ],
+          "tip": {
+            "en": "Question: done by noon?",
+            "de": "Frage: bis Mittag fertig?"
+          },
+          "step": 1
         },
         {
           "sentence": "I'm sorry, I can't talk - I'm ___ to go into a meeting.",
@@ -976,7 +1837,12 @@
             "going",
             "near"
           ],
-          "hint": "(gleich)"
+          "hint": "(gleich)",
+          "tip": {
+            "en": "gleich.",
+            "de": "gleich."
+          },
+          "step": 2
         }
       ],
       "translate": [
@@ -988,7 +1854,12 @@
             "This time tomorrow I'll be on the plane.",
             "This time tomorrow I will be on the plane.",
             "This time tomorrow I'll be sitting in the plane."
-          ]
+          ],
+          "tip": {
+            "en": "Morgen um diese Zeit = in progress.",
+            "de": "Morgen um diese Zeit = läuft gerade."
+          },
+          "step": 0
         },
         {
           "de": "Bis Montag habe ich es erledigt.",
@@ -999,21 +1870,36 @@
             "I'll have finished it by Monday.",
             "By Monday I will have done it.",
             "By Monday I'll have finished it."
-          ]
+          ],
+          "tip": {
+            "en": "Bis Montag = done by then.",
+            "de": "Bis Montag = bis dahin fertig."
+          },
+          "step": 1
         },
         {
           "de": "Der Zug fährt gleich ab.",
           "answer": [
             "The train is about to leave.",
             "The train is about to depart."
-          ]
+          ],
+          "tip": {
+            "en": "gleich = be ... to.",
+            "de": "gleich = be ... to."
+          },
+          "step": 2
         },
         {
           "de": "Wirst du das Auto morgen brauchen?",
           "answer": [
             "Will you be using the car tomorrow?",
             "Will you need the car tomorrow?"
-          ]
+          ],
+          "tip": {
+            "en": "A polite question: in progress then.",
+            "de": "Eine höfliche Frage: läuft dann gerade."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -1022,21 +1908,39 @@
           "correct": [
             "By Friday we will have finished the audit."
           ],
-          "why": "by + future point -> future perfect"
+          "why": "by + future point -> future perfect",
+          "tip": {
+            "en": "By Friday = done by then.",
+            "de": "By Friday = bis dahin fertig."
+          },
+          "step": 1,
+          "whyDe": "by + Zeitpunkt -> future perfect"
         },
         {
           "wrong": "This time tomorrow I will fly to New York.",
           "correct": [
             "This time tomorrow I will be flying to New York."
           ],
-          "why": "in progress at a future time -> future progressive"
+          "why": "in progress at a future time -> future progressive",
+          "tip": {
+            "en": "This time tomorrow = in progress.",
+            "de": "This time tomorrow = läuft gerade."
+          },
+          "step": 0,
+          "whyDe": "läuft zu einem Zeitpunkt -> future progressive"
         },
         {
           "wrong": "The meeting is about starting.",
           "correct": [
             "The meeting is about to start."
           ],
-          "why": "be about to + infinitive"
+          "why": "be about to + infinitive",
+          "tip": {
+            "en": "about + which form?",
+            "de": "about + welche Form?"
+          },
+          "step": 2,
+          "whyDe": "be about to + Grundform"
         }
       ]
     }

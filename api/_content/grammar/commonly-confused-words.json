@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "commonly-confused-words",
-  "version": 2,
+  "version": 3,
   "title": "Commonly Confused Words",
   "language": "Englisch",
   "topics": [
@@ -9,6 +9,88 @@
       "id": "time-and-order-words",
       "learnType": "memo",
       "name": "Time and order: at last, at first, on time ...",
+      "intro": {
+        "en": "at last, at least, at first, first – they look alike but mean very different things. Learn them with their German meaning.",
+        "de": "at last, at least, at first, first – sie sehen ähnlich aus, bedeuten aber ganz Verschiedenes. Am besten mit der deutschen Bedeutung lernen."
+      },
+      "build": {
+        "text": {
+          "en": "at last = endlich, at least = mindestens. first = zuerst (Reihenfolge), at first = zunächst (..., aber dann). on time = pünktlich, in time = rechtzeitig. sometimes = manchmal, sometime = irgendwann.",
+          "de": "at last = endlich, at least = mindestens. first = zuerst (Reihenfolge), at first = zunächst (..., aber dann). on time = pünktlich, in time = rechtzeitig. sometimes = manchmal, sometime = irgendwann."
+        },
+        "example": "The contract is signed – at last!"
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "last and least",
+            "de": "last und least"
+          },
+          "text": {
+            "en": "at last = endlich. at least = mindestens, wenigstens. last alone = zuletzt in a sequence.",
+            "de": "at last = endlich. at least = mindestens, wenigstens. last allein = zuletzt in einer Reihenfolge."
+          },
+          "example": "At least nobody was hurt."
+        },
+        {
+          "title": {
+            "en": "first or at first?",
+            "de": "first oder at first?"
+          },
+          "text": {
+            "en": "first = zuerst, in a sequence (first ..., then ...). at first = zunächst – but later it changed.",
+            "de": "first = zuerst, in einer Reihenfolge (first ..., then ...). at first = zunächst – später änderte es sich."
+          },
+          "example": "At first I didn't like the job, but now I love it."
+        },
+        {
+          "title": {
+            "en": "Time words",
+            "de": "Zeitwörter"
+          },
+          "text": {
+            "en": "on time = pünktlich; in time = rechtzeitig. too late = zu spät. sometimes = manchmal; sometime = irgendwann. recently = in letzter Zeit; shortly = in Kürze.",
+            "de": "on time = pünktlich; in time = rechtzeitig. too late = zu spät. sometimes = manchmal; sometime = irgendwann. recently = in letzter Zeit; shortly = in Kürze."
+          },
+          "example": "The train left exactly on time."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "We arrived at last!",
+          "mark": [
+            "at last"
+          ],
+          "why": {
+            "en": "endlich = at last.",
+            "de": "endlich = at last."
+          }
+        },
+        "wrong": {
+          "sentence": "Our flight was in time.",
+          "mark": [
+            "in time"
+          ],
+          "why": {
+            "en": "pünktlich, as planned = on time.",
+            "de": "pünktlich, wie geplant = on time."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "at last = endlich, at least = mindestens",
+          "de": "at last = endlich, at least = mindestens"
+        },
+        {
+          "en": "first = zuerst, at first = zunächst (..., aber dann)",
+          "de": "first = zuerst, at first = zunächst (..., aber dann)"
+        },
+        {
+          "en": "on time = pünktlich, in time = rechtzeitig",
+          "de": "on time = pünktlich, in time = rechtzeitig"
+        }
+      ],
       "use": "Several time words look alike but mean different things. Learn them with their German meaning.",
       "form": "at last = endlich; last = zuletzt (in a sequence); at least = wenigstens, mindestens. first = zuerst (in a sequence); at first = zunächst ..., aber dann. on time = pünktlich, wie geplant; in time = rechtzeitig (genug, um etwas zu erreichen). late = verspätet; too late = zu spät (um etwas zu erreichen). sometimes = manchmal; sometime = irgendwann einmal. recently = in letzter Zeit (+ present perfect); shortly = in Kürze.",
       "groups": [
@@ -45,51 +127,111 @@
       "pairs": [
         {
           "front": "endlich",
-          "back": "at last"
+          "back": "at last",
+          "tip": {
+            "en": "Not mindestens.",
+            "de": "Nicht mindestens."
+          },
+          "step": 0
         },
         {
           "front": "zuletzt (Reihenfolge)",
-          "back": "last"
+          "back": "last",
+          "tip": {
+            "en": "In a sequence, one word.",
+            "de": "In einer Reihenfolge, ein Wort."
+          },
+          "step": 0
         },
         {
           "front": "wenigstens, mindestens",
-          "back": "at least"
+          "back": "at least",
+          "tip": {
+            "en": "Not endlich.",
+            "de": "Nicht endlich."
+          },
+          "step": 0
         },
         {
           "front": "zuerst (Reihenfolge)",
-          "back": "first"
+          "back": "first",
+          "tip": {
+            "en": "In a sequence, one word.",
+            "de": "In einer Reihenfolge, ein Wort."
+          },
+          "step": 1
         },
         {
           "front": "zunächst ..., aber dann",
-          "back": "at first"
+          "back": "at first",
+          "tip": {
+            "en": "Things changed later.",
+            "de": "Später änderte es sich."
+          },
+          "step": 1
         },
         {
           "front": "pünktlich",
-          "back": "on time"
+          "back": "on time",
+          "tip": {
+            "en": "As planned.",
+            "de": "Wie geplant."
+          },
+          "step": 2
         },
         {
           "front": "rechtzeitig",
-          "back": "in time"
+          "back": "in time",
+          "tip": {
+            "en": "Early enough.",
+            "de": "Früh genug."
+          },
+          "step": 2
         },
         {
           "front": "zu spät (um ...)",
-          "back": "too late"
+          "back": "too late",
+          "tip": {
+            "en": "Two words.",
+            "de": "Zwei Wörter."
+          },
+          "step": 2
         },
         {
           "front": "manchmal",
-          "back": "sometimes"
+          "back": "sometimes",
+          "tip": {
+            "en": "With -s.",
+            "de": "Mit -s."
+          },
+          "step": 2
         },
         {
           "front": "irgendwann einmal",
-          "back": "sometime"
+          "back": "sometime",
+          "tip": {
+            "en": "Without -s.",
+            "de": "Ohne -s."
+          },
+          "step": 2
         },
         {
           "front": "in letzter Zeit",
-          "back": "recently"
+          "back": "recently",
+          "tip": {
+            "en": "Goes with the present perfect.",
+            "de": "Passt zum present perfect."
+          },
+          "step": 2
         },
         {
           "front": "in Kürze",
-          "back": "shortly"
+          "back": "shortly",
+          "tip": {
+            "en": "Soon, from short.",
+            "de": "Bald, von short."
+          },
+          "step": 2
         }
       ],
       "examples": [
@@ -124,7 +266,12 @@
             "at least",
             "lastly"
           ],
-          "hint": "(endlich)"
+          "hint": "(endlich)",
+          "tip": {
+            "en": "Means endlich.",
+            "de": "Bedeutet endlich."
+          },
+          "step": 0
         },
         {
           "sentence": "The trip costs ___ 500 euros.",
@@ -135,7 +282,12 @@
             "at last",
             "last"
           ],
-          "hint": "(mindestens)"
+          "hint": "(mindestens)",
+          "tip": {
+            "en": "Means mindestens.",
+            "de": "Bedeutet mindestens."
+          },
+          "step": 0
         },
         {
           "sentence": "___ we'll visit Oslo, then Stockholm.",
@@ -146,7 +298,12 @@
             "At first",
             "Firstly at"
           ],
-          "hint": "(Reihenfolge)"
+          "hint": "(Reihenfolge)",
+          "tip": {
+            "en": "A sequence: ..., then ...",
+            "de": "Eine Reihenfolge: ..., then ..."
+          },
+          "step": 1
         },
         {
           "sentence": "The train left exactly ___.",
@@ -157,7 +314,12 @@
             "in time",
             "at time"
           ],
-          "hint": "(pünktlich)"
+          "hint": "(pünktlich)",
+          "tip": {
+            "en": "pünktlich, as planned.",
+            "de": "pünktlich, wie geplant."
+          },
+          "step": 2
         },
         {
           "sentence": "I sent the form ___ to get the discount.",
@@ -168,7 +330,12 @@
             "on time",
             "at time"
           ],
-          "hint": "(rechtzeitig)"
+          "hint": "(rechtzeitig)",
+          "tip": {
+            "en": "rechtzeitig, early enough to get something.",
+            "de": "rechtzeitig, früh genug für etwas."
+          },
+          "step": 2
         },
         {
           "sentence": "___ I work from home on Fridays.",
@@ -179,7 +346,12 @@
             "Sometime",
             "Some times"
           ],
-          "hint": "(manchmal)"
+          "hint": "(manchmal)",
+          "tip": {
+            "en": "manchmal.",
+            "de": "manchmal."
+          },
+          "step": 2
         },
         {
           "sentence": "Ms Ford will be with you ___.",
@@ -190,7 +362,12 @@
             "recently",
             "short"
           ],
-          "hint": "(in Kürze)"
+          "hint": "(in Kürze)",
+          "tip": {
+            "en": "in Kürze.",
+            "de": "in Kürze."
+          },
+          "step": 2
         },
         {
           "sentence": "Sorry - the tickets are sold out. You're ___.",
@@ -201,7 +378,12 @@
             "late",
             "lately"
           ],
-          "hint": "(zu spät, um ...)"
+          "hint": "(zu spät, um ...)",
+          "tip": {
+            "en": "zu spät, um noch etwas zu bekommen.",
+            "de": "zu spät, um noch etwas zu bekommen."
+          },
+          "step": 2
         }
       ],
       "translate": [
@@ -214,13 +396,23 @@
             "It is Friday at last!",
             "Finally it's Friday!",
             "It's finally Friday!"
-          ]
+          ],
+          "tip": {
+            "en": "endlich.",
+            "de": "endlich."
+          },
+          "step": 0
         },
         {
           "de": "Der Zug war pünktlich.",
           "answer": [
             "The train was on time."
-          ]
+          ],
+          "tip": {
+            "en": "pünktlich.",
+            "de": "pünktlich."
+          },
+          "step": 2
         },
         {
           "de": "Wir haben in letzter Zeit viel gearbeitet.",
@@ -231,7 +423,12 @@
             "We've been working a lot recently.",
             "We have worked a lot lately.",
             "We've been working a lot lately."
-          ]
+          ],
+          "tip": {
+            "en": "in letzter Zeit + present perfect.",
+            "de": "in letzter Zeit + present perfect."
+          },
+          "step": 2
         },
         {
           "de": "Lass uns irgendwann telefonieren.",
@@ -241,7 +438,12 @@
             "Let's have a call sometime.",
             "Let's phone sometime.",
             "Let's speak on the phone sometime."
-          ]
+          ],
+          "tip": {
+            "en": "irgendwann (one time).",
+            "de": "irgendwann (einmal)."
+          },
+          "step": 2
         }
       ],
       "fixes": [
@@ -250,28 +452,52 @@
           "correct": [
             "First Thailand, then Singapore."
           ],
-          "why": "sequence -> first"
+          "why": "sequence -> first",
+          "tip": {
+            "en": "A sequence or a change?",
+            "de": "Eine Reihenfolge oder eine Änderung?"
+          },
+          "step": 1,
+          "whyDe": "Reihenfolge -> first"
         },
         {
           "wrong": "We arrived at least!",
           "correct": [
             "We arrived at last!"
           ],
-          "why": "endlich = at last"
+          "why": "endlich = at last",
+          "tip": {
+            "en": "endlich or mindestens?",
+            "de": "endlich oder mindestens?"
+          },
+          "step": 0,
+          "whyDe": "endlich = at last"
         },
         {
           "wrong": "Our flight was in time.",
           "correct": [
             "Our flight was on time."
           ],
-          "why": "pünktlich = on time"
+          "why": "pünktlich = on time",
+          "tip": {
+            "en": "pünktlich or rechtzeitig?",
+            "de": "pünktlich oder rechtzeitig?"
+          },
+          "step": 2,
+          "whyDe": "pünktlich = on time"
         },
         {
           "wrong": "Let's meet sometimes next week.",
           "correct": [
             "Let's meet sometime next week."
           ],
-          "why": "irgendwann = sometime"
+          "why": "irgendwann = sometime",
+          "tip": {
+            "en": "manchmal or irgendwann?",
+            "de": "manchmal oder irgendwann?"
+          },
+          "step": 2,
+          "whyDe": "irgendwann = sometime"
         }
       ]
     },
@@ -279,6 +505,88 @@
       "id": "historic-classic-economic",
       "learnType": "compare",
       "name": "historic or historical? classic or classical? economic or economical?",
+      "intro": {
+        "en": "historic or historical? economic or economical? classic or classical? Each pair has two different meanings – the ending changes the word.",
+        "de": "historic oder historical? economic oder economical? classic oder classical? Jedes Paar hat zwei Bedeutungen – die Endung ändert das Wort."
+      },
+      "build": {
+        "text": {
+          "en": "historic = bedeutend, historical = die Vergangenheit betreffend. economic = wirtschaftlich, economical = sparsam. classic = typisch, mustergültig, classical = traditionell.",
+          "de": "historic = bedeutend, historical = die Vergangenheit betreffend. economic = wirtschaftlich, economical = sparsam. classic = typisch, mustergültig, classical = traditionell."
+        },
+        "example": "The merger was a historic moment."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "historic / historical",
+            "de": "historic / historical"
+          },
+          "text": {
+            "en": "historic = important in history: a historic day. historical = from or about the past: historical documents.",
+            "de": "historic = geschichtlich bedeutend: a historic day. historical = aus der oder über die Vergangenheit: historical documents."
+          },
+          "example": "The museum shows historical documents."
+        },
+        {
+          "title": {
+            "en": "economic / economical",
+            "de": "economic / economical"
+          },
+          "text": {
+            "en": "economic = about the economy: economic growth. economical = saving money: an economical car.",
+            "de": "economic = die Wirtschaft betreffend: economic growth. economical = sparsam: an economical car."
+          },
+          "example": "Our new van is very economical."
+        },
+        {
+          "title": {
+            "en": "classic / classical",
+            "de": "classic / classical"
+          },
+          "text": {
+            "en": "classic = typical, a perfect example: a classic mistake. classical = traditional: classical music.",
+            "de": "classic = typisch, mustergültig: a classic mistake. classical = traditionell: classical music."
+          },
+          "example": "She plays classical music."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "The election was a historic turning point.",
+          "mark": [
+            "historic"
+          ],
+          "why": {
+            "en": "Important in history -> historic.",
+            "de": "Geschichtlich bedeutend -> historic."
+          }
+        },
+        "wrong": {
+          "sentence": "Our small car is very economic.",
+          "mark": [
+            "economic"
+          ],
+          "why": {
+            "en": "Saving money = economical.",
+            "de": "sparsam = economical."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "historic = bedeutend, historical = vergangen",
+          "de": "historic = bedeutend, historical = vergangen"
+        },
+        {
+          "en": "economic = wirtschaftlich, economical = sparsam",
+          "de": "economic = wirtschaftlich, economical = sparsam"
+        },
+        {
+          "en": "classic = typisch, classical = traditionell",
+          "de": "classic = typisch, classical = traditionell"
+        }
+      ],
       "use": "Three pairs of adjectives differ in meaning.",
       "form": "historic = geschichtlich bedeutend (a historic turning point); historical = die Vergangenheit betreffend (historical costumes, the historical record). classic = mustergültig, typisch (a classic case); classical = traditionell, etabliert (classical music, classical liberalism). economic = wirtschaftlich (economic growth); economical = sparsam (an economical car).",
       "compare": {
@@ -322,7 +630,12 @@
             "historical",
             "history"
           ],
-          "hint": "(geschichtlich bedeutend)"
+          "hint": "(geschichtlich bedeutend)",
+          "tip": {
+            "en": "Important in history – or just from the past?",
+            "de": "Geschichtlich bedeutend – oder nur aus der Vergangenheit?"
+          },
+          "step": 0
         },
         {
           "sentence": "She writes ___ novels set in the 18th century.",
@@ -333,7 +646,12 @@
             "historic",
             "history"
           ],
-          "hint": "(die Vergangenheit betreffend)"
+          "hint": "(die Vergangenheit betreffend)",
+          "tip": {
+            "en": "Important in history – or just set in the past?",
+            "de": "Geschichtlich bedeutend – oder nur in der Vergangenheit spielend?"
+          },
+          "step": 0
         },
         {
           "sentence": "Our new van is very ___ - it uses little fuel.",
@@ -344,7 +662,12 @@
             "economic",
             "economy"
           ],
-          "hint": "(sparsam)"
+          "hint": "(sparsam)",
+          "tip": {
+            "en": "About the economy – or saving money?",
+            "de": "Die Wirtschaft betreffend – oder sparsam?"
+          },
+          "step": 1
         },
         {
           "sentence": "The ___ situation in Europe is difficult.",
@@ -355,7 +678,12 @@
             "economical",
             "economics"
           ],
-          "hint": "(wirtschaftlich)"
+          "hint": "(wirtschaftlich)",
+          "tip": {
+            "en": "About the economy – or saving money?",
+            "de": "Die Wirtschaft betreffend – oder sparsam?"
+          },
+          "step": 1
         },
         {
           "sentence": "That's a ___ mistake that every beginner makes.",
@@ -366,7 +694,12 @@
             "classical",
             "classy"
           ],
-          "hint": "(typisch)"
+          "hint": "(typisch)",
+          "tip": {
+            "en": "Typical – or traditional?",
+            "de": "Typisch – oder traditionell?"
+          },
+          "step": 2
         },
         {
           "sentence": "He studied ___ ballet for ten years.",
@@ -377,7 +710,12 @@
             "classic",
             "class"
           ],
-          "hint": "(traditionell)"
+          "hint": "(traditionell)",
+          "tip": {
+            "en": "Typical – or traditional?",
+            "de": "Typisch – oder traditionell?"
+          },
+          "step": 2
         }
       ],
       "translate": [
@@ -386,21 +724,36 @@
           "answer": [
             "That was a historic day.",
             "It was a historic day."
-          ]
+          ],
+          "tip": {
+            "en": "geschichtlich bedeutend.",
+            "de": "geschichtlich bedeutend."
+          },
+          "step": 0
         },
         {
           "de": "Die wirtschaftliche Lage ist schlecht.",
           "answer": [
             "The economic situation is bad.",
             "The economic situation is poor."
-          ]
+          ],
+          "tip": {
+            "en": "die Wirtschaft betreffend.",
+            "de": "die Wirtschaft betreffend."
+          },
+          "step": 1
         },
         {
           "de": "Dieses Auto ist sehr sparsam.",
           "answer": [
             "This car is very economical.",
             "This car is very fuel-efficient."
-          ]
+          ],
+          "tip": {
+            "en": "sparsam.",
+            "de": "sparsam."
+          },
+          "step": 1
         },
         {
           "de": "Ich höre gern klassische Musik.",
@@ -409,7 +762,12 @@
             "I like to listen to classical music.",
             "I enjoy listening to classical music.",
             "I love listening to classical music."
-          ]
+          ],
+          "tip": {
+            "en": "traditionelle Musik.",
+            "de": "traditionelle Musik."
+          },
+          "step": 2
         }
       ],
       "fixes": [
@@ -418,21 +776,39 @@
           "correct": [
             "The election was a historic turning point."
           ],
-          "why": "historisch bedeutend = historic"
+          "why": "historisch bedeutend = historic",
+          "tip": {
+            "en": "Important in history?",
+            "de": "Geschichtlich bedeutend?"
+          },
+          "step": 0,
+          "whyDe": "geschichtlich bedeutend = historic"
         },
         {
           "wrong": "Our small car is very economic.",
           "correct": [
             "Our small car is very economical."
           ],
-          "why": "sparsam = economical"
+          "why": "sparsam = economical",
+          "tip": {
+            "en": "sparsam.",
+            "de": "sparsam."
+          },
+          "step": 1,
+          "whyDe": "sparsam = economical"
         },
         {
           "wrong": "I love classic music.",
           "correct": [
             "I love classical music."
           ],
-          "why": "traditional style = classical"
+          "why": "traditional style = classical",
+          "tip": {
+            "en": "Traditional style.",
+            "de": "Traditioneller Stil."
+          },
+          "step": 2,
+          "whyDe": "traditioneller Stil = classical"
         }
       ],
       "choices": [
@@ -446,6 +822,15 @@
           "why": "important, famous -> historic",
           "reasons": [
             "about the past -> historical"
+          ],
+          "tip": {
+            "en": "Important – or just in the past?",
+            "de": "Bedeutend – oder nur vergangen?"
+          },
+          "step": 0,
+          "whyDe": "bedeutend, berühmt -> historic",
+          "reasonsDe": [
+            "über die Vergangenheit -> historical"
           ]
         },
         {
@@ -458,6 +843,15 @@
           "why": "saving money -> economical",
           "reasons": [
             "about the economy -> economic"
+          ],
+          "tip": {
+            "en": "Saving money?",
+            "de": "Sparsam?"
+          },
+          "step": 1,
+          "whyDe": "sparsam -> economical",
+          "reasonsDe": [
+            "die Wirtschaft betreffend -> economic"
           ]
         },
         {
@@ -470,6 +864,15 @@
           "why": "traditional style -> classical",
           "reasons": [
             "typical example -> classic"
+          ],
+          "tip": {
+            "en": "Traditional style?",
+            "de": "Traditioneller Stil?"
+          },
+          "step": 2,
+          "whyDe": "traditioneller Stil -> classical",
+          "reasonsDe": [
+            "typisches Beispiel -> classic"
           ]
         }
       ]
@@ -478,6 +881,88 @@
       "id": "lie-or-lay",
       "learnType": "compare",
       "name": "lie or lay?",
+      "intro": {
+        "en": "lie = liegen (no object), lay = legen (+ object). The trap: the past of lie is lay. And lie = lügen is regular: lied.",
+        "de": "lie = liegen (ohne Objekt), lay = legen (+ Objekt). Die Falle: Die Vergangenheit von lie ist lay. Und lie = lügen ist regelmäßig: lied."
+      },
+      "build": {
+        "text": {
+          "en": "liegen: lie – lay – lain, lying. legen: lay – laid – laid, laying. lügen: lie – lied – lied.",
+          "de": "liegen: lie – lay – lain, lying. legen: lay – laid – laid, laying. lügen: lie – lied – lied."
+        },
+        "example": "Please lay the documents on my desk."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "liegen – no object",
+            "de": "liegen – ohne Objekt"
+          },
+          "text": {
+            "en": "Nothing is put down: lie, lay, lain, lying.",
+            "de": "Nichts wird hingelegt: lie, lay, lain, lying."
+          },
+          "example": "I need to lie down for a minute."
+        },
+        {
+          "title": {
+            "en": "legen – with an object",
+            "de": "legen – mit Objekt"
+          },
+          "text": {
+            "en": "You put something down: lay, laid, laid, laying.",
+            "de": "Man legt etwas hin: lay, laid, laid, laying."
+          },
+          "example": "The workers laid the new carpet."
+        },
+        {
+          "title": {
+            "en": "lügen",
+            "de": "lügen"
+          },
+          "text": {
+            "en": "Regular: lie, lied, lied, lying.",
+            "de": "Regelmäßig: lie, lied, lied, lying."
+          },
+          "example": "He lied about his experience."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "She laid the file on my desk.",
+          "mark": [
+            "laid"
+          ],
+          "why": {
+            "en": "+ object (the file) -> lay / laid.",
+            "de": "+ Objekt (the file) -> lay / laid."
+          }
+        },
+        "wrong": {
+          "sentence": "They were laying in bed.",
+          "mark": [
+            "laying"
+          ],
+          "why": {
+            "en": "No object: liegen -> lying.",
+            "de": "Kein Objekt: liegen -> lying."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "liegen: lie – lay – lain (no object)",
+          "de": "liegen: lie – lay – lain (ohne Objekt)"
+        },
+        {
+          "en": "legen: lay – laid – laid (+ object)",
+          "de": "legen: lay – laid – laid (+ Objekt)"
+        },
+        {
+          "en": "lügen: lie – lied – lied",
+          "de": "lügen: lie – lied – lied"
+        }
+      ],
       "use": "lie (liegen) has no object; lay (legen) has an object. lie (lügen) is regular. The past of lie (liegen) is lay - which makes the verbs easy to confuse.",
       "form": "lie - lay - lain, lying (liegen, no object). lie - lied - lied, lying (lügen). lay - laid - laid, laying (legen, + object).",
       "compare": {
@@ -525,7 +1010,12 @@
             "laying",
             "lieing"
           ],
-          "hint": "(liegen)"
+          "hint": "(liegen)",
+          "tip": {
+            "en": "liegen, -ing form.",
+            "de": "liegen, -ing-Form."
+          },
+          "step": 0
         },
         {
           "sentence": "Yesterday I ___ in bed all day with flu.",
@@ -536,7 +1026,12 @@
             "laid",
             "lied"
           ],
-          "hint": "(liegen, past)"
+          "hint": "(liegen, past)",
+          "tip": {
+            "en": "liegen, past simple.",
+            "de": "liegen, Vergangenheit."
+          },
+          "step": 0
         },
         {
           "sentence": "She ___ the keys on the table and left.",
@@ -547,7 +1042,12 @@
             "lay",
             "layed"
           ],
-          "hint": "(legen, past)"
+          "hint": "(legen, past)",
+          "tip": {
+            "en": "legen with an object, past.",
+            "de": "legen mit Objekt, Vergangenheit."
+          },
+          "step": 1
         },
         {
           "sentence": "He ___ to the police.",
@@ -558,7 +1058,12 @@
             "lay",
             "laid"
           ],
-          "hint": "(lügen, past)"
+          "hint": "(lügen, past)",
+          "tip": {
+            "en": "lügen, past.",
+            "de": "lügen, Vergangenheit."
+          },
+          "step": 2
         },
         {
           "sentence": "Our office ___ between the station and the river.",
@@ -569,7 +1074,12 @@
             "lays",
             "laid"
           ],
-          "hint": "(liegen)"
+          "hint": "(liegen)",
+          "tip": {
+            "en": "liegen, he / she / it.",
+            "de": "liegen, he / she / it."
+          },
+          "step": 0
         },
         {
           "sentence": "Hens ___ eggs.",
@@ -580,7 +1090,12 @@
             "lie",
             "lies"
           ],
-          "hint": "(legen)"
+          "hint": "(legen)",
+          "tip": {
+            "en": "legen + object, present.",
+            "de": "legen + Objekt, Gegenwart."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -590,7 +1105,12 @@
             "I lay in bed all day.",
             "I was lying in bed all day.",
             "I lay in bed the whole day."
-          ]
+          ],
+          "tip": {
+            "en": "liegen, past simple.",
+            "de": "liegen, Vergangenheit."
+          },
+          "step": 0
         },
         {
           "de": "Sie hat das Buch auf den Tisch gelegt.",
@@ -599,13 +1119,23 @@
             "She has laid the book on the table.",
             "She put the book on the table.",
             "She has put the book on the table."
-          ]
+          ],
+          "tip": {
+            "en": "legen + object, past.",
+            "de": "legen + Objekt, Vergangenheit."
+          },
+          "step": 1
         },
         {
           "de": "Er lügt nie.",
           "answer": [
             "He never lies."
-          ]
+          ],
+          "tip": {
+            "en": "lügen, present.",
+            "de": "lügen, Gegenwart."
+          },
+          "step": 2
         },
         {
           "de": "Die Stadt liegt am Meer.",
@@ -616,7 +1146,12 @@
             "The city lies on the coast.",
             "The town is by the sea.",
             "The city is by the sea."
-          ]
+          ],
+          "tip": {
+            "en": "liegen, he / she / it.",
+            "de": "liegen, he / she / it."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -625,21 +1160,39 @@
           "correct": [
             "They were lying in bed."
           ],
-          "why": "lie (liegen) -> lying"
+          "why": "lie (liegen) -> lying",
+          "tip": {
+            "en": "Is there an object?",
+            "de": "Gibt es ein Objekt?"
+          },
+          "step": 0,
+          "whyDe": "liegen -> lying"
         },
         {
           "wrong": "I lied down after lunch.",
           "correct": [
             "I lay down after lunch."
           ],
-          "why": "lie (liegen) - lay - lain"
+          "why": "lie (liegen) - lay - lain",
+          "tip": {
+            "en": "liegen or lügen?",
+            "de": "liegen oder lügen?"
+          },
+          "step": 0,
+          "whyDe": "liegen: lie – lay – lain"
         },
         {
           "wrong": "She lay the file on my desk.",
           "correct": [
             "She laid the file on my desk."
           ],
-          "why": "+ object -> lay - laid"
+          "why": "+ object -> lay - laid",
+          "tip": {
+            "en": "Is there an object?",
+            "de": "Gibt es ein Objekt?"
+          },
+          "step": 1,
+          "whyDe": "+ Objekt -> lay – laid"
         }
       ],
       "choices": [
@@ -653,6 +1206,15 @@
           "why": "no object -> lie / lying",
           "reasons": [
             "+ object -> lay / laying"
+          ],
+          "tip": {
+            "en": "Is there an object?",
+            "de": "Gibt es ein Objekt?"
+          },
+          "step": 0,
+          "whyDe": "kein Objekt -> lie / lying",
+          "reasonsDe": [
+            "+ Objekt -> lay / laying"
           ]
         },
         {
@@ -665,6 +1227,15 @@
           "why": "+ object (the plates) -> lay",
           "reasons": [
             "no object -> lie"
+          ],
+          "tip": {
+            "en": "Is there an object?",
+            "de": "Gibt es ein Objekt?"
+          },
+          "step": 1,
+          "whyDe": "+ Objekt (the plates) -> lay",
+          "reasonsDe": [
+            "kein Objekt -> lie"
           ]
         }
       ]
@@ -673,6 +1244,77 @@
       "id": "rise-or-raise",
       "learnType": "compare",
       "name": "rise or raise?",
+      "intro": {
+        "en": "rise = steigen (goes up by itself, no object). raise = erhöhen (someone pushes it up, + object). rise is irregular: rise – rose – risen.",
+        "de": "rise = steigen (geht von selbst hoch, ohne Objekt). raise = erhöhen (jemand erhöht etwas, + Objekt). rise ist unregelmäßig: rise – rose – risen."
+      },
+      "build": {
+        "text": {
+          "en": "rise – rose – risen (no object). raise – raised – raised (+ object). BrE pay rise, AmE pay raise.",
+          "de": "rise – rose – risen (ohne Objekt). raise – raised – raised (+ Objekt). BrE pay rise, AmE pay raise."
+        },
+        "example": "We raised our prices by 5%."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "rise – by itself",
+            "de": "rise – von selbst"
+          },
+          "text": {
+            "en": "Costs, prices, the sun: they go up. No object. rise – rose – risen.",
+            "de": "Kosten, Preise, die Sonne: sie steigen. Kein Objekt. rise – rose – risen."
+          },
+          "example": "Costs rose by 5% last year."
+        },
+        {
+          "title": {
+            "en": "raise – someone does it",
+            "de": "raise – jemand macht es"
+          },
+          "text": {
+            "en": "Someone pushes something up: + object. raise – raised – raised.",
+            "de": "Jemand erhöht etwas: + Objekt. raise – raised – raised."
+          },
+          "example": "The bank has raised interest rates."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "The supplier raised its prices.",
+          "mark": [
+            "raised"
+          ],
+          "why": {
+            "en": "+ object (its prices) -> raise.",
+            "de": "+ Objekt (its prices) -> raise."
+          }
+        },
+        "wrong": {
+          "sentence": "Our costs have raised a lot.",
+          "mark": [
+            "raised"
+          ],
+          "why": {
+            "en": "No object: rise – rose – risen.",
+            "de": "Kein Objekt: rise – rose – risen."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "rise – rose – risen: no object",
+          "de": "rise – rose – risen: ohne Objekt"
+        },
+        {
+          "en": "raise – raised – raised: + object",
+          "de": "raise – raised – raised: + Objekt"
+        },
+        {
+          "en": "BrE pay rise = Gehaltserhöhung",
+          "de": "BrE pay rise = Gehaltserhöhung"
+        }
+      ],
       "use": "rise (steigen) has no object and is irregular. raise (steigern, erhöhen) has an object and is regular.",
       "form": "rise - rose - risen (no object): Costs rise. raise - raised - raised (+ object): We raise prices. a pay raise (AmE) / pay rise (BrE) = Gehaltserhöhung.",
       "compare": {
@@ -716,7 +1358,12 @@
             "raised",
             "rised"
           ],
-          "hint": "(steigen, past)"
+          "hint": "(steigen, past)",
+          "tip": {
+            "en": "No object, past simple.",
+            "de": "Kein Objekt, Vergangenheit."
+          },
+          "step": 0
         },
         {
           "sentence": "The bank has ___ interest rates.",
@@ -727,7 +1374,12 @@
             "risen",
             "rose"
           ],
-          "hint": "(erhöhen, present perfect)"
+          "hint": "(erhöhen, present perfect)",
+          "tip": {
+            "en": "+ object, past participle.",
+            "de": "+ Objekt, Partizip."
+          },
+          "step": 1
         },
         {
           "sentence": "Unemployment has ___ sharply.",
@@ -738,7 +1390,12 @@
             "raised",
             "rose"
           ],
-          "hint": "(steigen, present perfect)"
+          "hint": "(steigen, present perfect)",
+          "tip": {
+            "en": "No object, past participle.",
+            "de": "Kein Objekt, Partizip."
+          },
+          "step": 0
         },
         {
           "sentence": "If you have a question, please ___ your hand.",
@@ -749,7 +1406,12 @@
             "rise",
             "rose"
           ],
-          "hint": "(heben)"
+          "hint": "(heben)",
+          "tip": {
+            "en": "+ object (your hand).",
+            "de": "+ Objekt (your hand)."
+          },
+          "step": 1
         },
         {
           "sentence": "Energy costs keep ___.",
@@ -760,7 +1422,12 @@
             "raising",
             "risen"
           ],
-          "hint": "(steigen)"
+          "hint": "(steigen)",
+          "tip": {
+            "en": "No object, -ing form.",
+            "de": "Kein Objekt, -ing-Form."
+          },
+          "step": 0
         },
         {
           "sentence": "We need to ___ more money for the project.",
@@ -771,7 +1438,12 @@
             "rise",
             "risen"
           ],
-          "hint": "(beschaffen, + object)"
+          "hint": "(beschaffen, + object)",
+          "tip": {
+            "en": "+ object (money).",
+            "de": "+ Objekt (money)."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -782,7 +1454,12 @@
             "Prices rise.",
             "The prices are rising.",
             "Prices are going up."
-          ]
+          ],
+          "tip": {
+            "en": "No object, -ing form.",
+            "de": "Kein Objekt, -ing-Form."
+          },
+          "step": 0
         },
         {
           "de": "Wir haben die Gehälter erhöht.",
@@ -794,7 +1471,12 @@
             "We raised the salaries.",
             "We have increased salaries.",
             "We increased salaries."
-          ]
+          ],
+          "tip": {
+            "en": "+ object, present perfect.",
+            "de": "+ Objekt, present perfect."
+          },
+          "step": 1
         },
         {
           "de": "Die Kosten sind um 10 % gestiegen.",
@@ -805,7 +1487,12 @@
             "The costs rose by 10%.",
             "Costs have gone up by 10%.",
             "Costs went up by 10%."
-          ]
+          ],
+          "tip": {
+            "en": "No object, present perfect.",
+            "de": "Kein Objekt, present perfect."
+          },
+          "step": 0
         },
         {
           "de": "Ich bekomme eine Gehaltserhöhung.",
@@ -817,7 +1504,12 @@
             "I'm getting a pay raise.",
             "I'll get a pay rise.",
             "I will get a pay rise."
-          ]
+          ],
+          "tip": {
+            "en": "BrE noun.",
+            "de": "BrE-Nomen."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -826,21 +1518,39 @@
           "correct": [
             "Prices rose by 5%."
           ],
-          "why": "rise has no object"
+          "why": "rise has no object",
+          "tip": {
+            "en": "Is there an object?",
+            "de": "Gibt es ein Objekt?"
+          },
+          "step": 0,
+          "whyDe": "rise hat kein Objekt"
         },
         {
           "wrong": "Our costs have raised a lot.",
           "correct": [
             "Our costs have risen a lot."
           ],
-          "why": "rise - rose - risen"
+          "why": "rise - rose - risen",
+          "tip": {
+            "en": "Is there an object? Past participle?",
+            "de": "Gibt es ein Objekt? Partizip?"
+          },
+          "step": 0,
+          "whyDe": "rise – rose – risen"
         },
         {
           "wrong": "The supplier rose its prices.",
           "correct": [
             "The supplier raised its prices."
           ],
-          "why": "+ object -> raise"
+          "why": "+ object -> raise",
+          "tip": {
+            "en": "Is there an object?",
+            "de": "Gibt es ein Objekt?"
+          },
+          "step": 1,
+          "whyDe": "+ Objekt -> raise"
         }
       ],
       "choices": [
@@ -854,6 +1564,15 @@
           "why": "no object -> rise / rose",
           "reasons": [
             "+ object -> raise"
+          ],
+          "tip": {
+            "en": "Is there an object?",
+            "de": "Gibt es ein Objekt?"
+          },
+          "step": 0,
+          "whyDe": "kein Objekt -> rise / rose",
+          "reasonsDe": [
+            "+ Objekt -> raise"
           ]
         },
         {
@@ -866,6 +1585,15 @@
           "why": "+ object (taxes) -> raise / raised",
           "reasons": [
             "no object -> rise"
+          ],
+          "tip": {
+            "en": "Is there an object?",
+            "de": "Gibt es ein Objekt?"
+          },
+          "step": 1,
+          "whyDe": "+ Objekt (taxes) -> raise / raised",
+          "reasonsDe": [
+            "kein Objekt -> rise"
           ]
         }
       ]
@@ -874,6 +1602,88 @@
       "id": "similar-verbs-and-nouns",
       "learnType": "memo",
       "name": "lose or loose? affect or effect? advice or advise?",
+      "intro": {
+        "en": "lose or loose? affect or effect? advice or advise? These words look or sound alike. Often one is the verb and the other the noun or adjective.",
+        "de": "lose oder loose? affect oder effect? advice oder advise? Diese Wörter sehen ähnlich aus oder klingen gleich. Oft ist eins das Verb, das andere Nomen oder Adjektiv."
+      },
+      "build": {
+        "text": {
+          "en": "Verbs: lose, save, advise, affect. Nouns: advice, effect, life, corporation, cooperation. Adjectives: loose, safe, live (direkt).",
+          "de": "Verben: lose, save, advise, affect. Nomen: advice, effect, life, corporation, cooperation. Adjektive: loose, safe, live (direkt)."
+        },
+        "example": "I advise you to take her advice."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "lose / loose, safe / save",
+            "de": "lose / loose, safe / save"
+          },
+          "text": {
+            "en": "lose = verlieren, loose = locker. safe = sicher, save = retten, sparen.",
+            "de": "lose = verlieren, loose = locker. safe = sicher, save = retten, sparen."
+          },
+          "example": "Don't lose the screw – it's loose."
+        },
+        {
+          "title": {
+            "en": "Verb with s, noun with c",
+            "de": "Verb mit s, Nomen mit c"
+          },
+          "text": {
+            "en": "advise (raten) – advice (Rat). affect (beeinflussen) is the verb, effect (Wirkung) the noun.",
+            "de": "advise (raten) – advice (Rat). affect (beeinflussen) ist das Verb, effect (Wirkung) das Nomen."
+          },
+          "example": "The campaign had no effect on sales."
+        },
+        {
+          "title": {
+            "en": "More pairs",
+            "de": "Weitere Paare"
+          },
+          "text": {
+            "en": "life = Leben, live = direkt. corporation = Großunternehmen, cooperation = Zusammenarbeit.",
+            "de": "life = Leben, live = direkt. corporation = Großunternehmen, cooperation = Zusammenarbeit."
+          },
+          "example": "The event will be streamed live."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "The weather affected our sales.",
+          "mark": [
+            "affected"
+          ],
+          "why": {
+            "en": "A verb is needed: affect.",
+            "de": "Ein Verb wird gebraucht: affect."
+          }
+        },
+        "wrong": {
+          "sentence": "Can you advice me?",
+          "mark": [
+            "advice"
+          ],
+          "why": {
+            "en": "A verb is needed.",
+            "de": "Ein Verb wird gebraucht."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "lose = verlieren, loose = locker",
+          "de": "lose = verlieren, loose = locker"
+        },
+        {
+          "en": "advise / affect = verbs; advice / effect = nouns",
+          "de": "advise / affect = Verben; advice / effect = Nomen"
+        },
+        {
+          "en": "safe = sicher, save = retten, sparen",
+          "de": "safe = sicher, save = retten, sparen"
+        }
+      ],
       "use": "Several verbs and nouns look or sound alike. Learn them with their German meaning.",
       "form": "lose (verlieren; lost, lost) / loose (locker, lose) / loosen (lockern) / loser (Verlierer). safe (sicher) / save (retten, sparen). life (Leben, plural lives) / live (rhymes with arrive: live, direkt) / live (rhymes with give: leben). advice (Rat, noun, uncountable) / advise (raten, verb). effect (Wirkung, noun) / affect (beeinflussen, verb). corporation (Großunternehmen, AG) / cooperation (Zusammenarbeit).",
       "groups": [
@@ -911,51 +1721,111 @@
       "pairs": [
         {
           "front": "verlieren",
-          "back": "lose"
+          "back": "lose",
+          "tip": {
+            "en": "One o.",
+            "de": "Ein o."
+          },
+          "step": 0
         },
         {
           "front": "locker",
-          "back": "loose"
+          "back": "loose",
+          "tip": {
+            "en": "Two o.",
+            "de": "Zwei o."
+          },
+          "step": 0
         },
         {
           "front": "lockern",
-          "back": "loosen"
+          "back": "loosen",
+          "tip": {
+            "en": "Two o + -en.",
+            "de": "Zwei o + -en."
+          },
+          "step": 0
         },
         {
           "front": "sicher",
-          "back": "safe"
+          "back": "safe",
+          "tip": {
+            "en": "The adjective, with f.",
+            "de": "Das Adjektiv, mit f."
+          },
+          "step": 0
         },
         {
           "front": "sparen, retten",
-          "back": "save"
+          "back": "save",
+          "tip": {
+            "en": "The verb, with v.",
+            "de": "Das Verb, mit v."
+          },
+          "step": 0
         },
         {
           "front": "Rat (Nomen)",
-          "back": "advice"
+          "back": "advice",
+          "tip": {
+            "en": "The noun ends in -ice.",
+            "de": "Das Nomen endet auf -ice."
+          },
+          "step": 1
         },
         {
           "front": "raten (Verb)",
-          "back": "advise"
+          "back": "advise",
+          "tip": {
+            "en": "The verb ends in -ise.",
+            "de": "Das Verb endet auf -ise."
+          },
+          "step": 1
         },
         {
           "front": "Wirkung",
-          "back": "effect"
+          "back": "effect",
+          "tip": {
+            "en": "The noun starts with e.",
+            "de": "Das Nomen beginnt mit e."
+          },
+          "step": 1
         },
         {
           "front": "beeinflussen",
-          "back": "affect"
+          "back": "affect",
+          "tip": {
+            "en": "The verb starts with a.",
+            "de": "Das Verb beginnt mit a."
+          },
+          "step": 1
         },
         {
           "front": "Zusammenarbeit",
-          "back": "cooperation"
+          "back": "cooperation",
+          "tip": {
+            "en": "co + operation.",
+            "de": "co + operation."
+          },
+          "step": 2
         },
         {
           "front": "Großunternehmen",
-          "back": "corporation"
+          "back": "corporation",
+          "tip": {
+            "en": "From corporate.",
+            "de": "Von corporate."
+          },
+          "step": 2
         },
         {
           "front": "Live-Stream",
-          "back": "a live stream"
+          "back": "a live stream",
+          "tip": {
+            "en": "Rhymes with arrive.",
+            "de": "Reimt sich auf arrive."
+          },
+          "step": 2
         }
       ],
       "examples": [
@@ -990,7 +1860,12 @@
             "loose",
             "loss"
           ],
-          "hint": "(verlieren)"
+          "hint": "(verlieren)",
+          "tip": {
+            "en": "verlieren.",
+            "de": "verlieren."
+          },
+          "step": 0
         },
         {
           "sentence": "Can you ___ my seat? I'll be right back.",
@@ -1001,7 +1876,12 @@
             "safe",
             "saved"
           ],
-          "hint": "(freihalten)"
+          "hint": "(freihalten)",
+          "tip": {
+            "en": "freihalten – a verb.",
+            "de": "freihalten – ein Verb."
+          },
+          "step": 0
         },
         {
           "sentence": "I'd ___ you to read the contract carefully.",
@@ -1012,7 +1892,12 @@
             "advice",
             "advize"
           ],
-          "hint": "(raten)"
+          "hint": "(raten)",
+          "tip": {
+            "en": "raten – a verb.",
+            "de": "raten – ein Verb."
+          },
+          "step": 1
         },
         {
           "sentence": "Thanks for your ___.",
@@ -1023,7 +1908,12 @@
             "advise",
             "advices"
           ],
-          "hint": "(Rat)"
+          "hint": "(Rat)",
+          "tip": {
+            "en": "Rat – a noun.",
+            "de": "Rat – ein Nomen."
+          },
+          "step": 1
         },
         {
           "sentence": "The new law will ___ small businesses.",
@@ -1034,7 +1924,12 @@
             "effect",
             "affection"
           ],
-          "hint": "(beeinflussen)"
+          "hint": "(beeinflussen)",
+          "tip": {
+            "en": "beeinflussen – a verb.",
+            "de": "beeinflussen – ein Verb."
+          },
+          "step": 1
         },
         {
           "sentence": "The campaign had no ___ on sales.",
@@ -1045,7 +1940,12 @@
             "affect",
             "effort"
           ],
-          "hint": "(Wirkung)"
+          "hint": "(Wirkung)",
+          "tip": {
+            "en": "Wirkung – a noun.",
+            "de": "Wirkung – ein Nomen."
+          },
+          "step": 1
         },
         {
           "sentence": "The event will be streamed ___.",
@@ -1056,7 +1956,12 @@
             "life",
             "alive"
           ],
-          "hint": "(direkt)"
+          "hint": "(direkt)",
+          "tip": {
+            "en": "direkt – rhymes with arrive.",
+            "de": "direkt – reimt sich auf arrive."
+          },
+          "step": 2
         },
         {
           "sentence": "Many large ___ pay little tax.",
@@ -1067,7 +1972,12 @@
             "cooperations",
             "corporates"
           ],
-          "hint": "(Großunternehmen)"
+          "hint": "(Großunternehmen)",
+          "tip": {
+            "en": "Großunternehmen, plural.",
+            "de": "Großunternehmen, Plural."
+          },
+          "step": 2
         }
       ],
       "translate": [
@@ -1080,14 +1990,24 @@
             "I have lost my keys.",
             "I've lost my keys.",
             "I lost my keys."
-          ]
+          ],
+          "tip": {
+            "en": "verlieren, present perfect.",
+            "de": "verlieren, present perfect."
+          },
+          "step": 0
         },
         {
           "de": "Hier bist du sicher.",
           "answer": [
             "You're safe here.",
             "You are safe here."
-          ]
+          ],
+          "tip": {
+            "en": "sicher – an adjective.",
+            "de": "sicher – ein Adjektiv."
+          },
+          "step": 0
         },
         {
           "de": "Die Krise hat uns stark beeinflusst.",
@@ -1098,7 +2018,12 @@
             "The crisis strongly affected us.",
             "The crisis has affected us badly.",
             "The crisis affected us badly."
-          ]
+          ],
+          "tip": {
+            "en": "beeinflussen – a verb.",
+            "de": "beeinflussen – ein Verb."
+          },
+          "step": 1
         },
         {
           "de": "Danke für die gute Zusammenarbeit.",
@@ -1107,7 +2032,12 @@
             "Thanks for the good cooperation.",
             "Thank you for your good cooperation.",
             "Thank you for the great cooperation."
-          ]
+          ],
+          "tip": {
+            "en": "Zusammenarbeit.",
+            "de": "Zusammenarbeit."
+          },
+          "step": 2
         }
       ],
       "fixes": [
@@ -1116,28 +2046,52 @@
           "correct": [
             "Don't lose money on bad deals."
           ],
-          "why": "lose = verlieren"
+          "why": "lose = verlieren",
+          "tip": {
+            "en": "verlieren or locker?",
+            "de": "verlieren oder locker?"
+          },
+          "step": 0,
+          "whyDe": "lose = verlieren"
         },
         {
           "wrong": "The weather effected our sales.",
           "correct": [
             "The weather affected our sales."
           ],
-          "why": "affect = verb"
+          "why": "affect = verb",
+          "tip": {
+            "en": "Verb or noun?",
+            "de": "Verb oder Nomen?"
+          },
+          "step": 1,
+          "whyDe": "affect = Verb"
         },
         {
           "wrong": "Can you advice me?",
           "correct": [
             "Can you advise me?"
           ],
-          "why": "advise = verb"
+          "why": "advise = verb",
+          "tip": {
+            "en": "Verb or noun?",
+            "de": "Verb oder Nomen?"
+          },
+          "step": 1,
+          "whyDe": "advise = Verb"
         },
         {
           "wrong": "Caution safes lives.",
           "correct": [
             "Caution saves lives."
           ],
-          "why": "save = retten"
+          "why": "save = retten",
+          "tip": {
+            "en": "retten – a verb.",
+            "de": "retten – ein Verb."
+          },
+          "step": 0,
+          "whyDe": "save = retten"
         }
       ]
     },
@@ -1145,6 +2099,77 @@
       "id": "either-or-neither",
       "learnType": "compare",
       "name": "either or neither?",
+      "intro": {
+        "en": "either is positive or follows a negative verb. neither is already negative. English allows only one negative: I didn't know either – not I didn't know neither.",
+        "de": "either ist positiv oder steht nach einem verneinten Verb. neither ist selbst schon negativ. Englisch erlaubt nur eine Verneinung: I didn't know either – nicht I didn't know neither."
+      },
+      "build": {
+        "text": {
+          "en": "either ... or = entweder ... oder. neither ... nor = weder ... noch. not ... either = auch nicht. Neither do I = ich auch nicht.",
+          "de": "either ... or = entweder ... oder. neither ... nor = weder ... noch. not ... either = auch nicht. Neither do I = ich auch nicht."
+        },
+        "example": "The result was neither good nor bad."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "either – positive or after not",
+            "de": "either – positiv oder nach not"
+          },
+          "text": {
+            "en": "either ... or; Either is fine (egal welche); I didn't know either (auch nicht).",
+            "de": "either ... or; Either is fine (egal welche); I didn't know either (auch nicht)."
+          },
+          "example": "I haven't seen the report either."
+        },
+        {
+          "title": {
+            "en": "neither – already negative",
+            "de": "neither – schon negativ"
+          },
+          "text": {
+            "en": "neither ... nor; Neither of them (keiner der beiden); Neither do I (ich auch nicht). No other not!",
+            "de": "neither ... nor; Neither of them (keiner der beiden); Neither do I (ich auch nicht). Kein weiteres not!"
+          },
+          "example": "Neither of the offers was good."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I didn't know either.",
+          "mark": [
+            "either"
+          ],
+          "why": {
+            "en": "n't is already there -> either.",
+            "de": "n't steht schon da -> either."
+          }
+        },
+        "wrong": {
+          "sentence": "Neither Tom or Lisa called.",
+          "mark": [
+            "or"
+          ],
+          "why": {
+            "en": "neither goes with nor.",
+            "de": "neither gehört zu nor."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Negative verb + either",
+          "de": "Verneintes Verb + either"
+        },
+        {
+          "en": "neither ... nor; never two negatives",
+          "de": "neither ... nor; nie zwei Verneinungen"
+        },
+        {
+          "en": "Ich auch nicht = Neither do I",
+          "de": "Ich auch nicht = Neither do I"
+        }
+      ],
       "use": "either is positive or follows a negative verb; neither is itself negative. Never use two negatives.",
       "form": "either ... or = entweder ... oder; neither ... nor = weder ... noch. not ... either = auch nicht (I didn't know either). Neither (am I / do I) = ich auch nicht. either (of the two) = egal welche/r/s; neither (of the two) = keine/r/s der beiden.",
       "compare": {
@@ -1188,7 +2213,12 @@
             "neither",
             "too"
           ],
-          "hint": "(auch nicht)"
+          "hint": "(auch nicht)",
+          "tip": {
+            "en": "There is already a negative verb.",
+            "de": "Es gibt schon ein verneintes Verb."
+          },
+          "step": 0
         },
         {
           "sentence": "___ Anna nor Ben came to the meeting.",
@@ -1199,7 +2229,12 @@
             "Either",
             "Nor"
           ],
-          "hint": "(weder ... noch)"
+          "hint": "(weder ... noch)",
+          "tip": {
+            "en": "Goes with nor.",
+            "de": "Gehört zu nor."
+          },
+          "step": 1
         },
         {
           "sentence": "You can pay ___ by card or in cash.",
@@ -1210,7 +2245,12 @@
             "neither",
             "both"
           ],
-          "hint": "(entweder ... oder)"
+          "hint": "(entweder ... oder)",
+          "tip": {
+            "en": "Goes with or.",
+            "de": "Gehört zu or."
+          },
+          "step": 0
         },
         {
           "sentence": "Which hotel? - ___ is fine with me.",
@@ -1221,7 +2261,12 @@
             "Neither",
             "Both"
           ],
-          "hint": "(egal welches)"
+          "hint": "(egal welches)",
+          "tip": {
+            "en": "egal welches – positive.",
+            "de": "egal welches – positiv."
+          },
+          "step": 0
         },
         {
           "sentence": "I can't come on Friday. - ___ can I.",
@@ -1232,7 +2277,12 @@
             "Either",
             "Also"
           ],
-          "hint": "(ich auch nicht)"
+          "hint": "(ich auch nicht)",
+          "tip": {
+            "en": "ich auch nicht – no other negative.",
+            "de": "ich auch nicht – keine andere Verneinung."
+          },
+          "step": 1
         },
         {
           "sentence": "___ of my two colleagues speaks French.",
@@ -1243,7 +2293,12 @@
             "Either",
             "None"
           ],
-          "hint": "(keiner der beiden)"
+          "hint": "(keiner der beiden)",
+          "tip": {
+            "en": "keiner der beiden – the verb is positive.",
+            "de": "keiner der beiden – das Verb ist positiv."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -1254,21 +2309,36 @@
             "I do not know either.",
             "Neither do I.",
             "I don't know it either."
-          ]
+          ],
+          "tip": {
+            "en": "auch nicht, after a negative verb.",
+            "de": "auch nicht, nach verneintem Verb."
+          },
+          "step": 0
         },
         {
           "de": "Weder Tom noch Lisa war da.",
           "answer": [
             "Neither Tom nor Lisa was there.",
             "Neither Tom nor Lisa were there."
-          ]
+          ],
+          "tip": {
+            "en": "weder ... noch.",
+            "de": "weder ... noch."
+          },
+          "step": 1
         },
         {
           "de": "Du kannst entweder heute oder morgen kommen.",
           "answer": [
             "You can come either today or tomorrow.",
             "You can either come today or tomorrow."
-          ]
+          ],
+          "tip": {
+            "en": "entweder ... oder.",
+            "de": "entweder ... oder."
+          },
+          "step": 0
         },
         {
           "de": "Keines der beiden Angebote ist gut.",
@@ -1276,7 +2346,12 @@
             "Neither of the offers is good.",
             "Neither of the two offers is good.",
             "Neither offer is good."
-          ]
+          ],
+          "tip": {
+            "en": "keines der beiden.",
+            "de": "keines der beiden."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -1285,21 +2360,39 @@
           "correct": [
             "I didn't know either."
           ],
-          "why": "not ... either / neither"
+          "why": "not ... either / neither",
+          "tip": {
+            "en": "Two negatives?",
+            "de": "Zwei Verneinungen?"
+          },
+          "step": 0,
+          "whyDe": "not ... either / neither"
         },
         {
           "wrong": "Neither Tom or Lisa called.",
           "correct": [
             "Neither Tom nor Lisa called."
           ],
-          "why": "neither ... nor"
+          "why": "neither ... nor",
+          "tip": {
+            "en": "Which word goes with neither?",
+            "de": "Welches Wort gehört zu neither?"
+          },
+          "step": 1,
+          "whyDe": "neither ... nor"
         },
         {
           "wrong": "I don't like it either. - Either do I.",
           "correct": [
             "I don't like it either. - Neither do I."
           ],
-          "why": "ich auch nicht = neither do I"
+          "why": "ich auch nicht = neither do I",
+          "tip": {
+            "en": "ich auch nicht – a positive verb follows.",
+            "de": "ich auch nicht – ein positives Verb folgt."
+          },
+          "step": 1,
+          "whyDe": "ich auch nicht = neither do I"
         }
       ],
       "choices": [
@@ -1313,6 +2406,15 @@
           "why": "negative verb -> either",
           "reasons": [
             "no other negative -> neither"
+          ],
+          "tip": {
+            "en": "Is there already a negative?",
+            "de": "Gibt es schon eine Verneinung?"
+          },
+          "step": 0,
+          "whyDe": "verneintes Verb -> either",
+          "reasonsDe": [
+            "keine andere Verneinung -> neither"
           ]
         },
         {
@@ -1325,6 +2427,15 @@
           "why": "no other negative -> neither",
           "reasons": [
             "negative verb -> either"
+          ],
+          "tip": {
+            "en": "Is there already a negative?",
+            "de": "Gibt es schon eine Verneinung?"
+          },
+          "step": 1,
+          "whyDe": "keine andere Verneinung -> neither",
+          "reasonsDe": [
+            "verneintes Verb -> either"
           ]
         }
       ]
@@ -1333,6 +2444,88 @@
       "id": "small-confusable-words",
       "learnType": "memo",
       "name": "it's / its, then / than, to / too / two ...",
+      "intro": {
+        "en": "Small words that sound alike cause many mistakes: it's / its, then / than, to / too. A quick test helps: say the long form or the German meaning.",
+        "de": "Kleine gleich klingende Wörter verursachen viele Fehler: it's / its, then / than, to / too. Ein schneller Test hilft: Langform oder deutsche Bedeutung sagen."
+      },
+      "build": {
+        "text": {
+          "en": "it's = it is / has, its = sein. then = dann, than = als. to = zu, too = auch / zu sehr, two = zwei. whether = ob, weather = Wetter. were = waren, where = wo.",
+          "de": "it's = it is / has, its = sein. then = dann, than = als. to = zu, too = auch / zu sehr, two = zwei. whether = ob, weather = Wetter. were = waren, where = wo."
+        },
+        "example": "Prices were higher than expected."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "The long-form test",
+            "de": "Der Langform-Test"
+          },
+          "text": {
+            "en": "Can you say it is / it has? -> it's. If not -> its (possessive). Same for they're / their.",
+            "de": "Kann man it is / it has sagen? -> it's. Sonst -> its (besitzanzeigend). Genauso bei they're / their."
+          },
+          "example": "It's clear that the firm will solve its problems."
+        },
+        {
+          "title": {
+            "en": "The German test",
+            "de": "Der Deutsch-Test"
+          },
+          "text": {
+            "en": "als -> than, dann -> then. zu sehr / auch -> too. ob -> whether. wo -> where, waren -> were.",
+            "de": "als -> than, dann -> then. zu sehr / auch -> too. ob -> whether. wo -> where, waren -> were."
+          },
+          "example": "Two of us went to Rome too."
+        },
+        {
+          "title": {
+            "en": "used to",
+            "de": "used to"
+          },
+          "text": {
+            "en": "used to + infinitive = früher. be used to + -ing = gewohnt sein.",
+            "de": "used to + Infinitiv = früher. be used to + -ing = gewohnt sein."
+          },
+          "example": "I'm used to working on the train."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "This year was better than last year.",
+          "mark": [
+            "than"
+          ],
+          "why": {
+            "en": "als in a comparison = than.",
+            "de": "als im Vergleich = than."
+          }
+        },
+        "wrong": {
+          "sentence": "The company is changing it's strategy.",
+          "mark": [
+            "it's"
+          ],
+          "why": {
+            "en": "Say it is: it doesn't work -> its.",
+            "de": "it is einsetzen: passt nicht -> its."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "it's = it is, its = sein",
+          "de": "it's = it is, its = sein"
+        },
+        {
+          "en": "than = als, then = dann",
+          "de": "than = als, then = dann"
+        },
+        {
+          "en": "too = zu sehr / auch, whether = ob",
+          "de": "too = zu sehr / auch, whether = ob"
+        }
+      ],
       "use": "Small grammar words that sound alike are a frequent source of mistakes. Test with the long form or the German meaning.",
       "form": "it's = it is / it has; its = sein, ihr. then = dann; than = als (comparisons). there = dort, es gibt; their = ihr; they're = they are. to = zu, nach; too = auch, zu (sehr); two = zwei. whether = ob; weather = Wetter. were = waren; where = wo. used to + infinitive = früher; be used to + -ing = gewohnt sein.",
       "note": "More on it's / its and they're / their: Pronouns and Possessives. More on used to: Gerund and Infinitive.",
@@ -1366,43 +2559,93 @@
       "pairs": [
         {
           "front": "als (Vergleich)",
-          "back": "than"
+          "back": "than",
+          "tip": {
+            "en": "Comparisons, with a.",
+            "de": "Vergleiche, mit a."
+          },
+          "step": 1
         },
         {
           "front": "dann",
-          "back": "then"
+          "back": "then",
+          "tip": {
+            "en": "Sequence, with e.",
+            "de": "Reihenfolge, mit e."
+          },
+          "step": 1
         },
         {
           "front": "auch, zu sehr",
-          "back": "too"
+          "back": "too",
+          "tip": {
+            "en": "Double o.",
+            "de": "Doppel-o."
+          },
+          "step": 1
         },
         {
           "front": "nach, zu",
-          "back": "to"
+          "back": "to",
+          "tip": {
+            "en": "One o.",
+            "de": "Ein o."
+          },
+          "step": 1
         },
         {
           "front": "ob",
-          "back": "whether"
+          "back": "whether",
+          "tip": {
+            "en": "Starts with wh.",
+            "de": "Beginnt mit wh."
+          },
+          "step": 1
         },
         {
           "front": "Wetter",
-          "back": "weather"
+          "back": "weather",
+          "tip": {
+            "en": "Has an a in it.",
+            "de": "Hat ein a."
+          },
+          "step": 1
         },
         {
           "front": "wo",
-          "back": "where"
+          "back": "where",
+          "tip": {
+            "en": "Starts with wh.",
+            "de": "Beginnt mit wh."
+          },
+          "step": 1
         },
         {
           "front": "waren",
-          "back": "were"
+          "back": "were",
+          "tip": {
+            "en": "No h.",
+            "de": "Kein h."
+          },
+          "step": 1
         },
         {
           "front": "früher (Gewohnheit)",
-          "back": "used to + infinitive"
+          "back": "used to + infinitive",
+          "tip": {
+            "en": "+ infinitive.",
+            "de": "+ Infinitiv."
+          },
+          "step": 2
         },
         {
           "front": "gewohnt sein",
-          "back": "be used to + -ing"
+          "back": "be used to + -ing",
+          "tip": {
+            "en": "be + ... + -ing.",
+            "de": "be + ... + -ing."
+          },
+          "step": 2
         }
       ],
       "examples": [
@@ -1433,7 +2676,12 @@
             "then",
             "that"
           ],
-          "hint": "(als)"
+          "hint": "(als)",
+          "tip": {
+            "en": "als or dann?",
+            "de": "als oder dann?"
+          },
+          "step": 1
         },
         {
           "sentence": "First we checked the data, ___ we wrote the report.",
@@ -1444,7 +2692,12 @@
             "than",
             "them"
           ],
-          "hint": "(dann)"
+          "hint": "(dann)",
+          "tip": {
+            "en": "als or dann?",
+            "de": "als oder dann?"
+          },
+          "step": 1
         },
         {
           "sentence": "This laptop is ___ heavy to carry around.",
@@ -1455,7 +2708,12 @@
             "to",
             "two"
           ],
-          "hint": "(zu sehr)"
+          "hint": "(zu sehr)",
+          "tip": {
+            "en": "zu sehr.",
+            "de": "zu sehr."
+          },
+          "step": 1
         },
         {
           "sentence": "Nobody knows ___ the bank will approve the loan.",
@@ -1466,7 +2724,12 @@
             "weather",
             "wether"
           ],
-          "hint": "(ob)"
+          "hint": "(ob)",
+          "tip": {
+            "en": "ob.",
+            "de": "ob."
+          },
+          "step": 1
         },
         {
           "sentence": "I ___ work in Berlin, but now I'm in Munich.",
@@ -1477,7 +2740,12 @@
             "am used to",
             "use to"
           ],
-          "hint": "(früher)"
+          "hint": "(früher)",
+          "tip": {
+            "en": "früher – an old habit.",
+            "de": "früher – eine alte Gewohnheit."
+          },
+          "step": 2
         },
         {
           "sentence": "___ been raining all day.",
@@ -1488,7 +2756,12 @@
             "Its",
             "Its'"
           ],
-          "hint": "(it has)"
+          "hint": "(it has)",
+          "tip": {
+            "en": "Long-form test: it has?",
+            "de": "Langform-Test: it has?"
+          },
+          "step": 0
         },
         {
           "sentence": "Do you know ___ they parked the car?",
@@ -1499,7 +2772,12 @@
             "were",
             "wear"
           ],
-          "hint": "(wo)"
+          "hint": "(wo)",
+          "tip": {
+            "en": "wo or waren?",
+            "de": "wo oder waren?"
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -1510,7 +2788,12 @@
             "She's older than me.",
             "She is older than I am.",
             "She's older than I am."
-          ]
+          ],
+          "tip": {
+            "en": "als in a comparison.",
+            "de": "als im Vergleich."
+          },
+          "step": 1
         },
         {
           "de": "Ich komme auch.",
@@ -1519,7 +2802,12 @@
             "I am coming too.",
             "I'll come too.",
             "I will come too."
-          ]
+          ],
+          "tip": {
+            "en": "auch at the end.",
+            "de": "auch am Ende."
+          },
+          "step": 1
         },
         {
           "de": "Ich bin es gewohnt, im Zug zu arbeiten.",
@@ -1528,14 +2816,24 @@
             "I am used to working on the train.",
             "I'm used to working on trains.",
             "I am used to working on trains."
-          ]
+          ],
+          "tip": {
+            "en": "gewohnt sein + -ing.",
+            "de": "gewohnt sein + -ing."
+          },
+          "step": 2
         },
         {
           "de": "Wo wart ihr?",
           "answer": [
             "Where were you?",
             "Where have you been?"
-          ]
+          ],
+          "tip": {
+            "en": "wo and waren.",
+            "de": "wo und waren."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -1544,28 +2842,52 @@
           "correct": [
             "The company is changing its strategy."
           ],
-          "why": "its = possessive"
+          "why": "its = possessive",
+          "tip": {
+            "en": "Long-form test: it is?",
+            "de": "Langform-Test: it is?"
+          },
+          "step": 0,
+          "whyDe": "its = besitzanzeigend"
         },
         {
           "wrong": "This year was better then last year.",
           "correct": [
             "This year was better than last year."
           ],
-          "why": "than = als"
+          "why": "than = als",
+          "tip": {
+            "en": "als or dann?",
+            "de": "als oder dann?"
+          },
+          "step": 1,
+          "whyDe": "than = als"
         },
         {
           "wrong": "We are to busy to meet today.",
           "correct": [
             "We are too busy to meet today."
           ],
-          "why": "too = zu sehr"
+          "why": "too = zu sehr",
+          "tip": {
+            "en": "zu sehr.",
+            "de": "zu sehr."
+          },
+          "step": 1,
+          "whyDe": "too = zu sehr"
         },
         {
           "wrong": "I don't know weather he will come.",
           "correct": [
             "I don't know whether he will come."
           ],
-          "why": "whether = ob"
+          "why": "whether = ob",
+          "tip": {
+            "en": "ob or Wetter?",
+            "de": "ob oder Wetter?"
+          },
+          "step": 1,
+          "whyDe": "whether = ob"
         }
       ]
     }

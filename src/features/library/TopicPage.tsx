@@ -10,6 +10,9 @@ import { languageInfo } from '@/domain/languages';
 import { LIBRARY_LANGUAGE } from '@/domain/library/chapter';
 import { topicStatus } from '@/domain/library/status';
 import { GrammarUnderstand } from '../study/GrammarUnderstand';
+import { TopicOverview } from '../study/lesson/parts';
+import { useAppSetting } from '@/data/appSettings';
+import { lessonKind } from '@/domain/grammar/lesson';
 import { studyPath } from '../study/paths';
 import { StatusChip, useChapter } from './ChapterPage';
 import { chapterPath } from './paths';
@@ -20,6 +23,7 @@ export function TopicPage() {
   const chapter = useChapter(kapitel);
   const navigate = useNavigate();
   const toast = useToast();
+  const de = useAppSetting('grammarExplainDe');
   const topic = chapter?.topics.find((t) => t.libraryTopicId === thema);
 
   if (chapter === undefined) {
@@ -49,7 +53,9 @@ export function TopicPage() {
     );
   }
 
-  const status = topicStatus(chapter.progress.get(topic.id));
+  const progress = chapter.progress.get(topic.id);
+  const status = topicStatus(progress);
+  const refresh = !!progress && lessonKind(progress) === 'refresh';
   return (
     <>
       <PageHeader title={topic.name} back={chapterPath(kapitel)} />
@@ -77,11 +83,15 @@ export function TopicPage() {
         )}
         <Button block onClick={() => void navigate(studyPath({ kind: 'topic', cardId: topic.id }))}>
           <Icon name="play" className="size-5" />
-          Dieses Thema lernen
+          {topic.intro ? (refresh ? 'Jetzt auffrischen' : 'Lektion starten') : 'Dieses Thema lernen'}
         </Button>
-        <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
-          <GrammarUnderstand card={topic} lang={languageInfo(LIBRARY_LANGUAGE).code} />
-        </section>
+        {topic.intro ? (
+          <TopicOverview card={topic} de={de} />
+        ) : (
+          <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+            <GrammarUnderstand card={topic} lang={languageInfo(LIBRARY_LANGUAGE).code} />
+          </section>
+        )}
       </div>
     </>
   );

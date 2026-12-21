@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "present-perfect",
-  "version": 1,
+  "version": 2,
   "title": "Present Perfect",
   "language": "Englisch",
   "topics": [
@@ -9,6 +9,89 @@
       "id": "present-perfect-form",
       "learnType": "form",
       "name": "Present perfect: forms",
+      "intro": {
+        "en": "The present perfect links the past with now. You need it whenever something that already happened still matters today.",
+        "de": "Das present perfect verbindet Vergangenheit und Jetzt. Du brauchst es, wenn etwas schon passiert ist und heute noch zählt."
+      },
+      "build": {
+        "text": {
+          "en": "have / has + past participle. Negative: haven't / hasn't. Question: Have / Has + subject + participle?",
+          "de": "have / has + Partizip (3. Form). Verneint: haven't / hasn't. Frage: Have / Has + Subjekt + Partizip?"
+        },
+        "example": "She has left. Has she left?"
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "has for he, she, it",
+            "de": "has bei he, she, it"
+          },
+          "text": {
+            "en": "I / you / we / they have, but he / she / it has.",
+            "de": "I / you / we / they: have – aber he / she / it: has."
+          },
+          "example": "The client has paid."
+        },
+        {
+          "title": {
+            "en": "The 3rd form",
+            "de": "Die 3. Form"
+          },
+          "text": {
+            "en": "Regular verbs: -ed (signed, worked). Irregular verbs: learn the 3rd form (seen, been, had).",
+            "de": "Regelmäßige Verben: -ed (signed, worked). Unregelmäßige: 3. Form lernen (seen, been, had)."
+          },
+          "example": "We have seen the results."
+        },
+        {
+          "title": {
+            "en": "Progressive form",
+            "de": "Verlaufsform"
+          },
+          "text": {
+            "en": "For an ongoing activity: have / has been + -ing.",
+            "de": "Für eine laufende Tätigkeit: have / has been + -ing."
+          },
+          "example": "We have been waiting for an hour."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Has she signed the deal?",
+          "mark": [
+            "Has",
+            "signed"
+          ],
+          "why": {
+            "en": "Has + 3rd form of the verb.",
+            "de": "Has + 3. Form des Verbs."
+          }
+        },
+        "wrong": {
+          "sentence": "Has she sign the deal?",
+          "mark": [
+            "sign"
+          ],
+          "why": {
+            "en": "After have / has you need the 3rd form, not the base form.",
+            "de": "Nach have / has kommt die 3. Form, nicht die Grundform."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "have / has + 3rd form: She has left.",
+          "de": "have / has + 3. Form: She has left."
+        },
+        {
+          "en": "he / she / it -> has",
+          "de": "he / she / it -> has"
+        },
+        {
+          "en": "Progressive: have / has been + -ing",
+          "de": "Verlaufsform: have / has been + -ing"
+        }
+      ],
       "use": "The present perfect links the past with the present. Simple: have / has + past participle. Progressive: have / has been + -ing.",
       "form": "simple: We have received it. / She has left. / We haven't received it. / Has she left? progressive: We have been working. / She hasn't been working. / Has she been working?",
       "note": "Watch the helper verb: He did not have time yesterday (finished time) / He has not had time this week (still running).",
@@ -44,7 +127,12 @@
             "sign",
             "signing"
           ],
-          "hint": "(sign)"
+          "hint": "(sign)",
+          "tip": {
+            "en": "After has you need a special verb form. Which one?",
+            "de": "Nach has brauchst du eine bestimmte Verbform. Welche?"
+          },
+          "step": 1
         },
         {
           "sentence": "She ___ not signed the contract.",
@@ -55,7 +143,12 @@
             "have",
             "is"
           ],
-          "hint": "(have / has)"
+          "hint": "(have / has)",
+          "tip": {
+            "en": "The subject is she. Which helper fits she?",
+            "de": "Das Subjekt ist she. Welches Hilfsverb passt zu she?"
+          },
+          "step": 0
         },
         {
           "sentence": "We have ___ waiting for an hour.",
@@ -66,7 +159,12 @@
             "be",
             "being"
           ],
-          "hint": "(be)"
+          "hint": "(be)",
+          "tip": {
+            "en": "It is the progressive form: have + ? + -ing.",
+            "de": "Es ist die Verlaufsform: have + ? + -ing."
+          },
+          "step": 2
         },
         {
           "sentence": "The company ___ launched the new product yet.",
@@ -78,7 +176,12 @@
             "didn't",
             "hasn't been"
           ],
-          "hint": "(not launch)"
+          "hint": "(not launch)",
+          "tip": {
+            "en": "yet shows: up to now. Negate the helper verb.",
+            "de": "yet zeigt: bis jetzt. Verneine das Hilfsverb."
+          },
+          "step": 0
         },
         {
           "sentence": "I ___ time to read your report this week.",
@@ -90,7 +193,12 @@
             "didn't have",
             "haven't have"
           ],
-          "hint": "(not have)"
+          "hint": "(not have)",
+          "tip": {
+            "en": "this week is still running.",
+            "de": "this week läuft noch."
+          },
+          "step": 0
         },
         {
           "sentence": "I ___ time to read your report yesterday.",
@@ -102,7 +210,12 @@
             "haven't had",
             "hadn't"
           ],
-          "hint": "(not have)"
+          "hint": "(not have)",
+          "tip": {
+            "en": "yesterday is over. Which tense goes with a finished time?",
+            "de": "yesterday ist vorbei. Welche Zeit passt zu einer abgeschlossenen Zeit?"
+          },
+          "step": 0
         },
         {
           "sentence": "___ you ever been to Seoul?",
@@ -112,7 +225,12 @@
           "options": [
             "Did",
             "Were"
-          ]
+          ],
+          "tip": {
+            "en": "The question asks about life experience: ever.",
+            "de": "Die Frage fragt nach Erfahrung im Leben: ever."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -123,7 +241,12 @@
             "I've already sent the email.",
             "I have already sent the e-mail.",
             "I've already sent the e-mail."
-          ]
+          ],
+          "tip": {
+            "en": "schon = already. It goes between have and the 3rd form.",
+            "de": "schon = already. Es steht zwischen have und der 3. Form."
+          },
+          "step": 0
         },
         {
           "de": "Hat sie angerufen?",
@@ -131,7 +254,12 @@
             "Has she called?",
             "Has she phoned?",
             "Did she call?"
-          ]
+          ],
+          "tip": {
+            "en": "Question: helper verb first. Subject is she.",
+            "de": "Frage: Hilfsverb zuerst. Subjekt ist she."
+          },
+          "step": 0
         },
         {
           "de": "Wir haben es noch nicht bekommen.",
@@ -140,7 +268,12 @@
             "We have not received it yet.",
             "We haven't got it yet.",
             "We haven't gotten it yet."
-          ]
+          ],
+          "tip": {
+            "en": "noch nicht = not ... yet. yet goes at the end.",
+            "de": "noch nicht = not ... yet. yet steht am Ende."
+          },
+          "step": 0
         },
         {
           "de": "Er hatte diese Woche keine Zeit.",
@@ -148,7 +281,12 @@
             "He hasn't had time this week.",
             "He has not had time this week.",
             "He hasn't had any time this week."
-          ]
+          ],
+          "tip": {
+            "en": "diese Woche is still running. Careful: the helper verb and the main verb are both have.",
+            "de": "diese Woche läuft noch. Achtung: Hilfsverb und Hauptverb sind beide have."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -157,14 +295,26 @@
           "correct": [
             "Has she signed the deal?"
           ],
-          "why": "has + past participle"
+          "why": "has + past participle",
+          "tip": {
+            "en": "Check the verb after has.",
+            "de": "Prüf das Verb nach has."
+          },
+          "step": 1,
+          "whyDe": "has + Partizip (3. Form)"
         },
         {
           "wrong": "She have not signed.",
           "correct": [
             "She has not signed."
           ],
-          "why": "has with he / she / it"
+          "why": "has with he / she / it",
+          "tip": {
+            "en": "Check the helper verb for she.",
+            "de": "Prüf das Hilfsverb bei she."
+          },
+          "step": 0,
+          "whyDe": "has bei he / she / it"
         },
         {
           "wrong": "She has working here for years.",
@@ -172,14 +322,26 @@
             "She has been working here for years.",
             "She has worked here for years."
           ],
-          "why": "progressive: has been + -ing"
+          "why": "progressive: has been + -ing",
+          "tip": {
+            "en": "Something is missing between has and working.",
+            "de": "Zwischen has und working fehlt etwas."
+          },
+          "step": 2,
+          "whyDe": "Verlaufsform: has been + -ing"
         },
         {
           "wrong": "We don't receive it yet.",
           "correct": [
             "We have not received it yet."
           ],
-          "why": "yet -> present perfect"
+          "why": "yet -> present perfect",
+          "tip": {
+            "en": "yet needs another tense.",
+            "de": "yet braucht eine andere Zeit."
+          },
+          "step": 0,
+          "whyDe": "yet -> present perfect"
         }
       ]
     },
@@ -187,6 +349,99 @@
       "id": "done-deals",
       "learnType": "form",
       "name": "Done deals: past action, relevant now",
+      "intro": {
+        "en": "Something happened, but when does not matter – the result, the experience or the news counts now.",
+        "de": "Etwas ist passiert, aber wann ist egal – das Ergebnis, die Erfahrung oder die Neuigkeit zählt jetzt."
+      },
+      "build": {
+        "text": {
+          "en": "have / has + 3rd form, without a finished time (no yesterday, no ago).",
+          "de": "have / has + 3. Form, ohne abgeschlossene Zeitangabe (kein yesterday, kein ago)."
+        },
+        "example": "We have opened two new branches."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Result now",
+            "de": "Ergebnis jetzt"
+          },
+          "text": {
+            "en": "The action is done and you can see the result today.",
+            "de": "Die Handlung ist erledigt, das Ergebnis siehst du heute."
+          },
+          "example": "The client hasn't paid. What now?"
+        },
+        {
+          "title": {
+            "en": "Experience",
+            "de": "Erfahrung"
+          },
+          "text": {
+            "en": "ever and never ask about your life up to now.",
+            "de": "ever und never fragen nach deinem Leben bis jetzt."
+          },
+          "example": "Have you ever been to Japan?"
+        },
+        {
+          "title": {
+            "en": "Signal words",
+            "de": "Signalwörter"
+          },
+          "text": {
+            "en": "already, just, yet, so far, ever, never, recently, this week.",
+            "de": "already, just, yet, so far, ever, never, recently, this week."
+          },
+          "example": "I have just finished the report."
+        },
+        {
+          "title": {
+            "en": "Word order",
+            "de": "Wortstellung"
+          },
+          "text": {
+            "en": "already, just, never stand between have and the 3rd form. yet goes at the end.",
+            "de": "already, just, never stehen zwischen have und der 3. Form. yet steht am Ende."
+          },
+          "example": "We have already paid. / We haven't paid yet."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I have just sent the report.",
+          "mark": [
+            "have just sent"
+          ],
+          "why": {
+            "en": "just sits between have and the 3rd form.",
+            "de": "just steht zwischen have und der 3. Form."
+          }
+        },
+        "wrong": {
+          "sentence": "I just have sent the report.",
+          "mark": [
+            "just have"
+          ],
+          "why": {
+            "en": "just must not come before have.",
+            "de": "just darf nicht vor have stehen."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "No finished time, result or experience now -> present perfect",
+          "de": "Keine abgeschlossene Zeit, Ergebnis oder Erfahrung jetzt -> present perfect"
+        },
+        {
+          "en": "already, just, never between have and the 3rd form",
+          "de": "already, just, never zwischen have und 3. Form"
+        },
+        {
+          "en": "yet at the end: We haven't paid yet.",
+          "de": "yet am Ende: We haven't paid yet."
+        }
+      ],
       "use": "Use the present perfect for an action completed at an unspecific time in the past that is still relevant now - an experience, an accomplishment, a setback or a result. Nobody cares when exactly it happened.",
       "form": "have / has + past participle, no finished time",
       "signalWords": [
@@ -233,7 +488,12 @@
             "already lowered",
             "have already lowering"
           ],
-          "hint": "(already / lower)"
+          "hint": "(already / lower)",
+          "tip": {
+            "en": "already sits between the helper and the 3rd form.",
+            "de": "already steht zwischen Hilfsverb und 3. Form."
+          },
+          "step": 3
         },
         {
           "sentence": "We ___ any results from the campaign so far.",
@@ -245,7 +505,12 @@
             "didn't see",
             "don't see"
           ],
-          "hint": "(not see)"
+          "hint": "(not see)",
+          "tip": {
+            "en": "so far = up to now.",
+            "de": "so far = bis jetzt."
+          },
+          "step": 2
         },
         {
           "sentence": "I ___ the report - here it is.",
@@ -256,7 +521,12 @@
             "just finished",
             "have just finish"
           ],
-          "hint": "(just / finish)"
+          "hint": "(just / finish)",
+          "tip": {
+            "en": "The result is here now: here it is.",
+            "de": "Das Ergebnis ist jetzt da: here it is."
+          },
+          "step": 3
         },
         {
           "sentence": "My boss ___ to the new budget yet.",
@@ -268,7 +538,12 @@
             "didn't agree",
             "doesn't agree"
           ],
-          "hint": "(not agree)"
+          "hint": "(not agree)",
+          "tip": {
+            "en": "yet = up to now. Negative helper verb + 3rd form.",
+            "de": "yet = bis jetzt. Verneintes Hilfsverb + 3. Form."
+          },
+          "step": 2
         },
         {
           "sentence": "She ___ to Japan - she would love to go.",
@@ -279,7 +554,12 @@
             "never was",
             "has never gone"
           ],
-          "hint": "(never / be)"
+          "hint": "(never / be)",
+          "tip": {
+            "en": "Life experience: never. Which verb means visiting a place and coming back?",
+            "de": "Erfahrung im Leben: never. Welches Verb heißt: an einem Ort gewesen und zurück?"
+          },
+          "step": 1
         },
         {
           "sentence": "Sales ___ by 10% - we're very happy.",
@@ -290,7 +570,12 @@
             "rose",
             "have rose"
           ],
-          "hint": "(rise - result now)"
+          "hint": "(rise - result now)",
+          "tip": {
+            "en": "The result matters now: we're very happy.",
+            "de": "Das Ergebnis zählt jetzt: we're very happy."
+          },
+          "step": 0
         },
         {
           "sentence": "___ he called you recently?",
@@ -300,7 +585,12 @@
           "options": [
             "Did",
             "Is"
-          ]
+          ],
+          "tip": {
+            "en": "recently = in the last few days. Subject is he.",
+            "de": "recently = in den letzten Tagen. Subjekt ist he."
+          },
+          "step": 2
         }
       ],
       "translate": [
@@ -309,7 +599,12 @@
           "answer": [
             "Have you ever lost a client?",
             "Have you ever lost a customer?"
-          ]
+          ],
+          "tip": {
+            "en": "schon mal = ever. It is about experience.",
+            "de": "schon mal = ever. Es geht um Erfahrung."
+          },
+          "step": 1
         },
         {
           "de": "Ich habe gerade gegessen.",
@@ -317,7 +612,12 @@
             "I have just eaten.",
             "I've just eaten.",
             "I just ate."
-          ]
+          ],
+          "tip": {
+            "en": "gerade = just.",
+            "de": "gerade = just."
+          },
+          "step": 3
         },
         {
           "de": "Bis jetzt haben wir nichts gehört.",
@@ -328,14 +628,24 @@
             "Up to now we haven't heard anything.",
             "We haven't heard anything up to now.",
             "So far we have heard nothing."
-          ]
+          ],
+          "tip": {
+            "en": "Bis jetzt = so far. Negative present perfect.",
+            "de": "Bis jetzt = so far. Verneintes present perfect."
+          },
+          "step": 2
         },
         {
           "de": "Sie war noch nie in Kanada.",
           "answer": [
             "She has never been to Canada.",
             "She's never been to Canada."
-          ]
+          ],
+          "tip": {
+            "en": "noch nie = never. For places: been to.",
+            "de": "noch nie = never. Bei Orten: been to."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -345,28 +655,52 @@
             "Have you ever seen the Northern Lights?"
           ],
           "why": "ever (experience) -> present perfect",
-          "task": "Ask about life experience."
+          "task": "Ask about life experience.",
+          "tip": {
+            "en": "Experience question with ever -> which tense?",
+            "de": "Erfahrungsfrage mit ever -> welche Zeit?"
+          },
+          "step": 1,
+          "whyDe": "ever (Erfahrung) -> present perfect"
         },
         {
           "wrong": "I just have sent the report.",
           "correct": [
             "I have just sent the report."
           ],
-          "why": "just after have"
+          "why": "just after have",
+          "tip": {
+            "en": "Check where just stands.",
+            "de": "Prüf, wo just steht."
+          },
+          "step": 3,
+          "whyDe": "just steht nach have"
         },
         {
           "wrong": "The client didn't pay yet.",
           "correct": [
             "The client hasn't paid yet."
           ],
-          "why": "not ... yet -> present perfect"
+          "why": "not ... yet -> present perfect",
+          "tip": {
+            "en": "yet needs a different tense.",
+            "de": "yet braucht eine andere Zeit."
+          },
+          "step": 2,
+          "whyDe": "not ... yet -> present perfect"
         },
         {
           "wrong": "We already have lowered our prices.",
           "correct": [
             "We have already lowered our prices."
           ],
-          "why": "already after have"
+          "why": "already after have",
+          "tip": {
+            "en": "Check where already stands.",
+            "de": "Prüf, wo already steht."
+          },
+          "step": 3,
+          "whyDe": "already steht nach have"
         }
       ]
     },
@@ -374,6 +708,100 @@
       "id": "past-simple-or-present-perfect",
       "learnType": "compare",
       "name": "Past simple or present perfect?",
+      "intro": {
+        "en": "Both talk about the past. The question is: do you say when it happened – or what it means now?",
+        "de": "Beide erzählen von Vergangenem. Die Frage ist: Sagst du, wann es war – oder was es jetzt bedeutet?"
+      },
+      "build": {
+        "text": {
+          "en": "Finished time (yesterday, last week, in 2022, ago) -> past simple. No finished time, it matters now -> present perfect.",
+          "de": "Abgeschlossene Zeit (yesterday, last week, in 2022, ago) -> past simple. Keine abgeschlossene Zeit, es zählt jetzt -> present perfect."
+        },
+        "example": "We signed it last week. / We have signed it."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "When? -> past simple",
+            "de": "Wann? -> past simple"
+          },
+          "text": {
+            "en": "If you name or mean a finished time, use the past simple.",
+            "de": "Nennst oder meinst du eine abgeschlossene Zeit, nimm das past simple."
+          },
+          "example": "I saw her yesterday."
+        },
+        {
+          "title": {
+            "en": "What now? -> present perfect",
+            "de": "Was jetzt? -> present perfect"
+          },
+          "text": {
+            "en": "Result, experience or a period still running: present perfect.",
+            "de": "Ergebnis, Erfahrung oder ein Zeitraum, der noch läuft: present perfect."
+          },
+          "example": "I've lost my keys."
+        },
+        {
+          "title": {
+            "en": "German does not help",
+            "de": "Deutsch hilft nicht"
+          },
+          "text": {
+            "en": "Ich habe ihn gestern gesehen = I saw him yesterday. Look at the time, not at German.",
+            "de": "Ich habe ihn gestern gesehen = I saw him yesterday. Achte auf die Zeit, nicht aufs Deutsche."
+          },
+          "example": "I saw him yesterday."
+        },
+        {
+          "title": {
+            "en": "News first, details later",
+            "de": "Erst die Nachricht, dann Details"
+          },
+          "text": {
+            "en": "Headline in the present perfect, details with a time in the past simple. Dead people: past simple.",
+            "de": "Schlagzeile im present perfect, Details mit Zeit im past simple. Verstorbene: past simple."
+          },
+          "example": "We've lost a client. He left on Monday."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "We signed the contract last week.",
+          "mark": [
+            "signed",
+            "last week"
+          ],
+          "why": {
+            "en": "last week is a finished time -> past simple.",
+            "de": "last week ist abgeschlossen -> past simple."
+          }
+        },
+        "wrong": {
+          "sentence": "We have signed the contract last week.",
+          "mark": [
+            "have signed"
+          ],
+          "why": {
+            "en": "With a finished time there is no present perfect – even if German says haben ... unterschrieben.",
+            "de": "Mit abgeschlossener Zeit kein present perfect – auch wenn man im Deutschen haben ... unterschrieben sagt."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Time named (yesterday, last week, 2022) -> past simple",
+          "de": "Zeit genannt (yesterday, last week, 2022) -> past simple"
+        },
+        {
+          "en": "Result now, experience, still running -> present perfect",
+          "de": "Ergebnis jetzt, Erfahrung, läuft noch -> present perfect"
+        },
+        {
+          "en": "Ich habe ihn gestern gesehen = I saw him yesterday.",
+          "de": "Ich habe ihn gestern gesehen = I saw him yesterday."
+        }
+      ],
       "use": "Quick test: Is there a finished time in the past (named or clearly meant)? -> past simple. No finished time, but the result or experience matters now, or the period is still running? -> present perfect. You report when something happened (past simple), but you mention that something has happened (present perfect).",
       "form": "past simple: ago, last ..., yesterday, the other day, in 2022, When ...? / present perfect: already, just, yet, so far, ever, never, recently, since, for, this week (still running)",
       "note": "The German tense (Perfekt or Präteritum) does not matter: Ich habe ihn gestern gesehen = I saw him yesterday. Trouble spots: ever question -> present perfect, answer with a time -> past simple. Headline first (present perfect), details second (past simple). Dead people and finished careers: past simple. today / this morning: both are often possible.",
@@ -426,7 +854,12 @@
             "have seen",
             "see"
           ],
-          "hint": "(see)"
+          "hint": "(see)",
+          "tip": {
+            "en": "Look at the end of the sentence: is there a finished time?",
+            "de": "Schau ans Satzende: Steht da eine abgeschlossene Zeit?"
+          },
+          "step": 0
         },
         {
           "sentence": "I ___ her - she's in the kitchen.",
@@ -437,7 +870,12 @@
             "just saw",
             "saw just"
           ],
-          "hint": "(just / see - BrE)"
+          "hint": "(just / see - BrE)",
+          "tip": {
+            "en": "She is in the kitchen right now – the result counts now.",
+            "de": "Sie ist gerade in der Küche – das Ergebnis zählt jetzt."
+          },
+          "step": 1
         },
         {
           "sentence": "We ___ in Lisbon in 2021.",
@@ -448,7 +886,12 @@
             "have met",
             "meet"
           ],
-          "hint": "(meet)"
+          "hint": "(meet)",
+          "tip": {
+            "en": "in 2021 is a finished time.",
+            "de": "in 2021 ist abgeschlossen."
+          },
+          "step": 0
         },
         {
           "sentence": "Our sales ___ since the merger.",
@@ -460,7 +903,12 @@
             "grew",
             "are growing"
           ],
-          "hint": "(grow)"
+          "hint": "(grow)",
+          "tip": {
+            "en": "since the merger: up to now, still running.",
+            "de": "since the merger: bis jetzt, läuft noch."
+          },
+          "step": 1
         },
         {
           "sentence": "The firm has lost an important client. The client ___ the contract on Monday.",
@@ -471,7 +919,12 @@
             "has cancelled",
             "cancels"
           ],
-          "hint": "(cancel - detail)"
+          "hint": "(cancel - detail)",
+          "tip": {
+            "en": "The headline was given. Now the detail with a day.",
+            "de": "Die Schlagzeile steht schon da. Jetzt das Detail mit Tag."
+          },
+          "step": 3
         },
         {
           "sentence": "Einstein ___ the theory of relativity.",
@@ -482,7 +935,12 @@
             "has developed",
             "develops"
           ],
-          "hint": "(develop)"
+          "hint": "(develop)",
+          "tip": {
+            "en": "Einstein is dead.",
+            "de": "Einstein lebt nicht mehr."
+          },
+          "step": 3
         },
         {
           "sentence": "Have you ever been to India? - Yes, I ___ there in 2019.",
@@ -494,7 +952,12 @@
             "have gone",
             "have been"
           ],
-          "hint": "(go / be)"
+          "hint": "(go / be)",
+          "tip": {
+            "en": "The answer gives a year.",
+            "de": "Die Antwort nennt ein Jahr."
+          },
+          "step": 0
         },
         {
           "sentence": "She ___ for four companies in her career so far.",
@@ -505,7 +968,12 @@
             "worked",
             "works"
           ],
-          "hint": "(work - career still running)"
+          "hint": "(work - career still running)",
+          "tip": {
+            "en": "so far: her career is still running.",
+            "de": "so far: ihre Karriere läuft noch."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -513,7 +981,12 @@
           "de": "Ich habe ihn gestern gesehen.",
           "answer": [
             "I saw him yesterday."
-          ]
+          ],
+          "tip": {
+            "en": "gestern is a finished time. German Perfekt does not matter.",
+            "de": "gestern ist abgeschlossen. Das deutsche Perfekt zählt nicht."
+          },
+          "step": 2
         },
         {
           "de": "Hast du den Bericht schon gelesen?",
@@ -522,14 +995,24 @@
             "Have you already read the report?",
             "Did you read the report yet?",
             "Did you already read the report?"
-          ]
+          ],
+          "tip": {
+            "en": "schon in a question = yet. No time given.",
+            "de": "schon in einer Frage = yet. Keine Zeit genannt."
+          },
+          "step": 1
         },
         {
           "de": "Wir haben 2020 angefangen.",
           "answer": [
             "We started in 2020.",
             "We began in 2020."
-          ]
+          ],
+          "tip": {
+            "en": "2020 is a finished time.",
+            "de": "2020 ist abgeschlossen."
+          },
+          "step": 0
         },
         {
           "de": "Die Firma hat einen neuen Chef. Er hat am Montag angefangen.",
@@ -537,7 +1020,12 @@
             "The company has a new boss. He started on Monday.",
             "The company has a new CEO. He started on Monday.",
             "The company has got a new boss. He started on Monday."
-          ]
+          ],
+          "tip": {
+            "en": "News first (now), then the detail with a day.",
+            "de": "Erst die Nachricht (jetzt), dann das Detail mit Tag."
+          },
+          "step": 3
         }
       ],
       "fixes": [
@@ -546,28 +1034,52 @@
           "correct": [
             "I saw her last week."
           ],
-          "why": "finished time -> past simple"
+          "why": "finished time -> past simple",
+          "tip": {
+            "en": "last week is a finished time.",
+            "de": "last week ist abgeschlossen."
+          },
+          "step": 0,
+          "whyDe": "abgeschlossene Zeit -> past simple"
         },
         {
           "wrong": "Shakespeare has written many plays.",
           "correct": [
             "Shakespeare wrote many plays."
           ],
-          "why": "dead people -> past simple"
+          "why": "dead people -> past simple",
+          "tip": {
+            "en": "Shakespeare is dead.",
+            "de": "Shakespeare lebt nicht mehr."
+          },
+          "step": 3,
+          "whyDe": "Verstorbene -> past simple"
         },
         {
           "wrong": "Yesterday I have called the bank.",
           "correct": [
             "Yesterday I called the bank."
           ],
-          "why": "finished time -> past simple"
+          "why": "finished time -> past simple",
+          "tip": {
+            "en": "Yesterday is a finished time.",
+            "de": "Yesterday ist abgeschlossen."
+          },
+          "step": 0,
+          "whyDe": "abgeschlossene Zeit -> past simple"
         },
         {
           "wrong": "When have you started your job?",
           "correct": [
             "When did you start your job?"
           ],
-          "why": "When ...? -> past simple"
+          "why": "When ...? -> past simple",
+          "tip": {
+            "en": "When asks for a finished time.",
+            "de": "When fragt nach einem abgeschlossenen Zeitpunkt."
+          },
+          "step": 0,
+          "whyDe": "When ...? -> past simple"
         }
       ],
       "choices": [
@@ -581,6 +1093,15 @@
           "why": "two days ago = finished time -> past simple",
           "reasons": [
             "no finished time, relevant now -> present perfect"
+          ],
+          "tip": {
+            "en": "two days ago: is that time finished?",
+            "de": "two days ago: Ist diese Zeit vorbei?"
+          },
+          "step": 0,
+          "whyDe": "two days ago = abgeschlossen -> past simple",
+          "reasonsDe": [
+            "keine abgeschlossene Zeit, zählt jetzt -> present perfect"
           ]
         },
         {
@@ -593,6 +1114,15 @@
           "why": "yet, no finished time -> present perfect",
           "reasons": [
             "finished time -> past simple"
+          ],
+          "tip": {
+            "en": "yet = up to now. Is a time named?",
+            "de": "yet = bis jetzt. Wird eine Zeit genannt?"
+          },
+          "step": 1,
+          "whyDe": "yet, keine abgeschlossene Zeit -> present perfect",
+          "reasonsDe": [
+            "abgeschlossene Zeit -> past simple"
           ]
         },
         {
@@ -605,6 +1135,15 @@
           "why": "result visible now, no time -> present perfect",
           "reasons": [
             "finished time -> past simple"
+          ],
+          "tip": {
+            "en": "Look! – you can see the result now.",
+            "de": "Look! – das Ergebnis siehst du jetzt."
+          },
+          "step": 1,
+          "whyDe": "Ergebnis jetzt sichtbar, keine Zeit -> present perfect",
+          "reasonsDe": [
+            "abgeschlossene Zeit -> past simple"
           ]
         }
       ]
@@ -613,6 +1152,90 @@
       "id": "since-or-for",
       "learnType": "compare",
       "name": "Since or for? Seit wann? Wie lange?",
+      "intro": {
+        "en": "German seit has two English partners. Which one you need depends on what follows.",
+        "de": "Das deutsche seit hat zwei englische Partner. Welchen du brauchst, hängt davon ab, was danach kommt."
+      },
+      "build": {
+        "text": {
+          "en": "since + point in time (since May). for + period of time (for three months). Both with the present perfect.",
+          "de": "since + Zeitpunkt (since May). for + Zeitraum (for three months). Beides mit present perfect."
+        },
+        "example": "We have had this car since 2022 / for three years."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "since = start point",
+            "de": "since = Startpunkt"
+          },
+          "text": {
+            "en": "Answers: When did it start? Monday, May, 2019, last year, we met.",
+            "de": "Antwortet auf: Wann hat es angefangen? Monday, May, 2019, last year, we met."
+          },
+          "example": "I have lived here since 2018."
+        },
+        {
+          "title": {
+            "en": "for = how long",
+            "de": "for = wie lange"
+          },
+          "text": {
+            "en": "Answers: How long? three weeks, ages, a long time.",
+            "de": "Antwortet auf: Wie lange? three weeks, ages, a long time."
+          },
+          "example": "She has been our client for ten years."
+        },
+        {
+          "title": {
+            "en": "Not finished -> present perfect",
+            "de": "Nicht vorbei -> present perfect"
+          },
+          "text": {
+            "en": "With seit, German uses the present. English needs the present perfect.",
+            "de": "Mit seit steht im Deutschen Präsens. Englisch braucht present perfect."
+          },
+          "example": "We have been friends since 2015."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I have worked here for three weeks.",
+          "mark": [
+            "have worked",
+            "for"
+          ],
+          "why": {
+            "en": "Period -> for, still running -> present perfect.",
+            "de": "Zeitraum -> for, läuft noch -> present perfect."
+          }
+        },
+        "wrong": {
+          "sentence": "I work here since three weeks.",
+          "mark": [
+            "work",
+            "since"
+          ],
+          "why": {
+            "en": "three weeks is a period, and the situation is not finished.",
+            "de": "three weeks ist ein Zeitraum, und es ist noch nicht vorbei."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "since + point in time: since May",
+          "de": "since + Zeitpunkt: since May"
+        },
+        {
+          "en": "for + period of time: for three months",
+          "de": "for + Zeitraum: for three months"
+        },
+        {
+          "en": "seit + Präsens -> present perfect",
+          "de": "seit + Präsens -> present perfect"
+        }
+      ],
       "use": "German seit has two English partners: since + a point in time, for + a period of time. Both need the present perfect when the situation is not finished.",
       "form": "since + point: since May, since 2019, since last year, since we last met / for + period: for three months, for ages, for a long time / Since when ...? / How long ...? / all day, all week, all my life",
       "note": "The course translates Seit wann ...? as Since when ...? (Since when have you known Craig?). How long ...? is also very common.",
@@ -661,7 +1284,12 @@
             "for",
             "from"
           ],
-          "hint": "(since / for)"
+          "hint": "(since / for)",
+          "tip": {
+            "en": "2019: start point or period?",
+            "de": "2019: Startpunkt oder Zeitraum?"
+          },
+          "step": 0
         },
         {
           "sentence": "She has been in the meeting ___ three hours.",
@@ -672,7 +1300,12 @@
             "since",
             "during"
           ],
-          "hint": "(since / for)"
+          "hint": "(since / for)",
+          "tip": {
+            "en": "three hours: start point or period?",
+            "de": "three hours: Startpunkt oder Zeitraum?"
+          },
+          "step": 1
         },
         {
           "sentence": "I haven't seen him ___ ages.",
@@ -683,7 +1316,12 @@
             "since",
             "from"
           ],
-          "hint": "(since / for)"
+          "hint": "(since / for)",
+          "tip": {
+            "en": "ages = a very long time. Start point or period?",
+            "de": "ages = sehr lange. Startpunkt oder Zeitraum?"
+          },
+          "step": 1
         },
         {
           "sentence": "They have lived in Graz ___ they got married.",
@@ -694,7 +1332,12 @@
             "for",
             "from"
           ],
-          "hint": "(since / for)"
+          "hint": "(since / for)",
+          "tip": {
+            "en": "they got married: a moment when it started.",
+            "de": "they got married: der Moment, an dem es anfing."
+          },
+          "step": 0
         },
         {
           "sentence": "How long ___ you known the client?",
@@ -704,7 +1347,12 @@
           "options": [
             "do",
             "are"
-          ]
+          ],
+          "tip": {
+            "en": "How long ...? needs the present perfect helper.",
+            "de": "How long ...? braucht das Hilfsverb des present perfect."
+          },
+          "step": 2
         },
         {
           "sentence": "We haven't had a project manager ___ last month.",
@@ -715,7 +1363,12 @@
             "for",
             "from"
           ],
-          "hint": "(since / for)"
+          "hint": "(since / for)",
+          "tip": {
+            "en": "last month: start point or period?",
+            "de": "last month: Startpunkt oder Zeitraum?"
+          },
+          "step": 0
         },
         {
           "sentence": "This deadlock ___ for three weeks now.",
@@ -727,7 +1380,12 @@
             "lasts",
             "is lasting"
           ],
-          "hint": "(last)"
+          "hint": "(last)",
+          "tip": {
+            "en": "for three weeks now: still going on.",
+            "de": "for three weeks now: läuft noch."
+          },
+          "step": 2
         }
       ],
       "translate": [
@@ -736,7 +1394,12 @@
           "answer": [
             "I have known her for five years.",
             "I've known her for five years."
-          ]
+          ],
+          "tip": {
+            "en": "fünf Jahren is a period. know is a state verb.",
+            "de": "fünf Jahren ist ein Zeitraum. know ist ein Zustandsverb."
+          },
+          "step": 1
         },
         {
           "de": "Seit wann wohnst du hier?",
@@ -745,7 +1408,12 @@
             "How long have you lived here?",
             "How long have you been living here?",
             "Since when have you been living here?"
-          ]
+          ],
+          "tip": {
+            "en": "Seit wann = Since when. Still living there.",
+            "de": "Seit wann = Since when. Wohnt noch dort."
+          },
+          "step": 0
         },
         {
           "de": "Er ist seit Montag krank.",
@@ -754,7 +1422,12 @@
             "He's been ill since Monday.",
             "He has been sick since Monday.",
             "He's been sick since Monday."
-          ]
+          ],
+          "tip": {
+            "en": "Montag is a start point. ill = krank.",
+            "de": "Montag ist ein Startpunkt. ill = krank."
+          },
+          "step": 0
         },
         {
           "de": "Wir warten schon lange.",
@@ -764,7 +1437,12 @@
             "We have waited for a long time.",
             "We've been waiting a long time.",
             "We have been waiting a long time."
-          ]
+          ],
+          "tip": {
+            "en": "lange = a period. Still waiting: progressive.",
+            "de": "lange = ein Zeitraum. Wartet noch: Verlaufsform."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -774,14 +1452,26 @@
             "I have worked here for three weeks.",
             "I have been working here for three weeks."
           ],
-          "why": "for + period, since + point in time"
+          "why": "for + period, since + point in time",
+          "tip": {
+            "en": "Two problems: the tense and the word before three weeks.",
+            "de": "Zwei Fehler: die Zeit und das Wort vor three weeks."
+          },
+          "step": 1,
+          "whyDe": "for + Zeitraum, since + Zeitpunkt"
         },
         {
           "wrong": "We are friends since 2015.",
           "correct": [
             "We have been friends since 2015."
           ],
-          "why": "since -> present perfect"
+          "why": "since -> present perfect",
+          "tip": {
+            "en": "since needs another tense.",
+            "de": "since braucht eine andere Zeit."
+          },
+          "step": 2,
+          "whyDe": "since -> present perfect"
         },
         {
           "wrong": "This deadlock lasts for three weeks now.",
@@ -789,7 +1479,13 @@
             "This deadlock has lasted for three weeks now.",
             "This deadlock has been lasting for three weeks now."
           ],
-          "why": "unfinished period"
+          "why": "unfinished period",
+          "tip": {
+            "en": "It is still going on.",
+            "de": "Es läuft noch."
+          },
+          "step": 2,
+          "whyDe": "Zeitraum läuft noch"
         }
       ],
       "choices": [
@@ -803,6 +1499,15 @@
           "why": "twenty minutes = period -> for",
           "reasons": [
             "point in time -> since"
+          ],
+          "tip": {
+            "en": "twenty minutes: start point or period?",
+            "de": "twenty minutes: Startpunkt oder Zeitraum?"
+          },
+          "step": 1,
+          "whyDe": "twenty minutes = Zeitraum -> for",
+          "reasonsDe": [
+            "Zeitpunkt -> since"
           ]
         },
         {
@@ -815,6 +1520,15 @@
           "why": "January = point in time -> since",
           "reasons": [
             "period -> for"
+          ],
+          "tip": {
+            "en": "January: start point or period?",
+            "de": "January: Startpunkt oder Zeitraum?"
+          },
+          "step": 0,
+          "whyDe": "January = Zeitpunkt -> since",
+          "reasonsDe": [
+            "Zeitraum -> for"
           ]
         }
       ]
@@ -823,6 +1537,88 @@
       "id": "unfinished-business",
       "learnType": "form",
       "name": "Unfinished business: German Präsens + seit",
+      "intro": {
+        "en": "German says Ich kenne ihn seit Jahren – in the present. English sees: started in the past, still going on.",
+        "de": "Deutsch sagt Ich kenne ihn seit Jahren – im Präsens. Englisch sieht: angefangen in der Vergangenheit, läuft noch."
+      },
+      "build": {
+        "text": {
+          "en": "State verb (be, have, know, own): have / has + 3rd form. Action verb: have / has been + -ing.",
+          "de": "Zustandsverb (be, have, know, own): have / has + 3. Form. Tätigkeit: have / has been + -ing."
+        },
+        "example": "I have known him for years."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "German present ≠ English present",
+            "de": "Deutsches Präsens ≠ englisches Präsens"
+          },
+          "text": {
+            "en": "If it started earlier and is not finished: present perfect, not present.",
+            "de": "Hat es früher angefangen und ist nicht vorbei: present perfect, nicht present."
+          },
+          "example": "We have been negotiating since eight."
+        },
+        {
+          "title": {
+            "en": "State verbs: simple",
+            "de": "Zustandsverben: einfache Form"
+          },
+          "text": {
+            "en": "know, have (own), be, like never take -ing.",
+            "de": "know, have (besitzen), be, like nie mit -ing."
+          },
+          "example": "The company has owned this building for five years."
+        },
+        {
+          "title": {
+            "en": "Activities: progressive",
+            "de": "Tätigkeiten: Verlaufsform"
+          },
+          "text": {
+            "en": "Activities that go on usually take has / have been + -ing. With work and live both are fine.",
+            "de": "Laufende Tätigkeiten meist mit has / have been + -ing. Bei work und live geht beides."
+          },
+          "example": "Prices have been rising for months."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I have known him for a long time.",
+          "mark": [
+            "have known"
+          ],
+          "why": {
+            "en": "Started in the past, still true -> present perfect. know is a state verb.",
+            "de": "Früher angefangen, gilt noch -> present perfect. know ist ein Zustandsverb."
+          }
+        },
+        "wrong": {
+          "sentence": "I know him for a long time.",
+          "mark": [
+            "know"
+          ],
+          "why": {
+            "en": "German present, but English needs the present perfect here.",
+            "de": "Deutsches Präsens, aber Englisch braucht hier present perfect."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "seit + Präsens -> present perfect",
+          "de": "seit + Präsens -> present perfect"
+        },
+        {
+          "en": "State verbs: have known, have had",
+          "de": "Zustandsverben: have known, have had"
+        },
+        {
+          "en": "Activities: have been working",
+          "de": "Tätigkeiten: have been working"
+        }
+      ],
       "use": "German uses the present tense + seit for something that began in the past and is not finished. English must use the present perfect. State verbs take the simple form, action verbs usually the progressive.",
       "form": "state verb (be, have, know, own ...): have / has + past participle / action verb (continuing): have / has been + -ing",
       "note": "Translate the German Präsens as present perfect when the situation has not finished: Ich kenne ihn seit Jahren = I have known him for years.",
@@ -859,7 +1655,12 @@
             "are working",
             "work"
           ],
-          "hint": "(work - focus on duration)"
+          "hint": "(work - focus on duration)",
+          "tip": {
+            "en": "since 2019: still going on. The focus is on how long.",
+            "de": "since 2019: läuft noch. Es geht darum, wie lange."
+          },
+          "step": 2
         },
         {
           "sentence": "Prices ___ steadily over the last five years.",
@@ -871,7 +1672,12 @@
             "are rising",
             "rose"
           ],
-          "hint": "(rise - focus on duration)"
+          "hint": "(rise - focus on duration)",
+          "tip": {
+            "en": "over the last five years: a trend that is still going on.",
+            "de": "over the last five years: ein Trend, der noch läuft."
+          },
+          "step": 2
         },
         {
           "sentence": "How long ___ the client?",
@@ -882,7 +1688,12 @@
             "do you know",
             "have you been knowing"
           ],
-          "hint": "(you / know)"
+          "hint": "(you / know)",
+          "tip": {
+            "en": "know is a state verb – no -ing.",
+            "de": "know ist ein Zustandsverb – kein -ing."
+          },
+          "step": 1
         },
         {
           "sentence": "She ___ for this company since 2020.",
@@ -894,7 +1705,12 @@
             "works",
             "is working"
           ],
-          "hint": "(work)"
+          "hint": "(work)",
+          "tip": {
+            "en": "since 2020: still true today.",
+            "de": "since 2020: gilt heute noch."
+          },
+          "step": 0
         },
         {
           "sentence": "I ___ this phone for three years.",
@@ -905,7 +1721,12 @@
             "have been having",
             "have"
           ],
-          "hint": "(have - possess)"
+          "hint": "(have - possess)",
+          "tip": {
+            "en": "have here means own – a state.",
+            "de": "have heißt hier besitzen – ein Zustand."
+          },
+          "step": 1
         },
         {
           "sentence": "Our IT team ___ with server problems for the past few days.",
@@ -917,7 +1738,12 @@
             "is dealing",
             "deals"
           ],
-          "hint": "(deal)"
+          "hint": "(deal)",
+          "tip": {
+            "en": "for the past few days: still dealing with it.",
+            "de": "for the past few days: noch dabei."
+          },
+          "step": 2
         },
         {
           "sentence": "We ___ our own legal department for a year now.",
@@ -928,7 +1754,12 @@
             "have been having",
             "have"
           ],
-          "hint": "(have - possess)"
+          "hint": "(have - possess)",
+          "tip": {
+            "en": "have = own. It started a year ago and is still true.",
+            "de": "have = besitzen. Hat vor einem Jahr angefangen und gilt noch."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -937,7 +1768,12 @@
           "answer": [
             "I have known him for years.",
             "I've known him for years."
-          ]
+          ],
+          "tip": {
+            "en": "kenne ... seit: still true. know is a state verb.",
+            "de": "kenne ... seit: gilt noch. know ist ein Zustandsverb."
+          },
+          "step": 1
         },
         {
           "de": "Wir arbeiten seit Mai zusammen.",
@@ -946,13 +1782,23 @@
             "We've been working together since May.",
             "We have worked together since May.",
             "We've worked together since May."
-          ]
+          ],
+          "tip": {
+            "en": "arbeiten ... seit Mai: activity still going on.",
+            "de": "arbeiten ... seit Mai: Tätigkeit läuft noch."
+          },
+          "step": 2
         },
         {
           "de": "Wie lange wartest du schon?",
           "answer": [
             "How long have you been waiting?"
-          ]
+          ],
+          "tip": {
+            "en": "Wie lange ... schon: How long + progressive.",
+            "de": "Wie lange ... schon: How long + Verlaufsform."
+          },
+          "step": 2
         },
         {
           "de": "Sie wohnt seit 2019 in Wien.",
@@ -961,7 +1807,12 @@
             "She has been living in Vienna since 2019.",
             "She's lived in Vienna since 2019.",
             "She's been living in Vienna since 2019."
-          ]
+          ],
+          "tip": {
+            "en": "seit 2019: still living there.",
+            "de": "seit 2019: wohnt noch dort."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -970,21 +1821,39 @@
           "correct": [
             "I have known him for a long time."
           ],
-          "why": "unfinished -> present perfect"
+          "why": "unfinished -> present perfect",
+          "tip": {
+            "en": "It is still true – German present is a trap.",
+            "de": "Es gilt noch – das deutsche Präsens ist eine Falle."
+          },
+          "step": 0,
+          "whyDe": "nicht vorbei -> present perfect"
         },
         {
           "wrong": "We're working together since May.",
           "correct": [
             "We have been working together since May."
           ],
-          "why": "since -> present perfect"
+          "why": "since -> present perfect",
+          "tip": {
+            "en": "since needs a different tense.",
+            "de": "since braucht eine andere Zeit."
+          },
+          "step": 2,
+          "whyDe": "since -> present perfect"
         },
         {
           "wrong": "Sales are increasing since January.",
           "correct": [
             "Sales have been increasing since January."
           ],
-          "why": "since -> present perfect progressive"
+          "why": "since -> present perfect progressive",
+          "tip": {
+            "en": "since January: still going on.",
+            "de": "since January: läuft noch."
+          },
+          "step": 2,
+          "whyDe": "since -> present perfect progressive"
         },
         {
           "wrong": "She works for this company since 2020.",
@@ -992,7 +1861,13 @@
             "She has worked for this company since 2020.",
             "She has been working for this company since 2020."
           ],
-          "why": "since -> present perfect"
+          "why": "since -> present perfect",
+          "tip": {
+            "en": "since 2020 needs a different tense.",
+            "de": "since 2020 braucht eine andere Zeit."
+          },
+          "step": 0,
+          "whyDe": "since -> present perfect"
         }
       ]
     },
@@ -1000,6 +1875,90 @@
       "id": "perfect-simple-or-progressive",
       "learnType": "compare",
       "name": "Present perfect simple or progressive?",
+      "intro": {
+        "en": "Both forms reach up to now. The simple form counts results, the progressive form looks at the activity and how long it takes.",
+        "de": "Beide Formen reichen bis jetzt. Die einfache Form zählt Ergebnisse, die Verlaufsform schaut auf die Tätigkeit und wie lange sie dauert."
+      },
+      "build": {
+        "text": {
+          "en": "Simple: have / has + 3rd form (result, how many). Progressive: have / has been + -ing (how long, activity).",
+          "de": "Einfach: have / has + 3. Form (Ergebnis, wie viele). Verlauf: have / has been + -ing (wie lange, Tätigkeit)."
+        },
+        "example": "I have written five reports. / I have been writing all day."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Result -> simple",
+            "de": "Ergebnis -> einfach"
+          },
+          "text": {
+            "en": "How much, how many, finished? Use the simple form.",
+            "de": "Wie viel, wie viele, fertig? Nimm die einfache Form."
+          },
+          "example": "Sales have risen by 10 percent."
+        },
+        {
+          "title": {
+            "en": "Duration -> progressive",
+            "de": "Dauer -> Verlaufsform"
+          },
+          "text": {
+            "en": "How long, still going on, or a visible side effect (tired, red eyes)? Progressive.",
+            "de": "Wie lange, läuft noch, oder sichtbare Folge (müde, rote Augen)? Verlaufsform."
+          },
+          "example": "You look tired. Have you been working?"
+        },
+        {
+          "title": {
+            "en": "State verbs: always simple",
+            "de": "Zustandsverben: immer einfach"
+          },
+          "text": {
+            "en": "know, have (own), be, like never take -ing.",
+            "de": "know, have (besitzen), be, like nie mit -ing."
+          },
+          "example": "I have known her for years."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I have answered ten emails this morning.",
+          "mark": [
+            "have answered",
+            "ten"
+          ],
+          "why": {
+            "en": "ten = how many -> simple.",
+            "de": "ten = wie viele -> einfache Form."
+          }
+        },
+        "wrong": {
+          "sentence": "I have been writing five emails today.",
+          "mark": [
+            "have been writing",
+            "five"
+          ],
+          "why": {
+            "en": "A number of finished things needs the simple form.",
+            "de": "Eine Anzahl fertiger Dinge braucht die einfache Form."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "How many / result -> have done",
+          "de": "Wie viele / Ergebnis -> have done"
+        },
+        {
+          "en": "How long / activity -> have been doing",
+          "de": "Wie lange / Tätigkeit -> have been doing"
+        },
+        {
+          "en": "State verbs never with -ing",
+          "de": "Zustandsverben nie mit -ing"
+        }
+      ],
       "use": "Simple: focus on the result, completion, how much / how many. Progressive: focus on duration, the activity in progress, something temporary, or a recent activity with a visible result. State verbs are always simple.",
       "form": "simple: have / has + past participle / progressive: have / has been + -ing",
       "note": "With work, live, study and teach both forms are possible with little difference: She has worked / has been working here since 2020.",
@@ -1044,7 +2003,12 @@
             "have been answering",
             "answer"
           ],
-          "hint": "(answer - how many)"
+          "hint": "(answer - how many)",
+          "tip": {
+            "en": "ten emails: you count the result.",
+            "de": "ten emails: du zählst das Ergebnis."
+          },
+          "step": 0
         },
         {
           "sentence": "I ___ emails all morning - I need a break.",
@@ -1055,7 +2019,12 @@
             "have answered",
             "answer"
           ],
-          "hint": "(answer - duration)"
+          "hint": "(answer - duration)",
+          "tip": {
+            "en": "all morning, I need a break: the activity took long.",
+            "de": "all morning, I need a break: die Tätigkeit hat lange gedauert."
+          },
+          "step": 1
         },
         {
           "sentence": "Your eyes are red. ___ you been crying?",
@@ -1065,7 +2034,12 @@
           "options": [
             "Did",
             "Are"
-          ]
+          ],
+          "tip": {
+            "en": "Red eyes are a visible side effect. Subject is you.",
+            "de": "Rote Augen sind eine sichtbare Folge. Subjekt ist you."
+          },
+          "step": 1
         },
         {
           "sentence": "We ___ our own in-house team for six months.",
@@ -1076,7 +2050,12 @@
             "have been having",
             "are having"
           ],
-          "hint": "(have - state)"
+          "hint": "(have - state)",
+          "tip": {
+            "en": "have = own here.",
+            "de": "have = besitzen hier."
+          },
+          "step": 2
         },
         {
           "sentence": "The price of oil ___ by 15% this year.",
@@ -1087,7 +2066,12 @@
             "has been rising",
             "rises"
           ],
-          "hint": "(rise - result)"
+          "hint": "(rise - result)",
+          "tip": {
+            "en": "by 15%: a result.",
+            "de": "by 15%: ein Ergebnis."
+          },
+          "step": 0
         },
         {
           "sentence": "Digital threats ___ rapidly this year.",
@@ -1099,7 +2083,12 @@
             "increase",
             "were increasing"
           ],
-          "hint": "(increase - ongoing trend)"
+          "hint": "(increase - ongoing trend)",
+          "tip": {
+            "en": "rapidly, this year: a trend still going on.",
+            "de": "rapidly, this year: ein Trend, der noch läuft."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -1108,21 +2097,36 @@
           "answer": [
             "I have written three reports.",
             "I've written three reports."
-          ]
+          ],
+          "tip": {
+            "en": "drei Berichte: count the result.",
+            "de": "drei Berichte: zähl das Ergebnis."
+          },
+          "step": 0
         },
         {
           "de": "Ich schreibe schon den ganzen Tag Berichte.",
           "answer": [
             "I have been writing reports all day.",
             "I've been writing reports all day."
-          ]
+          ],
+          "tip": {
+            "en": "den ganzen Tag: the activity and its length.",
+            "de": "den ganzen Tag: die Tätigkeit und ihre Dauer."
+          },
+          "step": 1
         },
         {
           "de": "Es regnet seit Stunden.",
           "answer": [
             "It has been raining for hours.",
             "It's been raining for hours."
-          ]
+          ],
+          "tip": {
+            "en": "seit Stunden: still going on.",
+            "de": "seit Stunden: läuft noch."
+          },
+          "step": 1
         },
         {
           "de": "Wir haben das Problem gelöst.",
@@ -1130,7 +2134,12 @@
             "We have solved the problem.",
             "We've solved the problem.",
             "We solved the problem."
-          ]
+          ],
+          "tip": {
+            "en": "gelöst = done, a result.",
+            "de": "gelöst = erledigt, ein Ergebnis."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -1139,21 +2148,39 @@
           "correct": [
             "We have had our own division for six months."
           ],
-          "why": "state verb -> simple"
+          "why": "state verb -> simple",
+          "tip": {
+            "en": "have means own here.",
+            "de": "have heißt hier besitzen."
+          },
+          "step": 2,
+          "whyDe": "Zustandsverb -> einfache Form"
         },
         {
           "wrong": "I have been writing five emails today.",
           "correct": [
             "I have written five emails today."
           ],
-          "why": "how many -> simple"
+          "why": "how many -> simple",
+          "tip": {
+            "en": "five emails: a number.",
+            "de": "five emails: eine Anzahl."
+          },
+          "step": 0,
+          "whyDe": "wie viele -> einfache Form"
         },
         {
           "wrong": "She has been knowing him since school.",
           "correct": [
             "She has known him since school."
           ],
-          "why": "state verb -> simple"
+          "why": "state verb -> simple",
+          "tip": {
+            "en": "know is a state verb.",
+            "de": "know ist ein Zustandsverb."
+          },
+          "step": 2,
+          "whyDe": "Zustandsverb -> einfache Form"
         }
       ],
       "choices": [
@@ -1167,6 +2194,15 @@
           "why": "completion / result -> simple",
           "reasons": [
             "activity / duration -> progressive"
+          ],
+          "tip": {
+            "en": "Everything works again: is the job done?",
+            "de": "Everything works again: Ist die Arbeit erledigt?"
+          },
+          "step": 0,
+          "whyDe": "erledigt / Ergebnis -> einfache Form",
+          "reasonsDe": [
+            "Tätigkeit / Dauer -> Verlaufsform"
           ]
         },
         {
@@ -1179,6 +2215,15 @@
           "why": "recent activity with a visible result -> progressive",
           "reasons": [
             "result / how much -> simple"
+          ],
+          "tip": {
+            "en": "You look tired: a side effect of an activity.",
+            "de": "You look tired: Folge einer Tätigkeit."
+          },
+          "step": 1,
+          "whyDe": "kürzliche Tätigkeit mit sichtbarer Folge -> Verlaufsform",
+          "reasonsDe": [
+            "Ergebnis / wie viel -> einfache Form"
           ]
         },
         {
@@ -1191,6 +2236,15 @@
           "why": "state verb -> always simple",
           "reasons": [
             "action verb -> progressive possible"
+          ],
+          "tip": {
+            "en": "Is know an activity or a state?",
+            "de": "Ist know eine Tätigkeit oder ein Zustand?"
+          },
+          "step": 2,
+          "whyDe": "Zustandsverb -> immer einfache Form",
+          "reasonsDe": [
+            "Tätigkeitsverb -> Verlaufsform möglich"
           ]
         }
       ]

@@ -62,22 +62,40 @@ Englisch → Grammatik → Kapitel → Thema.
 
 ### Geführter Lernablauf
 
-Rahmen pro Thema: 1. Einstieg (2–3 Testfragen ohne Wertung) → 2. Verstehen → 3. Üben (erkennen → selbst schreiben) → 4. Wiederholen (Spaced Repetition, gemischt).
+Seit Auftrag D läuft jedes Thema mit `learnType` als **Lektion in kleinen Schritten** (`src/domain/grammar/lesson.ts`, Oberfläche `src/features/study/lesson/`):
 
-| `learnType` | Verstehen | Üben |
+- **Lektion:** Worum geht's (`intro`) → Bildung (`build`) → Erklärung (`steps`, 2–4 Karten) → Beispiele (`contrast` + 2 Beispiele) → Auswahl (5 MC, Varianten passend zum `learnType`) → 2 eigene Sätze → Abschluss (`summary`, 3 Stichpunkte, „Auffrischen in …“). Danach Stufe `review`.
+- **Auffrischen:** 3 eigene Sätze, Knopf „Regel ansehen“. Erste Auffrischung nach 2 Tagen (1 Tag, wenn ein eigener Satz nicht bestanden war), danach wachsende Abstände. Zwei nicht bestandene Auffrischungen in Folge → kurze Lektion (ohne Erklär-Bildschirme).
+- **Hilfe:** Tipp (`tip` je Aufgabe) → Regel-Karte (`step`, 0-basierter Index in `steps`; ohne `step` die Bildungs-Karte). Wertung: MC ohne Abzug; Schreiben mit Tipp schwächer, mit Regel-Karte nicht bestanden. Abschlusstest ohne Hilfe.
+- Höchstens eine neue Lektion pro Runde. Der frühere „Einstieg“ (Vortest) entfällt.
+- **Sprache:** Erklärtexte sind zweisprachig (`{ en, de }`); Einstellung `grammarExplainDe` („Erklärungen auf Deutsch“, Einstellungen → Grammatik), Standard Englisch. Beispielsätze bleiben englisch, die Oberfläche deutsch.
+
+Lernfortschritt bleibt erhalten: Themen-ids unverändert, Felder nur ergänzt. Themen ohne `learnType` (alte eigene Stapel) lernen wie bisher.
+
+| `learnType` | MC in der Lektion (bevorzugt) |
+|---|---|
+| `form` | Lücke, Fehlersatz korrigieren |
+| `compare` | „A oder B – und warum?“, Lücke |
+| `rule` | Fehler finden, Fehlersatz korrigieren |
+| `memo` | Karteikarten-Paare, Lücke |
+
+Felder der Lektion je Thema (alle `Bi` = `{ en, de }`):
+
+| Feld | Inhalt | Grenze |
 |---|---|---|
-| `form` | Erklärung, Bauplan, Signalwörter, Beispiele | MC → Lücken → umformen → übersetzen |
-| `compare` | zwei Sätze nebeneinander, Unterschied, Entscheidungsfrage | „A oder B?“ mit Begründung → gemischte Lücken → übersetzen |
-| `rule` | kurze Regel, richtig/falsch, Ausnahmen | Fehler finden → korrigieren oder Satz ordnen → übersetzen |
-| `memo` | kleine Gruppen, Merksatz | Karteikarten → Lücken → übersetzen, kürzere Abstände |
-
-Umsetzung: `src/domain/grammar/flow.ts` (Erkennen = Stufe „mc“, Schreiben = Stufe „write“, Schritt nach Zahl der richtigen Schreib-Antworten; fehlt eine Aufgabenart, kommt die nächste), Einstieg und Verstehen in `GrammarIntroView`/`GrammarUnderstand`, „memo“-Abstände 2/4/8 Tage (höchstens 60) in `srs/answer.ts`. Themen ohne `learnType` (alte eigene Stapel) lernen wie bisher.
+| `intro` | Worum geht's | 240 Zeichen |
+| `build` | `{ text: Bi, example }` | 220 |
+| `steps` | 2–4 × `{ title: Bi, text: Bi, example? }` | Titel 60, Text 220 |
+| `contrast` | `{ right, wrong }` je `{ sentence, mark: [], why: Bi }` | why 200 |
+| `summary` | genau 3 × `Bi` | 140 |
+| `tip`, `step` an jeder Aufgabe (`gaps`, `translate`, `fixes`, `choices`, `order`, `pairs`) | Tipp + Verweis auf Regel-Karte | Tipp 140 |
+| `whyDe` (fixes, choices), `reasonsDe` (choices) | deutsche Begründungen | – |
 
 Neue, optionale Felder je Thema:
 
 | Feld | Inhalt | genutzt für |
 |---|---|---|
-| `choices` | `{ sentence, options: [A, B], answer, why, reasons? }` | „A oder B?“ mit „Warum?“ als zweiter Auswahl, Einstieg, Abschlusstest |
+| `choices` | `{ sentence, options: [A, B], answer, why, reasons? }` | „A oder B?“ mit „Warum?“ als zweiter Auswahl, Lektion, Abschlusstest |
 | `order` | `{ sentence, alternatives?, de? }` (mind. 3 Wörter) | Satz ordnen |
 | `pairs` | `{ front, back }` (mind. 2) | Karteikarten (memo) |
 | `compare` | `{ a: { label, sentence, translation? }, b: {…}, difference }` | Verstehen (compare) |
@@ -142,9 +160,14 @@ Themen sind Richtwerte (10–15 Minuten pro Thema); keine Regel aus dem Guide da
 
 1. Kapitel als `api/_content/grammar/<id>.json` anlegen (Format: [`grammar.schema.json`](grammar.schema.json)), im Katalog `catalog.json` eintragen (`id`, `title`, `order`, `section`, `mode`).
 2. Themen-ids nie ändern – sonst verlieren Lernende ihren Fortschritt. Bei jeder Änderung `version` erhöhen; die App bietet dann ein Update an.
-3. `npm run check:content` prüft: Schema (Grammatik und Vokabel-Pakete), Titel = Katalog, eindeutige ids, Katalog = Dateien, genau ein `___` pro Lücke, keine richtige Antwort unter den Optionen, Fehlersatz ≠ Lösung (mit `why`), keine doppelten Sätze, keine typografischen Apostrophe, Mindestmengen (Ausnahme nur mit Begründung in `minimumExceptions`, Feldname nennen) und was der Lerntyp braucht (compare: `compare` + 2 `choices`; memo: 4 `pairs` + `groups`; rule: 3 Fehlersätze). Bei Vokabel-Paketen zusätzlich: eindeutige Karten-ids und Hauptformen, keine doppelte Form in einer Karte. Läuft auch in `npm test`.
+3. `npm run check:content` prüft: Schema (Grammatik und Vokabel-Pakete), Titel = Katalog, eindeutige ids, Katalog = Dateien, genau ein `___` pro Lücke, keine richtige Antwort unter den Optionen, Fehlersatz ≠ Lösung (mit `why`), keine doppelten Sätze, keine typografischen Apostrophe, Mindestmengen (Ausnahme nur mit Begründung in `minimumExceptions`, Feldname nennen) und was der Lerntyp braucht (compare: `compare` + 2 `choices`; memo: 4 `pairs` + `groups`; rule: 3 Fehlersätze). Für Lektionen zusätzlich: alle Felder oben vorhanden und zweisprachig, Längengrenzen, Markierungen stehen im Satz, richtiger ≠ falscher Satz, genau 3 Stichpunkte, jede Aufgabe mit Tipp und gültigem `step`, `whyDe` bei Fehlersätzen und A-oder-B, `reasonsDe` so lang wie `reasons` – und **kein Tipp verrät die Lösung** (Lücke/Auswahl: Lösung nur zusammen mit einer falschen Option erwähnt; Übersetzen/Korrigieren/Ordnen: ganze Lösung nicht enthalten; Paare: Rückseite nicht erwähnt). Bei Vokabel-Paketen zusätzlich: eindeutige Karten-ids und Hauptformen, keine doppelte Form in einer Karte. Läuft auch in `npm test`.
 
 Abdeckung des Leitfadens pro Kapitel: [`GRAMMATIK-ABDECKUNG.md`](GRAMMATIK-ABDECKUNG.md).
+
+Stand Auftrag D – Lernablauf in kleinen Schritten:
+
+- Alle 22 Kapitel haben die Lektionsfelder (EN + DE), `version` erhöht, Themen-ids unverändert – die App bietet ein Update an, der Lernfortschritt bleibt.
+- Browser-Stichproben (Playwright, Handygröße, hell und dunkel): je ein Thema pro Lerntyp komplett mit Hilfe-Knopf (compare: Present Perfect, form: Passive, rule: Capitalization, memo: Commonly Confused Words), danach Auffrischen; zusätzlich einmal „Erklärungen auf Deutsch“; Abschlusstest ohne Hilfe-Knopf.
 
 Stand Teil 3 – Abschluss:
 

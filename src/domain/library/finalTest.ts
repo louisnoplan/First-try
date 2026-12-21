@@ -38,12 +38,12 @@ interface Candidate {
   make: (rng: Rng) => FinalItem;
 }
 
-function candidates(card: GrammarCard, pool: readonly GrammarCard[]): Candidate[] {
+function candidates(card: GrammarCard, pool: readonly GrammarCard[], de = false): Candidate[] {
   const out: Candidate[] = [];
   const mc = (variant: McVariant, topic: GrammarCard) => (rng: Rng): FinalItem => ({
     kind: 'mc',
     cardId: card.id,
-    mc: buildGrammarMc({ card: topic, variant, primary: pool, rng, hideRule: true }),
+    mc: buildGrammarMc({ card: topic, variant, primary: pool, rng, hideRule: true, de }),
   });
   for (const gap of card.gaps ?? []) {
     if (gap.options?.length) out.push({ slot: 'gap-mc', source: gap.sentence, make: mc('grammar-gap', { ...card, gaps: [gap] }) });
@@ -52,7 +52,7 @@ function candidates(card: GrammarCard, pool: readonly GrammarCard[]): Candidate[
   const plainFixes = (card.fixes ?? []).filter((f) => !f.task);
   const rightOnes = [...plainFixes.map((f) => f.correct[0]!), ...(card.examples ?? []).map((e) => e.sentence)];
   for (const fix of card.fixes ?? []) {
-    out.push({ slot: fix.task ? 'transform' : 'fix', source: fix.wrong, make: () => ({ kind: 'fix', cardId: card.id, item: fix, strict: card.strict }) });
+    out.push({ slot: fix.task ? 'transform' : 'fix', source: fix.wrong, make: () => ({ kind: 'fix', cardId: card.id, item: de && fix.whyDe ? { ...fix, why: fix.whyDe } : fix, strict: card.strict }) });
     if (fix.task) continue;
     out.push({ slot: 'fix-mc', source: fix.wrong, make: mc('grammar-fix', { ...card, fixes: [fix] }) });
     const others = rightOnes.filter((s) => s !== fix.correct[0]);
@@ -81,9 +81,10 @@ function candidates(card: GrammarCard, pool: readonly GrammarCard[]): Candidate[
 }
 
 /** Wählt die Aufgaben: reihum über die Themen, je Thema die bisher seltenste Aufgabenart. */
-export function buildFinalTest(topics: readonly GrammarCard[], rng: Rng, size = FINAL_TEST_SIZE): FinalItem[] {
+/** `de`: Begründungen auf Deutsch (Einstellung „Erklärungen auf Deutsch“) */
+export function buildFinalTest(topics: readonly GrammarCard[], rng: Rng, size = FINAL_TEST_SIZE, de = false): FinalItem[] {
   const active = topics.filter((t) => !t.obsolete && !t.deletedAt);
-  const perTopic = new Map(active.map((t) => [t.id, shuffle(candidates(t, active), rng)]));
+  const perTopic = new Map(active.map((t) => [t.id, shuffle(candidates(t, active, de), rng)]));
   const used = new Set<string>();
   const slotCount = new Map<Slot, number>();
   const items: FinalItem[] = [];

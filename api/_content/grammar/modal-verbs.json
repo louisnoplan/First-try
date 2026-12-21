@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "modal-verbs",
-  "version": 1,
+  "version": 2,
   "title": "Modal Verbs",
   "language": "Englisch",
   "topics": [
@@ -9,6 +9,88 @@
       "id": "can-could-be-able-to",
       "learnType": "compare",
       "name": "can, could or be able to?",
+      "intro": {
+        "en": "can = ability now. could = general ability in the past. For one specific success in the past, and for tenses can doesn't have (future, perfect), use be able to.",
+        "de": "can = Fähigkeit jetzt. could = allgemeine Fähigkeit früher. Für einen einzelnen Erfolg in der Vergangenheit und für Zeiten, die can nicht hat (Zukunft, Perfekt), nimmt man be able to."
+      },
+      "build": {
+        "text": {
+          "en": "can / could + infinitive (no to, no -s, no do). Other tenses: will be able to, have been able to, to be able to. One past success: was able to / managed to.",
+          "de": "can / could + Infinitiv (ohne to, ohne -s, ohne do). Andere Zeiten: will be able to, have been able to, to be able to. Einzelner Erfolg früher: was able to / managed to."
+        },
+        "example": "She can speak four languages."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Modal rules",
+            "de": "Regeln für Modalverben"
+          },
+          "text": {
+            "en": "No -s (she can), no do (Can you ...?), infinitive without to (can come).",
+            "de": "Kein -s (she can), kein do (Can you ...?), Infinitiv ohne to (can come)."
+          },
+          "example": "Can you send me the file?"
+        },
+        {
+          "title": {
+            "en": "Missing tenses",
+            "de": "Fehlende Zeiten"
+          },
+          "text": {
+            "en": "can has no future or perfect: will be able to, has been able to, to be able to.",
+            "de": "can hat keine Zukunft und kein Perfekt: will be able to, has been able to, to be able to."
+          },
+          "example": "Next year you will be able to work from home."
+        },
+        {
+          "title": {
+            "en": "could or was able to?",
+            "de": "could oder was able to?"
+          },
+          "text": {
+            "en": "General ability over a period -> could. One situation where it worked -> was able to / managed to. couldn't works for both.",
+            "de": "Allgemeine Fähigkeit über einen Zeitraum -> could. Eine Situation, in der es klappte -> was able to / managed to. couldn't geht für beides."
+          },
+          "example": "After hours of talks, we managed to agree on a price."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Despite the strike, we were able to deliver on time.",
+          "mark": [
+            "were able to"
+          ],
+          "why": {
+            "en": "One specific success -> was / were able to.",
+            "de": "Einzelner Erfolg -> was / were able to."
+          }
+        },
+        "wrong": {
+          "sentence": "I will can finish it tomorrow.",
+          "mark": [
+            "will can"
+          ],
+          "why": {
+            "en": "can has no future: will be able to.",
+            "de": "can hat keine Zukunft: will be able to."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "can: no -s, no do, no to",
+          "de": "can: kein -s, kein do, kein to"
+        },
+        {
+          "en": "Future / perfect: be able to",
+          "de": "Zukunft / Perfekt: be able to"
+        },
+        {
+          "en": "General past -> could; one success -> was able to",
+          "de": "Allgemein früher -> could; ein Erfolg -> was able to"
+        }
+      ],
       "use": "can = ability or possibility now; could = general ability in the past. For one specific success in the past, and for tenses that can has not got (future, present perfect, infinitive), use be able to / managed to.",
       "form": "can / can't + infinitive (present). could / couldn't + infinitive (general past ability). was / were able to, managed to (one success in the past). will be able to, have been able to, to be able to.",
       "note": "couldn't is fine for a single failure: I couldn't open the file. Modal verbs have no -s, no do, and are followed by the infinitive without to.",
@@ -59,7 +141,12 @@
             "don't can",
             "can't to"
           ],
-          "hint": "(nicht können)"
+          "hint": "(nicht können)",
+          "tip": {
+            "en": "Negative, no do, no to.",
+            "de": "Verneint, kein do, kein to."
+          },
+          "step": 0
         },
         {
           "sentence": "Next year you ___ work from home twice a week.",
@@ -70,7 +157,12 @@
             "will can",
             "can will"
           ],
-          "hint": "(können, future)"
+          "hint": "(können, future)",
+          "tip": {
+            "en": "can has no future.",
+            "de": "can hat keine Zukunft."
+          },
+          "step": 1
         },
         {
           "sentence": "I'd love ___ play the piano.",
@@ -81,7 +173,12 @@
             "to can",
             "can"
           ],
-          "hint": "(können, infinitive)"
+          "hint": "(können, infinitive)",
+          "tip": {
+            "en": "After I'd love: an infinitive form.",
+            "de": "Nach I'd love: eine Infinitivform."
+          },
+          "step": 1
         },
         {
           "sentence": "We ___ find a solution in the end.",
@@ -93,7 +190,12 @@
             "could",
             "can"
           ],
-          "hint": "(one success in the past)"
+          "hint": "(one success in the past)",
+          "tip": {
+            "en": "One success in the past.",
+            "de": "Ein einzelner Erfolg in der Vergangenheit."
+          },
+          "step": 2
         },
         {
           "sentence": "When she was five, she ___ already read.",
@@ -104,7 +206,12 @@
             "can",
             "was able"
           ],
-          "hint": "(general past ability)"
+          "hint": "(general past ability)",
+          "tip": {
+            "en": "A general ability back then.",
+            "de": "Eine allgemeine Fähigkeit damals."
+          },
+          "step": 2
         },
         {
           "sentence": "I ___ find my keys anywhere.",
@@ -115,7 +222,12 @@
             "can't to",
             "wasn't able"
           ],
-          "hint": "(past, failure)"
+          "hint": "(past, failure)",
+          "tip": {
+            "en": "A failure in the past is fine with the short form.",
+            "de": "Ein Misserfolg in der Vergangenheit geht mit der Kurzform."
+          },
+          "step": 2
         },
         {
           "sentence": "He ___ sleep since the accident.",
@@ -126,7 +238,12 @@
             "can't",
             "couldn't have"
           ],
-          "hint": "(present perfect)"
+          "hint": "(present perfect)",
+          "tip": {
+            "en": "Present perfect of be able to.",
+            "de": "Present perfect von be able to."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -137,7 +254,12 @@
             "I cannot come tomorrow.",
             "I won't be able to come tomorrow.",
             "I will not be able to come tomorrow."
-          ]
+          ],
+          "tip": {
+            "en": "Negative present.",
+            "de": "Verneinte Gegenwart."
+          },
+          "step": 0
         },
         {
           "de": "Sie konnte schon mit vier lesen.",
@@ -147,7 +269,12 @@
             "She could read when she was four.",
             "She could already read when she was four.",
             "She was able to read at four."
-          ]
+          ],
+          "tip": {
+            "en": "General ability back then.",
+            "de": "Allgemeine Fähigkeit damals."
+          },
+          "step": 2
         },
         {
           "de": "Wir konnten den Kunden überzeugen.",
@@ -157,13 +284,23 @@
             "We were able to persuade the client.",
             "We managed to persuade the client.",
             "We were able to convince the customer."
-          ]
+          ],
+          "tip": {
+            "en": "One success: be able to.",
+            "de": "Ein Erfolg: be able to."
+          },
+          "step": 2
         },
         {
           "de": "Wirst du mir helfen können?",
           "answer": [
             "Will you be able to help me?"
-          ]
+          ],
+          "tip": {
+            "en": "Future: be able to.",
+            "de": "Zukunft: be able to."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -172,21 +309,39 @@
           "correct": [
             "I will be able to finish it tomorrow."
           ],
-          "why": "future: will be able to"
+          "why": "future: will be able to",
+          "tip": {
+            "en": "Can will and can stand together?",
+            "de": "Können will und can zusammen stehen?"
+          },
+          "step": 1,
+          "whyDe": "Zukunft: will be able to"
         },
         {
           "wrong": "She cans speak Chinese.",
           "correct": [
             "She can speak Chinese."
           ],
-          "why": "modal: no -s"
+          "why": "modal: no -s",
+          "tip": {
+            "en": "Modals and -s?",
+            "de": "Modalverben und -s?"
+          },
+          "step": 0,
+          "whyDe": "Modalverb: kein -s"
         },
         {
           "wrong": "Do you can send me the file?",
           "correct": [
             "Can you send me the file?"
           ],
-          "why": "modal: no do"
+          "why": "modal: no do",
+          "tip": {
+            "en": "Modals and do?",
+            "de": "Modalverben und do?"
+          },
+          "step": 0,
+          "whyDe": "Modalverb: kein do"
         }
       ],
       "choices": [
@@ -200,6 +355,15 @@
           "why": "one specific success -> was / were able to",
           "reasons": [
             "general ability -> could"
+          ],
+          "tip": {
+            "en": "One situation that worked?",
+            "de": "Eine Situation, die geklappt hat?"
+          },
+          "step": 2,
+          "whyDe": "einzelner Erfolg -> was / were able to",
+          "reasonsDe": [
+            "allgemeine Fähigkeit -> could"
           ]
         },
         {
@@ -212,6 +376,15 @@
           "why": "general ability in the past -> could",
           "reasons": [
             "one specific success -> was able to"
+          ],
+          "tip": {
+            "en": "A general ability over years?",
+            "de": "Eine allgemeine Fähigkeit über Jahre?"
+          },
+          "step": 2,
+          "whyDe": "allgemeine Fähigkeit früher -> could",
+          "reasonsDe": [
+            "einzelner Erfolg -> was able to"
           ]
         }
       ]
@@ -220,6 +393,77 @@
       "id": "must-have-to-needn-t",
       "learnType": "compare",
       "name": "must, have to, mustn't, don't have to, needn't",
+      "intro": {
+        "en": "must and have to both mean müssen. But careful with the negative: mustn't = verboten, don't have to = nicht nötig. German muss nicht is never mustn't.",
+        "de": "must und have to heißen beide müssen. Aber Vorsicht bei der Verneinung: mustn't = verboten, don't have to = nicht nötig. Deutsches muss nicht ist nie mustn't."
+      },
+      "build": {
+        "text": {
+          "en": "must / have to + infinitive. Past: had to. Future: will have to. mustn't = verboten. don't have to / needn't = nicht nötig.",
+          "de": "must / have to + Infinitiv. Vergangenheit: had to. Zukunft: will have to. mustn't = verboten. don't have to / needn't = nicht nötig."
+        },
+        "example": "All visitors have to sign in at reception."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "must or have to?",
+            "de": "must oder have to?"
+          },
+          "text": {
+            "en": "must: often your own view. have to: an outside rule. have to works in all tenses: had to, will have to, Do you have to ...?",
+            "de": "must: oft die eigene Sicht. have to: eine Regel von außen. have to geht in allen Zeiten: had to, will have to, Do you have to ...?"
+          },
+          "example": "We had to cancel the trip."
+        },
+        {
+          "title": {
+            "en": "The negative trap",
+            "de": "Die Falle bei der Verneinung"
+          },
+          "text": {
+            "en": "mustn't = it is forbidden. don't have to / needn't = it is not necessary.",
+            "de": "mustn't = es ist verboten. don't have to / needn't = es ist nicht nötig."
+          },
+          "example": "You don't have to come – it's optional."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "You mustn't park here.",
+          "mark": [
+            "mustn't"
+          ],
+          "why": {
+            "en": "Forbidden -> mustn't.",
+            "de": "Verboten -> mustn't."
+          }
+        },
+        "wrong": {
+          "sentence": "Yesterday we must leave early.",
+          "mark": [
+            "must"
+          ],
+          "why": {
+            "en": "must has no past: had to.",
+            "de": "must hat keine Vergangenheit: had to."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "mustn't = verboten",
+          "de": "mustn't = verboten"
+        },
+        {
+          "en": "don't have to / needn't = nicht nötig",
+          "de": "don't have to / needn't = nicht nötig"
+        },
+        {
+          "en": "Past: had to; future: will have to",
+          "de": "Vergangenheit: had to; Zukunft: will have to"
+        }
+      ],
       "use": "must and have to both express obligation; must is often the speaker's own view, have to an external rule. In the negative they mean very different things: mustn't = verboten; don't have to / needn't = nicht nötig.",
       "form": "must + infinitive / have to + infinitive (all tenses: had to, will have to). mustn't + infinitive = it is forbidden. don't have to / needn't + infinitive = it is not necessary. Past of must: had to.",
       "note": "German muss nicht = don't have to / needn't, never mustn't.",
@@ -268,7 +512,12 @@
             "don't have to",
             "needn't"
           ],
-          "hint": "(verboten)"
+          "hint": "(verboten)",
+          "tip": {
+            "en": "Forbidden or not necessary?",
+            "de": "Verboten oder nicht nötig?"
+          },
+          "step": 1
         },
         {
           "sentence": "You ___ wear a suit - the event is casual.",
@@ -280,7 +529,12 @@
             "mustn't",
             "must"
           ],
-          "hint": "(nicht nötig)"
+          "hint": "(nicht nötig)",
+          "tip": {
+            "en": "Forbidden or not necessary?",
+            "de": "Verboten oder nicht nötig?"
+          },
+          "step": 1
         },
         {
           "sentence": "Yesterday I ___ work until ten.",
@@ -291,7 +545,12 @@
             "must",
             "musted"
           ],
-          "hint": "(müssen, past)"
+          "hint": "(müssen, past)",
+          "tip": {
+            "en": "Yesterday – must has no past.",
+            "de": "Yesterday – must hat keine Vergangenheit."
+          },
+          "step": 0
         },
         {
           "sentence": "Next year we ___ pay more tax.",
@@ -302,7 +561,12 @@
             "will must",
             "must to"
           ],
-          "hint": "(müssen, future)"
+          "hint": "(müssen, future)",
+          "tip": {
+            "en": "Future of have to.",
+            "de": "Zukunft von have to."
+          },
+          "step": 0
         },
         {
           "sentence": "___ you have to work on Saturdays?",
@@ -313,7 +577,12 @@
             "Must",
             "Have"
           ],
-          "hint": "(Hilfsverb für have to)"
+          "hint": "(Hilfsverb für have to)",
+          "tip": {
+            "en": "have to needs a helping verb in questions.",
+            "de": "have to braucht in Fragen ein Hilfsverb."
+          },
+          "step": 0
         },
         {
           "sentence": "You ___ tell anyone about this - it's confidential.",
@@ -324,7 +593,12 @@
             "don't have to",
             "needn't"
           ],
-          "hint": "(verboten)"
+          "hint": "(verboten)",
+          "tip": {
+            "en": "Forbidden or not necessary?",
+            "de": "Verboten oder nicht nötig?"
+          },
+          "step": 1
         },
         {
           "sentence": "She ___ get up early - she works from home.",
@@ -336,7 +610,12 @@
             "mustn't",
             "hasn't to"
           ],
-          "hint": "(nicht nötig)"
+          "hint": "(nicht nötig)",
+          "tip": {
+            "en": "Forbidden or not necessary?",
+            "de": "Verboten oder nicht nötig?"
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -348,7 +627,12 @@
             "You needn't come.",
             "You need not come.",
             "You don't need to come."
-          ]
+          ],
+          "tip": {
+            "en": "muss nicht = not necessary.",
+            "de": "muss nicht = nicht nötig."
+          },
+          "step": 1
         },
         {
           "de": "Du darfst das niemandem sagen.",
@@ -357,7 +641,12 @@
             "You must not tell anyone.",
             "You mustn't tell anybody.",
             "You must not tell anybody."
-          ]
+          ],
+          "tip": {
+            "en": "darfst nicht = forbidden.",
+            "de": "darfst nicht = verboten."
+          },
+          "step": 1
         },
         {
           "de": "Wir mussten lange warten.",
@@ -365,7 +654,12 @@
             "We had to wait a long time.",
             "We had to wait for a long time.",
             "We had to wait long."
-          ]
+          ],
+          "tip": {
+            "en": "Past of müssen.",
+            "de": "Vergangenheit von müssen."
+          },
+          "step": 0
         },
         {
           "de": "Muss ich das unterschreiben?",
@@ -375,7 +669,12 @@
             "Do I need to sign this?",
             "Must I sign this?",
             "Do I have to sign it?"
-          ]
+          ],
+          "tip": {
+            "en": "Question with have to.",
+            "de": "Frage mit have to."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -385,14 +684,26 @@
             "You don't have to come tomorrow if you're busy - it's optional.",
             "You needn't come tomorrow if you're busy - it's optional."
           ],
-          "why": "nicht nötig -> don't have to / needn't"
+          "why": "nicht nötig -> don't have to / needn't",
+          "tip": {
+            "en": "Optional – forbidden or not necessary?",
+            "de": "Freiwillig – verboten oder nicht nötig?"
+          },
+          "step": 1,
+          "whyDe": "nicht nötig -> don't have to / needn't"
         },
         {
           "wrong": "Yesterday we must leave early.",
           "correct": [
             "Yesterday we had to leave early."
           ],
-          "why": "past of must -> had to"
+          "why": "past of must -> had to",
+          "tip": {
+            "en": "Yesterday – past of must?",
+            "de": "Yesterday – Vergangenheit von must?"
+          },
+          "step": 0,
+          "whyDe": "Vergangenheit von must -> had to"
         },
         {
           "wrong": "Do we must wear a helmet?",
@@ -400,7 +711,13 @@
             "Do we have to wear a helmet?",
             "Must we wear a helmet?"
           ],
-          "why": "must: no do; or have to"
+          "why": "must: no do; or have to",
+          "tip": {
+            "en": "Can must take do?",
+            "de": "Kann must do nehmen?"
+          },
+          "step": 0,
+          "whyDe": "must: kein do; oder have to"
         }
       ],
       "choices": [
@@ -414,6 +731,15 @@
           "why": "not necessary -> don't have to",
           "reasons": [
             "forbidden -> mustn't"
+          ],
+          "tip": {
+            "en": "Forbidden or not necessary?",
+            "de": "Verboten oder nicht nötig?"
+          },
+          "step": 1,
+          "whyDe": "nicht nötig -> don't have to",
+          "reasonsDe": [
+            "verboten -> mustn't"
           ]
         },
         {
@@ -426,6 +752,15 @@
           "why": "forbidden -> mustn't",
           "reasons": [
             "not necessary -> don't have to"
+          ],
+          "tip": {
+            "en": "Forbidden or not necessary?",
+            "de": "Verboten oder nicht nötig?"
+          },
+          "step": 1,
+          "whyDe": "verboten -> mustn't",
+          "reasonsDe": [
+            "nicht nötig -> don't have to"
           ]
         },
         {
@@ -438,6 +773,15 @@
           "why": "past of must -> had to",
           "reasons": [
             "must has no past form"
+          ],
+          "tip": {
+            "en": "Last week – past form?",
+            "de": "Last week – Vergangenheitsform?"
+          },
+          "step": 0,
+          "whyDe": "Vergangenheit von must -> had to",
+          "reasonsDe": [
+            "must hat keine Vergangenheitsform"
           ]
         }
       ]
@@ -446,6 +790,77 @@
       "id": "should-may-might",
       "learnType": "compare",
       "name": "should, ought to, may, might",
+      "intro": {
+        "en": "should gives advice: You should rest. may, might and could say something is possible (vielleicht) – might is the least certain. May I ...? asks for permission politely.",
+        "de": "should gibt einen Rat: You should rest. may, might und could sagen, dass etwas möglich ist (vielleicht) – might ist am unsichersten. May I ...? fragt höflich um Erlaubnis."
+      },
+      "build": {
+        "text": {
+          "en": "should / ought to + infinitive = Rat. may / might / could + infinitive = vielleicht. May I ...? = höfliche Bitte.",
+          "de": "should / ought to + Infinitiv = Rat. may / might / could + Infinitiv = vielleicht. May I ...? = höfliche Bitte."
+        },
+        "example": "You should update your CV."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Advice",
+            "de": "Rat"
+          },
+          "text": {
+            "en": "should / shouldn't + infinitive. ought to is the same, more formal – note the to.",
+            "de": "should / shouldn't + Infinitiv. ought to bedeutet dasselbe, formeller – mit to."
+          },
+          "example": "You ought to back up your files."
+        },
+        {
+          "title": {
+            "en": "Possibility",
+            "de": "Möglichkeit"
+          },
+          "text": {
+            "en": "may / might / could + infinitive = perhaps. Asking politely: May I ...?",
+            "de": "may / might / could + Infinitiv = vielleicht. Höflich fragen: May I ...?"
+          },
+          "example": "The train might be late because of the snow."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "You should call the client.",
+          "mark": [
+            "should call"
+          ],
+          "why": {
+            "en": "modal + infinitive without to.",
+            "de": "Modalverb + Infinitiv ohne to."
+          }
+        },
+        "wrong": {
+          "sentence": "It mights rain tomorrow.",
+          "mark": [
+            "mights"
+          ],
+          "why": {
+            "en": "Modals take no -s.",
+            "de": "Modalverben haben kein -s."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "should / ought to = Rat",
+          "de": "should / ought to = Rat"
+        },
+        {
+          "en": "may / might / could = vielleicht",
+          "de": "may / might / could = vielleicht"
+        },
+        {
+          "en": "May I ...? = polite permission",
+          "de": "May I ...? = höfliche Erlaubnis"
+        }
+      ],
       "use": "should / ought to give advice or say what is right. may, might and could express possibility (vielleicht); might is less certain. may also asks for or gives permission (formal).",
       "form": "should / shouldn't + infinitive; ought to + infinitive (formal, rarely negative). may / might / could + infinitive = perhaps. May I ...? = formal Can I ...?",
       "compare": {
@@ -494,7 +909,12 @@
             "must not",
             "may"
           ],
-          "hint": "(Rat)"
+          "hint": "(Rat)",
+          "tip": {
+            "en": "Advice.",
+            "de": "Ein Rat."
+          },
+          "step": 0
         },
         {
           "sentence": "Take an umbrella - it ___ rain later.",
@@ -507,7 +927,12 @@
             "should",
             "must"
           ],
-          "hint": "(vielleicht)"
+          "hint": "(vielleicht)",
+          "tip": {
+            "en": "Perhaps.",
+            "de": "Vielleicht."
+          },
+          "step": 1
         },
         {
           "sentence": "___ I use your phone, please?",
@@ -520,7 +945,12 @@
             "Should",
             "Must"
           ],
-          "hint": "(Erlaubnis)"
+          "hint": "(Erlaubnis)",
+          "tip": {
+            "en": "Asking for permission.",
+            "de": "Um Erlaubnis fragen."
+          },
+          "step": 1
         },
         {
           "sentence": "You ___ sign a contract without reading it.",
@@ -531,7 +961,12 @@
             "mightn't",
             "don't may"
           ],
-          "hint": "(Rat, negativ)"
+          "hint": "(Rat, negativ)",
+          "tip": {
+            "en": "Negative advice.",
+            "de": "Verneinter Rat."
+          },
+          "step": 0
         },
         {
           "sentence": "I'm not sure, but the client ___ cancel the order.",
@@ -544,7 +979,12 @@
             "should",
             "ought"
           ],
-          "hint": "(vielleicht)"
+          "hint": "(vielleicht)",
+          "tip": {
+            "en": "Perhaps – not sure.",
+            "de": "Vielleicht – nicht sicher."
+          },
+          "step": 1
         },
         {
           "sentence": "Employees ought ___ report accidents immediately.",
@@ -555,7 +995,12 @@
             "for",
             "at"
           ],
-          "hint": "(ought ...)"
+          "hint": "(ought ...)",
+          "tip": {
+            "en": "ought + ...",
+            "de": "ought + ..."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -566,7 +1011,12 @@
             "You ought to sleep more.",
             "You should get more sleep.",
             "You ought to get more sleep."
-          ]
+          ],
+          "tip": {
+            "en": "sollte = advice.",
+            "de": "sollte = Rat."
+          },
+          "step": 0
         },
         {
           "de": "Es könnte morgen regnen.",
@@ -574,7 +1024,12 @@
             "It might rain tomorrow.",
             "It may rain tomorrow.",
             "It could rain tomorrow."
-          ]
+          ],
+          "tip": {
+            "en": "könnte = perhaps.",
+            "de": "könnte = vielleicht."
+          },
+          "step": 1
         },
         {
           "de": "Darf ich hereinkommen?",
@@ -582,7 +1037,12 @@
             "May I come in?",
             "Can I come in?",
             "Could I come in?"
-          ]
+          ],
+          "tip": {
+            "en": "Darf ich = polite permission.",
+            "de": "Darf ich = höfliche Erlaubnis."
+          },
+          "step": 1
         },
         {
           "de": "Vielleicht hat er recht.",
@@ -594,7 +1054,12 @@
             "Maybe he's right.",
             "Perhaps he is right.",
             "Perhaps he's right."
-          ]
+          ],
+          "tip": {
+            "en": "Vielleicht + be.",
+            "de": "Vielleicht + be."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -603,21 +1068,39 @@
           "correct": [
             "You should call the client."
           ],
-          "why": "modal + infinitive without to"
+          "why": "modal + infinitive without to",
+          "tip": {
+            "en": "Infinitive with or without to?",
+            "de": "Infinitiv mit oder ohne to?"
+          },
+          "step": 0,
+          "whyDe": "Modalverb + Infinitiv ohne to"
         },
         {
           "wrong": "It mights rain tomorrow.",
           "correct": [
             "It might rain tomorrow."
           ],
-          "why": "modal: no -s"
+          "why": "modal: no -s",
+          "tip": {
+            "en": "Modals and -s?",
+            "de": "Modalverben und -s?"
+          },
+          "step": 1,
+          "whyDe": "Modalverb: kein -s"
         },
         {
           "wrong": "You ought call her.",
           "correct": [
             "You ought to call her."
           ],
-          "why": "ought + to"
+          "why": "ought + to",
+          "tip": {
+            "en": "ought needs a small word.",
+            "de": "ought braucht ein kleines Wort."
+          },
+          "step": 0,
+          "whyDe": "ought + to"
         }
       ],
       "choices": [
@@ -631,6 +1114,15 @@
           "why": "uncertain possibility -> might",
           "reasons": [
             "advice -> should"
+          ],
+          "tip": {
+            "en": "Advice or just perhaps?",
+            "de": "Rat oder nur vielleicht?"
+          },
+          "step": 1,
+          "whyDe": "unsichere Möglichkeit -> might",
+          "reasonsDe": [
+            "Rat -> should"
           ]
         },
         {
@@ -643,6 +1135,15 @@
           "why": "advice -> should",
           "reasons": [
             "possibility -> might"
+          ],
+          "tip": {
+            "en": "Advice or just perhaps?",
+            "de": "Rat oder nur vielleicht?"
+          },
+          "step": 0,
+          "whyDe": "Rat -> should",
+          "reasonsDe": [
+            "Möglichkeit -> might"
           ]
         }
       ]
@@ -651,6 +1152,88 @@
       "id": "modal-perfect",
       "learnType": "compare",
       "name": "should have, must have, could have",
+      "intro": {
+        "en": "Modal + have + past participle looks back at the past: should have = it was a mistake (Kritik), must have = I'm sure it happened, could have = it was possible but didn't happen.",
+        "de": "Modalverb + have + Partizip blickt zurück: should have = es war ein Fehler (Kritik), must have = ich bin sicher, es ist passiert, could have = es wäre möglich gewesen."
+      },
+      "build": {
+        "text": {
+          "en": "modal + have + past participle. should have = hätte sollen. must have = muss ... haben. can't have = kann nicht ... haben. could have = hätte können. might have = vielleicht.",
+          "de": "Modalverb + have + Partizip. should have = hätte sollen. must have = muss ... haben. can't have = kann nicht ... haben. could have = hätte können. might have = vielleicht."
+        },
+        "example": "You should have told me earlier."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Criticism and regret",
+            "de": "Kritik und Bedauern"
+          },
+          "text": {
+            "en": "should have / shouldn't have + participle: it was (not) a good idea.",
+            "de": "should have / shouldn't have + Partizip: es war (k)eine gute Idee."
+          },
+          "example": "We shouldn't have spent so much money."
+        },
+        {
+          "title": {
+            "en": "Conclusions",
+            "de": "Schlussfolgerungen"
+          },
+          "text": {
+            "en": "must have = sure it happened. can't have = sure it didn't. Not mustn't have!",
+            "de": "must have = sicher passiert. can't have = sicher nicht passiert. Nicht mustn't have!"
+          },
+          "example": "She must have missed the train."
+        },
+        {
+          "title": {
+            "en": "Possibilities",
+            "de": "Möglichkeiten"
+          },
+          "text": {
+            "en": "could have = possible, but it didn't happen. might / may have = perhaps it happened. Write have, never of.",
+            "de": "could have = möglich, ist aber nicht passiert. might / may have = vielleicht passiert. have schreiben, nie of."
+          },
+          "example": "You could have hurt yourself!"
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "She must have forgotten the meeting.",
+          "mark": [
+            "must have forgotten"
+          ],
+          "why": {
+            "en": "Sure it happened: must have + participle.",
+            "de": "Sicher passiert: must have + Partizip."
+          }
+        },
+        "wrong": {
+          "sentence": "You should of asked me first.",
+          "mark": [
+            "should of"
+          ],
+          "why": {
+            "en": "It sounds like of – but it is have.",
+            "de": "Es klingt wie of – ist aber have."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "should have = hätte sollen (Kritik)",
+          "de": "should have = hätte sollen (Kritik)"
+        },
+        {
+          "en": "must have = sicher; can't have = sicher nicht",
+          "de": "must have = sicher; can't have = sicher nicht"
+        },
+        {
+          "en": "could have = hätte können; might have = vielleicht",
+          "de": "could have = hätte können; might have = vielleicht"
+        }
+      ],
       "use": "Modal + have + past participle talks about the past: criticism or regret (should have), a logical conclusion (must have, can't have) or a possibility that did not happen or might have happened (could have, might have).",
       "form": "should have / shouldn't have + past participle = it was (not) a good idea, but ... must have = I'm sure it happened. can't / couldn't have = I'm sure it didn't happen. could have = it was possible, but it didn't happen. might / may have = perhaps it happened.",
       "note": "Pronunciation: should've, could've - never write should of.",
@@ -699,7 +1282,12 @@
             "should",
             "must have"
           ],
-          "hint": "(Kritik)"
+          "hint": "(Kritik)",
+          "tip": {
+            "en": "A mistake in the past.",
+            "de": "Ein Fehler in der Vergangenheit."
+          },
+          "step": 0
         },
         {
           "sentence": "The door is open - someone ___ forgotten to lock it.",
@@ -710,7 +1298,12 @@
             "should have",
             "can't have"
           ],
-          "hint": "(sicher)"
+          "hint": "(sicher)",
+          "tip": {
+            "en": "You are sure it happened.",
+            "de": "Du bist sicher, dass es passiert ist."
+          },
+          "step": 1
         },
         {
           "sentence": "She ___ seen me - she was looking the other way.",
@@ -722,7 +1315,12 @@
             "mustn't have",
             "shouldn't have"
           ],
-          "hint": "(sicher nicht)"
+          "hint": "(sicher nicht)",
+          "tip": {
+            "en": "You are sure it didn't happen.",
+            "de": "Du bist sicher, dass es nicht passiert ist."
+          },
+          "step": 1
         },
         {
           "sentence": "Why did you walk? I ___ driven you.",
@@ -733,7 +1331,12 @@
             "must have",
             "should"
           ],
-          "hint": "(war möglich)"
+          "hint": "(war möglich)",
+          "tip": {
+            "en": "It was possible, but it didn't happen.",
+            "de": "Es wäre möglich gewesen, ist aber nicht passiert."
+          },
+          "step": 2
         },
         {
           "sentence": "I'm not sure where he is - he ___ gone to lunch.",
@@ -746,7 +1349,12 @@
             "must",
             "should have"
           ],
-          "hint": "(vielleicht)"
+          "hint": "(vielleicht)",
+          "tip": {
+            "en": "Perhaps it happened.",
+            "de": "Vielleicht ist es passiert."
+          },
+          "step": 2
         },
         {
           "sentence": "You ___ said that to the client - it was rude.",
@@ -757,7 +1365,12 @@
             "mustn't have",
             "can't have"
           ],
-          "hint": "(Kritik, negativ)"
+          "hint": "(Kritik, negativ)",
+          "tip": {
+            "en": "Criticism, negative.",
+            "de": "Kritik, verneint."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -767,7 +1380,12 @@
             "You should have called.",
             "You should've called.",
             "You should have phoned."
-          ]
+          ],
+          "tip": {
+            "en": "hätte ... sollen.",
+            "de": "hätte ... sollen."
+          },
+          "step": 0
         },
         {
           "de": "Er muss es vergessen haben.",
@@ -775,7 +1393,12 @@
             "He must have forgotten it.",
             "He must have forgotten.",
             "He must've forgotten it."
-          ]
+          ],
+          "tip": {
+            "en": "muss ... haben = sure.",
+            "de": "muss ... haben = sicher."
+          },
+          "step": 1
         },
         {
           "de": "Das hätte schlimmer sein können.",
@@ -783,7 +1406,12 @@
             "It could have been worse.",
             "That could have been worse.",
             "It could've been worse."
-          ]
+          ],
+          "tip": {
+            "en": "hätte ... können.",
+            "de": "hätte ... können."
+          },
+          "step": 2
         },
         {
           "de": "Sie kann das nicht gesagt haben.",
@@ -791,7 +1419,12 @@
             "She can't have said that.",
             "She cannot have said that.",
             "She couldn't have said that."
-          ]
+          ],
+          "tip": {
+            "en": "kann nicht ... haben.",
+            "de": "kann nicht ... haben."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -800,14 +1433,26 @@
           "correct": [
             "You should have asked me first."
           ],
-          "why": "should have, not should of"
+          "why": "should have, not should of",
+          "tip": {
+            "en": "It sounds like of.",
+            "de": "Es klingt wie of."
+          },
+          "step": 2,
+          "whyDe": "should have, nicht should of"
         },
         {
           "wrong": "She must have forget the meeting.",
           "correct": [
             "She must have forgotten the meeting."
           ],
-          "why": "have + past participle"
+          "why": "have + past participle",
+          "tip": {
+            "en": "have + which form?",
+            "de": "have + welche Form?"
+          },
+          "step": 1,
+          "whyDe": "have + Partizip"
         },
         {
           "wrong": "He mustn't have seen us - he didn't say hello.",
@@ -815,7 +1460,13 @@
             "He can't have seen us - he didn't say hello.",
             "He couldn't have seen us - he didn't say hello."
           ],
-          "why": "sure it didn't happen -> can't have"
+          "why": "sure it didn't happen -> can't have",
+          "tip": {
+            "en": "Sure it didn't happen.",
+            "de": "Sicher nicht passiert."
+          },
+          "step": 1,
+          "whyDe": "sicher nicht passiert -> can't have"
         }
       ],
       "choices": [
@@ -829,6 +1480,15 @@
           "why": "logical conclusion -> must have",
           "reasons": [
             "criticism -> should have"
+          ],
+          "tip": {
+            "en": "Criticism or conclusion?",
+            "de": "Kritik oder Schlussfolgerung?"
+          },
+          "step": 1,
+          "whyDe": "Schlussfolgerung -> must have",
+          "reasonsDe": [
+            "Kritik -> should have"
           ]
         },
         {
@@ -841,6 +1501,15 @@
           "why": "criticism / better option -> should have",
           "reasons": [
             "logical conclusion -> must have"
+          ],
+          "tip": {
+            "en": "Criticism or conclusion?",
+            "de": "Kritik oder Schlussfolgerung?"
+          },
+          "step": 0,
+          "whyDe": "Kritik / bessere Möglichkeit -> should have",
+          "reasonsDe": [
+            "Schlussfolgerung -> must have"
           ]
         }
       ]

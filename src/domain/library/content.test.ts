@@ -19,6 +19,18 @@ describe('check:content – Inhalte der Grammatik-Bibliothek', () => {
 });
 
 describe('check:content – Regeln', () => {
+  const bi = (s: string) => ({ en: s, de: s });
+  const tip = bi('Look at the time.');
+  const lesson = {
+    intro: bi('What it is for.'),
+    build: { text: bi('How it is built.'), example: 'She works.' },
+    steps: [{ title: bi('One'), text: bi('First idea.'), example: 'He works.' }, { title: bi('Two'), text: bi('Second idea.') }],
+    contrast: {
+      right: { sentence: 'She works here.', mark: ['works'], why: bi('third person -s') },
+      wrong: { sentence: 'She work here.', mark: ['work'], why: bi('-s is missing') },
+    },
+    summary: [bi('one'), bi('two'), bi('three')],
+  };
   const topic = (extra: Record<string, unknown> = {}) => ({
     id: 't',
     learnType: 'form',
@@ -26,9 +38,10 @@ describe('check:content – Regeln', () => {
     use: 'u',
     form: 'f',
     examples: [1, 2, 3, 4].map((i) => ({ sentence: `Example ${i}.` })),
-    gaps: [1, 2, 3, 4, 5, 6].map((i) => ({ sentence: `Gap ${i} ___.`, answer: ['a'], options: ['b'] })),
-    translate: [1, 2, 3, 4].map((i) => ({ de: `Satz ${i}.`, answer: ['x'] })),
-    fixes: [1, 2, 3].map((i) => ({ wrong: `Wrong ${i}.`, correct: [`Right ${i}.`], why: 'w' })),
+    gaps: [1, 2, 3, 4, 5, 6].map((i) => ({ sentence: `Gap ${i} ___.`, answer: ['a'], options: ['b'], tip, step: 0 })),
+    translate: [1, 2, 3, 4].map((i) => ({ de: `Satz ${i}.`, answer: ['x'], tip })),
+    fixes: [1, 2, 3].map((i) => ({ wrong: `Wrong ${i}.`, correct: [`Right ${i}.`], why: 'w', whyDe: 'w', tip })),
+    ...lesson,
     ...extra,
   });
   const chapter = (topics: unknown[]) => ({ format: 'explain-it-grammar-library', id: 'c', version: 1, title: 'C', language: 'Englisch', topics });
@@ -86,5 +99,42 @@ describe('check:content – Regeln', () => {
     const cat = { chapters: [{ id: 'v', title: 'V', order: 18, section: 'course', mode: 'vocab' }] };
     expect(checkContent(cat, { v: pack([go]) })).toEqual([]);
     expect(checkContent(cat, { v: { ...pack([go]), title: 'W' } }).join()).toMatch(/Titel/);
+  });
+  it('Lektion: Felder fehlen', () => {
+    const { intro: _i, summary: _s, ...rest } = topic();
+    void _i;
+    void _s;
+    const out = checkChapter(chapter([rest]), 'c').join('\n');
+    expect(out).toMatch(/„intro“ fehlt/);
+    expect(out).toMatch(/genau 3 Stichpunkte/);
+  });
+  it('Lektion: zu viel Text, falsche Markierung, zu viele Karten', () => {
+    const t = topic({
+      intro: bi('x'.repeat(300)),
+      contrast: { ...lesson.contrast, right: { ...lesson.contrast.right, mark: ['nicht da'] } },
+      steps: [1, 2, 3, 4, 5].map((i) => ({ title: bi(`T${i}`), text: bi('t') })),
+    });
+    const out = checkChapter(chapter([t]), 'c').join('\n');
+    expect(out).toMatch(/intro.*zu lang/);
+    expect(out).toMatch(/Markierung „nicht da“/);
+    expect(out).toMatch(/2–4 Karten/);
+  });
+  it('Lektion: Tipp fehlt, verrät die Lösung, Regel-Karte gibt es nicht', () => {
+    const t = topic();
+    const gaps = t.gaps as { sentence: string; answer: string[]; options: string[]; tip?: unknown; step?: number }[];
+    gaps[0] = { sentence: 'I ___ her last week.', answer: ['saw'], options: ['have seen'], tip: bi('Use saw here.'), step: 0 };
+    gaps[1] = { sentence: 'I ___ her yesterday.', answer: ['saw'], options: ['have seen'], tip: bi('saw or have seen? Look at the time.'), step: 0 };
+    delete gaps[2]!.tip;
+    gaps[3]!.step = 7;
+    const out = checkChapter(chapter([t]), 'c').join('\n');
+    expect(out).toMatch(/I ___ her last week.*verrät die Lösung/);
+    expect(out).not.toMatch(/I ___ her yesterday/);
+    expect(out).toMatch(/Gap 3 ___.*Tipp fehlt/);
+    expect(out).toMatch(/Regel-Karte 7 gibt es nicht/);
+  });
+  it('Lektion: deutsche Begründung fehlt', () => {
+    const t = topic();
+    delete (t.fixes as { whyDe?: string }[])[0]!.whyDe;
+    expect(checkChapter(chapter([t]), 'c').join()).toMatch(/whyDe“ fehlt/);
   });
 });

@@ -1,4 +1,4 @@
-import type { Card, Direction, TermCard, VocabCard } from '../types';
+import type { Card, Direction, TaskHelp, TermCard, VocabCard } from '../types';
 import { shuffle, type Rng } from '@/lib/random';
 
 export type McVariant =
@@ -52,6 +52,8 @@ export interface McQuestion {
   second?: { options: McOption[]; correctIndex: number };
   /** Überschriften der beiden Listen (Standard: „1. Wort“, „2. Umschreibung“) */
   secondLabels?: [string, string];
+  /** Grammatik-Bibliothek: Tipp und Regel-Karte der Aufgabe (Hilfe-Button) */
+  help?: TaskHelp;
 }
 
 export const MC_OPTIONS = 4;

@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "questions-and-negatives",
-  "version": 2,
+  "version": 3,
   "title": "Questions and Negatives",
   "language": "Englisch",
   "topics": [
@@ -9,6 +9,88 @@
       "id": "questions-with-auxiliary",
       "learnType": "form",
       "name": "Questions and negatives with an auxiliary",
+      "intro": {
+        "en": "In German you just swap the verb: Kommst du? English needs a helper verb for every question and every not – be, have, will, can, should and so on.",
+        "de": "Im Deutschen stellst du einfach das Verb um: Kommst du? Englisch braucht für jede Frage und jedes not ein Hilfsverb – be, have, will, can, should usw."
+      },
+      "build": {
+        "text": {
+          "en": "Question: helper verb + subject + main verb? Negative: helper verb + not. Open question: question word first.",
+          "de": "Frage: Hilfsverb + Subjekt + Hauptverb? Verneinung: Hilfsverb + not. W-Frage: Fragewort zuerst."
+        },
+        "example": "Has Lynn succeeded? / Stan isn't leaving."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Use the helper that is there",
+            "de": "Nimm das Hilfsverb, das da ist"
+          },
+          "text": {
+            "en": "If the sentence has be, have, will, can or should, that word moves to the front.",
+            "de": "Hat der Satz be, have, will, can oder should, rückt dieses Wort nach vorne."
+          },
+          "example": "Can you help me?"
+        },
+        {
+          "title": {
+            "en": "Question word first",
+            "de": "Fragewort zuerst"
+          },
+          "text": {
+            "en": "Where / Why / How + helper verb + subject: Where are you going?",
+            "de": "Where / Why / How + Hilfsverb + Subjekt: Where are you going?"
+          },
+          "example": "How will you benefit?"
+        },
+        {
+          "title": {
+            "en": "not after the first helper",
+            "de": "not nach dem ersten Hilfsverb"
+          },
+          "text": {
+            "en": "will not, has not been, should not – never not will.",
+            "de": "will not, has not been, should not – nie not will."
+          },
+          "example": "We should not wait."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Can you help me?",
+          "mark": [
+            "Can you"
+          ],
+          "why": {
+            "en": "can is already a helper verb.",
+            "de": "can ist schon ein Hilfsverb."
+          }
+        },
+        "wrong": {
+          "sentence": "Do you can help me?",
+          "mark": [
+            "Do you can"
+          ],
+          "why": {
+            "en": "Two helper verbs: can does not need do.",
+            "de": "Zwei Hilfsverben: can braucht kein do."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Question: helper verb before the subject",
+          "de": "Frage: Hilfsverb vor dem Subjekt"
+        },
+        {
+          "en": "Negative: helper verb + not",
+          "de": "Verneinung: Hilfsverb + not"
+        },
+        {
+          "en": "can, will, should need no do.",
+          "de": "can, will, should brauchen kein do."
+        }
+      ],
       "use": "English needs an auxiliary (be, have, do, will, would, can, could, shall, should, may, might, must) to make a question or a negative. If the sentence already has one, use it.",
       "form": "negative: auxiliary + not (isn't, hasn't, won't, shouldn't) / closed question: auxiliary + subject + main verb? / open question: question word + auxiliary + subject + main verb?",
       "note": "Put not directly after the first auxiliary: She has not been told.",
@@ -46,7 +128,12 @@
           "options": [
             "Do",
             "Does"
-          ]
+          ],
+          "tip": {
+            "en": "A polite request – a modal verb. Several fit.",
+            "de": "Eine höfliche Bitte – ein Modalverb. Mehrere passen."
+          },
+          "step": 0
         },
         {
           "sentence": "Our team ___ coming to the fair.",
@@ -58,7 +145,12 @@
             "doesn't",
             "don't"
           ],
-          "hint": "(be - negative)"
+          "hint": "(be - negative)",
+          "tip": {
+            "en": "coming: progressive form with be.",
+            "de": "coming: Verlaufsform mit be."
+          },
+          "step": 0
         },
         {
           "sentence": "Where ___ she worked before?",
@@ -69,7 +161,12 @@
             "does",
             "did"
           ],
-          "hint": "(present perfect)"
+          "hint": "(present perfect)",
+          "tip": {
+            "en": "worked + present perfect – which helper?",
+            "de": "worked + present perfect – welches Hilfsverb?"
+          },
+          "step": 1
         },
         {
           "sentence": "We ___ finish the project by Friday.",
@@ -81,7 +178,12 @@
             "don't",
             "aren't"
           ],
-          "hint": "(will - negative)"
+          "hint": "(will - negative)",
+          "tip": {
+            "en": "Future with a negative.",
+            "de": "Zukunft mit Verneinung."
+          },
+          "step": 2
         },
         {
           "sentence": "___ they be informed about the changes?",
@@ -92,7 +194,12 @@
             "Do",
             "Are"
           ],
-          "hint": "(Modalverb: sollen)"
+          "hint": "(Modalverb: sollen)",
+          "tip": {
+            "en": "sollen = which modal verb?",
+            "de": "sollen = welches Modalverb?"
+          },
+          "step": 0
         },
         {
           "sentence": "Why ___ you calling the supplier?",
@@ -103,7 +210,12 @@
             "do",
             "have"
           ],
-          "hint": "(present progressive)"
+          "hint": "(present progressive)",
+          "tip": {
+            "en": "calling: progressive form.",
+            "de": "calling: Verlaufsform."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -112,14 +224,24 @@
           "answer": [
             "Can you help me?",
             "Could you help me?"
-          ]
+          ],
+          "tip": {
+            "en": "Kannst = can, moves to the front.",
+            "de": "Kannst = can, rückt nach vorne."
+          },
+          "step": 0
         },
         {
           "de": "Wo hast du gearbeitet?",
           "answer": [
             "Where did you work?",
             "Where have you worked?"
-          ]
+          ],
+          "tip": {
+            "en": "gearbeitet: finished past, use did.",
+            "de": "gearbeitet: abgeschlossene Vergangenheit, nimm did."
+          },
+          "step": 1
         },
         {
           "de": "Sie wird nicht kommen.",
@@ -129,13 +251,23 @@
             "She isn't coming.",
             "She is not coming.",
             "She's not coming."
-          ]
+          ],
+          "tip": {
+            "en": "wird nicht = will + not.",
+            "de": "wird nicht = will + not."
+          },
+          "step": 2
         },
         {
           "de": "Warum sollten wir warten?",
           "answer": [
             "Why should we wait?"
-          ]
+          ],
+          "tip": {
+            "en": "sollten = should. Question word first.",
+            "de": "sollten = should. Fragewort zuerst."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -144,46 +276,90 @@
           "correct": [
             "Can you help me?"
           ],
-          "why": "modal = auxiliary, no do"
+          "why": "modal = auxiliary, no do",
+          "tip": {
+            "en": "can is already a helper verb.",
+            "de": "can ist schon ein Hilfsverb."
+          },
+          "step": 0,
+          "whyDe": "Modalverb = Hilfsverb, kein do"
         },
         {
           "wrong": "Where you are going?",
           "correct": [
             "Where are you going?"
           ],
-          "why": "auxiliary before the subject"
+          "why": "auxiliary before the subject",
+          "tip": {
+            "en": "Look at the order after Where.",
+            "de": "Schau auf die Reihenfolge nach Where."
+          },
+          "step": 1,
+          "whyDe": "Hilfsverb vor dem Subjekt"
         },
         {
           "wrong": "Does she can drive?",
           "correct": [
             "Can she drive?"
           ],
-          "why": "modal = auxiliary, no do"
+          "why": "modal = auxiliary, no do",
+          "tip": {
+            "en": "can is already a helper verb.",
+            "de": "can ist schon ein Hilfsverb."
+          },
+          "step": 0,
+          "whyDe": "Modalverb = Hilfsverb, kein do"
         },
         {
           "wrong": "We not will accept this offer.",
           "correct": [
             "We will not accept this offer."
           ],
-          "why": "not after the auxiliary"
+          "why": "not after the auxiliary",
+          "tip": {
+            "en": "Where does not go?",
+            "de": "Wohin gehört not?"
+          },
+          "step": 2,
+          "whyDe": "not nach dem Hilfsverb"
         }
       ],
       "order": [
         {
           "sentence": "When is the new manager starting?",
-          "de": "Wann fängt die neue Managerin an?"
+          "de": "Wann fängt die neue Managerin an?",
+          "tip": {
+            "en": "Question word, helper verb, subject.",
+            "de": "Fragewort, Hilfsverb, Subjekt."
+          },
+          "step": 1
         },
         {
           "sentence": "Has the client signed the contract?",
-          "de": "Hat der Kunde den Vertrag unterschrieben?"
+          "de": "Hat der Kunde den Vertrag unterschrieben?",
+          "tip": {
+            "en": "Helper verb first.",
+            "de": "Hilfsverb zuerst."
+          },
+          "step": 0
         },
         {
           "sentence": "How will the change affect our team?",
-          "de": "Wie wird die Änderung unser Team betreffen?"
+          "de": "Wie wird die Änderung unser Team betreffen?",
+          "tip": {
+            "en": "Question word, helper verb, subject.",
+            "de": "Fragewort, Hilfsverb, Subjekt."
+          },
+          "step": 1
         },
         {
           "sentence": "We should not wait any longer.",
-          "de": "Wir sollten nicht länger warten."
+          "de": "Wir sollten nicht länger warten.",
+          "tip": {
+            "en": "not after the helper verb.",
+            "de": "not nach dem Hilfsverb."
+          },
+          "step": 2
         }
       ]
     },
@@ -191,6 +367,89 @@
       "id": "do-does-did",
       "learnType": "form",
       "name": "No auxiliary? Use do / does / did",
+      "intro": {
+        "en": "No helper verb in the sentence? Then English adds one: do, does or did. The main verb goes back to its base form.",
+        "de": "Kein Hilfsverb im Satz? Dann fügt Englisch eins hinzu: do, does oder did. Das Hauptverb geht zurück in die Grundform."
+      },
+      "build": {
+        "text": {
+          "en": "do / does / did + not or + subject + base form. The -s and the past form move to do.",
+          "de": "do / does / did + not oder + Subjekt + Grundform. Das -s und die Vergangenheitsform wandern zu do."
+        },
+        "example": "She works -> Does she work?"
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "-s moves to does",
+            "de": "-s wandert zu does"
+          },
+          "text": {
+            "en": "He works -> He doesn't work. Does he work? The main verb loses the -s.",
+            "de": "He works -> He doesn't work. Does he work? Das Hauptverb verliert das -s."
+          },
+          "example": "Where does she live?"
+        },
+        {
+          "title": {
+            "en": "Past moves to did",
+            "de": "Vergangenheit wandert zu did"
+          },
+          "text": {
+            "en": "She went -> Did she go? She didn't go. Main verb in the base form.",
+            "de": "She went -> Did she go? She didn't go. Hauptverb in der Grundform."
+          },
+          "example": "Did you see him?"
+        },
+        {
+          "title": {
+            "en": "have to and have",
+            "de": "have to und have"
+          },
+          "text": {
+            "en": "have to and have (= besitzen) are main verbs: don't have to, Do you have ...?",
+            "de": "have to und have (= besitzen) sind Hauptverben: don't have to, Do you have ...?"
+          },
+          "example": "We don't have to wait."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Did you go there?",
+          "mark": [
+            "Did",
+            "go"
+          ],
+          "why": {
+            "en": "Past is in did, main verb in the base form.",
+            "de": "Vergangenheit steckt in did, Hauptverb in der Grundform."
+          }
+        },
+        "wrong": {
+          "sentence": "Did you went there?",
+          "mark": [
+            "went"
+          ],
+          "why": {
+            "en": "The past is shown twice.",
+            "de": "Die Vergangenheit steht doppelt."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "No helper? Add do / does / did.",
+          "de": "Kein Hilfsverb? do / does / did ergänzen."
+        },
+        {
+          "en": "Main verb in the base form: Does she work?",
+          "de": "Hauptverb in der Grundform: Does she work?"
+        },
+        {
+          "en": "have to -> don't have to",
+          "de": "have to -> don't have to"
+        }
+      ],
       "use": "If the sentence has no auxiliary, add do, does or did and use the base form of the main verb. The -s or the past form moves to do.",
       "form": "She works -> She doesn't work. / Does she work? / Dan made coffee -> Did Dan make coffee? / Where did Dan make coffee?",
       "note": "have to and have (= possess) are main verbs and need do: We don't have to ... / Do you have a budget? BrE also: Have you got a minute? I haven't got time.",
@@ -227,7 +486,12 @@
             "don't",
             "isn't"
           ],
-          "hint": "(do / does - negative)"
+          "hint": "(do / does - negative)",
+          "tip": {
+            "en": "He – negative in the present.",
+            "de": "He – Verneinung im Präsens."
+          },
+          "step": 0
         },
         {
           "sentence": "___ you go to the conference last year?",
@@ -237,7 +501,12 @@
           "options": [
             "Do",
             "Were"
-          ]
+          ],
+          "tip": {
+            "en": "last year: past.",
+            "de": "last year: Vergangenheit."
+          },
+          "step": 1
         },
         {
           "sentence": "Where ___ your sister live?",
@@ -248,7 +517,12 @@
             "do",
             "is"
           ],
-          "hint": "(do / does)"
+          "hint": "(do / does)",
+          "tip": {
+            "en": "your sister = she.",
+            "de": "your sister = she."
+          },
+          "step": 0
         },
         {
           "sentence": "We ___ have to come in on Friday.",
@@ -260,7 +534,12 @@
             "haven't",
             "doesn't"
           ],
-          "hint": "(do / does - negative)"
+          "hint": "(do / does - negative)",
+          "tip": {
+            "en": "have to needs do. We.",
+            "de": "have to braucht do. We."
+          },
+          "step": 2
         },
         {
           "sentence": "Did they ___ the invoice?",
@@ -271,7 +550,12 @@
             "paid",
             "pays"
           ],
-          "hint": "(pay)"
+          "hint": "(pay)",
+          "tip": {
+            "en": "After did: base form.",
+            "de": "Nach did: Grundform."
+          },
+          "step": 1
         },
         {
           "sentence": "___ you have a budget for this?",
@@ -282,7 +566,12 @@
             "Have",
             "Are"
           ],
-          "hint": "(do / have - AmE and BrE)"
+          "hint": "(do / have - AmE and BrE)",
+          "tip": {
+            "en": "have = besitzen here.",
+            "de": "have heißt hier besitzen."
+          },
+          "step": 2
         },
         {
           "sentence": "She didn't ___ the email.",
@@ -293,7 +582,12 @@
             "reads",
             "readed"
           ],
-          "hint": "(read)"
+          "hint": "(read)",
+          "tip": {
+            "en": "After didn't: base form.",
+            "de": "Nach didn't: Grundform."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -302,13 +596,23 @@
           "answer": [
             "He doesn't work here.",
             "He does not work here."
-          ]
+          ],
+          "tip": {
+            "en": "er + present negative.",
+            "de": "er + Verneinung im Präsens."
+          },
+          "step": 0
         },
         {
           "de": "Hast du ihn gestern gesehen?",
           "answer": [
             "Did you see him yesterday?"
-          ]
+          ],
+          "tip": {
+            "en": "gestern: past.",
+            "de": "gestern: Vergangenheit."
+          },
+          "step": 1
         },
         {
           "de": "Wir müssen nicht warten.",
@@ -318,13 +622,23 @@
             "We needn't wait.",
             "We don't need to wait.",
             "We do not need to wait."
-          ]
+          ],
+          "tip": {
+            "en": "müssen nicht = not have to.",
+            "de": "müssen nicht = not have to."
+          },
+          "step": 2
         },
         {
           "de": "Wo wohnt sie?",
           "answer": [
             "Where does she live?"
-          ]
+          ],
+          "tip": {
+            "en": "sie + present question.",
+            "de": "sie + Frage im Präsens."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -333,14 +647,26 @@
           "correct": [
             "He doesn't work here."
           ],
-          "why": "-s moves to does"
+          "why": "-s moves to does",
+          "tip": {
+            "en": "Where is the -s shown twice?",
+            "de": "Wo steht das -s doppelt?"
+          },
+          "step": 0,
+          "whyDe": "-s wandert zu does"
         },
         {
           "wrong": "Did you went there?",
           "correct": [
             "Did you go there?"
           ],
-          "why": "past form moves to did"
+          "why": "past form moves to did",
+          "tip": {
+            "en": "The past is shown twice.",
+            "de": "Die Vergangenheit steht doppelt."
+          },
+          "step": 1,
+          "whyDe": "Vergangenheitsform wandert zu did"
         },
         {
           "wrong": "I not agree.",
@@ -348,14 +674,26 @@
             "I don't agree.",
             "I do not agree."
           ],
-          "why": "negative needs an auxiliary"
+          "why": "negative needs an auxiliary",
+          "tip": {
+            "en": "not needs a helper verb.",
+            "de": "not braucht ein Hilfsverb."
+          },
+          "step": 0,
+          "whyDe": "Verneinung braucht ein Hilfsverb"
         },
         {
           "wrong": "Are you agree?",
           "correct": [
             "Do you agree?"
           ],
-          "why": "agree is a main verb, not an adjective"
+          "why": "agree is a main verb, not an adjective",
+          "tip": {
+            "en": "agree is a verb, not an adjective.",
+            "de": "agree ist ein Verb, kein Adjektiv."
+          },
+          "step": 0,
+          "whyDe": "agree ist ein Hauptverb, kein Adjektiv"
         },
         {
           "wrong": "We haven't to pay now.",
@@ -363,25 +701,51 @@
             "We don't have to pay now.",
             "We do not have to pay now."
           ],
-          "why": "have to is a main verb -> do"
+          "why": "have to is a main verb -> do",
+          "tip": {
+            "en": "have to is a main verb.",
+            "de": "have to ist ein Hauptverb."
+          },
+          "step": 2,
+          "whyDe": "have to ist ein Hauptverb -> do"
         }
       ],
       "order": [
         {
           "sentence": "Where did you buy that laptop?",
-          "de": "Wo hast du den Laptop gekauft?"
+          "de": "Wo hast du den Laptop gekauft?",
+          "tip": {
+            "en": "Question word, did, subject, base form.",
+            "de": "Fragewort, did, Subjekt, Grundform."
+          },
+          "step": 1
         },
         {
           "sentence": "Does the price include shipping?",
-          "de": "Ist der Versand im Preis enthalten?"
+          "de": "Ist der Versand im Preis enthalten?",
+          "tip": {
+            "en": "does + subject + base form.",
+            "de": "does + Subjekt + Grundform."
+          },
+          "step": 0
         },
         {
           "sentence": "We don't have to change the plan.",
-          "de": "Wir müssen den Plan nicht ändern."
+          "de": "Wir müssen den Plan nicht ändern.",
+          "tip": {
+            "en": "don't + have to.",
+            "de": "don't + have to."
+          },
+          "step": 2
         },
         {
           "sentence": "Why did the supplier cancel the order?",
-          "de": "Warum hat der Lieferant die Bestellung storniert?"
+          "de": "Warum hat der Lieferant die Bestellung storniert?",
+          "tip": {
+            "en": "Question word, did, subject, base form.",
+            "de": "Fragewort, did, Subjekt, Grundform."
+          },
+          "step": 1
         }
       ]
     },
@@ -389,6 +753,77 @@
       "id": "subject-questions",
       "learnType": "compare",
       "name": "No do: be alone and subject questions",
+      "intro": {
+        "en": "Two cases need no do: when be is the only verb, and when the question word asks about the subject. Who called? – Someone called.",
+        "de": "Zwei Fälle brauchen kein do: wenn be das einzige Verb ist und wenn das Fragewort nach dem Subjekt fragt. Who called? – Someone called."
+      },
+      "build": {
+        "text": {
+          "en": "be alone: Is she ready? Subject question: Who called? (normal order). Object question: Who did you call? (with do).",
+          "de": "Nur be: Is she ready? Subjektfrage: Who called? (normale Reihenfolge). Objektfrage: Who did you call? (mit do)."
+        },
+        "example": "What happened?"
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "be alone",
+            "de": "Nur be"
+          },
+          "text": {
+            "en": "Is, are, was, were move to the front. No do.",
+            "de": "Is, are, was, were rücken nach vorne. Kein do."
+          },
+          "example": "Were they on time?"
+        },
+        {
+          "title": {
+            "en": "Subject or object?",
+            "de": "Subjekt oder Objekt?"
+          },
+          "text": {
+            "en": "Answer with someone: Someone called -> no do. You called someone -> do / did.",
+            "de": "Antworte mit someone: Someone called -> kein do. You called someone -> do / did."
+          },
+          "example": "Who did you call?"
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Who called you?",
+          "mark": [
+            "Who called"
+          ],
+          "why": {
+            "en": "who is the subject – no do.",
+            "de": "who ist das Subjekt – kein do."
+          }
+        },
+        "wrong": {
+          "sentence": "Who did call you?",
+          "mark": [
+            "did call"
+          ],
+          "why": {
+            "en": "Asking about the subject needs no do.",
+            "de": "Wer fragt nach dem Subjekt, braucht kein do."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "be alone: no do (Are you ready?)",
+          "de": "Nur be: kein do (Are you ready?)"
+        },
+        {
+          "en": "Subject question: no do (Who called?)",
+          "de": "Subjektfrage: kein do (Who called?)"
+        },
+        {
+          "en": "Object question: do (Who did you call?)",
+          "de": "Objektfrage: do (Who did you call?)"
+        }
+      ],
       "use": "There are only two situations without do: 1. a simple form of be is the only verb. 2. the question word asks about the subject - then use normal statement word order.",
       "form": "be: Is Anna ambitious? / Were they on time? subject question: Who likes her team? (Someone likes her team.) object question: Who does Muriel like? (Muriel likes someone.)",
       "compare": {
@@ -437,7 +872,12 @@
             "did organise",
             "organise"
           ],
-          "hint": "(organise - past; subject question)"
+          "hint": "(organise - past; subject question)",
+          "tip": {
+            "en": "Someone did this yesterday – who is the subject.",
+            "de": "Jemand hat es organisiert – Subjekt. Vergangenheit."
+          },
+          "step": 1
         },
         {
           "sentence": "Who ___ you meet at the fair?",
@@ -448,7 +888,12 @@
             "has",
             "was"
           ],
-          "hint": "(object question, past)"
+          "hint": "(object question, past)",
+          "tip": {
+            "en": "You met someone – object. Past.",
+            "de": "Du hast jemanden getroffen – Objekt. Vergangenheit."
+          },
+          "step": 1
         },
         {
           "sentence": "What ___ next?",
@@ -459,7 +904,12 @@
             "did happen",
             "happens"
           ],
-          "hint": "(happen - past; subject question)"
+          "hint": "(happen - past; subject question)",
+          "tip": {
+            "en": "What is the subject here. Past.",
+            "de": "Etwas ist passiert – Subjekt. Vergangenheit."
+          },
+          "step": 1
         },
         {
           "sentence": "___ the presentation interesting?",
@@ -470,7 +920,12 @@
             "Did",
             "Had"
           ],
-          "hint": "(be, past)"
+          "hint": "(be, past)",
+          "tip": {
+            "en": "be is the only verb. Past.",
+            "de": "be ist das einzige Verb. Vergangenheit."
+          },
+          "step": 0
         },
         {
           "sentence": "Which team ___ the best results?",
@@ -482,7 +937,12 @@
             "does have",
             "do"
           ],
-          "hint": "(have - possess)"
+          "hint": "(have - possess)",
+          "tip": {
+            "en": "Which team is the subject here.",
+            "de": "Ein Team hatte Ergebnisse – Subjekt."
+          },
+          "step": 1
         },
         {
           "sentence": "What ___ you think of the offer?",
@@ -493,7 +953,12 @@
             "are",
             "have"
           ],
-          "hint": "(think, present simple)"
+          "hint": "(think, present simple)",
+          "tip": {
+            "en": "You think something – object.",
+            "de": "Du denkst etwas – Objekt."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -503,7 +968,12 @@
             "Who said that?",
             "Who said this?",
             "Who has said that?"
-          ]
+          ],
+          "tip": {
+            "en": "Someone said it – subject.",
+            "de": "Jemand hat es gesagt – Subjekt."
+          },
+          "step": 1
         },
         {
           "de": "Wen hast du angerufen?",
@@ -513,7 +983,12 @@
             "Who have you called?",
             "Who did you phone?",
             "Whom have you called?"
-          ]
+          ],
+          "tip": {
+            "en": "You called someone – object.",
+            "de": "Du hast jemanden angerufen – Objekt."
+          },
+          "step": 1
         },
         {
           "de": "Was ist passiert?",
@@ -521,13 +996,23 @@
             "What happened?",
             "What has happened?",
             "What's happened?"
-          ]
+          ],
+          "tip": {
+            "en": "Something happened – subject.",
+            "de": "Etwas ist passiert – Subjekt."
+          },
+          "step": 1
         },
         {
           "de": "Bist du müde?",
           "answer": [
             "Are you tired?"
-          ]
+          ],
+          "tip": {
+            "en": "be is the only verb.",
+            "de": "be ist das einzige Verb."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -536,28 +1021,52 @@
           "correct": [
             "Who called you?"
           ],
-          "why": "subject question: no do"
+          "why": "subject question: no do",
+          "tip": {
+            "en": "who is the subject here.",
+            "de": "who ist hier das Subjekt."
+          },
+          "step": 1,
+          "whyDe": "Subjektfrage: kein do"
         },
         {
           "wrong": "What did happen at the meeting?",
           "correct": [
             "What happened at the meeting?"
           ],
-          "why": "subject question: no do"
+          "why": "subject question: no do",
+          "tip": {
+            "en": "what is the subject here.",
+            "de": "what ist hier das Subjekt."
+          },
+          "step": 1,
+          "whyDe": "Subjektfrage: kein do"
         },
         {
           "wrong": "Do you are ready?",
           "correct": [
             "Are you ready?"
           ],
-          "why": "be alone: no do"
+          "why": "be alone: no do",
+          "tip": {
+            "en": "be is the only verb.",
+            "de": "be ist das einzige Verb."
+          },
+          "step": 0,
+          "whyDe": "nur be: kein do"
         },
         {
           "wrong": "Who did send this parcel?",
           "correct": [
             "Who sent this parcel?"
           ],
-          "why": "subject question: no do"
+          "why": "subject question: no do",
+          "tip": {
+            "en": "who is the subject here.",
+            "de": "who ist hier das Subjekt."
+          },
+          "step": 1,
+          "whyDe": "Subjektfrage: kein do"
         }
       ],
       "choices": [
@@ -571,6 +1080,15 @@
           "why": "who = subject -> no do",
           "reasons": [
             "who = object -> do / does / did"
+          ],
+          "tip": {
+            "en": "Someone did it – subject or object?",
+            "de": "Jemand hat unterschrieben – Subjekt oder Objekt?"
+          },
+          "step": 1,
+          "whyDe": "who = Subjekt -> kein do",
+          "reasonsDe": [
+            "who = Objekt -> do / does / did"
           ]
         },
         {
@@ -583,6 +1101,15 @@
           "why": "who = object (the manager hired someone) -> did",
           "reasons": [
             "who = subject -> no do"
+          ],
+          "tip": {
+            "en": "The manager hired someone – subject or object?",
+            "de": "Der Manager hat jemanden eingestellt – Subjekt oder Objekt?"
+          },
+          "step": 1,
+          "whyDe": "who = Objekt (the manager hired someone) -> did",
+          "reasonsDe": [
+            "who = Subjekt -> kein do"
           ]
         },
         {
@@ -595,6 +1122,15 @@
           "why": "be is the only verb -> no do",
           "reasons": [
             "main verb -> do"
+          ],
+          "tip": {
+            "en": "Look for a main verb – happy only describes her.",
+            "de": "Gibt es ein Hauptverb im Satz?"
+          },
+          "step": 0,
+          "whyDe": "be ist das einzige Verb -> kein do",
+          "reasonsDe": [
+            "Hauptverb -> do"
           ]
         }
       ]
@@ -603,6 +1139,88 @@
       "id": "short-answers-and-tags",
       "learnType": "form",
       "name": "Short answers, question tags, negative questions",
+      "intro": {
+        "en": "Yes, I do. – isn't it? – Didn't you ...? Short answers and question tags repeat the helper verb. That replaces German ja, oder? and nicht wahr.",
+        "de": "Yes, I do. – isn't it? – Didn't you ...? Kurzantworten und Frageanhängsel wiederholen das Hilfsverb. Das ersetzt das deutsche ja, oder? und nicht wahr."
+      },
+      "build": {
+        "text": {
+          "en": "Short answer: Yes / No + subject + helper verb. Tag: positive sentence -> negative tag, negative sentence -> positive tag.",
+          "de": "Kurzantwort: Yes / No + Subjekt + Hilfsverb. Anhängsel: positiver Satz -> negatives Anhängsel, negativer Satz -> positives."
+        },
+        "example": "It's late, isn't it?"
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Short answers",
+            "de": "Kurzantworten"
+          },
+          "text": {
+            "en": "Repeat the helper verb, not the main verb: Do you agree? – Yes, I do.",
+            "de": "Wiederhole das Hilfsverb, nicht das Hauptverb: Do you agree? – Yes, I do."
+          },
+          "example": "Has she signed? – Yes, she has."
+        },
+        {
+          "title": {
+            "en": "Question tags",
+            "de": "Frageanhängsel"
+          },
+          "text": {
+            "en": "Same helper verb and pronoun, opposite sign. No helper? Use do / does / did. I am -> aren't I?",
+            "de": "Gleiches Hilfsverb und Pronomen, umgekehrtes Vorzeichen. Kein Hilfsverb? do / does / did. I am -> aren't I?"
+          },
+          "example": "She signed, didn't she?"
+        },
+        {
+          "title": {
+            "en": "Negative questions",
+            "de": "Verneinte Fragen"
+          },
+          "text": {
+            "en": "Didn't you ...? shows surprise or expects yes.",
+            "de": "Didn't you ...? zeigt Überraschung oder erwartet Ja."
+          },
+          "example": "Didn't you get my email?"
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "She works in sales, doesn't she?",
+          "mark": [
+            "doesn't she"
+          ],
+          "why": {
+            "en": "works -> does; positive -> negative tag.",
+            "de": "works -> does; positiv -> negatives Anhängsel."
+          }
+        },
+        "wrong": {
+          "sentence": "She works in sales, isn't it?",
+          "mark": [
+            "isn't it"
+          ],
+          "why": {
+            "en": "isn't it is not a general tag like German oder?",
+            "de": "isn't it ist kein allgemeines Anhängsel wie deutsch oder?"
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Short answer: Yes, I do. / No, she hasn't.",
+          "de": "Kurzantwort: Yes, I do. / No, she hasn't."
+        },
+        {
+          "en": "Positive sentence -> negative tag (and back)",
+          "de": "Positiver Satz -> negatives Anhängsel (und umgekehrt)"
+        },
+        {
+          "en": "Same helper and pronoun: She works ..., doesn't she?",
+          "de": "Gleiches Hilfsverb und Pronomen: She works ..., doesn't she?"
+        }
+      ],
       "use": "Short answers and question tags repeat the auxiliary, not the main verb. A positive sentence gets a negative tag; a negative sentence gets a positive tag. Negative questions express surprise or expect yes.",
       "form": "Do you agree? - Yes, I do. / No, I don't. / Has she signed? - Yes, she has. / It's late, isn't it? / You don't mind, do you? / She signed, didn't she? / Didn't you get my email?",
       "note": "I am -> aren't I? (I'm right, aren't I?). Let's ... -> shall we?",
@@ -638,7 +1256,12 @@
             "did",
             "is"
           ],
-          "hint": "(short answer)"
+          "hint": "(short answer)",
+          "tip": {
+            "en": "Repeat the helper verb of the question.",
+            "de": "Wiederhole das Hilfsverb der Frage."
+          },
+          "step": 0
         },
         {
           "sentence": "Do you work here? - No, I ___.",
@@ -650,7 +1273,12 @@
             "am not",
             "haven't"
           ],
-          "hint": "(short answer)"
+          "hint": "(short answer)",
+          "tip": {
+            "en": "The question uses Do. No answer.",
+            "de": "Die Frage benutzt Do. Antwort Nein."
+          },
+          "step": 0
         },
         {
           "sentence": "The meeting starts at ten, ___ it?",
@@ -661,7 +1289,12 @@
             "isn't",
             "don't"
           ],
-          "hint": "(question tag)"
+          "hint": "(question tag)",
+          "tip": {
+            "en": "starts – no helper verb. Positive sentence.",
+            "de": "starts – kein Hilfsverb. Positiver Satz."
+          },
+          "step": 1
         },
         {
           "sentence": "You haven't seen my keys, ___ you?",
@@ -672,7 +1305,12 @@
             "haven't",
             "did"
           ],
-          "hint": "(question tag)"
+          "hint": "(question tag)",
+          "tip": {
+            "en": "Negative sentence -> positive tag.",
+            "de": "Verneinter Satz -> positives Anhängsel."
+          },
+          "step": 1
         },
         {
           "sentence": "They were late again, ___ they?",
@@ -683,7 +1321,12 @@
             "didn't",
             "were"
           ],
-          "hint": "(question tag)"
+          "hint": "(question tag)",
+          "tip": {
+            "en": "were – positive sentence.",
+            "de": "were – positiver Satz."
+          },
+          "step": 1
         },
         {
           "sentence": "___ you get my message? I sent it yesterday.",
@@ -694,7 +1337,12 @@
             "Don't",
             "Haven't"
           ],
-          "hint": "(negative question, surprise)"
+          "hint": "(negative question, surprise)",
+          "tip": {
+            "en": "Surprise about the past.",
+            "de": "Überraschung über die Vergangenheit."
+          },
+          "step": 2
         },
         {
           "sentence": "I'm on the list, ___ I?",
@@ -705,7 +1353,12 @@
             "amn't",
             "am not"
           ],
-          "hint": "(question tag)"
+          "hint": "(question tag)",
+          "tip": {
+            "en": "I am: the special tag.",
+            "de": "I am: das besondere Anhängsel."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -717,14 +1370,24 @@
             "It's expensive, isn't it?",
             "It is expensive, isn't it?",
             "This is expensive, isn't it?"
-          ]
+          ],
+          "tip": {
+            "en": "oder? after That's -> tag with is.",
+            "de": "oder? nach That's -> Anhängsel mit is."
+          },
+          "step": 1
         },
         {
           "de": "Hast du ihn gesehen? - Ja.",
           "answer": [
             "Did you see him? - Yes, I did.",
             "Have you seen him? - Yes, I have."
-          ]
+          ],
+          "tip": {
+            "en": "Past question: short answer with did.",
+            "de": "Frage in der Vergangenheit: Kurzantwort mit did."
+          },
+          "step": 0
         },
         {
           "de": "Hast du meine E-Mail nicht bekommen?",
@@ -735,7 +1398,12 @@
             "Didn't you receive my email?",
             "Didn't you receive my e-mail?",
             "Haven't you received my email?"
-          ]
+          ],
+          "tip": {
+            "en": "Surprise: negative question.",
+            "de": "Überraschung: verneinte Frage."
+          },
+          "step": 2
         },
         {
           "de": "Du kommst morgen, oder?",
@@ -744,7 +1412,12 @@
             "You are coming tomorrow, aren't you?",
             "You'll come tomorrow, won't you?",
             "You will come tomorrow, won't you?"
-          ]
+          ],
+          "tip": {
+            "en": "You're coming – tag with are.",
+            "de": "You're coming – Anhängsel mit are."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -753,28 +1426,52 @@
           "correct": [
             "Do you like it? - Yes, I do."
           ],
-          "why": "short answer: repeat the auxiliary"
+          "why": "short answer: repeat the auxiliary",
+          "tip": {
+            "en": "Repeat the helper verb.",
+            "de": "Wiederhole das Hilfsverb."
+          },
+          "step": 0,
+          "whyDe": "Kurzantwort: Hilfsverb wiederholen"
         },
         {
           "wrong": "She works in sales, isn't it?",
           "correct": [
             "She works in sales, doesn't she?"
           ],
-          "why": "tag: same auxiliary, same subject"
+          "why": "tag: same auxiliary, same subject",
+          "tip": {
+            "en": "works – which helper verb? Which pronoun?",
+            "de": "works – welches Hilfsverb? Welches Pronomen?"
+          },
+          "step": 1,
+          "whyDe": "Anhängsel: gleiches Hilfsverb, gleiches Subjekt"
         },
         {
           "wrong": "You don't eat meat, don't you?",
           "correct": [
             "You don't eat meat, do you?"
           ],
-          "why": "negative sentence -> positive tag"
+          "why": "negative sentence -> positive tag",
+          "tip": {
+            "en": "Negative sentence -> which tag?",
+            "de": "Verneinter Satz -> welches Anhängsel?"
+          },
+          "step": 1,
+          "whyDe": "verneinter Satz -> positives Anhängsel"
         },
         {
           "wrong": "Has he called? - Yes, he called.",
           "correct": [
             "Has he called? - Yes, he has."
           ],
-          "why": "short answer: repeat the auxiliary"
+          "why": "short answer: repeat the auxiliary",
+          "tip": {
+            "en": "Repeat the helper verb.",
+            "de": "Wiederhole das Hilfsverb."
+          },
+          "step": 0,
+          "whyDe": "Kurzantwort: Hilfsverb wiederholen"
         }
       ]
     },
@@ -782,6 +1479,99 @@
       "id": "indirect-questions",
       "learnType": "rule",
       "name": "Indirect questions and prepositions in questions",
+      "intro": {
+        "en": "Could you tell me where the office is? After a polite start, the question keeps normal sentence order – no swapping, no do.",
+        "de": "Could you tell me where the office is? Nach einem höflichen Anfang bleibt die normale Satzstellung – kein Umstellen, kein do."
+      },
+      "build": {
+        "text": {
+          "en": "Polite start + question word + subject + verb. Yes / no questions: if / whether. Prepositions in direct questions go to the end.",
+          "de": "Höflicher Anfang + Fragewort + Subjekt + Verb. Ja / Nein-Fragen: if / whether. Präpositionen in direkten Fragen kommen ans Ende."
+        },
+        "example": "Do you know when the train leaves?"
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Statement order",
+            "de": "Aussage-Reihenfolge"
+          },
+          "text": {
+            "en": "Could you tell me where the station is? – not where is the station.",
+            "de": "Could you tell me where the station is? – nicht where is the station."
+          },
+          "example": "Can you tell me what time it is?"
+        },
+        {
+          "title": {
+            "en": "No do",
+            "de": "Kein do"
+          },
+          "text": {
+            "en": "Do you know when the train leaves? – not when does the train leave.",
+            "de": "Do you know when the train leaves? – nicht when does the train leave."
+          },
+          "example": "Do you remember what she said?"
+        },
+        {
+          "title": {
+            "en": "if / whether",
+            "de": "if / whether"
+          },
+          "text": {
+            "en": "Yes / no questions: I wonder if (whether) they agreed.",
+            "de": "Ja / Nein-Fragen: I wonder if (whether) they agreed."
+          },
+          "example": "I wonder whether he is coming."
+        },
+        {
+          "title": {
+            "en": "Preposition at the end",
+            "de": "Präposition ans Ende"
+          },
+          "text": {
+            "en": "Who are you working for? What is it about?",
+            "de": "Who are you working for? What is it about?"
+          },
+          "example": "What are you talking about?"
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Can you tell me where the station is?",
+          "mark": [
+            "the station is"
+          ],
+          "why": {
+            "en": "Statement order after a polite start.",
+            "de": "Aussage-Reihenfolge nach höflichem Anfang."
+          }
+        },
+        "wrong": {
+          "sentence": "Can you tell me where is the station?",
+          "mark": [
+            "is the station"
+          ],
+          "why": {
+            "en": "The order is not swapped in indirect questions.",
+            "de": "In indirekten Fragen wird nicht umgestellt."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Polite start + statement order",
+          "de": "Höflicher Anfang + Aussage-Reihenfolge"
+        },
+        {
+          "en": "No do: when the train leaves",
+          "de": "Kein do: when the train leaves"
+        },
+        {
+          "en": "Yes / no: if / whether. Preposition at the end.",
+          "de": "Ja / Nein: if / whether. Präposition ans Ende."
+        }
+      ],
       "use": "After a polite introduction (Could you tell me ..., Do you know ..., I wonder ...) use statement word order and no do. Yes / no questions use if or whether. In direct questions the preposition usually goes to the end.",
       "form": "Could you tell me where the office is? (not where is the office) / I wonder whether / if they agreed. (not did they agree) / Who are you working for? / What is it about?",
       "examples": [
@@ -816,7 +1606,12 @@
             "is it",
             "does"
           ],
-          "hint": "(be)"
+          "hint": "(be)",
+          "tip": {
+            "en": "Statement order: the station + verb.",
+            "de": "Aussage-Reihenfolge: the station + Verb."
+          },
+          "step": 0
         },
         {
           "sentence": "Do you know when the meeting ___?",
@@ -827,7 +1622,12 @@
             "does start",
             "start"
           ],
-          "hint": "(start)"
+          "hint": "(start)",
+          "tip": {
+            "en": "No do – but the meeting needs an -s.",
+            "de": "Kein do – aber the meeting braucht ein -s."
+          },
+          "step": 1
         },
         {
           "sentence": "I wonder ___ they will accept our offer.",
@@ -838,7 +1638,12 @@
           "options": [
             "that",
             "do"
-          ]
+          ],
+          "tip": {
+            "en": "A yes / no question.",
+            "de": "Eine Ja / Nein-Frage."
+          },
+          "step": 2
         },
         {
           "sentence": "Can you tell me how much this ___?",
@@ -849,7 +1654,12 @@
             "does cost",
             "cost"
           ],
-          "hint": "(cost)"
+          "hint": "(cost)",
+          "tip": {
+            "en": "No do – this needs an -s.",
+            "de": "Kein do – this braucht ein -s."
+          },
+          "step": 1
         },
         {
           "sentence": "Who did you send the file ___?",
@@ -860,7 +1670,12 @@
             "for to",
             "at"
           ],
-          "hint": "(preposition at the end)"
+          "hint": "(preposition at the end)",
+          "tip": {
+            "en": "send something ... someone.",
+            "de": "send something ... someone."
+          },
+          "step": 3
         },
         {
           "sentence": "Do you remember what she ___?",
@@ -871,7 +1686,12 @@
             "did say",
             "says did"
           ],
-          "hint": "(say, past)"
+          "hint": "(say, past)",
+          "tip": {
+            "en": "No do – the past form of say.",
+            "de": "Kein do – die Vergangenheitsform von say."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -880,7 +1700,12 @@
           "answer": [
             "Do you know where the station is?",
             "Do you know where the train station is?"
-          ]
+          ],
+          "tip": {
+            "en": "Statement order after Do you know where.",
+            "de": "Aussage-Reihenfolge nach Do you know where."
+          },
+          "step": 0
         },
         {
           "de": "Ich frage mich, ob er kommt.",
@@ -891,14 +1716,24 @@
             "I wonder whether he's coming.",
             "I wonder if he will come.",
             "I wonder whether he will come."
-          ]
+          ],
+          "tip": {
+            "en": "ob = if.",
+            "de": "ob = if."
+          },
+          "step": 2
         },
         {
           "de": "Worum geht es?",
           "answer": [
             "What is it about?",
             "What's it about?"
-          ]
+          ],
+          "tip": {
+            "en": "Worum = What ... about?",
+            "de": "Worum = What ... about?"
+          },
+          "step": 3
         },
         {
           "de": "Können Sie mir sagen, wie spät es ist?",
@@ -907,7 +1742,12 @@
             "Could you tell me what time it is?",
             "Can you tell me the time?",
             "Could you tell me the time?"
-          ]
+          ],
+          "tip": {
+            "en": "wie spät = what time + statement order.",
+            "de": "wie spät = what time + Aussage-Reihenfolge."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -916,7 +1756,13 @@
           "correct": [
             "Can you tell me where the station is?"
           ],
-          "why": "indirect question: statement order"
+          "why": "indirect question: statement order",
+          "tip": {
+            "en": "Look at the order after where.",
+            "de": "Schau auf die Reihenfolge nach where."
+          },
+          "step": 0,
+          "whyDe": "indirekte Frage: Aussage-Reihenfolge"
         },
         {
           "wrong": "I wonder did they agree.",
@@ -924,14 +1770,26 @@
             "I wonder whether they agreed.",
             "I wonder if they agreed."
           ],
-          "why": "indirect question: if / whether, no do"
+          "why": "indirect question: if / whether, no do",
+          "tip": {
+            "en": "ob is missing – and the order.",
+            "de": "ob fehlt – und die Reihenfolge."
+          },
+          "step": 2,
+          "whyDe": "indirekte Frage: if / whether, kein do"
         },
         {
           "wrong": "Do you know when does the train leave?",
           "correct": [
             "Do you know when the train leaves?"
           ],
-          "why": "indirect question: no do"
+          "why": "indirect question: no do",
+          "tip": {
+            "en": "There is a do too many.",
+            "de": "Da ist ein do zu viel."
+          },
+          "step": 1,
+          "whyDe": "indirekte Frage: kein do"
         },
         {
           "wrong": "For who are you working?",
@@ -939,25 +1797,51 @@
             "Who are you working for?",
             "For whom are you working?"
           ],
-          "why": "preposition at the end (or formal: for whom)"
+          "why": "preposition at the end (or formal: for whom)",
+          "tip": {
+            "en": "Where does for go?",
+            "de": "Wohin gehört for?"
+          },
+          "step": 3,
+          "whyDe": "Präposition ans Ende (oder förmlich: for whom)"
         }
       ],
       "order": [
         {
           "sentence": "Can you tell me when the shop opens?",
-          "de": "Kannst du mir sagen, wann der Laden öffnet?"
+          "de": "Kannst du mir sagen, wann der Laden öffnet?",
+          "tip": {
+            "en": "Polite start, then statement order.",
+            "de": "Höflicher Anfang, dann Aussage-Reihenfolge."
+          },
+          "step": 0
         },
         {
           "sentence": "Do you know where the meeting room is?",
-          "de": "Weißt du, wo der Besprechungsraum ist?"
+          "de": "Weißt du, wo der Besprechungsraum ist?",
+          "tip": {
+            "en": "Polite start, then statement order.",
+            "de": "Höflicher Anfang, dann Aussage-Reihenfolge."
+          },
+          "step": 0
         },
         {
           "sentence": "I wonder whether they received our offer.",
-          "de": "Ich frage mich, ob sie unser Angebot erhalten haben."
+          "de": "Ich frage mich, ob sie unser Angebot erhalten haben.",
+          "tip": {
+            "en": "whether, then statement order.",
+            "de": "whether, dann Aussage-Reihenfolge."
+          },
+          "step": 2
         },
         {
           "sentence": "What are you talking about?",
-          "de": "Wovon redest du?"
+          "de": "Wovon redest du?",
+          "tip": {
+            "en": "The preposition goes to the end.",
+            "de": "Die Präposition kommt ans Ende."
+          },
+          "step": 3
         }
       ]
     },
@@ -965,6 +1849,90 @@
       "id": "negative-words",
       "learnType": "rule",
       "name": "No, never, nobody: no extra not",
+      "intro": {
+        "en": "no, never, nobody, nothing already make a sentence negative. English allows only one negative word – no second not.",
+        "de": "no, never, nobody, nothing machen einen Satz schon negativ. Englisch erlaubt nur ein Verneinungswort – kein zweites not."
+      },
+      "build": {
+        "text": {
+          "en": "Either a negative word: I saw nobody. Or not + any-word: I didn't see anybody. Never both.",
+          "de": "Entweder ein Verneinungswort: I saw nobody. Oder not + any-Wort: I didn't see anybody. Nie beides."
+        },
+        "example": "I didn't see anything."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "One negative only",
+            "de": "Nur eine Verneinung"
+          },
+          "text": {
+            "en": "never, nobody, nothing, no: no extra not. Nobody called. I never said that.",
+            "de": "never, nobody, nothing, no: kein zusätzliches not. Nobody called. I never said that."
+          },
+          "example": "I have no time."
+        },
+        {
+          "title": {
+            "en": "not + any",
+            "de": "not + any"
+          },
+          "text": {
+            "en": "After not use anybody, anything, any: I didn't hear anything.",
+            "de": "Nach not kommt anybody, anything, any: I didn't hear anything."
+          },
+          "example": "We don't have any time."
+        },
+        {
+          "title": {
+            "en": "Tone questions",
+            "de": "Fragen nur durch Ton"
+          },
+          "text": {
+            "en": "You want to buy this? with a rising tone shows surprise. Ask normally: Do you want ...?",
+            "de": "You want to buy this? mit steigendem Ton zeigt Überraschung. Frag normal: Do you want ...?"
+          },
+          "example": "Do you want to buy this?"
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I didn't see anything.",
+          "mark": [
+            "didn't",
+            "anything"
+          ],
+          "why": {
+            "en": "not + any-word.",
+            "de": "not + any-Wort."
+          }
+        },
+        "wrong": {
+          "sentence": "I didn't see nothing.",
+          "mark": [
+            "didn't",
+            "nothing"
+          ],
+          "why": {
+            "en": "Two negatives in one sentence.",
+            "de": "Zwei Verneinungen in einem Satz."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "One negative word per sentence",
+          "de": "Ein Verneinungswort pro Satz"
+        },
+        {
+          "en": "not + anybody / anything / any",
+          "de": "not + anybody / anything / any"
+        },
+        {
+          "en": "Nobody called. I never said that.",
+          "de": "Nobody called. I never said that."
+        }
+      ],
       "use": "Negative words (no, never, nobody, nothing, nowhere, none) already make the sentence negative. Do not add a second not. A statement with a rising tone as a question expresses surprise and can sound unfriendly - do not use it as your default.",
       "form": "I have no time. / I never said that. / Nobody called. / I didn't see anybody. (not I didn't see nobody)",
       "note": "You want to buy this? (rising tone) = Really? Perhaps you shouldn't. Ask Do you want to buy this? instead.",
@@ -997,7 +1965,12 @@
             "nobody",
             "no one"
           ],
-          "hint": "(niemand)"
+          "hint": "(niemand)",
+          "tip": {
+            "en": "The sentence already has didn't.",
+            "de": "Der Satz hat schon didn't."
+          },
+          "step": 1
         },
         {
           "sentence": "We have ___ money left in the budget.",
@@ -1008,7 +1981,12 @@
             "not",
             "none"
           ],
-          "hint": "(kein)"
+          "hint": "(kein)",
+          "tip": {
+            "en": "kein before a noun.",
+            "de": "kein vor einem Nomen."
+          },
+          "step": 0
         },
         {
           "sentence": "She ___ arrives late.",
@@ -1019,7 +1997,12 @@
             "doesn't never",
             "not ever"
           ],
-          "hint": "(nie)"
+          "hint": "(nie)",
+          "tip": {
+            "en": "nie – one word, no not.",
+            "de": "nie – ein Wort, kein not."
+          },
+          "step": 0
         },
         {
           "sentence": "There was ___ in the office when I arrived.",
@@ -1031,7 +2014,12 @@
             "anybody",
             "somebody"
           ],
-          "hint": "(niemand)"
+          "hint": "(niemand)",
+          "tip": {
+            "en": "No not in this sentence. niemand = ?",
+            "de": "Kein not in diesem Satz. niemand = ?"
+          },
+          "step": 0
         },
         {
           "sentence": "He didn't say ___ about the delay.",
@@ -1042,7 +2030,12 @@
             "nothing",
             "something"
           ],
-          "hint": "(nichts)"
+          "hint": "(nichts)",
+          "tip": {
+            "en": "The sentence already has didn't.",
+            "de": "Der Satz hat schon didn't."
+          },
+          "step": 1
         },
         {
           "sentence": "___ of the samples were damaged.",
@@ -1053,7 +2046,12 @@
             "No",
             "Not"
           ],
-          "hint": "(keine)"
+          "hint": "(keine)",
+          "tip": {
+            "en": "keine of the samples.",
+            "de": "keine der Proben."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -1063,7 +2061,12 @@
             "I have no idea.",
             "I've got no idea.",
             "I don't have any idea."
-          ]
+          ],
+          "tip": {
+            "en": "keine Ahnung: one negative word.",
+            "de": "keine Ahnung: ein Verneinungswort."
+          },
+          "step": 0
         },
         {
           "de": "Niemand weiß es.",
@@ -1072,7 +2075,12 @@
             "No one knows.",
             "Nobody knows it.",
             "No one knows it."
-          ]
+          ],
+          "tip": {
+            "en": "Niemand as the subject.",
+            "de": "Niemand als Subjekt."
+          },
+          "step": 0
         },
         {
           "de": "Das habe ich nie gesagt.",
@@ -1080,7 +2088,12 @@
             "I never said that.",
             "I have never said that.",
             "I've never said that."
-          ]
+          ],
+          "tip": {
+            "en": "nie – no extra not.",
+            "de": "nie – kein zusätzliches not."
+          },
+          "step": 0
         },
         {
           "de": "Wir haben nichts gehört.",
@@ -1090,7 +2103,12 @@
             "We haven't heard anything.",
             "We have heard nothing.",
             "We did not hear anything."
-          ]
+          ],
+          "tip": {
+            "en": "nichts with didn't -> any-word.",
+            "de": "nichts mit didn't -> any-Wort."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -1099,7 +2117,13 @@
           "correct": [
             "I never said that."
           ],
-          "why": "never: no extra not"
+          "why": "never: no extra not",
+          "tip": {
+            "en": "never and didn't together?",
+            "de": "never und didn't zusammen?"
+          },
+          "step": 0,
+          "whyDe": "never: kein zusätzliches not"
         },
         {
           "wrong": "We don't have no time.",
@@ -1107,14 +2131,26 @@
             "We don't have any time.",
             "We have no time."
           ],
-          "why": "no double negative"
+          "why": "no double negative",
+          "tip": {
+            "en": "don't and no together?",
+            "de": "don't und no zusammen?"
+          },
+          "step": 1,
+          "whyDe": "keine doppelte Verneinung"
         },
         {
           "wrong": "Nobody didn't call.",
           "correct": [
             "Nobody called."
           ],
-          "why": "nobody: no extra not"
+          "why": "nobody: no extra not",
+          "tip": {
+            "en": "Nobody and didn't together?",
+            "de": "Nobody und didn't zusammen?"
+          },
+          "step": 0,
+          "whyDe": "nobody: kein zusätzliches not"
         },
         {
           "wrong": "I didn't see nothing.",
@@ -1122,7 +2158,13 @@
             "I didn't see anything.",
             "I saw nothing."
           ],
-          "why": "no double negative"
+          "why": "no double negative",
+          "tip": {
+            "en": "didn't and nothing together?",
+            "de": "didn't und nothing zusammen?"
+          },
+          "step": 1,
+          "whyDe": "keine doppelte Verneinung"
         }
       ]
     }

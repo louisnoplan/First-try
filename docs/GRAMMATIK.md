@@ -38,19 +38,29 @@ Für andere Sprachen gibt es noch keine Grammatik.
 - **Dieses Thema lernen** (Themenseite): nur dieses Thema, auch wenn es noch nicht fällig ist.
 - Auf der Themenseite liest du die Regel: wofür, Bildung, Signalwörter, Beispiele, typische Fehler, Merksatz.
 
-Jedes Thema läuft geführt ab:
+Jedes Thema läuft in kleinen Schritten ab – eine Karte pro Bildschirm, nicht alles auf einer Seite.
 
-1. **Einstieg:** 2–3 kurze Testfragen – was weißt du schon? Zählt nicht, lässt sich überspringen.
-2. **Verstehen:** die Regel, passend zur Art des Themas (siehe unten).
-3. **Üben:** erst erkennen (Auswahl), dann selbst schreiben. Nach 2× richtig in Folge geht es vom Erkennen zum Schreiben, nach 3 richtigen Schreib-Antworten in die Wiederholung.
-4. **Wiederholen:** Spaced Repetition mit allen Aufgaben gemischt, in wachsenden Abständen.
+**Lektion (beim ersten Mal):**
 
-| Art | Verstehen | Üben |
-|---|---|---|
-| Form bilden (z. B. Zeitformen) | Erklärung, Bauplan, Signalwörter, Beispiele | Auswahl → Lücke → umformen → übersetzen |
-| Vergleich (A oder B) | zwei Sätze nebeneinander, der Unterschied | „A oder B – und warum?“ → Lücken → übersetzen |
-| Regel (z. B. Kommas) | kurze Regel, richtig/falsch, Ausnahmen | Fehler finden → korrigieren oder Satz ordnen → übersetzen |
-| Auswendig (z. B. Präpositionen) | kleine Gruppen, Merksatz | Karteikarten → Lücken → übersetzen; kürzere Abstände |
+1. **Worum geht's** – zwei, drei Sätze.
+2. **Bildung** – wie die Form gebaut wird, mit Beispiel.
+3. **Erklärung** – 2–4 kleine Karten zum Durchblättern.
+4. **Beispiele** – ein richtiger und ein typischer falscher Satz (markiert), dazu zwei weitere Beispiele.
+5. **Auswahl** – etwa 5 Multiple-Choice-Aufgaben.
+6. **Selbst schreiben** – 2 eigene Sätze.
+7. **Geschafft** – 3 Stichpunkte und „Auffrischen in …“.
+
+**Auffrischen (nach 2, 3, 7, 14 … Tagen):** nur 3 eigene Sätze, oben ein Knopf **Regel ansehen**. Klappt alles, wachsen die Abstände. Zweimal in Folge nicht bestanden → wieder eine kurze Lektion. Pro Runde kommt höchstens eine neue Lektion.
+
+**Hilfe-Knopf** bei jeder Aufgabe: erst ein **Tipp** (verrät die Lösung nicht), dann **Regel zeigen** (die passende Erklär-Karte).
+
+- Auswahl: Hilfe kostet nichts.
+- Selbst schreiben: mit Tipp zählt die Antwort schwächer, mit Regel-Karte als nicht bestanden.
+- Im **Abschlusstest** gibt es keine Hilfe.
+
+**Erklärungen auf Deutsch:** Normal sind die Erklärungen auf Englisch. Unter *Einstellungen → Grammatik* stellst du „Erklärungen auf Deutsch“ ein. Die Beispielsätze bleiben englisch, die App selbst ist deutsch.
+
+Die Art des Themas (Form, Vergleich, Regel, Auswendig) bestimmt, welche Aufgaben in der Auswahl vorkommen: bei Vergleichen „A oder B – und warum?“, bei Regeln „Welcher Satz ist richtig?“, beim Auswendiglernen Karteikarten.
 
 Übersetzungen bewertet die **KI**, alles andere prüft die App selbst.
 

@@ -20,6 +20,7 @@ import { useDismissToast } from '@/components/Toast';
 import { SessionSummaryView } from './SessionSummaryView';
 import { GrammarIntroView } from './GrammarIntroView';
 import { GrammarWriteView } from './GrammarWriteView';
+import { GrammarLessonView } from './lesson/GrammarLessonView';
 import { deckListPath } from './paths';
 import { grammarReference } from '@/domain/grammar/tasks';
 
@@ -48,7 +49,7 @@ export function StudyPage() {
 
 function StudySession({ scope }: { scope: StudyScope }) {
   const navigate = useNavigate();
-  const { phase, start, submit, defer, next, acceptAsAlternative } = useStudySession(scope);
+  const { phase, start, submit, defer, next, acceptAsAlternative, logTask, finishLesson } = useStudySession(scope);
   const [confirmExit, setConfirmExit] = useState(false);
   const dismissToast = useDismissToast();
   // Meldungen anderer Seiten (z. B. „Importiert“) würden die Antworten verdecken
@@ -64,6 +65,8 @@ function StudySession({ scope }: { scope: StudyScope }) {
   const exit = () => (phase.kind === 'question' && phase.step > 1 ? setConfirmExit(true) : leave());
 
   const progress = phase.kind === 'question' ? phase.done / phase.total : phase.kind === 'finished' ? 1 : 0;
+  // Eine einzelne Lektion hat ihre eigene Schrittleiste – dann keinen zweiten Rundenbalken zeigen
+  const soloLesson = phase.kind === 'question' && phase.question.type === 'lesson' && phase.total === 1;
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -78,6 +81,7 @@ function StudySession({ scope }: { scope: StudyScope }) {
           >
             <Icon name="x" />
           </button>
+          {soloLesson ? <div className="flex-1" /> : (<>
           <div
             className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"
             role="progressbar"
@@ -95,6 +99,7 @@ function StudySession({ scope }: { scope: StudyScope }) {
           >
             {phase.kind === 'question' ? `${phase.done}/${phase.total}` : ''}
           </span>
+          </>)}
         </div>
       </header>
 
@@ -126,7 +131,7 @@ function StudySession({ scope }: { scope: StudyScope }) {
             }
           />
         )}
-        {phase.kind === 'question' && <QuestionView key={`${phase.step}-${phase.question.card.id}`} q={phase.question} {...{ submit, defer, next, acceptAsAlternative }} />}
+        {phase.kind === 'question' && <QuestionView key={`${phase.step}-${phase.question.card.id}`} q={phase.question} {...{ submit, defer, next, acceptAsAlternative, logTask, finishLesson }} />}
         {phase.kind === 'finished' && (
           <SessionSummaryView summary={phase.summary} moreAvailable={phase.moreAvailable} onContinue={() => void start()} onDone={leave} />
         )}
@@ -154,10 +159,14 @@ function QuestionView({
   defer,
   next,
   acceptAsAlternative,
-}: { q: Question } & Pick<Session, 'submit' | 'defer' | 'next' | 'acceptAsAlternative'>) {
+  logTask,
+  finishLesson,
+}: { q: Question } & Pick<Session, 'submit' | 'defer' | 'next' | 'acceptAsAlternative' | 'logTask' | 'finishLesson'>) {
   const onSubmit = (score: number, graded: ReviewLog['graded']) => submit(q, 'write', score, graded);
   const onDefer = (payload: OutboxPayload) => defer(q, payload);
   switch (q.type) {
+    case 'lesson':
+      return <GrammarLessonView question={q} logTask={logTask} finishLesson={finishLesson} onNext={next} />;
     case 'mc':
       return <McQuestionView question={q} onSubmit={(score) => submit(q, 'mc', score)} onNext={next} />;
     case 'intro':
