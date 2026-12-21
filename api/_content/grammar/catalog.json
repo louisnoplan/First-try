@@ -125,6 +125,13 @@
       "order": 18,
       "section": "course",
       "mode": "vocab"
+    },
+    {
+      "id": "passive",
+      "title": "Passive",
+      "order": 1,
+      "section": "extra",
+      "mode": "grammar"
     }
   ]
 }
