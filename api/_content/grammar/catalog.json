@@ -118,6 +118,13 @@
       "order": 17,
       "section": "course",
       "mode": "grammar"
+    },
+    {
+      "id": "irregular-verbs",
+      "title": "Irregular Verbs",
+      "order": 18,
+      "section": "course",
+      "mode": "vocab"
     }
   ]
 }

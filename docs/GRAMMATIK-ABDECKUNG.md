@@ -309,3 +309,13 @@ Regeln dafür:
 | 17.4 it's / its, used to / be used to, then / than, there / their / they're, to / too / two, whether / weather, were / where | small-confusable-words | alle |
 | 17.5 Common mistakes (8 Zeilen) | rise-or-raise (Prices raised), lie-or-lay (laying in bed), either-or-neither (didn't know neither), time-and-order-words (At first Thailand, at least, in time), historic-classic-economic (historical turning point), small-confusable-words (it's strategy) | fixes |
 | Appendix B | – | Kein B-Abschnitt für Kapitel 17 |
+
+## 18. Irregular Verbs (`irregular-verbs`)
+
+| Leitfaden-Regel | Thema | Wo |
+|---|---|---|
+| Anhang A: Tabelle (119 Verben, Grundform - Past - Participle, Deutsch) | irregular-verbs (Vokabel-Paket, je Verb eine Karte) | en = „go - went - gone“, de = Bedeutung |
+| Anhang A: zwei Formen (BrE / AmE: burnt / burned, dreamt / dreamed, leant / leaned, learnt / learned; got / gotten) | burn, dream, lean, learn, get | en-Alternativen + note |
+| Anhang A: Confusing pairs (lie / lay / lie-lügen, rise / raise) | lie, lay, rise (note); ausführlich in Commonly Confused Words: lie-or-lay, rise-or-raise | note |
+
+- Lernmodus wie jeder Vokabel-Stapel (Deutsch → drei Formen und umgekehrt).

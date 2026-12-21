@@ -5,6 +5,8 @@
  * - Jedes Kapitel ist ein Stapel mit `libraryId`/`libraryVersion`.
  * - Jedes Thema hat eine feste `libraryTopicId`; darüber bleibt der Lernstand bei Updates erhalten.
  * - Weggefallene Themen werden als `obsolete` markiert und behalten, bis man sie löscht.
+ * - Vokabel-Pakete (Katalog-mode „vocab“, z. B. Irregular Verbs) werden genauso zu
+ *   schreibgeschützten Vokabel-Stapeln; jede Karte hat eine feste `libraryCardId`.
  */
 import { db as defaultDb, type AppDatabase } from './db';
 import { getAppSetting } from './appSettings';
@@ -12,14 +14,16 @@ import { DEFAULT_NEW_PER_DAY } from './repositories/dexie';
 import { AiRequestError, callAi } from '@/lib/aiClient';
 import { newId } from '@/lib/ids';
 import { initialProgress } from '@/domain/progress';
-import type { Card, Deck, GrammarCard } from '@/domain/types';
+import type { Card, Deck, GrammarCard, Mode, VocabCard } from '@/domain/types';
 import {
   LIBRARY_LANGUAGE,
   catalogResponseSchema,
   libraryChapterSchema,
+  libraryVocabChapterSchema,
   type CatalogChapter,
   type LibraryChapter,
   type LibraryTopic,
+  type LibraryVocabChapter,
 } from '@/domain/library/chapter';
 
 export class LibraryError extends Error {}
@@ -47,11 +51,20 @@ export async function fetchCatalog(accessCode?: string): Promise<CatalogChapter[
   return parsed.data.chapters;
 }
 
-export async function fetchChapter(id: string, accessCode?: string): Promise<LibraryChapter> {
+async function fetchRaw(id: string, accessCode?: string): Promise<unknown> {
   const code = accessCode ?? (await getAppSetting('accessCode'));
-  const raw = await callAi<unknown>(`/api/grammar/chapter?id=${encodeURIComponent(id)}`, code, undefined, 30_000);
-  const parsed = libraryChapterSchema.safeParse(raw);
+  return callAi<unknown>(`/api/grammar/chapter?id=${encodeURIComponent(id)}`, code, undefined, 30_000);
+}
+
+export async function fetchChapter(id: string, accessCode?: string): Promise<LibraryChapter> {
+  const parsed = libraryChapterSchema.safeParse(await fetchRaw(id, accessCode));
   if (!parsed.success || parsed.data.id !== id) throw new LibraryError('Das Kapitel vom Server ist ungültig.');
+  return parsed.data;
+}
+
+export async function fetchVocabChapter(id: string, accessCode?: string): Promise<LibraryVocabChapter> {
+  const parsed = libraryVocabChapterSchema.safeParse(await fetchRaw(id, accessCode));
+  if (!parsed.success || parsed.data.id !== id) throw new LibraryError('Das Vokabel-Paket vom Server ist ungültig.');
   return parsed.data;
 }
 
@@ -62,7 +75,8 @@ export async function libraryDecks(db: AppDatabase = defaultDb): Promise<Map<str
 }
 
 export const isLibraryDeck = (d: Pick<Deck, 'libraryId'> | undefined): boolean => !!d?.libraryId;
-export const isLibraryCard = (c: Card | undefined): boolean => c?.kind === 'grammar' && !!c.libraryTopicId;
+export const isLibraryCard = (c: Card | undefined): boolean =>
+  (c?.kind === 'grammar' && !!c.libraryTopicId) || (c?.kind === 'vocab' && !!c.libraryCardId);
 
 /** Inhalt eines Themas als Kartenfelder (ohne Bibliotheks-Hilfsfelder) */
 function topicContent(t: LibraryTopic): Omit<GrammarCard, 'id' | 'deckId' | 'createdAt' | 'updatedAt' | 'kind'> {
@@ -93,27 +107,7 @@ export async function installChapter(
   const at = (i: number) => new Date(now.getTime() + i).toISOString(); // stabile Reihenfolge nach createdAt
   const iso = now.toISOString();
   return db.transaction('rw', db.decks, db.cards, db.progress, async () => {
-    const existing = (await db.decks.where('libraryId').equals(chapter.id).toArray()).find((d) => !d.deletedAt);
-    let deck: Deck;
-    if (existing) {
-      deck = { ...existing, name: chapter.title, libraryVersion: chapter.version, librarySection: place.section, libraryOrder: place.order, updatedAt: iso };
-    } else {
-      deck = {
-        id: newId(),
-        mode: 'grammar',
-        name: chapter.title,
-        language: LIBRARY_LANGUAGE,
-        newPerDay: DEFAULT_NEW_PER_DAY,
-        sortIndex: place.order,
-        libraryId: chapter.id,
-        libraryVersion: chapter.version,
-        librarySection: place.section,
-        libraryOrder: place.order,
-        createdAt: iso,
-        updatedAt: iso,
-      };
-    }
-    await db.decks.put(deck);
+    const { deck, existing } = await putLibraryDeck(db, 'grammar', chapter, place, iso);
 
     const old = existing ? (await db.cards.where('deckId').equals(deck.id).toArray()).filter((c) => !c.deletedAt) : [];
     const byTopic = new Map(old.filter((c): c is GrammarCard => c.kind === 'grammar' && !!c.libraryTopicId).map((c) => [c.libraryTopicId!, c]));
@@ -149,6 +143,88 @@ export async function installChapter(
   });
 }
 
+/** Stapel eines Kapitels/Pakets anlegen oder (bei Update) Name, Version und Platz aktualisieren */
+async function putLibraryDeck(
+  db: AppDatabase,
+  mode: Mode,
+  chapter: Pick<LibraryChapter, 'id' | 'title' | 'version'>,
+  place: Pick<CatalogChapter, 'section' | 'order'>,
+  iso: string,
+): Promise<{ deck: Deck; existing?: Deck }> {
+  const existing = (await db.decks.where('libraryId').equals(chapter.id).toArray()).find((d) => !d.deletedAt);
+  if (existing && existing.mode !== mode) throw new LibraryError('Dieses Paket passt nicht zum gespeicherten Stapel.');
+  const deck: Deck = existing
+    ? { ...existing, name: chapter.title, libraryVersion: chapter.version, librarySection: place.section, libraryOrder: place.order, updatedAt: iso }
+    : {
+        id: newId(),
+        mode,
+        name: chapter.title,
+        language: LIBRARY_LANGUAGE,
+        newPerDay: DEFAULT_NEW_PER_DAY,
+        sortIndex: place.order,
+        libraryId: chapter.id,
+        libraryVersion: chapter.version,
+        librarySection: place.section,
+        libraryOrder: place.order,
+        createdAt: iso,
+        updatedAt: iso,
+      };
+  await db.decks.put(deck);
+  return { deck, existing };
+}
+
+/**
+ * Speichert ein Vokabel-Paket (neu oder als Update) in einer Transaktion.
+ * Bestehende Karten behalten id und Lernstand; weggefallene werden „veraltet“.
+ */
+export async function installVocabChapter(
+  chapter: LibraryVocabChapter,
+  place: Pick<CatalogChapter, 'section' | 'order'>,
+  db: AppDatabase = defaultDb,
+  now = new Date(),
+): Promise<InstallResult> {
+  const at = (i: number) => new Date(now.getTime() + i).toISOString();
+  const iso = now.toISOString();
+  return db.transaction('rw', db.decks, db.cards, db.progress, async () => {
+    const { deck, existing } = await putLibraryDeck(db, 'vocab', chapter, place, iso);
+    const old = existing ? (await db.cards.where('deckId').equals(deck.id).toArray()).filter((c) => !c.deletedAt) : [];
+    const byId = new Map(old.filter((c): c is VocabCard => c.kind === 'vocab' && !!c.libraryCardId).map((c) => [c.libraryCardId!, c]));
+    const result: InstallResult = { deckId: deck.id, added: 0, updated: 0, obsolete: 0 };
+    const seen = new Set<string>();
+
+    for (const [i, item] of chapter.cards.entries()) {
+      seen.add(item.id);
+      const prev = byId.get(item.id);
+      const card: VocabCard = {
+        kind: 'vocab',
+        id: prev?.id ?? newId(),
+        deckId: deck.id,
+        createdAt: prev?.createdAt ?? at(i),
+        updatedAt: iso,
+        en: item.en,
+        de: item.de,
+        ...(item.note ? { note: item.note } : {}),
+        ...(item.tags ? { tags: item.tags } : {}),
+        libraryCardId: item.id,
+        libraryOrder: i,
+      };
+      await db.cards.put(card);
+      if (prev) result.updated++;
+      else {
+        await db.progress.put(initialProgress(card.id, deck.id, iso));
+        result.added++;
+      }
+    }
+    for (const c of byId.values()) {
+      if (seen.has(c.libraryCardId!) || c.obsolete) continue;
+      const marked: VocabCard = { ...c, obsolete: true, updatedAt: iso };
+      await db.cards.put(marked);
+      result.obsolete++;
+    }
+    return result;
+  });
+}
+
 /** Kapitel, das gerade geladen wird (verhindert doppeltes Laden) */
 const inFlight = new Map<string, Promise<InstallResult>>();
 
@@ -157,9 +233,8 @@ export function downloadChapter(entry: CatalogChapter, db: AppDatabase = default
   const running = inFlight.get(entry.id);
   if (running) return running;
   const task = (async () => {
-    if (entry.mode !== 'grammar') throw new LibraryError('Dieses Paket kann die App noch nicht laden.');
-    const chapter = await fetchChapter(entry.id);
-    return installChapter(chapter, entry, db);
+    if (entry.mode === 'vocab') return installVocabChapter(await fetchVocabChapter(entry.id), entry, db);
+    return installChapter(await fetchChapter(entry.id), entry, db);
   })().finally(() => inFlight.delete(entry.id));
   inFlight.set(entry.id, task);
   return task;

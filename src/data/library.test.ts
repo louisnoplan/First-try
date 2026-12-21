@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { AppDatabase } from './db';
-import { chapterState, installChapter, libraryDecks } from './library';
+import { chapterState, installChapter, installVocabChapter, isLibraryCard, libraryDecks } from './library';
 import { createCardRepository, createDeckRepository } from './repositories/dexie';
-import { libraryChapterSchema, type LibraryChapter } from '@/domain/library/chapter';
-import type { GrammarCard } from '@/domain/types';
+import { libraryChapterSchema, libraryVocabChapterSchema, type LibraryChapter } from '@/domain/library/chapter';
+import type { GrammarCard, VocabCard } from '@/domain/types';
 
 let db: AppDatabase;
 let n = 0;
@@ -107,5 +107,57 @@ describe('Gast-Code ohne Freigabe (403)', () => {
     expect(isLibraryForbidden(e)).toBe(true);
     expect(libraryErrorMessage(e)).toBe(GUEST_HINT);
     expect(GUEST_HINT).toMatch(/Bereits geladene Kapitel/);
+  });
+});
+
+describe('Vokabel-Pakete der Bibliothek (Irregular Verbs)', () => {
+  const vocabPack = (version: number, cards: { id: string; en: string[]; de: string[]; note?: string }[]) =>
+    libraryVocabChapterSchema.parse({ format: 'explain-it-vocab-library', id: 'irregular-verbs', version, title: 'Irregular Verbs', language: 'Englisch', cards });
+  const go = { id: 'go', en: ['go - went - gone'], de: ['gehen'] };
+  const get = { id: 'get', en: ['get - got - got', 'get - got - gotten'], de: ['bekommen', 'werden'], note: 'AmE: gotten' };
+  const vplace = { section: 'course' as const, order: 18 };
+  const vocabOf = async (deckId: string) => (await db.cards.where('deckId').equals(deckId).toArray()) as VocabCard[];
+
+  it('legt einen schreibgeschützten Vokabel-Stapel unter Englisch an', async () => {
+    const r = await installVocabChapter(vocabPack(1, [go, get]), vplace, db);
+    expect(r).toMatchObject({ added: 2, updated: 0, obsolete: 0 });
+    const deck = (await libraryDecks(db)).get('irregular-verbs')!;
+    expect(deck).toMatchObject({ mode: 'vocab', language: 'Englisch', libraryVersion: 1 });
+    const cards = await vocabOf(deck.id);
+    expect(cards.map((c) => c.libraryCardId)).toEqual(['go', 'get']);
+    expect(cards[1]).toMatchObject({ en: ['get - got - got', 'get - got - gotten'], de: ['bekommen', 'werden'], note: 'AmE: gotten' });
+    expect(isLibraryCard(cards[0])).toBe(true);
+
+    const repo = createCardRepository(db);
+    await expect(repo.update(cards[0]!.id, { de: ['laufen'] })).rejects.toThrow(/schreibgeschützt/);
+    await expect(repo.remove(cards[0]!.id)).rejects.toThrow(/schreibgeschützt/);
+    await expect(repo.createMany([{ kind: 'vocab', deckId: deck.id, en: ['x'], de: ['y'] }])).rejects.toThrow(/schreibgeschützt/);
+
+    const { exportDeck } = await import('./importExport');
+    await expect(exportDeck(deck.id, false, '0', db)).rejects.toThrow(/nicht exportieren/);
+  });
+
+  it('Update behält Lernstand; weggefallene Karten werden veraltet und nicht neu eingeführt', async () => {
+    const { deckId } = await installVocabChapter(vocabPack(1, [go, get]), vplace, db);
+    const [goCard] = await vocabOf(deckId);
+    await db.progress.update(goCard!.id, { stage: 'review', reps: 4 });
+
+    const r = await installVocabChapter(vocabPack(2, [{ ...go, de: ['gehen', 'fahren'] }, { id: 'see', en: ['see - saw - seen'], de: ['sehen'] }]), vplace, db);
+    expect(r).toMatchObject({ deckId, added: 1, updated: 1, obsolete: 1 });
+    const after = await vocabOf(deckId);
+    const g = after.find((c) => c.libraryCardId === 'go')!;
+    expect(g.id).toBe(goCard!.id);
+    expect(g.de).toEqual(['gehen', 'fahren']);
+    expect(await db.progress.get(g.id)).toMatchObject({ stage: 'review', reps: 4 });
+    const old = after.find((c) => c.libraryCardId === 'get')!;
+    expect(old.obsolete).toBe(true);
+    await createCardRepository(db).remove(old.id);
+    expect((await db.cards.get(old.id))!.deletedAt).toBeDefined();
+  });
+
+  it('Grammatik- und Vokabel-Paket mit derselben id passen nicht zusammen', async () => {
+    await installVocabChapter(vocabPack(1, [go]), vplace, db);
+    const clash = libraryChapterSchema.parse({ format: 'explain-it-grammar-library', id: 'irregular-verbs', version: 1, title: 'X', language: 'Englisch', topics: [topic('t', 'T')] });
+    await expect(installChapter(clash, vplace, db)).rejects.toThrow(/passt nicht/);
   });
 });

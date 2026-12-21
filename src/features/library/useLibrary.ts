@@ -35,7 +35,7 @@ export function useLoadedChapters(): Map<string, LoadedChapter> | undefined {
       out.set(deck.libraryId!, {
         deck,
         progress: chapterProgress(own, pMap),
-        obsolete: own.filter((c) => c.kind === 'grammar' && c.obsolete).length,
+        obsolete: own.filter((c) => c.kind !== 'term' && c.obsolete).length,
       });
     }
     return out;

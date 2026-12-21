@@ -70,8 +70,8 @@ export async function loadStudyData(scope: StudyScope, now: Date, db: AppDatabas
   const candidates: SessionCandidate[] = [];
   for (const card of cards) {
     const p = progress.get(card.id);
-    // Veraltete Bibliotheks-Themen nicht mehr neu einführen (Wiederholen geht weiter)
-    if (card.kind === 'grammar' && card.obsolete && p?.stage === 'new') continue;
+    // Veraltete Bibliotheks-Inhalte nicht mehr neu einführen (Wiederholen geht weiter)
+    if (card.kind !== 'term' && card.obsolete && p?.stage === 'new') continue;
     if (p && !pending.has(card.id)) candidates.push({ card, progress: p });
   }
 

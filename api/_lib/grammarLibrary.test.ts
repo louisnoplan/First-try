@@ -38,6 +38,16 @@ describe('GET /api/grammar/*', () => {
     expect(body.topics.length).toBe(chapters.find((c) => c.id === 'commas')!.topicCount);
   });
 
+  it('Vokabel-Paket Irregular Verbs: im Katalog als „vocab“, Kartenzahl = Karten im Paket', async () => {
+    const { chapters } = (await (await get('/api/grammar/catalog', MAIN)).json()) as { chapters: { id: string; mode: string; topicCount: number }[] };
+    const entry = chapters.find((c) => c.id === 'irregular-verbs')!;
+    expect(entry.mode).toBe('vocab');
+    const body = (await (await get('/api/grammar/chapter?id=irregular-verbs', MAIN)).json()) as { format: string; cards: { id: string; en: string[] }[] };
+    expect(body.format).toBe('explain-it-vocab-library');
+    expect(body.cards.length).toBe(entry.topicCount);
+    expect(body.cards.find((c) => c.id === 'go')!.en[0]).toBe('go - went - gone');
+  });
+
   it('Gast-Code: ohne Schalter 403 mit eigener Meldung, mit GRAMMAR_GUEST_ACCESS=true 200', async () => {
     const { code } = await createGuestCode(MAIN);
     const prev = process.env.GRAMMAR_GUEST_ACCESS;
@@ -45,7 +55,7 @@ describe('GET /api/grammar/*', () => {
       for (const off of [undefined, 'false', '1', '']) {
         if (off === undefined) delete process.env.GRAMMAR_GUEST_ACCESS;
         else process.env.GRAMMAR_GUEST_ACCESS = off;
-        for (const path of ['/api/grammar/catalog', '/api/grammar/chapter?id=present-tenses']) {
+        for (const path of ['/api/grammar/catalog', '/api/grammar/chapter?id=present-tenses', '/api/grammar/chapter?id=irregular-verbs']) {
           const res = await get(path, code);
           expect(res.status, `${path} mit Schalter ${off}`).toBe(403);
           expect(await res.json()).toEqual({ error: 'forbidden', message: GRAMMAR_OWNER_ONLY_MESSAGE });

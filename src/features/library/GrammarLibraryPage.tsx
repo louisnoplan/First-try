@@ -66,6 +66,7 @@ function LibraryList() {
   const rows = new Map<string, Row>();
   for (const e of entries) rows.set(e.id, { id: e.id, title: e.title, order: e.order, section: e.section, entry: e });
   for (const [id, l] of loaded) {
+    if (l.deck.mode !== 'grammar') continue; // Vokabel-Pakete stehen unter Vokabeln
     const r = rows.get(id);
     if (r) r.loaded = l;
     else rows.set(id, { id, title: l.deck.name, order: l.deck.libraryOrder ?? 999, section: l.deck.librarySection ?? 'course', loaded: l });

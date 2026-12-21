@@ -69,6 +69,12 @@ export interface VocabCard extends SyncMeta {
   deParaphrase?: string;
   tags?: string[];
   note?: string;
+  /** Feste id der Karte in einem Vokabel-Paket der Bibliothek (schreibgeschützt) */
+  libraryCardId?: string;
+  /** Reihenfolge im Paket */
+  libraryOrder?: number;
+  /** In der aktuellen Paket-Version weggefallen */
+  obsolete?: boolean;
 }
 
 export interface TermCard extends SyncMeta {

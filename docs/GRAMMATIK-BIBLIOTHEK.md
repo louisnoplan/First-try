@@ -46,6 +46,14 @@ Der Auftrag ist in drei Teile gegliedert:
 - Fällt ein Thema weg, wird es als „veraltet“ (`obsolete`) markiert und behalten, bis man es löscht.
 - Bibliotheks-Themen sind schreibgeschützt und nicht exportierbar. Sicherungen enthalten sie (damit die Wiederherstellung offline geht).
 
+### Vokabel-Pakete (Teil 2)
+
+- Katalog-Einträge mit `mode: "vocab"` sind Vokabel-Pakete (bisher: **Irregular Verbs**, Anhang A). Datei-Format `explain-it-vocab-library`: `{ format, id, version, title, language: "Englisch", cards: [{ id, en: [...], de: [...], note? }] }`. `en[0]` ist die Hauptform („go - went - gone“), weitere Einträge gelten ebenfalls (z. B. „burn - burned - burned“).
+- Gleicher Server-Endpunkt und damit dieselbe Zugangsregel wie die Grammatik (`checkLibraryAccess`).
+- In der App: Englisch → Vokabeln → „Aus der Bibliothek“ → Laden / Aktualisieren. Es entsteht ein normaler Vokabel-Stapel mit `libraryId`; jede Karte hat eine feste `libraryCardId`. Update behält den Lernstand, weggefallene Karten werden „veraltet“ und nicht mehr neu eingeführt.
+- Schreibgeschützt: keine neuen Karten, kein Bearbeiten, kein Import, kein Export; Karten lassen sich nur ansehen. Den ganzen Stapel kann man löschen und neu laden.
+- Code: `installVocabChapter` und `downloadChapter` in `src/data/library.ts`, `VocabLibrarySection`, `LibraryCardSheet`.
+
 ### Oberfläche
 
 Englisch → Grammatik → Kapitel → Thema.
@@ -134,11 +142,11 @@ Themen sind Richtwerte (10–15 Minuten pro Thema); keine Regel aus dem Guide da
 
 1. Kapitel als `api/_content/grammar/<id>.json` anlegen (Format: [`grammar.schema.json`](grammar.schema.json)), im Katalog `catalog.json` eintragen (`id`, `title`, `order`, `section`, `mode`).
 2. Themen-ids nie ändern – sonst verlieren Lernende ihren Fortschritt. Bei jeder Änderung `version` erhöhen; die App bietet dann ein Update an.
-3. `npm run check:content` prüft: Schema, eindeutige ids, Katalog = Dateien, genau ein `___` pro Lücke, keine richtige Antwort unter den Optionen, Fehlersatz ≠ Lösung (mit `why`), keine doppelten Sätze, keine typografischen Apostrophe, Mindestmengen (Ausnahme nur mit Begründung in `minimumExceptions`, Feldname nennen) und was der Lerntyp braucht (compare: `compare` + 2 `choices`; memo: 4 `pairs` + `groups`; rule: 3 Fehlersätze). Läuft auch in `npm test`.
+3. `npm run check:content` prüft: Schema (Grammatik und Vokabel-Pakete), Titel = Katalog, eindeutige ids, Katalog = Dateien, genau ein `___` pro Lücke, keine richtige Antwort unter den Optionen, Fehlersatz ≠ Lösung (mit `why`), keine doppelten Sätze, keine typografischen Apostrophe, Mindestmengen (Ausnahme nur mit Begründung in `minimumExceptions`, Feldname nennen) und was der Lerntyp braucht (compare: `compare` + 2 `choices`; memo: 4 `pairs` + `groups`; rule: 3 Fehlersätze). Bei Vokabel-Paketen zusätzlich: eindeutige Karten-ids und Hauptformen, keine doppelte Form in einer Karte. Läuft auch in `npm test`.
 
 Abdeckung des Leitfadens pro Kapitel: [`GRAMMATIK-ABDECKUNG.md`](GRAMMATIK-ABDECKUNG.md).
 
-Stand Teil 2 – fertig: Nouns, Articles, Pronouns and Possessives, Adjectives and Adverbs, Questions and Negatives (Paket 1); Past Tenses, Present Perfect, Future, Conditionals (Paket 2); Gerund and Infinitive, Prepositions, Word Order and Relative Clauses (Paket 3); Capitalization, Spelling, Numbers and Dates, Commonly Confused Words (Paket 4). Offen: Paket 5 (Irregular Verbs als Vokabelstapel) und 6 (Extras).
+Stand Teil 2 – fertig: Nouns, Articles, Pronouns and Possessives, Adjectives and Adverbs, Questions and Negatives (Paket 1); Past Tenses, Present Perfect, Future, Conditionals (Paket 2); Gerund and Infinitive, Prepositions, Word Order and Relative Clauses (Paket 3); Capitalization, Spelling, Numbers and Dates, Commonly Confused Words (Paket 4); Irregular Verbs als Vokabel-Paket mit 119 Verben (Paket 5). Offen: Paket 6 (Extras).
 
 Stand Teil 1: **Present Tenses** (5 Themen: present simple, present progressive, simple or progressive, state verbs, state or action) und **Commas** (7 Themen, alle `rule` + `strict`; Lücken bewusst ersetzt durch Fehlersätze und A-oder-B).
 

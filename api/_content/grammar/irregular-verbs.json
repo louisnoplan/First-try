@@ -1,0 +1,1122 @@
+{
+  "format": "explain-it-vocab-library",
+  "id": "irregular-verbs",
+  "version": 1,
+  "title": "Irregular Verbs",
+  "language": "Englisch",
+  "cards": [
+    {
+      "id": "arise",
+      "en": [
+        "arise - arose - arisen"
+      ],
+      "de": [
+        "entstehen"
+      ]
+    },
+    {
+      "id": "be",
+      "en": [
+        "be - was / were - been",
+        "be - was - been",
+        "be - were - been"
+      ],
+      "de": [
+        "sein"
+      ]
+    },
+    {
+      "id": "bear",
+      "en": [
+        "bear - bore - borne"
+      ],
+      "de": [
+        "tragen",
+        "ertragen"
+      ]
+    },
+    {
+      "id": "beat",
+      "en": [
+        "beat - beat - beaten"
+      ],
+      "de": [
+        "schlagen"
+      ]
+    },
+    {
+      "id": "become",
+      "en": [
+        "become - became - become"
+      ],
+      "de": [
+        "werden"
+      ]
+    },
+    {
+      "id": "begin",
+      "en": [
+        "begin - began - begun"
+      ],
+      "de": [
+        "beginnen"
+      ]
+    },
+    {
+      "id": "bend",
+      "en": [
+        "bend - bent - bent"
+      ],
+      "de": [
+        "biegen"
+      ]
+    },
+    {
+      "id": "bet",
+      "en": [
+        "bet - bet - bet"
+      ],
+      "de": [
+        "wetten"
+      ]
+    },
+    {
+      "id": "bid",
+      "en": [
+        "bid - bid - bid"
+      ],
+      "de": [
+        "bieten (Auktion)"
+      ]
+    },
+    {
+      "id": "bind",
+      "en": [
+        "bind - bound - bound"
+      ],
+      "de": [
+        "binden"
+      ]
+    },
+    {
+      "id": "bite",
+      "en": [
+        "bite - bit - bitten"
+      ],
+      "de": [
+        "beißen"
+      ]
+    },
+    {
+      "id": "bleed",
+      "en": [
+        "bleed - bled - bled"
+      ],
+      "de": [
+        "bluten"
+      ]
+    },
+    {
+      "id": "blow",
+      "en": [
+        "blow - blew - blown"
+      ],
+      "de": [
+        "blasen",
+        "wehen"
+      ]
+    },
+    {
+      "id": "break",
+      "en": [
+        "break - broke - broken"
+      ],
+      "de": [
+        "brechen"
+      ]
+    },
+    {
+      "id": "bring",
+      "en": [
+        "bring - brought - brought"
+      ],
+      "de": [
+        "bringen"
+      ]
+    },
+    {
+      "id": "build",
+      "en": [
+        "build - built - built"
+      ],
+      "de": [
+        "bauen"
+      ]
+    },
+    {
+      "id": "burn",
+      "en": [
+        "burn - burnt / burned - burnt / burned",
+        "burn - burnt - burnt",
+        "burn - burned - burned"
+      ],
+      "de": [
+        "brennen"
+      ],
+      "note": "BrE: burnt, AmE meist burned"
+    },
+    {
+      "id": "buy",
+      "en": [
+        "buy - bought - bought"
+      ],
+      "de": [
+        "kaufen"
+      ]
+    },
+    {
+      "id": "catch",
+      "en": [
+        "catch - caught - caught"
+      ],
+      "de": [
+        "fangen"
+      ]
+    },
+    {
+      "id": "choose",
+      "en": [
+        "choose - chose - chosen"
+      ],
+      "de": [
+        "wählen"
+      ]
+    },
+    {
+      "id": "come",
+      "en": [
+        "come - came - come"
+      ],
+      "de": [
+        "kommen"
+      ]
+    },
+    {
+      "id": "cost",
+      "en": [
+        "cost - cost - cost"
+      ],
+      "de": [
+        "kosten"
+      ]
+    },
+    {
+      "id": "creep",
+      "en": [
+        "creep - crept - crept"
+      ],
+      "de": [
+        "kriechen"
+      ]
+    },
+    {
+      "id": "cut",
+      "en": [
+        "cut - cut - cut"
+      ],
+      "de": [
+        "schneiden",
+        "kürzen"
+      ]
+    },
+    {
+      "id": "deal",
+      "en": [
+        "deal - dealt - dealt"
+      ],
+      "de": [
+        "handeln",
+        "sich befassen"
+      ]
+    },
+    {
+      "id": "dig",
+      "en": [
+        "dig - dug - dug"
+      ],
+      "de": [
+        "graben"
+      ]
+    },
+    {
+      "id": "do",
+      "en": [
+        "do - did - done"
+      ],
+      "de": [
+        "tun",
+        "machen"
+      ]
+    },
+    {
+      "id": "draw",
+      "en": [
+        "draw - drew - drawn"
+      ],
+      "de": [
+        "zeichnen",
+        "ziehen"
+      ]
+    },
+    {
+      "id": "dream",
+      "en": [
+        "dream - dreamt / dreamed - dreamt / dreamed",
+        "dream - dreamt - dreamt",
+        "dream - dreamed - dreamed"
+      ],
+      "de": [
+        "träumen"
+      ],
+      "note": "BrE: dreamt, AmE meist dreamed"
+    },
+    {
+      "id": "drink",
+      "en": [
+        "drink - drank - drunk"
+      ],
+      "de": [
+        "trinken"
+      ]
+    },
+    {
+      "id": "drive",
+      "en": [
+        "drive - drove - driven"
+      ],
+      "de": [
+        "fahren"
+      ]
+    },
+    {
+      "id": "eat",
+      "en": [
+        "eat - ate - eaten"
+      ],
+      "de": [
+        "essen"
+      ]
+    },
+    {
+      "id": "fall",
+      "en": [
+        "fall - fell - fallen"
+      ],
+      "de": [
+        "fallen"
+      ]
+    },
+    {
+      "id": "feed",
+      "en": [
+        "feed - fed - fed"
+      ],
+      "de": [
+        "füttern"
+      ]
+    },
+    {
+      "id": "feel",
+      "en": [
+        "feel - felt - felt"
+      ],
+      "de": [
+        "fühlen"
+      ]
+    },
+    {
+      "id": "fight",
+      "en": [
+        "fight - fought - fought"
+      ],
+      "de": [
+        "kämpfen"
+      ]
+    },
+    {
+      "id": "find",
+      "en": [
+        "find - found - found"
+      ],
+      "de": [
+        "finden"
+      ]
+    },
+    {
+      "id": "fly",
+      "en": [
+        "fly - flew - flown"
+      ],
+      "de": [
+        "fliegen"
+      ]
+    },
+    {
+      "id": "forbid",
+      "en": [
+        "forbid - forbade - forbidden"
+      ],
+      "de": [
+        "verbieten"
+      ]
+    },
+    {
+      "id": "forecast",
+      "en": [
+        "forecast - forecast - forecast"
+      ],
+      "de": [
+        "vorhersagen"
+      ]
+    },
+    {
+      "id": "forget",
+      "en": [
+        "forget - forgot - forgotten"
+      ],
+      "de": [
+        "vergessen"
+      ]
+    },
+    {
+      "id": "forgive",
+      "en": [
+        "forgive - forgave - forgiven"
+      ],
+      "de": [
+        "vergeben"
+      ]
+    },
+    {
+      "id": "freeze",
+      "en": [
+        "freeze - froze - frozen"
+      ],
+      "de": [
+        "frieren",
+        "einfrieren"
+      ]
+    },
+    {
+      "id": "get",
+      "en": [
+        "get - got - got",
+        "get - got - gotten"
+      ],
+      "de": [
+        "bekommen",
+        "werden"
+      ],
+      "note": "AmE: gotten"
+    },
+    {
+      "id": "give",
+      "en": [
+        "give - gave - given"
+      ],
+      "de": [
+        "geben"
+      ]
+    },
+    {
+      "id": "go",
+      "en": [
+        "go - went - gone"
+      ],
+      "de": [
+        "gehen"
+      ]
+    },
+    {
+      "id": "grow",
+      "en": [
+        "grow - grew - grown"
+      ],
+      "de": [
+        "wachsen"
+      ]
+    },
+    {
+      "id": "hang",
+      "en": [
+        "hang - hung - hung"
+      ],
+      "de": [
+        "hängen"
+      ]
+    },
+    {
+      "id": "have",
+      "en": [
+        "have - had - had"
+      ],
+      "de": [
+        "haben"
+      ]
+    },
+    {
+      "id": "hear",
+      "en": [
+        "hear - heard - heard"
+      ],
+      "de": [
+        "hören"
+      ]
+    },
+    {
+      "id": "hide",
+      "en": [
+        "hide - hid - hidden"
+      ],
+      "de": [
+        "verstecken"
+      ]
+    },
+    {
+      "id": "hit",
+      "en": [
+        "hit - hit - hit"
+      ],
+      "de": [
+        "schlagen",
+        "treffen"
+      ]
+    },
+    {
+      "id": "hold",
+      "en": [
+        "hold - held - held"
+      ],
+      "de": [
+        "halten"
+      ]
+    },
+    {
+      "id": "hurt",
+      "en": [
+        "hurt - hurt - hurt"
+      ],
+      "de": [
+        "verletzen"
+      ]
+    },
+    {
+      "id": "keep",
+      "en": [
+        "keep - kept - kept"
+      ],
+      "de": [
+        "behalten"
+      ]
+    },
+    {
+      "id": "know",
+      "en": [
+        "know - knew - known"
+      ],
+      "de": [
+        "wissen",
+        "kennen"
+      ]
+    },
+    {
+      "id": "lay",
+      "en": [
+        "lay - laid - laid"
+      ],
+      "de": [
+        "legen"
+      ],
+      "note": "lay - laid - laid (legen, mit Objekt); lie - lay - lain = liegen"
+    },
+    {
+      "id": "lead",
+      "en": [
+        "lead - led - led"
+      ],
+      "de": [
+        "führen"
+      ]
+    },
+    {
+      "id": "lean",
+      "en": [
+        "lean - leant / leaned - leant / leaned",
+        "lean - leant - leant",
+        "lean - leaned - leaned"
+      ],
+      "de": [
+        "lehnen"
+      ],
+      "note": "BrE: leant, AmE meist leaned"
+    },
+    {
+      "id": "learn",
+      "en": [
+        "learn - learnt / learned - learnt / learned",
+        "learn - learnt - learnt",
+        "learn - learned - learned"
+      ],
+      "de": [
+        "lernen"
+      ],
+      "note": "BrE: learnt, AmE meist learned"
+    },
+    {
+      "id": "leave",
+      "en": [
+        "leave - left - left"
+      ],
+      "de": [
+        "verlassen"
+      ]
+    },
+    {
+      "id": "lend",
+      "en": [
+        "lend - lent - lent"
+      ],
+      "de": [
+        "leihen (verleihen)"
+      ]
+    },
+    {
+      "id": "let",
+      "en": [
+        "let - let - let"
+      ],
+      "de": [
+        "lassen"
+      ]
+    },
+    {
+      "id": "lie",
+      "en": [
+        "lie - lay - lain"
+      ],
+      "de": [
+        "liegen"
+      ],
+      "note": "lie - lied - lied (lügen) ist regelmäßig; lay - laid - laid = legen"
+    },
+    {
+      "id": "light",
+      "en": [
+        "light - lit - lit"
+      ],
+      "de": [
+        "anzünden"
+      ]
+    },
+    {
+      "id": "lose",
+      "en": [
+        "lose - lost - lost"
+      ],
+      "de": [
+        "verlieren"
+      ]
+    },
+    {
+      "id": "make",
+      "en": [
+        "make - made - made"
+      ],
+      "de": [
+        "machen"
+      ]
+    },
+    {
+      "id": "mean",
+      "en": [
+        "mean - meant - meant"
+      ],
+      "de": [
+        "bedeuten",
+        "meinen"
+      ]
+    },
+    {
+      "id": "meet",
+      "en": [
+        "meet - met - met"
+      ],
+      "de": [
+        "treffen"
+      ]
+    },
+    {
+      "id": "overcome",
+      "en": [
+        "overcome - overcame - overcome"
+      ],
+      "de": [
+        "überwinden"
+      ]
+    },
+    {
+      "id": "pay",
+      "en": [
+        "pay - paid - paid"
+      ],
+      "de": [
+        "bezahlen"
+      ]
+    },
+    {
+      "id": "put",
+      "en": [
+        "put - put - put"
+      ],
+      "de": [
+        "stellen",
+        "legen"
+      ]
+    },
+    {
+      "id": "quit",
+      "en": [
+        "quit - quit - quit"
+      ],
+      "de": [
+        "aufhören",
+        "kündigen"
+      ]
+    },
+    {
+      "id": "read",
+      "en": [
+        "read - read - read"
+      ],
+      "de": [
+        "lesen"
+      ],
+      "note": "Aussprache: read [ri:d] - read [red] - read [red]"
+    },
+    {
+      "id": "ride",
+      "en": [
+        "ride - rode - ridden"
+      ],
+      "de": [
+        "reiten",
+        "fahren"
+      ]
+    },
+    {
+      "id": "ring",
+      "en": [
+        "ring - rang - rung"
+      ],
+      "de": [
+        "klingeln",
+        "anrufen"
+      ]
+    },
+    {
+      "id": "rise",
+      "en": [
+        "rise - rose - risen"
+      ],
+      "de": [
+        "steigen"
+      ],
+      "note": "raise - raised - raised (erhöhen, mit Objekt) ist regelmäßig"
+    },
+    {
+      "id": "run",
+      "en": [
+        "run - ran - run"
+      ],
+      "de": [
+        "laufen",
+        "leiten"
+      ]
+    },
+    {
+      "id": "say",
+      "en": [
+        "say - said - said"
+      ],
+      "de": [
+        "sagen"
+      ]
+    },
+    {
+      "id": "see",
+      "en": [
+        "see - saw - seen"
+      ],
+      "de": [
+        "sehen"
+      ]
+    },
+    {
+      "id": "seek",
+      "en": [
+        "seek - sought - sought"
+      ],
+      "de": [
+        "suchen"
+      ]
+    },
+    {
+      "id": "sell",
+      "en": [
+        "sell - sold - sold"
+      ],
+      "de": [
+        "verkaufen"
+      ]
+    },
+    {
+      "id": "send",
+      "en": [
+        "send - sent - sent"
+      ],
+      "de": [
+        "senden"
+      ]
+    },
+    {
+      "id": "set",
+      "en": [
+        "set - set - set"
+      ],
+      "de": [
+        "setzen",
+        "festlegen"
+      ]
+    },
+    {
+      "id": "shake",
+      "en": [
+        "shake - shook - shaken"
+      ],
+      "de": [
+        "schütteln"
+      ]
+    },
+    {
+      "id": "shine",
+      "en": [
+        "shine - shone - shone"
+      ],
+      "de": [
+        "scheinen"
+      ]
+    },
+    {
+      "id": "shoot",
+      "en": [
+        "shoot - shot - shot"
+      ],
+      "de": [
+        "schießen"
+      ]
+    },
+    {
+      "id": "show",
+      "en": [
+        "show - showed - shown"
+      ],
+      "de": [
+        "zeigen"
+      ]
+    },
+    {
+      "id": "shrink",
+      "en": [
+        "shrink - shrank - shrunk"
+      ],
+      "de": [
+        "schrumpfen"
+      ]
+    },
+    {
+      "id": "shut",
+      "en": [
+        "shut - shut - shut"
+      ],
+      "de": [
+        "schließen"
+      ]
+    },
+    {
+      "id": "sing",
+      "en": [
+        "sing - sang - sung"
+      ],
+      "de": [
+        "singen"
+      ]
+    },
+    {
+      "id": "sink",
+      "en": [
+        "sink - sank - sunk"
+      ],
+      "de": [
+        "sinken"
+      ]
+    },
+    {
+      "id": "sit",
+      "en": [
+        "sit - sat - sat"
+      ],
+      "de": [
+        "sitzen"
+      ]
+    },
+    {
+      "id": "sleep",
+      "en": [
+        "sleep - slept - slept"
+      ],
+      "de": [
+        "schlafen"
+      ]
+    },
+    {
+      "id": "slide",
+      "en": [
+        "slide - slid - slid"
+      ],
+      "de": [
+        "gleiten"
+      ]
+    },
+    {
+      "id": "speak",
+      "en": [
+        "speak - spoke - spoken"
+      ],
+      "de": [
+        "sprechen"
+      ]
+    },
+    {
+      "id": "spend",
+      "en": [
+        "spend - spent - spent"
+      ],
+      "de": [
+        "ausgeben",
+        "verbringen"
+      ]
+    },
+    {
+      "id": "split",
+      "en": [
+        "split - split - split"
+      ],
+      "de": [
+        "teilen"
+      ]
+    },
+    {
+      "id": "spread",
+      "en": [
+        "spread - spread - spread"
+      ],
+      "de": [
+        "verbreiten"
+      ]
+    },
+    {
+      "id": "stand",
+      "en": [
+        "stand - stood - stood"
+      ],
+      "de": [
+        "stehen"
+      ]
+    },
+    {
+      "id": "steal",
+      "en": [
+        "steal - stole - stolen"
+      ],
+      "de": [
+        "stehlen"
+      ]
+    },
+    {
+      "id": "stick",
+      "en": [
+        "stick - stuck - stuck"
+      ],
+      "de": [
+        "kleben",
+        "stecken"
+      ]
+    },
+    {
+      "id": "strike",
+      "en": [
+        "strike - struck - struck"
+      ],
+      "de": [
+        "schlagen",
+        "streiken"
+      ]
+    },
+    {
+      "id": "swear",
+      "en": [
+        "swear - swore - sworn"
+      ],
+      "de": [
+        "schwören"
+      ]
+    },
+    {
+      "id": "swim",
+      "en": [
+        "swim - swam - swum"
+      ],
+      "de": [
+        "schwimmen"
+      ]
+    },
+    {
+      "id": "take",
+      "en": [
+        "take - took - taken"
+      ],
+      "de": [
+        "nehmen"
+      ]
+    },
+    {
+      "id": "teach",
+      "en": [
+        "teach - taught - taught"
+      ],
+      "de": [
+        "lehren"
+      ]
+    },
+    {
+      "id": "tear",
+      "en": [
+        "tear - tore - torn"
+      ],
+      "de": [
+        "reißen"
+      ]
+    },
+    {
+      "id": "tell",
+      "en": [
+        "tell - told - told"
+      ],
+      "de": [
+        "erzählen",
+        "sagen"
+      ]
+    },
+    {
+      "id": "think",
+      "en": [
+        "think - thought - thought"
+      ],
+      "de": [
+        "denken"
+      ]
+    },
+    {
+      "id": "throw",
+      "en": [
+        "throw - threw - thrown"
+      ],
+      "de": [
+        "werfen"
+      ]
+    },
+    {
+      "id": "understand",
+      "en": [
+        "understand - understood - understood"
+      ],
+      "de": [
+        "verstehen"
+      ]
+    },
+    {
+      "id": "undertake",
+      "en": [
+        "undertake - undertook - undertaken"
+      ],
+      "de": [
+        "unternehmen"
+      ]
+    },
+    {
+      "id": "upset",
+      "en": [
+        "upset - upset - upset"
+      ],
+      "de": [
+        "verärgern"
+      ]
+    },
+    {
+      "id": "wake",
+      "en": [
+        "wake - woke - woken"
+      ],
+      "de": [
+        "aufwachen"
+      ]
+    },
+    {
+      "id": "wear",
+      "en": [
+        "wear - wore - worn"
+      ],
+      "de": [
+        "tragen (Kleidung)"
+      ]
+    },
+    {
+      "id": "win",
+      "en": [
+        "win - won - won"
+      ],
+      "de": [
+        "gewinnen"
+      ]
+    },
+    {
+      "id": "withdraw",
+      "en": [
+        "withdraw - withdrew - withdrawn"
+      ],
+      "de": [
+        "zurückziehen",
+        "abheben"
+      ]
+    },
+    {
+      "id": "write",
+      "en": [
+        "write - wrote - written"
+      ],
+      "de": [
+        "schreiben"
+      ]
+    }
+  ]
+}
