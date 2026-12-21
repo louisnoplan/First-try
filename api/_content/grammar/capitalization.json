@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "capitalization",
-  "version": 2,
+  "version": 3,
   "title": "Capitalization",
   "language": "Englisch",
   "topics": [
@@ -9,6 +9,89 @@
       "id": "always-capitalize",
       "learnType": "rule",
       "name": "Always capitalize",
+      "intro": {
+        "en": "In English, only names get a capital letter – but \"names\" is wide: people, places, days, months, languages, nationalities, holidays and events. Ordinary nouns stay lowercase.",
+        "de": "Im Englischen bekommen nur Namen einen Großbuchstaben – aber \"Name\" ist weit gefasst: Personen, Orte, Tage, Monate, Sprachen, Nationalitäten, Feiertage und Ereignisse. Normale Nomen bleiben klein."
+      },
+      "build": {
+        "text": {
+          "en": "Capital: sentence start, I, names of people / places / companies, days, months, languages, nationalities, holidays, events, acronyms.",
+          "de": "Groß: Satzanfang, I, Namen von Personen / Orten / Firmen, Tage, Monate, Sprachen, Nationalitäten, Feiertage, Ereignisse, Abkürzungen."
+        },
+        "example": "We met on a Friday in September."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Time and I",
+            "de": "Zeit und I"
+          },
+          "text": {
+            "en": "Days, months and holidays are capitalized. The pronoun I is always a capital. Seasons are not.",
+            "de": "Tage, Monate und Feiertage werden großgeschrieben. Das Pronomen I immer groß. Jahreszeiten nicht."
+          },
+          "example": "On Monday I fly to Rome."
+        },
+        {
+          "title": {
+            "en": "Languages and nationalities",
+            "de": "Sprachen und Nationalitäten"
+          },
+          "text": {
+            "en": "Capital as a noun and as an adjective: English, a German company, Polish suppliers.",
+            "de": "Groß als Nomen und als Adjektiv: English, a German company, Polish suppliers."
+          },
+          "example": "Many German companies export to Asian markets."
+        },
+        {
+          "title": {
+            "en": "Names, events, acronyms",
+            "de": "Namen, Ereignisse, Abkürzungen"
+          },
+          "text": {
+            "en": "Named places, events and acronyms take capitals: the River Thames, the Industrial Revolution, the EU. Brands keep their spelling: iPhone.",
+            "de": "Benannte Orte, Ereignisse und Abkürzungen groß: the River Thames, the Industrial Revolution, the EU. Marken behalten ihre Schreibung: iPhone."
+          },
+          "example": "Our CEO visited the EU office."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "We met on Monday in January.",
+          "mark": [
+            "Monday",
+            "January"
+          ],
+          "why": {
+            "en": "Days and months are names -> capital.",
+            "de": "Tage und Monate sind Namen -> groß."
+          }
+        },
+        "wrong": {
+          "sentence": "I speak english.",
+          "mark": [
+            "english"
+          ],
+          "why": {
+            "en": "Languages are always capitalized.",
+            "de": "Sprachen werden immer großgeschrieben."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Days, months, holidays, I -> capital",
+          "de": "Tage, Monate, Feiertage, I -> groß"
+        },
+        {
+          "en": "Languages and nationalities -> capital, also as adjectives",
+          "de": "Sprachen und Nationalitäten -> groß, auch als Adjektiv"
+        },
+        {
+          "en": "Named places, events, acronyms -> capital; brands keep their spelling",
+          "de": "Benannte Orte, Ereignisse, Abkürzungen -> groß; Marken wie geschrieben"
+        }
+      ],
       "use": "Proper nouns - names of particular people, places, organisations, events - are capitalized, and so is everything derived from them. Unlike German, ordinary nouns are lowercase.",
       "form": "Capital letter for: the first word of a sentence, the pronoun I, names of people, places and organisations, days and months, languages and nationalities (nouns and adjectives), countries, continents and named regions, companies and brands (in their own spelling), acronyms (EU, CEO, GDP), historical events (the Industrial Revolution, Brexit), religions and holidays (Islam, Easter, New Year's Day), named rivers, seas, mountains (the River Thames, Mount Everest).",
       "signalWords": [
@@ -57,7 +140,12 @@
             "tuesday",
             "TUESDAY"
           ],
-          "hint": "(dienstag)"
+          "hint": "(dienstag)",
+          "tip": {
+            "en": "A day of the week.",
+            "de": "Ein Wochentag."
+          },
+          "step": 0
         },
         {
           "sentence": "Do you speak ___?",
@@ -68,7 +156,12 @@
             "italian",
             "ITALIAN"
           ],
-          "hint": "(italienisch)"
+          "hint": "(italienisch)",
+          "tip": {
+            "en": "A language.",
+            "de": "Eine Sprache."
+          },
+          "step": 1
         },
         {
           "sentence": "We work with many ___ suppliers.",
@@ -79,7 +172,12 @@
             "polish",
             "POLISH"
           ],
-          "hint": "(polnisch)"
+          "hint": "(polnisch)",
+          "tip": {
+            "en": "A nationality used as an adjective.",
+            "de": "Eine Nationalität als Adjektiv."
+          },
+          "step": 1
         },
         {
           "sentence": "Our fiscal year starts in ___.",
@@ -90,7 +188,12 @@
             "april",
             "APRIL"
           ],
-          "hint": "(april)"
+          "hint": "(april)",
+          "tip": {
+            "en": "A month.",
+            "de": "Ein Monat."
+          },
+          "step": 0
         },
         {
           "sentence": "The factory changed a lot during the ___.",
@@ -101,7 +204,12 @@
             "industrial revolution",
             "Industrial revolution"
           ],
-          "hint": "(industrial revolution)"
+          "hint": "(industrial revolution)",
+          "tip": {
+            "en": "A named historical event – which words are part of the name?",
+            "de": "Ein benanntes historisches Ereignis – welche Wörter gehören zum Namen?"
+          },
+          "step": 2
         },
         {
           "sentence": "Most shops are closed at ___.",
@@ -112,7 +220,12 @@
             "easter",
             "EASTER"
           ],
-          "hint": "(easter)"
+          "hint": "(easter)",
+          "tip": {
+            "en": "A holiday.",
+            "de": "Ein Feiertag."
+          },
+          "step": 0
         },
         {
           "sentence": "Our ___ will present the results.",
@@ -123,7 +236,12 @@
             "ceo",
             "Ceo"
           ],
-          "hint": "(ceo)"
+          "hint": "(ceo)",
+          "tip": {
+            "en": "An acronym.",
+            "de": "Eine Abkürzung."
+          },
+          "step": 2
         },
         {
           "sentence": "I bought a new ___ yesterday.",
@@ -134,7 +252,12 @@
             "Iphone",
             "IPhone"
           ],
-          "hint": "(iphone)"
+          "hint": "(iphone)",
+          "tip": {
+            "en": "A brand keeps its own spelling.",
+            "de": "Eine Marke behält ihre eigene Schreibung."
+          },
+          "step": 2
         }
       ],
       "translate": [
@@ -142,7 +265,12 @@
           "de": "Ich spreche Englisch und Französisch.",
           "answer": [
             "I speak English and French."
-          ]
+          ],
+          "tip": {
+            "en": "Two languages.",
+            "de": "Zwei Sprachen."
+          },
+          "step": 1
         },
         {
           "de": "Am Montag fliege ich nach Japan.",
@@ -155,7 +283,12 @@
             "I fly to Japan on Monday.",
             "On Monday I will fly to Japan.",
             "I will fly to Japan on Monday."
-          ]
+          ],
+          "tip": {
+            "en": "A day and a country.",
+            "de": "Ein Tag und ein Land."
+          },
+          "step": 0
         },
         {
           "de": "Wir feiern Weihnachten mit der Familie.",
@@ -163,13 +296,23 @@
             "We celebrate Christmas with the family.",
             "We celebrate Christmas with our family.",
             "We celebrate Christmas with family."
-          ]
+          ],
+          "tip": {
+            "en": "A holiday.",
+            "de": "Ein Feiertag."
+          },
+          "step": 0
         },
         {
           "de": "Die EU ist ein wichtiger Markt.",
           "answer": [
             "The EU is an important market."
-          ]
+          ],
+          "tip": {
+            "en": "An acronym with the.",
+            "de": "Eine Abkürzung mit the."
+          },
+          "step": 2
         }
       ],
       "fixes": [
@@ -178,35 +321,65 @@
           "correct": [
             "We met on Monday in January."
           ],
-          "why": "days and months"
+          "why": "days and months",
+          "tip": {
+            "en": "A day and a month.",
+            "de": "Ein Tag und ein Monat."
+          },
+          "step": 0,
+          "whyDe": "Tage und Monate werden großgeschrieben"
         },
         {
           "wrong": "I speak english.",
           "correct": [
             "I speak English."
           ],
-          "why": "languages"
+          "why": "languages",
+          "tip": {
+            "en": "A language.",
+            "de": "Eine Sprache."
+          },
+          "step": 1,
+          "whyDe": "Sprachen werden großgeschrieben"
         },
         {
           "wrong": "Yesterday i think i lost my keys.",
           "correct": [
             "Yesterday I think I lost my keys."
           ],
-          "why": "pronoun I"
+          "why": "pronoun I",
+          "tip": {
+            "en": "The pronoun I.",
+            "de": "Das Pronomen I."
+          },
+          "step": 0,
+          "whyDe": "das Pronomen I ist immer groß"
         },
         {
           "wrong": "Many german companies invest in China.",
           "correct": [
             "Many German companies invest in China."
           ],
-          "why": "nationality adjectives"
+          "why": "nationality adjectives",
+          "tip": {
+            "en": "A nationality as an adjective.",
+            "de": "Eine Nationalität als Adjektiv."
+          },
+          "step": 1,
+          "whyDe": "Nationalitäten auch als Adjektiv groß"
         },
         {
           "wrong": "We visited the river thames.",
           "correct": [
             "We visited the River Thames."
           ],
-          "why": "named river"
+          "why": "named river",
+          "tip": {
+            "en": "The name of a river.",
+            "de": "Der Name eines Flusses."
+          },
+          "step": 2,
+          "whyDe": "benannte Flüsse: beide Wörter groß"
         }
       ]
     },
@@ -214,6 +387,89 @@
       "id": "normally-lowercase",
       "learnType": "rule",
       "name": "Normally lowercase",
+      "intro": {
+        "en": "German capitalizes every noun – English does not. Customer, company, manager, summer, euro: all lowercase unless they start a sentence.",
+        "de": "Im Deutschen ist jedes Nomen groß – im Englischen nicht. customer, company, manager, summer, euro: alle klein, außer am Satzanfang."
+      },
+      "build": {
+        "text": {
+          "en": "Common nouns, general job titles, subjects, seasons, directions and currency names are lowercase.",
+          "de": "Normale Nomen, allgemeine Berufe, Fächer, Jahreszeiten, Richtungen und Währungen werden kleingeschrieben."
+        },
+        "example": "The manager approved the budget."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Not like German",
+            "de": "Nicht wie im Deutschen"
+          },
+          "text": {
+            "en": "Ordinary nouns are lowercase: customers, company, project, team.",
+            "de": "Normale Nomen sind klein: customers, company, project, team."
+          },
+          "example": "Our customers like the new design."
+        },
+        {
+          "title": {
+            "en": "Seasons, money, directions",
+            "de": "Jahreszeiten, Geld, Richtungen"
+          },
+          "text": {
+            "en": "summer, winter, euros, dollars, drive north: lowercase. Currency codes like EUR stay capital.",
+            "de": "summer, winter, euros, dollars, drive north: klein. Währungscodes wie EUR bleiben groß."
+          },
+          "example": "We pay our suppliers in euros."
+        },
+        {
+          "title": {
+            "en": "Job titles in general",
+            "de": "Berufe allgemein"
+          },
+          "text": {
+            "en": "A job title as a description is lowercase: She is a manager.",
+            "de": "Ein Beruf als Beschreibung ist klein: She is a manager."
+          },
+          "example": "He works as an accountant."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Sales are always low in winter.",
+          "mark": [
+            "winter"
+          ],
+          "why": {
+            "en": "Seasons are lowercase.",
+            "de": "Jahreszeiten sind klein."
+          }
+        },
+        "wrong": {
+          "sentence": "We asked the Customers of our Company.",
+          "mark": [
+            "Customers",
+            "Company"
+          ],
+          "why": {
+            "en": "German habit: ordinary nouns are lowercase in English.",
+            "de": "Deutsche Gewohnheit: normale Nomen sind im Englischen klein."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Ordinary nouns -> lowercase",
+          "de": "Normale Nomen -> klein"
+        },
+        {
+          "en": "Seasons, currencies, directions -> lowercase",
+          "de": "Jahreszeiten, Währungen, Richtungen -> klein"
+        },
+        {
+          "en": "General job titles -> lowercase",
+          "de": "Allgemeine Berufsbezeichnungen -> klein"
+        }
+      ],
       "use": "Common nouns - general words - are lowercase in English, even where German capitalizes every noun or a form writes words in capitals.",
       "form": "lowercase: general job titles (manager, professor), general subjects (economics, accounting), seasons (summer, winter), general geographical terms (river, mountain, city), directions (drive north), currency names (euros, dollars - but EUR, USD), semesters (winter semester), general references to departments (our marketing team), common nouns such as customers, company, project group, leadership, the curriculum, the internet economy.",
       "strict": true,
@@ -250,7 +506,12 @@
             "Customers",
             "CUSTOMERS"
           ],
-          "hint": "(Kunden)"
+          "hint": "(Kunden)",
+          "tip": {
+            "en": "An ordinary noun – is it a name?",
+            "de": "Ein normales Nomen – ist es ein Name?"
+          },
+          "step": 0
         },
         {
           "sentence": "We hope to launch the app this ___.",
@@ -261,7 +522,12 @@
             "Spring",
             "SPRING"
           ],
-          "hint": "(Frühling)"
+          "hint": "(Frühling)",
+          "tip": {
+            "en": "A season.",
+            "de": "Eine Jahreszeit."
+          },
+          "step": 1
         },
         {
           "sentence": "The project cost five million ___.",
@@ -272,7 +538,12 @@
             "Euros",
             "EUROS"
           ],
-          "hint": "(Euro)"
+          "hint": "(Euro)",
+          "tip": {
+            "en": "A currency name, not a code.",
+            "de": "Ein Währungsname, kein Code."
+          },
+          "step": 1
         },
         {
           "sentence": "Drive ___ for ten kilometres.",
@@ -283,7 +554,12 @@
             "South",
             "SOUTH"
           ],
-          "hint": "(Süden - a direction)"
+          "hint": "(Süden - a direction)",
+          "tip": {
+            "en": "A direction, not a region.",
+            "de": "Eine Richtung, keine Region."
+          },
+          "step": 1
         },
         {
           "sentence": "The course starts in the winter ___.",
@@ -294,7 +570,12 @@
             "Semester",
             "SEMESTER"
           ],
-          "hint": "(Semester)"
+          "hint": "(Semester)",
+          "tip": {
+            "en": "An ordinary noun.",
+            "de": "Ein normales Nomen."
+          },
+          "step": 0
         },
         {
           "sentence": "She is a ___ at a bank.",
@@ -305,7 +586,12 @@
             "Manager",
             "MANAGER"
           ],
-          "hint": "(general job title)"
+          "hint": "(general job title)",
+          "tip": {
+            "en": "A job title as a description.",
+            "de": "Ein Beruf als Beschreibung."
+          },
+          "step": 2
         },
         {
           "sentence": "Our team is working on a new e-learning ___.",
@@ -316,7 +602,12 @@
             "Initiative",
             "INITIATIVE"
           ],
-          "hint": "(Initiative)"
+          "hint": "(Initiative)",
+          "tip": {
+            "en": "An ordinary noun.",
+            "de": "Ein normales Nomen."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -327,7 +618,12 @@
             "The manager phoned.",
             "The manager rang.",
             "The manager has called."
-          ]
+          ],
+          "tip": {
+            "en": "A job title without a name.",
+            "de": "Ein Beruf ohne Namen."
+          },
+          "step": 2
         },
         {
           "de": "Im Sommer machen wir Urlaub.",
@@ -339,7 +635,12 @@
             "In summer we go on vacation.",
             "We go on vacation in summer.",
             "We go on vacation in the summer."
-          ]
+          ],
+          "tip": {
+            "en": "A season.",
+            "de": "Eine Jahreszeit."
+          },
+          "step": 1
         },
         {
           "de": "Das kostet hundert Dollar.",
@@ -351,7 +652,12 @@
             "This costs a hundred dollars.",
             "That costs 100 dollars.",
             "It costs 100 dollars."
-          ]
+          ],
+          "tip": {
+            "en": "A currency name.",
+            "de": "Ein Währungsname."
+          },
+          "step": 1
         },
         {
           "de": "Unsere Kunden sind zufrieden.",
@@ -360,7 +666,12 @@
             "Our customers are happy.",
             "Our clients are satisfied.",
             "Our clients are happy."
-          ]
+          ],
+          "tip": {
+            "en": "Ordinary nouns.",
+            "de": "Normale Nomen."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -369,28 +680,52 @@
           "correct": [
             "We always travel in the summer."
           ],
-          "why": "seasons are lowercase"
+          "why": "seasons are lowercase",
+          "tip": {
+            "en": "A season.",
+            "de": "Eine Jahreszeit."
+          },
+          "step": 1,
+          "whyDe": "Jahreszeiten werden kleingeschrieben"
         },
         {
           "wrong": "The Manager said the numbers were good.",
           "correct": [
             "The manager said the numbers were good."
           ],
-          "why": "general job title"
+          "why": "general job title",
+          "tip": {
+            "en": "A job title without a name.",
+            "de": "Ein Beruf ohne Namen."
+          },
+          "step": 2,
+          "whyDe": "allgemeine Berufsbezeichnung -> klein"
         },
         {
           "wrong": "We asked the Customers of our Company.",
           "correct": [
             "We asked the customers of our company."
           ],
-          "why": "common nouns are lowercase (German habit)"
+          "why": "common nouns are lowercase (German habit)",
+          "tip": {
+            "en": "Ordinary nouns – German habit?",
+            "de": "Normale Nomen – deutsche Gewohnheit?"
+          },
+          "step": 0,
+          "whyDe": "normale Nomen sind klein (nicht wie im Deutschen)"
         },
         {
           "wrong": "It costs ten Dollars.",
           "correct": [
             "It costs ten dollars."
           ],
-          "why": "currency names are lowercase"
+          "why": "currency names are lowercase",
+          "tip": {
+            "en": "A currency name.",
+            "de": "Ein Währungsname."
+          },
+          "step": 1,
+          "whyDe": "Währungsnamen werden kleingeschrieben"
         }
       ]
     },
@@ -398,6 +733,88 @@
       "id": "job-titles-and-family-words",
       "learnType": "compare",
       "name": "Professor Lee or the professor?",
+      "intro": {
+        "en": "Professor Lee, but the professor. A title is capitalized directly before a name or when you speak to someone. Without a name it is just a job – lowercase.",
+        "de": "Professor Lee, aber the professor. Ein Titel ist groß direkt vor einem Namen oder in der Anrede. Ohne Namen ist er nur ein Beruf – klein."
+      },
+      "build": {
+        "text": {
+          "en": "Title + name or direct address -> capital. a / the / my + title or family word -> lowercase. Family word used as a name -> capital.",
+          "de": "Titel + Name oder Anrede -> groß. a / the / my + Titel oder Familienwort -> klein. Familienwort als Name -> groß."
+        },
+        "example": "Professor Lee will open the conference."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Before a name",
+            "de": "Vor einem Namen"
+          },
+          "text": {
+            "en": "Directly before a name, a title is part of the name: Dr Meyer, Professor Lee. In direct address too: Thank you, Doctor.",
+            "de": "Direkt vor einem Namen gehört der Titel zum Namen: Dr Meyer, Professor Lee. Auch in der Anrede: Thank you, Doctor."
+          },
+          "example": "Chief Executive Laura Berg opened the meeting."
+        },
+        {
+          "title": {
+            "en": "Without a name",
+            "de": "Ohne Namen"
+          },
+          "text": {
+            "en": "With a, the, our or after the name it is a job description: lowercase.",
+            "de": "Mit a, the, our oder nach dem Namen ist es eine Berufsbeschreibung: klein."
+          },
+          "example": "Ana Ruiz, a professor of law, spoke first."
+        },
+        {
+          "title": {
+            "en": "Family words",
+            "de": "Familienwörter"
+          },
+          "text": {
+            "en": "Used like a name -> capital: I called Mum. With my, your, our -> lowercase: my mother.",
+            "de": "Wie ein Name benutzt -> groß: I called Mum. Mit my, your, our -> klein: my mother."
+          },
+          "example": "My uncle is a teacher."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "The professor gave a great lecture.",
+          "mark": [
+            "professor"
+          ],
+          "why": {
+            "en": "No name -> lowercase.",
+            "de": "Kein Name -> klein."
+          }
+        },
+        "wrong": {
+          "sentence": "The meeting was led by professor Weber.",
+          "mark": [
+            "professor"
+          ],
+          "why": {
+            "en": "A title directly before a name is part of the name.",
+            "de": "Ein Titel direkt vor dem Namen gehört zum Namen."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Title directly before a name or in address -> capital",
+          "de": "Titel direkt vor einem Namen oder in der Anrede -> groß"
+        },
+        {
+          "en": "a / the / our + title -> lowercase",
+          "de": "a / the / our + Titel -> klein"
+        },
+        {
+          "en": "Mum (as a name) – but my mum",
+          "de": "Mum (als Name) – aber my mum"
+        }
+      ],
       "use": "A title directly before a name, or used to address someone, is capitalized. A title after a name, without a name or as a job description is lowercase. Family words are capitalized only when used as a name.",
       "form": "Professor Lee, Dr Meyer, Senior Vice President Maria Costa, Good morning, Professor. / Ana Ruiz, a professor of law; the logistics manager; our current chief financial officer. / I called Mum. / My mother is very kind.",
       "strict": true,
@@ -446,7 +863,12 @@
             "dr",
             "DR"
           ],
-          "hint": "(dr)"
+          "hint": "(dr)",
+          "tip": {
+            "en": "Is there a name right after it?",
+            "de": "Folgt direkt ein Name?"
+          },
+          "step": 0
         },
         {
           "sentence": "Jan Novak, a ___ of economics, wrote the study.",
@@ -457,7 +879,12 @@
             "Professor",
             "PROFESSOR"
           ],
-          "hint": "(professor)"
+          "hint": "(professor)",
+          "tip": {
+            "en": "The title comes after the name, with a.",
+            "de": "Der Titel steht nach dem Namen, mit a."
+          },
+          "step": 1
         },
         {
           "sentence": "Please send the invoice to the logistics ___.",
@@ -468,7 +895,12 @@
             "Manager",
             "MANAGER"
           ],
-          "hint": "(manager)"
+          "hint": "(manager)",
+          "tip": {
+            "en": "the + title, no name.",
+            "de": "the + Titel, kein Name."
+          },
+          "step": 1
         },
         {
           "sentence": "Good afternoon, ___. Please take a seat.",
@@ -479,7 +911,12 @@
             "professor",
             "PROFESSOR"
           ],
-          "hint": "(professor - direct address)"
+          "hint": "(professor - direct address)",
+          "tip": {
+            "en": "You are speaking to the person.",
+            "de": "Du sprichst die Person direkt an."
+          },
+          "step": 0
         },
         {
           "sentence": "I'll ask ___ if she can pick us up.",
@@ -490,7 +927,12 @@
             "mum",
             "MUM"
           ],
-          "hint": "(mum - used as a name)"
+          "hint": "(mum - used as a name)",
+          "tip": {
+            "en": "Is the family word used like a name here?",
+            "de": "Wird das Familienwort hier wie ein Name benutzt?"
+          },
+          "step": 2
         },
         {
           "sentence": "My ___ is a nurse.",
@@ -501,7 +943,12 @@
             "Mother",
             "MOTHER"
           ],
-          "hint": "(mother)"
+          "hint": "(mother)",
+          "tip": {
+            "en": "my + family word.",
+            "de": "my + Familienwort."
+          },
+          "step": 2
         },
         {
           "sentence": "Yesterday Senior Vice ___ Tom Hale visited our plant.",
@@ -512,7 +959,12 @@
             "president",
             "PRESIDENT"
           ],
-          "hint": "(president - title before a name)"
+          "hint": "(president - title before a name)",
+          "tip": {
+            "en": "Is there a name right after the title?",
+            "de": "Folgt direkt nach dem Titel ein Name?"
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -521,7 +973,12 @@
           "answer": [
             "Professor Klein is ill.",
             "Professor Klein is sick."
-          ]
+          ],
+          "tip": {
+            "en": "A title directly before a name.",
+            "de": "Ein Titel direkt vor einem Namen."
+          },
+          "step": 0
         },
         {
           "de": "Unsere Finanzchefin ist im Urlaub.",
@@ -531,20 +988,35 @@
             "Our CFO is on holiday.",
             "Our CFO is on vacation.",
             "Our finance director is on holiday."
-          ]
+          ],
+          "tip": {
+            "en": "our + job title.",
+            "de": "our + Berufsbezeichnung."
+          },
+          "step": 1
         },
         {
           "de": "Mein Onkel ist Lehrer.",
           "answer": [
             "My uncle is a teacher."
-          ]
+          ],
+          "tip": {
+            "en": "my + family word, a + job.",
+            "de": "my + Familienwort, a + Beruf."
+          },
+          "step": 2
         },
         {
           "de": "Danke, Herr Doktor.",
           "answer": [
             "Thank you, Doctor.",
             "Thanks, Doctor."
-          ]
+          ],
+          "tip": {
+            "en": "Direct address.",
+            "de": "Direkte Anrede."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -553,21 +1025,39 @@
           "correct": [
             "We hired a new accountant."
           ],
-          "why": "general job title"
+          "why": "general job title",
+          "tip": {
+            "en": "a + job title.",
+            "de": "a + Berufsbezeichnung."
+          },
+          "step": 1,
+          "whyDe": "a + Beruf ohne Namen -> klein"
         },
         {
           "wrong": "The meeting was led by professor Weber.",
           "correct": [
             "The meeting was led by Professor Weber."
           ],
-          "why": "title directly before a name"
+          "why": "title directly before a name",
+          "tip": {
+            "en": "A title directly before a name.",
+            "de": "Ein Titel direkt vor einem Namen."
+          },
+          "step": 0,
+          "whyDe": "Titel direkt vor dem Namen -> groß"
         },
         {
           "wrong": "My Mother called me yesterday.",
           "correct": [
             "My mother called me yesterday."
           ],
-          "why": "my + family word -> lowercase"
+          "why": "my + family word -> lowercase",
+          "tip": {
+            "en": "my + family word.",
+            "de": "my + Familienwort."
+          },
+          "step": 2,
+          "whyDe": "my + Familienwort -> klein"
         }
       ],
       "choices": [
@@ -581,6 +1071,15 @@
           "why": "no name -> lowercase",
           "reasons": [
             "title before a name -> capital"
+          ],
+          "tip": {
+            "en": "Is there a name?",
+            "de": "Gibt es einen Namen?"
+          },
+          "step": 1,
+          "whyDe": "kein Name -> klein",
+          "reasonsDe": [
+            "Titel vor einem Namen -> groß"
           ]
         },
         {
@@ -593,6 +1092,15 @@
           "why": "title directly before a name -> capital",
           "reasons": [
             "no name -> lowercase"
+          ],
+          "tip": {
+            "en": "Is there a name right after it?",
+            "de": "Folgt direkt ein Name?"
+          },
+          "step": 0,
+          "whyDe": "Titel direkt vor einem Namen -> groß",
+          "reasonsDe": [
+            "kein Name -> klein"
           ]
         },
         {
@@ -605,6 +1113,15 @@
           "why": "my + family word -> lowercase",
           "reasons": [
             "family word used as a name -> capital"
+          ],
+          "tip": {
+            "en": "Is it used like a name?",
+            "de": "Wird es wie ein Name benutzt?"
+          },
+          "step": 2,
+          "whyDe": "my + Familienwort -> klein",
+          "reasonsDe": [
+            "Familienwort als Name -> groß"
           ]
         }
       ]
@@ -613,6 +1130,77 @@
       "id": "subjects-courses-departments",
       "learnType": "compare",
       "name": "Subjects, courses and departments",
+      "intro": {
+        "en": "I study economics – but I passed Advanced Statistics. A general subject or team is lowercase. The official name of one course, degree or institution is capitalized.",
+        "de": "I study economics – aber I passed Advanced Statistics. Ein allgemeines Fach oder Team ist klein. Der offizielle Name eines Kurses, Abschlusses oder einer Institution ist groß."
+      },
+      "build": {
+        "text": {
+          "en": "General subject / field / team -> lowercase. Official title of a course, degree, department, institution -> capitals. Languages -> always capital.",
+          "de": "Allgemeines Fach / Gebiet / Team -> klein. Offizieller Titel eines Kurses, Abschlusses, einer Abteilung, Institution -> groß. Sprachen -> immer groß."
+        },
+        "example": "I study economics at the University of Bonn."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "General subjects",
+            "de": "Allgemeine Fächer"
+          },
+          "text": {
+            "en": "economics, accounting, marketing, our sales team: lowercase.",
+            "de": "economics, accounting, marketing, our sales team: klein."
+          },
+          "example": "I work in project management."
+        },
+        {
+          "title": {
+            "en": "Official names",
+            "de": "Offizielle Namen"
+          },
+          "text": {
+            "en": "One specific course, degree or institution: capitals. Languages are always capitalized.",
+            "de": "Ein bestimmter Kurs, Abschluss oder eine Institution: groß. Sprachen immer groß."
+          },
+          "example": "She has a Master of Science in Finance."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I study economics.",
+          "mark": [
+            "economics"
+          ],
+          "why": {
+            "en": "A general subject -> lowercase.",
+            "de": "Allgemeines Fach -> klein."
+          }
+        },
+        "wrong": {
+          "sentence": "Our Accounting Team is very small.",
+          "mark": [
+            "Accounting Team"
+          ],
+          "why": {
+            "en": "A general reference to a team, not an official name.",
+            "de": "Allgemein von einem Team gesprochen, kein offizieller Name."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "General subject or team -> lowercase",
+          "de": "Allgemeines Fach oder Team -> klein"
+        },
+        {
+          "en": "Official course, degree, institution -> capitals",
+          "de": "Offizieller Kurs, Abschluss, Institution -> groß"
+        },
+        {
+          "en": "Languages -> always capital",
+          "de": "Sprachen -> immer groß"
+        }
+      ],
       "use": "General subjects, fields and departments are lowercase. Official names of courses, degrees, departments and institutions are capitalized. Languages are always capitalized.",
       "form": "lowercase: economics, accounting, microeconomics, project management, the human resources department, our marketing team, a human resources specialist, business education. capital: Advanced Statistics (official course title), Bachelor of Business Administration, the Human Resources Department (full official name), the University of Freiburg, the European Central Bank, English, Spanish.",
       "strict": true,
@@ -657,7 +1245,12 @@
             "Marketing",
             "MARKETING"
           ],
-          "hint": "(marketing - general subject)"
+          "hint": "(marketing - general subject)",
+          "tip": {
+            "en": "A general subject or an official course title?",
+            "de": "Allgemeines Fach oder offizieller Kurstitel?"
+          },
+          "step": 0
         },
         {
           "sentence": "She teaches ___ at a language school.",
@@ -668,7 +1261,12 @@
             "german",
             "GERMAN"
           ],
-          "hint": "(german)"
+          "hint": "(german)",
+          "tip": {
+            "en": "A language.",
+            "de": "Eine Sprache."
+          },
+          "step": 1
         },
         {
           "sentence": "I'm a human resources ___.",
@@ -679,7 +1277,12 @@
             "Specialist",
             "SPECIALIST"
           ],
-          "hint": "(specialist)"
+          "hint": "(specialist)",
+          "tip": {
+            "en": "A general job description.",
+            "de": "Eine allgemeine Berufsbezeichnung."
+          },
+          "step": 0
         },
         {
           "sentence": "He is studying at the University of ___.",
@@ -690,7 +1293,12 @@
             "mannheim",
             "MANNHEIM"
           ],
-          "hint": "(mannheim)"
+          "hint": "(mannheim)",
+          "tip": {
+            "en": "Part of the official name of a university.",
+            "de": "Teil des offiziellen Namens einer Uni."
+          },
+          "step": 1
         },
         {
           "sentence": "We all had to take ___ in our first year.",
@@ -701,7 +1309,12 @@
             "Microeconomics",
             "MICROECONOMICS"
           ],
-          "hint": "(microeconomics - general subject)"
+          "hint": "(microeconomics - general subject)",
+          "tip": {
+            "en": "A general subject or an official course title?",
+            "de": "Allgemeines Fach oder offizieller Kurstitel?"
+          },
+          "step": 0
         },
         {
           "sentence": "The course ___ Strategy starts in October.",
@@ -712,7 +1325,12 @@
             "corporate",
             "CORPORATE"
           ],
-          "hint": "(corporate - official course title)"
+          "hint": "(corporate - official course title)",
+          "tip": {
+            "en": "The course + its title.",
+            "de": "The course + sein Titel."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -724,13 +1342,23 @@
             "I'm studying business administration.",
             "I study business.",
             "I'm studying business."
-          ]
+          ],
+          "tip": {
+            "en": "A general subject.",
+            "de": "Ein allgemeines Fach."
+          },
+          "step": 0
         },
         {
           "de": "Sie spricht Spanisch.",
           "answer": [
             "She speaks Spanish."
-          ]
+          ],
+          "tip": {
+            "en": "A language.",
+            "de": "Eine Sprache."
+          },
+          "step": 1
         },
         {
           "de": "Er arbeitet in der Buchhaltung.",
@@ -738,14 +1366,24 @@
             "He works in accounting.",
             "He works in the accounting department.",
             "He works in accounts."
-          ]
+          ],
+          "tip": {
+            "en": "A general field.",
+            "de": "Ein allgemeines Gebiet."
+          },
+          "step": 0
         },
         {
           "de": "Ich habe an der Universität Köln studiert.",
           "answer": [
             "I studied at the University of Cologne.",
             "I have studied at the University of Cologne."
-          ]
+          ],
+          "tip": {
+            "en": "The official name of a university.",
+            "de": "Der offizielle Name einer Uni."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -754,21 +1392,39 @@
           "correct": [
             "I study economics."
           ],
-          "why": "general subject -> lowercase"
+          "why": "general subject -> lowercase",
+          "tip": {
+            "en": "A general subject.",
+            "de": "Ein allgemeines Fach."
+          },
+          "step": 0,
+          "whyDe": "allgemeines Fach -> klein"
         },
         {
           "wrong": "Our Accounting Team is very small.",
           "correct": [
             "Our accounting team is very small."
           ],
-          "why": "general reference to a department"
+          "why": "general reference to a department",
+          "tip": {
+            "en": "our + team.",
+            "de": "our + Team."
+          },
+          "step": 0,
+          "whyDe": "allgemein von einer Abteilung gesprochen -> klein"
         },
         {
           "wrong": "She speaks fluent spanish.",
           "correct": [
             "She speaks fluent Spanish."
           ],
-          "why": "languages are capitalized"
+          "why": "languages are capitalized",
+          "tip": {
+            "en": "A language.",
+            "de": "Eine Sprache."
+          },
+          "step": 1,
+          "whyDe": "Sprachen werden großgeschrieben"
         }
       ],
       "choices": [
@@ -782,6 +1438,15 @@
           "why": "general subject -> lowercase",
           "reasons": [
             "official course name -> capitals"
+          ],
+          "tip": {
+            "en": "General or official?",
+            "de": "Allgemein oder offiziell?"
+          },
+          "step": 0,
+          "whyDe": "allgemeines Fach -> klein",
+          "reasonsDe": [
+            "offizieller Kursname -> groß"
           ]
         },
         {
@@ -794,6 +1459,15 @@
           "why": "general reference to a team -> lowercase",
           "reasons": [
             "full official name -> capitals"
+          ],
+          "tip": {
+            "en": "our + team.",
+            "de": "our + Team."
+          },
+          "step": 0,
+          "whyDe": "allgemein von einem Team gesprochen -> klein",
+          "reasonsDe": [
+            "voller offizieller Name -> groß"
           ]
         }
       ]
@@ -802,6 +1476,77 @@
       "id": "directions-and-regions",
       "learnType": "compare",
       "name": "north or North? Directions and regions",
+      "intro": {
+        "en": "Drive north – but the Middle East. A direction or a description of part of an area is lowercase. The established name of a region is capitalized.",
+        "de": "Drive north – aber the Middle East. Eine Richtung oder die Beschreibung eines Teils eines Gebiets ist klein. Der feste Name einer Region ist groß."
+      },
+      "build": {
+        "text": {
+          "en": "Direction / part of an area -> lowercase (drive north, western Germany). Established region name -> capitals (the Middle East, Western Europe).",
+          "de": "Richtung / Teil eines Gebiets -> klein (drive north, western Germany). Fester Regionsname -> groß (the Middle East, Western Europe)."
+        },
+        "example": "We export to Western Europe."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Directions and descriptions",
+            "de": "Richtungen und Beschreibungen"
+          },
+          "text": {
+            "en": "Compass directions and words like northern, western that describe a part: lowercase.",
+            "de": "Himmelsrichtungen und Wörter wie northern, western, die einen Teil beschreiben: klein."
+          },
+          "example": "Our plant is in western Germany."
+        },
+        {
+          "title": {
+            "en": "Region names",
+            "de": "Regionsnamen"
+          },
+          "text": {
+            "en": "Established names: the Middle East, North Africa, Latin America, the North of England. Not sure? Check a dictionary.",
+            "de": "Feste Namen: the Middle East, North Africa, Latin America, the North of England. Unsicher? Wörterbuch."
+          },
+          "example": "Our partners are based in Latin America."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "We drove north for two hours.",
+          "mark": [
+            "north"
+          ],
+          "why": {
+            "en": "A direction -> lowercase.",
+            "de": "Eine Richtung -> klein."
+          }
+        },
+        "wrong": {
+          "sentence": "Our clients are in the middle east.",
+          "mark": [
+            "middle east"
+          ],
+          "why": {
+            "en": "An established region name needs capitals.",
+            "de": "Ein fester Regionsname braucht Großbuchstaben."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Directions -> lowercase",
+          "de": "Richtungen -> klein"
+        },
+        {
+          "en": "northern / western + country = a part -> lowercase",
+          "de": "northern / western + Land = ein Teil -> klein"
+        },
+        {
+          "en": "Established region names -> capitals",
+          "de": "Feste Regionsnamen -> groß"
+        }
+      ],
       "use": "A compass direction or a description of part of an area is lowercase. An established region name is capitalized.",
       "form": "lowercase: drive north, the office faces west, northern Africa (the northern part), western Germany. capital: the North of England, the Middle East, North Africa, Western Europe, Latin America, Sub-Saharan Africa, Western values (the West as a cultural / political idea).",
       "strict": true,
@@ -847,7 +1592,12 @@
             "East",
             "EAST"
           ],
-          "hint": "(osten - direction)"
+          "hint": "(osten - direction)",
+          "tip": {
+            "en": "A direction.",
+            "de": "Eine Richtung."
+          },
+          "step": 0
         },
         {
           "sentence": "Oil prices depend on the situation in the Middle ___.",
@@ -858,7 +1608,12 @@
             "east",
             "EAST"
           ],
-          "hint": "(region name)"
+          "hint": "(region name)",
+          "tip": {
+            "en": "Part of an established region name.",
+            "de": "Teil eines festen Regionsnamens."
+          },
+          "step": 1
         },
         {
           "sentence": "We have two plants in ___ Italy.",
@@ -869,7 +1624,12 @@
             "Northern",
             "NORTHERN"
           ],
-          "hint": "(the northern part)"
+          "hint": "(the northern part)",
+          "tip": {
+            "en": "Describes a part of a country.",
+            "de": "Beschreibt einen Teil eines Landes."
+          },
+          "step": 0
         },
         {
           "sentence": "Many start-ups in Sub-Saharan ___ use mobile banking.",
@@ -880,7 +1640,12 @@
             "africa",
             "AFRICA"
           ],
-          "hint": "(africa)"
+          "hint": "(africa)",
+          "tip": {
+            "en": "A continent.",
+            "de": "Ein Kontinent."
+          },
+          "step": 1
         },
         {
           "sentence": "___ Europe is our biggest market.",
@@ -891,7 +1656,12 @@
             "western",
             "WESTERN"
           ],
-          "hint": "(political region)"
+          "hint": "(political region)",
+          "tip": {
+            "en": "An established political region.",
+            "de": "Eine feste politische Region."
+          },
+          "step": 1
         },
         {
           "sentence": "Turn ___ at the next junction.",
@@ -902,7 +1672,12 @@
             "Left",
             "LEFT"
           ],
-          "hint": "(direction)"
+          "hint": "(direction)",
+          "tip": {
+            "en": "A direction.",
+            "de": "Eine Richtung."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -914,7 +1689,12 @@
             "We drive south.",
             "We are going south.",
             "We're going south."
-          ]
+          ],
+          "tip": {
+            "en": "A direction.",
+            "de": "Eine Richtung."
+          },
+          "step": 0
         },
         {
           "de": "Sie lebt in Nordengland.",
@@ -922,19 +1702,34 @@
             "She lives in the North of England.",
             "She lives in northern England.",
             "She lives in the north of England."
-          ]
+          ],
+          "tip": {
+            "en": "A region name: the North of ...",
+            "de": "Ein Regionsname: the North of ..."
+          },
+          "step": 1
         },
         {
           "de": "Der Nahe Osten ist ein wichtiger Markt.",
           "answer": [
             "The Middle East is an important market."
-          ]
+          ],
+          "tip": {
+            "en": "An established region name.",
+            "de": "Ein fester Regionsname."
+          },
+          "step": 1
         },
         {
           "de": "Wir verkaufen viel in Lateinamerika.",
           "answer": [
             "We sell a lot in Latin America."
-          ]
+          ],
+          "tip": {
+            "en": "An established region name.",
+            "de": "Ein fester Regionsname."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -943,21 +1738,39 @@
           "correct": [
             "We drove north after the meeting."
           ],
-          "why": "direction -> lowercase"
+          "why": "direction -> lowercase",
+          "tip": {
+            "en": "A direction after drove.",
+            "de": "Eine Richtung nach drove."
+          },
+          "step": 0,
+          "whyDe": "Richtung -> klein"
         },
         {
           "wrong": "Our clients are in the middle east.",
           "correct": [
             "Our clients are in the Middle East."
           ],
-          "why": "region name -> capitals"
+          "why": "region name -> capitals",
+          "tip": {
+            "en": "An established region name.",
+            "de": "Ein fester Regionsname."
+          },
+          "step": 1,
+          "whyDe": "fester Regionsname -> groß"
         },
         {
           "wrong": "We opened a shop in Western Germany.",
           "correct": [
             "We opened a shop in western Germany."
           ],
-          "why": "description of a part -> lowercase"
+          "why": "description of a part -> lowercase",
+          "tip": {
+            "en": "A part of a country.",
+            "de": "Ein Teil eines Landes."
+          },
+          "step": 0,
+          "whyDe": "Beschreibung eines Teils -> klein"
         }
       ],
       "choices": [
@@ -971,6 +1784,15 @@
           "why": "description of a part -> lowercase; Africa is a name",
           "reasons": [
             "region name -> capitals"
+          ],
+          "tip": {
+            "en": "Description or name?",
+            "de": "Beschreibung oder Name?"
+          },
+          "step": 0,
+          "whyDe": "Beschreibung eines Teils -> klein; Africa ist ein Name",
+          "reasonsDe": [
+            "Regionsname -> groß"
           ]
         },
         {
@@ -983,6 +1805,15 @@
           "why": "established region name -> capitals",
           "reasons": [
             "direction -> lowercase"
+          ],
+          "tip": {
+            "en": "Description or name?",
+            "de": "Beschreibung oder Name?"
+          },
+          "step": 1,
+          "whyDe": "fester Regionsname -> groß",
+          "reasonsDe": [
+            "Richtung -> klein"
           ]
         }
       ]
@@ -991,6 +1822,88 @@
       "id": "titles-headings-colons",
       "learnType": "rule",
       "name": "Titles, headings, colons and dates",
+      "intro": {
+        "en": "Titles of books and courses use Title Case: big words get capitals, small words like of, and, in stay lowercase. After a colon (British English), the text continues in lowercase.",
+        "de": "Titel von Büchern und Kursen in Title Case: wichtige Wörter groß, kleine wie of, and, in klein. Nach einem Doppelpunkt (britisches Englisch) geht es klein weiter."
+      },
+      "build": {
+        "text": {
+          "en": "Title Case: nouns, verbs, adjectives, adverbs, pronouns capital; a, an, the, and, but, or, in, on, of, to lowercase (unless first or last). After a colon: lowercase.",
+          "de": "Title Case: Nomen, Verben, Adjektive, Adverbien, Pronomen groß; a, an, the, and, but, or, in, on, of, to klein (außer am Anfang oder Ende). Nach Doppelpunkt: klein."
+        },
+        "example": "The Art of Business Management"
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Title Case",
+            "de": "Title Case"
+          },
+          "text": {
+            "en": "Important words capital, short function words lowercase – except the first and last word.",
+            "de": "Wichtige Wörter groß, kurze Funktionswörter klein – außer das erste und letzte Wort."
+          },
+          "example": "Have you read The Psychology of Money?"
+        },
+        {
+          "title": {
+            "en": "After a colon",
+            "de": "Nach dem Doppelpunkt"
+          },
+          "text": {
+            "en": "A list or a sentence after a colon starts lowercase (BrE, course test) – unless it is a name.",
+            "de": "Eine Liste oder ein Satz nach Doppelpunkt beginnt klein (BrE, Kurstest) – außer es ist ein Name."
+          },
+          "example": "There was one problem: the deadline was too short."
+        },
+        {
+          "title": {
+            "en": "Dates",
+            "de": "Daten"
+          },
+          "text": {
+            "en": "Weekdays and months are capitalized: Monday, 17 September 2026 (BrE).",
+            "de": "Wochentage und Monate groß: Monday, 17 September 2026 (BrE)."
+          },
+          "example": "The deadline is Friday, 30 June."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "We need three things: time, money and patience.",
+          "mark": [
+            "time"
+          ],
+          "why": {
+            "en": "A list after a colon -> lowercase.",
+            "de": "Liste nach Doppelpunkt -> klein."
+          }
+        },
+        "wrong": {
+          "sentence": "I'm reading The Art Of Business Management.",
+          "mark": [
+            "Of"
+          ],
+          "why": {
+            "en": "Short prepositions stay lowercase in Title Case.",
+            "de": "Kurze Präpositionen bleiben im Title Case klein."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Title Case: small function words lowercase",
+          "de": "Title Case: kleine Funktionswörter klein"
+        },
+        {
+          "en": "After a colon (BrE): lowercase",
+          "de": "Nach Doppelpunkt (BrE): klein"
+        },
+        {
+          "en": "Weekdays and months: capital",
+          "de": "Wochentage und Monate: groß"
+        }
+      ],
       "use": "Titles of publications and courses use Title Case. Headings use Title Case or sentence case - consistently. After a colon, a full sentence starts lowercase in BrE (often a capital in AmE); a list after a colon is lowercase.",
       "form": "Title Case: capitalize nouns, verbs, adjectives, adverbs and pronouns; a, an, the, and, but, or, in, on, of, to stay lowercase unless first or last: The Art of Business Management. Colon: BrE There was one problem: the budget was too small. AmE ...: The budget was too small. Dates: Monday, 17 September 2026 (BrE) / Monday, September 17, 2026 (AmE).",
       "strict": true,
@@ -1023,7 +1936,12 @@
             "In",
             "IN"
           ],
-          "hint": "(Title Case - short preposition)"
+          "hint": "(Title Case - short preposition)",
+          "tip": {
+            "en": "A short preposition in a title.",
+            "de": "Eine kurze Präposition im Titel."
+          },
+          "step": 0
         },
         {
           "sentence": "Our reading list starts with \"The Future ___ Work\".",
@@ -1034,7 +1952,12 @@
             "Of",
             "OF"
           ],
-          "hint": "(Title Case - short preposition)"
+          "hint": "(Title Case - short preposition)",
+          "tip": {
+            "en": "A short preposition in a title.",
+            "de": "Eine kurze Präposition im Titel."
+          },
+          "step": 0
         },
         {
           "sentence": "The course is called \"Culture ___ Leadership\".",
@@ -1045,7 +1968,12 @@
             "And",
             "AND"
           ],
-          "hint": "(Title Case - conjunction)"
+          "hint": "(Title Case - conjunction)",
+          "tip": {
+            "en": "A short conjunction in a title.",
+            "de": "Eine kurze Konjunktion im Titel."
+          },
+          "step": 0
         },
         {
           "sentence": "We had one goal: ___ wanted to win the contract.",
@@ -1056,7 +1984,12 @@
             "We",
             "WE"
           ],
-          "hint": "(BrE, for the course test)"
+          "hint": "(BrE, for the course test)",
+          "tip": {
+            "en": "A sentence after a colon (BrE).",
+            "de": "Ein Satz nach Doppelpunkt (BrE)."
+          },
+          "step": 1
         },
         {
           "sentence": "Please bring the following: ___ passport, a pen and your laptop.",
@@ -1067,7 +2000,12 @@
             "Your",
             "YOUR"
           ],
-          "hint": "(list after a colon)"
+          "hint": "(list after a colon)",
+          "tip": {
+            "en": "A list after a colon.",
+            "de": "Eine Liste nach Doppelpunkt."
+          },
+          "step": 1
         },
         {
           "sentence": "The deadline is ___, 30 June.",
@@ -1078,7 +2016,12 @@
             "friday",
             "FRIDAY"
           ],
-          "hint": "(friday)"
+          "hint": "(friday)",
+          "tip": {
+            "en": "A day of the week in a date.",
+            "de": "Ein Wochentag in einem Datum."
+          },
+          "step": 2
         }
       ],
       "translate": [
@@ -1090,13 +2033,23 @@
             "The trade fair starts on Tuesday, May 4.",
             "The trade fair begins on Tuesday, May 4.",
             "The fair starts on Tuesday, 4 May."
-          ]
+          ],
+          "tip": {
+            "en": "Day and month in a date.",
+            "de": "Tag und Monat in einem Datum."
+          },
+          "step": 2
         },
         {
           "de": "Wir brauchen zwei Dinge: Zeit und Geld.",
           "answer": [
             "We need two things: time and money."
-          ]
+          ],
+          "tip": {
+            "en": "A list after a colon.",
+            "de": "Eine Liste nach Doppelpunkt."
+          },
+          "step": 1
         },
         {
           "de": "Es gab ein Problem: Niemand hatte die Datei.",
@@ -1105,13 +2058,23 @@
             "There was one problem: no one had the file.",
             "There was a problem: nobody had the file.",
             "There was a problem: no one had the file."
-          ]
+          ],
+          "tip": {
+            "en": "A sentence after a colon (BrE).",
+            "de": "Ein Satz nach Doppelpunkt (BrE)."
+          },
+          "step": 1
         },
         {
           "de": "Das Buch heißt The Art of War.",
           "answer": [
             "The book is called The Art of War."
-          ]
+          ],
+          "tip": {
+            "en": "A title in Title Case.",
+            "de": "Ein Titel in Title Case."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -1120,28 +2083,52 @@
           "correct": [
             "We need three things: time, money and patience."
           ],
-          "why": "list after a colon -> lowercase"
+          "why": "list after a colon -> lowercase",
+          "tip": {
+            "en": "A list after a colon.",
+            "de": "Eine Liste nach Doppelpunkt."
+          },
+          "step": 1,
+          "whyDe": "Liste nach Doppelpunkt -> klein"
         },
         {
           "wrong": "I'm reading The Art Of Business Management.",
           "correct": [
             "I'm reading The Art of Business Management."
           ],
-          "why": "Title Case: short prepositions lowercase"
+          "why": "Title Case: short prepositions lowercase",
+          "tip": {
+            "en": "Short words in a title.",
+            "de": "Kurze Wörter im Titel."
+          },
+          "step": 0,
+          "whyDe": "Title Case: kurze Präpositionen klein"
         },
         {
           "wrong": "There was one problem: The budget was too small.",
           "correct": [
             "There was one problem: the budget was too small."
           ],
-          "why": "BrE: lowercase after a colon (course test)"
+          "why": "BrE: lowercase after a colon (course test)",
+          "tip": {
+            "en": "A sentence after a colon (BrE).",
+            "de": "Ein Satz nach Doppelpunkt (BrE)."
+          },
+          "step": 1,
+          "whyDe": "BrE: nach Doppelpunkt klein (Kurstest)"
         },
         {
           "wrong": "The meeting is on monday, 3 june.",
           "correct": [
             "The meeting is on Monday, 3 June."
           ],
-          "why": "weekdays and months"
+          "why": "weekdays and months",
+          "tip": {
+            "en": "Day and month.",
+            "de": "Tag und Monat."
+          },
+          "step": 2,
+          "whyDe": "Wochentage und Monate werden großgeschrieben"
         }
       ]
     }

@@ -1,7 +1,7 @@
 {
   "format": "explain-it-grammar-library",
   "id": "spelling-numbers-and-dates",
-  "version": 2,
+  "version": 3,
   "title": "Spelling, Numbers and Dates",
   "language": "Englisch",
   "topics": [
@@ -9,6 +9,88 @@
       "id": "numbers-written-and-spoken",
       "learnType": "form",
       "name": "Numbers: written and spoken",
+      "intro": {
+        "en": "Big numbers work differently from German: a German Milliarde is a billion. After a number, million and thousand take no -s. And decimals are said with point.",
+        "de": "Große Zahlen funktionieren anders als im Deutschen: eine Milliarde ist a billion. Nach einer Zahl haben million und thousand kein -s. Dezimalzahlen spricht man mit point."
+      },
+      "build": {
+        "text": {
+          "en": "number + hundred / thousand / million / billion (no -s). 21–99 with a hyphen. Decimal: two point five. BrE: hundred and fifty; per cent.",
+          "de": "Zahl + hundred / thousand / million / billion (ohne -s). 21–99 mit Bindestrich. Dezimal: two point five. BrE: hundred and fifty; per cent."
+        },
+        "example": "They invested two million euros."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Million, billion",
+            "de": "Million, billion"
+          },
+          "text": {
+            "en": "German Milliarde = billion, German Billion = trillion. After a number: no -s (two million). Without a number: millions of.",
+            "de": "Milliarde = billion, Billion = trillion. Nach einer Zahl: kein -s (two million). Ohne Zahl: millions of."
+          },
+          "example": "The company is worth $3bn."
+        },
+        {
+          "title": {
+            "en": "Writing numbers in words",
+            "de": "Zahlen in Worten"
+          },
+          "text": {
+            "en": "Hyphen from 21 to 99: fifty-six. BrE puts and after hundred: four hundred and fifty.",
+            "de": "Bindestrich von 21 bis 99: fifty-six. BrE setzt and nach hundred: four hundred and fifty."
+          },
+          "example": "We sold two hundred and fifty units."
+        },
+        {
+          "title": {
+            "en": "Decimals and per cent",
+            "de": "Dezimalzahlen und Prozent"
+          },
+          "text": {
+            "en": "Say point, then each digit: zero point two three. BrE per cent, AmE percent, in figures %.",
+            "de": "Sag point, dann jede Ziffer einzeln: zero point two three. BrE per cent, AmE percent, in Ziffern %."
+          },
+          "example": "Sales rose by 4.5 per cent."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "They invested two million euros.",
+          "mark": [
+            "million"
+          ],
+          "why": {
+            "en": "After a number: no -s.",
+            "de": "Nach einer Zahl: kein -s."
+          }
+        },
+        "wrong": {
+          "sentence": "We lost two millions euros.",
+          "mark": [
+            "millions"
+          ],
+          "why": {
+            "en": "A number before it -> no plural -s.",
+            "de": "Eine Zahl davor -> kein Plural-s."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Milliarde = billion; after a number no -s",
+          "de": "Milliarde = billion; nach einer Zahl kein -s"
+        },
+        {
+          "en": "21–99 with a hyphen; BrE hundred and ...",
+          "de": "21–99 mit Bindestrich; BrE hundred and ..."
+        },
+        {
+          "en": "Decimals: point; BrE per cent",
+          "de": "Dezimalzahlen: point; BrE per cent"
+        }
+      ],
       "use": "Large numbers, decimals and percentages are written and spoken differently from German.",
       "form": "bn = billion (German Milliarde); trillion = German Billion. k = thousand (informal). No -s on hundred / thousand / million / billion after a number: two million euros (but millions of euros). BrE says and after hundred: four hundred and fifty. Hyphen in 21-99: fifty-six. Decimals: zero point two three (say each digit). 12 noon / 12 midnight instead of 12 a.m. / 12 p.m. per cent (BrE) / percent (AmE); in figures always %.",
       "strict": true,
@@ -45,7 +127,12 @@
             "millions",
             "Million"
           ],
-          "hint": "(Millionen)"
+          "hint": "(Millionen)",
+          "tip": {
+            "en": "There is a number before it.",
+            "de": "Davor steht eine Zahl."
+          },
+          "step": 0
         },
         {
           "sentence": "The deal is worth one ___ dollars.",
@@ -56,7 +143,12 @@
             "milliard",
             "billions"
           ],
-          "hint": "(eine Milliarde)"
+          "hint": "(eine Milliarde)",
+          "tip": {
+            "en": "German Milliarde – and a number before it.",
+            "de": "Deutsche Milliarde – und davor eine Zahl."
+          },
+          "step": 0
         },
         {
           "sentence": "The app has ___ users.",
@@ -67,7 +159,12 @@
             "450K's",
             "450.000k"
           ],
-          "hint": "(450.000, informal)"
+          "hint": "(450.000, informal)",
+          "tip": {
+            "en": "Informal short form for thousand.",
+            "de": "Lockere Kurzform für Tausend."
+          },
+          "step": 0
         },
         {
           "sentence": "Thirty-two in words: ___.",
@@ -78,7 +175,12 @@
             "thirtytwo",
             "thirty two"
           ],
-          "hint": "(32)"
+          "hint": "(32)",
+          "tip": {
+            "en": "Numbers from 21 to 99.",
+            "de": "Zahlen von 21 bis 99."
+          },
+          "step": 1
         },
         {
           "sentence": "We sold two hundred ___ fifty units.",
@@ -89,7 +191,12 @@
             "und",
             "an"
           ],
-          "hint": "(BrE)"
+          "hint": "(BrE)",
+          "tip": {
+            "en": "BrE, after hundred.",
+            "de": "BrE, nach hundred."
+          },
+          "step": 1
         },
         {
           "sentence": "The interest rate is two ___ five per cent.",
@@ -100,7 +207,12 @@
             "comma",
             "dot"
           ],
-          "hint": "(2,5 %)"
+          "hint": "(2,5 %)",
+          "tip": {
+            "en": "How do you say the decimal sign?",
+            "de": "Wie spricht man das Dezimalzeichen?"
+          },
+          "step": 2
         },
         {
           "sentence": "Unemployment fell to 5.2 ___.",
@@ -111,7 +223,12 @@
             "procent",
             "percents"
           ],
-          "hint": "(BrE)"
+          "hint": "(BrE)",
+          "tip": {
+            "en": "BrE spelling, two words.",
+            "de": "BrE-Schreibung, zwei Wörter."
+          },
+          "step": 2
         }
       ],
       "translate": [
@@ -121,7 +238,12 @@
             "We earned five million euros.",
             "We made five million euros.",
             "We have earned five million euros."
-          ]
+          ],
+          "tip": {
+            "en": "A number before million.",
+            "de": "Eine Zahl vor million."
+          },
+          "step": 0
         },
         {
           "de": "Die Firma ist zwei Milliarden Dollar wert.",
@@ -130,7 +252,12 @@
             "The company is worth $2bn.",
             "The company is worth $2 billion.",
             "The firm is worth two billion dollars."
-          ]
+          ],
+          "tip": {
+            "en": "German Milliarde.",
+            "de": "Deutsche Milliarde."
+          },
+          "step": 0
         },
         {
           "de": "Der Preis ist um drei Prozent gestiegen.",
@@ -143,14 +270,24 @@
             "The price went up by 3%.",
             "The price has risen by three percent.",
             "The price rose by three percent."
-          ]
+          ],
+          "tip": {
+            "en": "Prozent in BrE.",
+            "de": "Prozent im BrE."
+          },
+          "step": 2
         },
         {
           "de": "Das Treffen ist um Mitternacht.",
           "answer": [
             "The meeting is at midnight.",
             "The meeting is at 12 midnight."
-          ]
+          ],
+          "tip": {
+            "en": "12 at night.",
+            "de": "12 Uhr nachts."
+          },
+          "step": 2
         }
       ],
       "fixes": [
@@ -159,21 +296,39 @@
           "correct": [
             "We lost two million euros."
           ],
-          "why": "no plural -s after a number"
+          "why": "no plural -s after a number",
+          "tip": {
+            "en": "A number before it.",
+            "de": "Davor steht eine Zahl."
+          },
+          "step": 0,
+          "whyDe": "nach einer Zahl kein Plural-s"
         },
         {
           "wrong": "The firm made a profit of five billions dollars.",
           "correct": [
             "The firm made a profit of five billion dollars."
           ],
-          "why": "no plural -s after a number"
+          "why": "no plural -s after a number",
+          "tip": {
+            "en": "A number before it.",
+            "de": "Davor steht eine Zahl."
+          },
+          "step": 0,
+          "whyDe": "nach einer Zahl kein Plural-s"
         },
         {
           "wrong": "We have twenty one branches.",
           "correct": [
             "We have twenty-one branches."
           ],
-          "why": "hyphen in 21-99"
+          "why": "hyphen in 21-99",
+          "tip": {
+            "en": "A number between 21 and 99.",
+            "de": "Eine Zahl zwischen 21 und 99."
+          },
+          "step": 1,
+          "whyDe": "21–99 mit Bindestrich"
         },
         {
           "wrong": "Inflation is three procent.",
@@ -182,7 +337,13 @@
             "Inflation is three percent.",
             "Inflation is 3%."
           ],
-          "why": "per cent / percent / %"
+          "why": "per cent / percent / %",
+          "tip": {
+            "en": "Not the German word.",
+            "de": "Nicht das deutsche Wort."
+          },
+          "step": 2,
+          "whyDe": "per cent (BrE) / percent (AmE) / %"
         }
       ]
     },
@@ -190,6 +351,77 @@
       "id": "decimals-and-thousands",
       "learnType": "rule",
       "name": "Decimal point, thousands comma, currency symbol",
+      "intro": {
+        "en": "English swaps the signs: a point for decimals, a comma for thousands. The currency symbol goes in front, with no space, and % follows directly.",
+        "de": "Englisch vertauscht die Zeichen: Punkt für Dezimalstellen, Komma für Tausender. Das Währungssymbol steht vorn, ohne Leerzeichen, und % folgt direkt."
+      },
+      "build": {
+        "text": {
+          "en": "Symbol + number: €1,250.50. Thousands: comma. Decimals: point. Percent directly after the number: 0.23%.",
+          "de": "Symbol + Zahl: €1,250.50. Tausender: Komma. Dezimalstellen: Punkt. Prozent direkt nach der Zahl: 0.23%."
+        },
+        "example": "The ticket costs €1,250.50."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Point and comma",
+            "de": "Punkt und Komma"
+          },
+          "text": {
+            "en": "Opposite of German: decimal point, thousands comma. 1.250,50 -> 1,250.50.",
+            "de": "Umgekehrt zum Deutschen: Dezimalpunkt, Tausenderkomma. 1.250,50 -> 1,250.50."
+          },
+          "example": "We raised €4,500,000."
+        },
+        {
+          "title": {
+            "en": "Symbols",
+            "de": "Symbole"
+          },
+          "text": {
+            "en": "€, $, £ before the number, no space. % right after the number, no space.",
+            "de": "€, $, £ vor die Zahl, ohne Leerzeichen. % direkt nach der Zahl, ohne Leerzeichen."
+          },
+          "example": "The rate fell to 0.23%."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "The ticket costs €1,250.50.",
+          "mark": [
+            "€1,250.50"
+          ],
+          "why": {
+            "en": "Symbol first, comma for thousands, point for decimals.",
+            "de": "Symbol vorn, Komma für Tausender, Punkt für Dezimalstellen."
+          }
+        },
+        "wrong": {
+          "sentence": "It costs 49,99 $.",
+          "mark": [
+            "49,99 $"
+          ],
+          "why": {
+            "en": "German style: decimal comma and symbol at the end.",
+            "de": "Deutsche Schreibweise: Dezimalkomma und Symbol am Ende."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Decimal point, thousands comma",
+          "de": "Dezimalpunkt, Tausenderkomma"
+        },
+        {
+          "en": "Currency symbol before the number, no space",
+          "de": "Währungssymbol vor der Zahl, ohne Leerzeichen"
+        },
+        {
+          "en": "% directly after the number",
+          "de": "% direkt nach der Zahl"
+        }
+      ],
       "use": "English uses a point for decimals and a comma for thousands - the opposite of German. The currency symbol goes before the number, with no space; % follows directly.",
       "form": "€1,250.50 (German: 1.250,50 €). 0.23% (German: 0,23 %). €2,000,000 / $1bn / £300.",
       "strict": true,
@@ -221,7 +453,12 @@
             "3.499,99 €",
             "€3.499,99"
           ],
-          "hint": "(3.499,99 €)"
+          "hint": "(3.499,99 €)",
+          "tip": {
+            "en": "Where does the symbol go? Point or comma for cents?",
+            "de": "Wo steht das Symbol? Punkt oder Komma für Cent?"
+          },
+          "step": 1
         },
         {
           "sentence": "Growth was ___ last month.",
@@ -232,7 +469,12 @@
             "1,8 %",
             "1,8%"
           ],
-          "hint": "(1,8 %)"
+          "hint": "(1,8 %)",
+          "tip": {
+            "en": "Decimal sign – and the space before %?",
+            "de": "Dezimalzeichen – und das Leerzeichen vor %?"
+          },
+          "step": 1
         },
         {
           "sentence": "The budget is ___.",
@@ -243,7 +485,12 @@
             "12.000 $",
             "$12.000"
           ],
-          "hint": "(12.000 $)"
+          "hint": "(12.000 $)",
+          "tip": {
+            "en": "Thousands sign and symbol position.",
+            "de": "Tausenderzeichen und Position des Symbols."
+          },
+          "step": 0
         },
         {
           "sentence": "The car costs ___.",
@@ -254,7 +501,12 @@
             "45.000 £",
             "45,000£"
           ],
-          "hint": "(45.000 £)"
+          "hint": "(45.000 £)",
+          "tip": {
+            "en": "Symbol position and space.",
+            "de": "Position des Symbols und Leerzeichen."
+          },
+          "step": 1
         },
         {
           "sentence": "The population is ___.",
@@ -265,7 +517,12 @@
             "83.200.000",
             "83 200 000,0"
           ],
-          "hint": "(83.200.000)"
+          "hint": "(83.200.000)",
+          "tip": {
+            "en": "Thousands sign.",
+            "de": "Tausenderzeichen."
+          },
+          "step": 0
         },
         {
           "sentence": "The shares rose by ___.",
@@ -276,7 +533,12 @@
             "0,5 %",
             "0,5%"
           ],
-          "hint": "(0,5 %)"
+          "hint": "(0,5 %)",
+          "tip": {
+            "en": "Decimal sign and %.",
+            "de": "Dezimalzeichen und %."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -288,7 +550,12 @@
             "This costs €1,500.",
             "That costs 1,500 euros.",
             "It costs 1,500 euros."
-          ]
+          ],
+          "tip": {
+            "en": "Symbol first, thousands comma.",
+            "de": "Symbol vorn, Tausenderkomma."
+          },
+          "step": 0
         },
         {
           "de": "Die Rate liegt bei 2,5 %.",
@@ -297,7 +564,12 @@
             "The rate is 2.5 per cent.",
             "The rate is 2.5 percent.",
             "The rate stands at 2.5%."
-          ]
+          ],
+          "tip": {
+            "en": "Decimal point, % directly after.",
+            "de": "Dezimalpunkt, % direkt danach."
+          },
+          "step": 1
         },
         {
           "de": "Wir haben 10.000 Kunden.",
@@ -305,7 +577,12 @@
             "We have 10,000 customers.",
             "We have 10,000 clients.",
             "We've got 10,000 customers."
-          ]
+          ],
+          "tip": {
+            "en": "Thousands comma.",
+            "de": "Tausenderkomma."
+          },
+          "step": 0
         },
         {
           "de": "Der Umsatz betrug 3,2 Millionen Euro.",
@@ -316,7 +593,12 @@
             "Revenue was 3.2 million euros.",
             "Turnover was €3.2 million.",
             "Turnover was 3.2 million euros."
-          ]
+          ],
+          "tip": {
+            "en": "Symbol first, decimal point, then million.",
+            "de": "Symbol vorn, Dezimalpunkt, dann million."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -325,28 +607,52 @@
           "correct": [
             "The rate is 0.23%."
           ],
-          "why": "decimal point"
+          "why": "decimal point",
+          "tip": {
+            "en": "Decimal sign and %.",
+            "de": "Dezimalzeichen und %."
+          },
+          "step": 0,
+          "whyDe": "Dezimalpunkt, % direkt nach der Zahl"
         },
         {
           "wrong": "The prize is 1.000.000 €.",
           "correct": [
             "The prize is €1,000,000."
           ],
-          "why": "comma for thousands, symbol first"
+          "why": "comma for thousands, symbol first",
+          "tip": {
+            "en": "Thousands sign and symbol.",
+            "de": "Tausenderzeichen und Symbol."
+          },
+          "step": 1,
+          "whyDe": "Komma für Tausender, Symbol vorn"
         },
         {
           "wrong": "It costs 49,99 $.",
           "correct": [
             "It costs $49.99."
           ],
-          "why": "decimal point, symbol first"
+          "why": "decimal point, symbol first",
+          "tip": {
+            "en": "Decimal sign and symbol.",
+            "de": "Dezimalzeichen und Symbol."
+          },
+          "step": 1,
+          "whyDe": "Dezimalpunkt, Symbol vorn"
         },
         {
           "wrong": "We sold 12.500 units.",
           "correct": [
             "We sold 12,500 units."
           ],
-          "why": "comma for thousands"
+          "why": "comma for thousands",
+          "tip": {
+            "en": "Thousands sign.",
+            "de": "Tausenderzeichen."
+          },
+          "step": 0,
+          "whyDe": "Komma für Tausender"
         }
       ]
     },
@@ -354,6 +660,88 @@
       "id": "writing-dates",
       "learnType": "compare",
       "name": "Dates: British and American",
+      "intro": {
+        "en": "British and Americans write dates in a different order. 09/05/2027 means 9 May in London but 5 September in New York – so write the month as a word.",
+        "de": "Briten und Amerikaner schreiben Daten in anderer Reihenfolge. 09/05/2027 ist in London der 9. Mai, in New York der 5. September – also den Monat ausschreiben."
+      },
+      "build": {
+        "text": {
+          "en": "BrE: day month year (9 May 2027). AmE: month day, year (May 9, 2027). International: month as a word.",
+          "de": "BrE: Tag Monat Jahr (9 May 2027). AmE: Monat Tag, Jahr (May 9, 2027). International: Monat als Wort."
+        },
+        "example": "The contract ends on 9 May 2027."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "British English",
+            "de": "Britisches Englisch"
+          },
+          "text": {
+            "en": "Day – month – year, no point, no commas. Said: the ninth of May.",
+            "de": "Tag – Monat – Jahr, kein Punkt, keine Kommas. Gesprochen: the ninth of May."
+          },
+          "example": "The fair opens on 14 March 2026."
+        },
+        {
+          "title": {
+            "en": "American English",
+            "de": "Amerikanisches Englisch"
+          },
+          "text": {
+            "en": "Month – day, comma – year. Said: May ninth.",
+            "de": "Monat – Tag, Komma – Jahr. Gesprochen: May ninth."
+          },
+          "example": "Please reply by June 30, 2026."
+        },
+        {
+          "title": {
+            "en": "International mail",
+            "de": "Internationale Mails"
+          },
+          "text": {
+            "en": "Never numbers only: 04/06 can be 4 June or 6 April. Write the month as a word.",
+            "de": "Nie nur Zahlen: 04/06 kann 4. Juni oder 6. April sein. Monat als Wort schreiben."
+          },
+          "example": "The deadline is 4 June 2026."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "The contract ends on May 9, 2027.",
+          "mark": [
+            "May 9, 2027"
+          ],
+          "why": {
+            "en": "AmE: month, day, comma, year.",
+            "de": "AmE: Monat, Tag, Komma, Jahr."
+          }
+        },
+        "wrong": {
+          "sentence": "The meeting is on 17. September 2026.",
+          "mark": [
+            "17."
+          ],
+          "why": {
+            "en": "No point after the day in English.",
+            "de": "Im Englischen kein Punkt nach dem Tag."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "BrE: 9 May 2027",
+          "de": "BrE: 9 May 2027"
+        },
+        {
+          "en": "AmE: May 9, 2027",
+          "de": "AmE: May 9, 2027"
+        },
+        {
+          "en": "International: always write the month as a word",
+          "de": "International: Monat immer als Wort"
+        }
+      ],
       "use": "British and American English write and say dates differently. In international correspondence write the month as a word, because 09/05/2027 is ambiguous.",
       "form": "BrE: 9 May 2027 (said: the ninth of May, twenty twenty-seven). AmE: May 9, 2027 (said: May ninth, twenty twenty-seven). With a weekday: Monday, 17 September 2026 (BrE) / Monday, September 17, 2026 (AmE). Ordinal endings (9th May) are possible but not necessary in modern UK style.",
       "strict": true,
@@ -398,7 +786,12 @@
             "August 21, 2026",
             "21.08.2026"
           ],
-          "hint": "(21.08.2026, BrE)"
+          "hint": "(21.08.2026, BrE)",
+          "tip": {
+            "en": "BrE order?",
+            "de": "BrE-Reihenfolge?"
+          },
+          "step": 0
         },
         {
           "sentence": "AmE: The deadline is ___.",
@@ -409,7 +802,12 @@
             "21 August 2026",
             "08/21/2026"
           ],
-          "hint": "(21.08.2026, AmE)"
+          "hint": "(21.08.2026, AmE)",
+          "tip": {
+            "en": "AmE order – and the comma.",
+            "de": "AmE-Reihenfolge – und das Komma."
+          },
+          "step": 1
         },
         {
           "sentence": "BrE: We met on ___.",
@@ -420,7 +818,12 @@
             "January 3, 2024",
             "03/01/2024"
           ],
-          "hint": "(03.01.2024, BrE)"
+          "hint": "(03.01.2024, BrE)",
+          "tip": {
+            "en": "BrE order?",
+            "de": "BrE-Reihenfolge?"
+          },
+          "step": 0
         },
         {
           "sentence": "AmE: The payment is due on ___.",
@@ -431,7 +834,12 @@
             "1 July 2027",
             "07/01/2027"
           ],
-          "hint": "(01.07.2027, AmE)"
+          "hint": "(01.07.2027, AmE)",
+          "tip": {
+            "en": "AmE order – and the comma.",
+            "de": "AmE-Reihenfolge – und das Komma."
+          },
+          "step": 1
         },
         {
           "sentence": "BrE: The event is on Thursday, ___.",
@@ -442,7 +850,12 @@
             "February 5, 2026",
             "05.02.2026"
           ],
-          "hint": "(05.02.2026, BrE)"
+          "hint": "(05.02.2026, BrE)",
+          "tip": {
+            "en": "BrE order after the weekday.",
+            "de": "BrE-Reihenfolge nach dem Wochentag."
+          },
+          "step": 0
         },
         {
           "sentence": "AmE: She started on ___.",
@@ -453,7 +866,12 @@
             "12 March 2025",
             "03/12/2025"
           ],
-          "hint": "(12.03.2025, AmE)"
+          "hint": "(12.03.2025, AmE)",
+          "tip": {
+            "en": "AmE order – and the comma.",
+            "de": "AmE-Reihenfolge – und das Komma."
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -465,7 +883,12 @@
             "The conference is on 12th May 2026.",
             "The conference will be on 12 May 2026.",
             "The conference will be on May 12, 2026."
-          ]
+          ],
+          "tip": {
+            "en": "BrE: day, month, year – no point.",
+            "de": "BrE: Tag, Monat, Jahr – kein Punkt."
+          },
+          "step": 0
         },
         {
           "de": "Ich bin am 1. April 2000 geboren.",
@@ -473,7 +896,12 @@
             "I was born on 1 April 2000.",
             "I was born on April 1, 2000.",
             "I was born on 1st April 2000."
-          ]
+          ],
+          "tip": {
+            "en": "BrE: day, month, year.",
+            "de": "BrE: Tag, Monat, Jahr."
+          },
+          "step": 0
         },
         {
           "de": "Bitte zahlen Sie bis zum 30. September.",
@@ -481,7 +909,12 @@
             "Please pay by 30 September.",
             "Please pay by September 30.",
             "Please pay by 30th September."
-          ]
+          ],
+          "tip": {
+            "en": "BrE: day and month.",
+            "de": "BrE: Tag und Monat."
+          },
+          "step": 0
         },
         {
           "de": "Das Büro schließt am 23. Dezember.",
@@ -492,7 +925,12 @@
             "The office will close on December 23.",
             "The office closes on 23rd December.",
             "The office is closed on 23 December."
-          ]
+          ],
+          "tip": {
+            "en": "BrE: day and month.",
+            "de": "BrE: Tag und Monat."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -501,14 +939,26 @@
           "correct": [
             "BrE: The meeting is on 17 September 2026."
           ],
-          "why": "no point after the day"
+          "why": "no point after the day",
+          "tip": {
+            "en": "Is there a point after the day?",
+            "de": "Steht ein Punkt nach dem Tag?"
+          },
+          "step": 0,
+          "whyDe": "kein Punkt nach dem Tag"
         },
         {
           "wrong": "AmE: The contract starts on January 5 2026.",
           "correct": [
             "AmE: The contract starts on January 5, 2026."
           ],
-          "why": "AmE: comma before the year"
+          "why": "AmE: comma before the year",
+          "tip": {
+            "en": "AmE: what comes before the year?",
+            "de": "AmE: was steht vor dem Jahr?"
+          },
+          "step": 1,
+          "whyDe": "AmE: Komma vor dem Jahr"
         },
         {
           "wrong": "International mail: Please reply by 09/05/2027.",
@@ -516,7 +966,13 @@
             "International mail: Please reply by 9 May 2027.",
             "International mail: Please reply by May 9, 2027."
           ],
-          "why": "write the month as a word"
+          "why": "write the month as a word",
+          "tip": {
+            "en": "Is 09/05 clear for everyone?",
+            "de": "Ist 09/05 für alle eindeutig?"
+          },
+          "step": 2,
+          "whyDe": "Monat als Wort schreiben"
         }
       ],
       "choices": [
@@ -530,6 +986,15 @@
           "why": "month as a word -> clear for everyone",
           "reasons": [
             "numbers only -> 4 June or 6 April?"
+          ],
+          "tip": {
+            "en": "Can everyone read it the same way?",
+            "de": "Lesen alle es gleich?"
+          },
+          "step": 2,
+          "whyDe": "Monat als Wort -> für alle eindeutig",
+          "reasonsDe": [
+            "nur Zahlen -> 4. Juni oder 6. April?"
           ]
         },
         {
@@ -542,6 +1007,15 @@
           "why": "AmE: comma before the year",
           "reasons": [
             "BrE: no comma"
+          ],
+          "tip": {
+            "en": "AmE: what comes before the year?",
+            "de": "AmE: was steht vor dem Jahr?"
+          },
+          "step": 1,
+          "whyDe": "AmE: Komma vor dem Jahr",
+          "reasonsDe": [
+            "BrE: kein Komma"
           ]
         }
       ]
@@ -550,6 +1024,77 @@
       "id": "double-letters",
       "learnType": "memo",
       "name": "Double letters",
+      "intro": {
+        "en": "Many spelling mistakes come from doubling the wrong letter – or forgetting to double one. These words are tricky for Germans: learn them as they are.",
+        "de": "Viele Rechtschreibfehler kommen vom Verdoppeln des falschen Buchstabens – oder vom Vergessen. Diese Wörter sind für Deutsche knifflig: einfach so lernen."
+      },
+      "build": {
+        "text": {
+          "en": "Double: accommodation (cc, mm), address (dd, ss), successfully (cc, ss, ll), appropriate (pp). Single: afraid, professional (one f), -ful (one l).",
+          "de": "Doppelt: accommodation (cc, mm), address (dd, ss), successfully (cc, ss, ll), appropriate (pp). Einfach: afraid, professional (ein f), -ful (ein l)."
+        },
+        "example": "We booked accommodation near the fair."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Double letters",
+            "de": "Doppelte Buchstaben"
+          },
+          "text": {
+            "en": "accommodation, address, accomplish, successfully, appropriate, etiquette, totally, too.",
+            "de": "accommodation, address, accomplish, successfully, appropriate, etiquette, totally, too."
+          },
+          "example": "Please send me your address."
+        },
+        {
+          "title": {
+            "en": "Single letters",
+            "de": "Einfache Buchstaben"
+          },
+          "text": {
+            "en": "Germans often double these by mistake: afraid, professional, internationally, stressful, useful (-ful: one l).",
+            "de": "Diese verdoppeln Deutsche oft falsch: afraid, professional, internationally, stressful, useful (-ful: ein l)."
+          },
+          "example": "She is a professional speaker."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Please confirm your address.",
+          "mark": [
+            "address"
+          ],
+          "why": {
+            "en": "dd and ss.",
+            "de": "dd und ss."
+          }
+        },
+        "wrong": {
+          "sentence": "The acomodation was excellent.",
+          "mark": [
+            "acomodation"
+          ],
+          "why": {
+            "en": "accommodation has cc and mm.",
+            "de": "accommodation hat cc und mm."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "accommodation, address, successfully: double",
+          "de": "accommodation, address, successfully: doppelt"
+        },
+        {
+          "en": "afraid, professional: single f",
+          "de": "afraid, professional: ein f"
+        },
+        {
+          "en": "-ful has one l; too = zu",
+          "de": "-ful hat ein l; too = zu"
+        }
+      ],
       "use": "Many spelling mistakes come from doubling the wrong letter or forgetting to double one. Learn the tricky words.",
       "form": "double: accommodation (cc + mm), address (dd + ss), accomplish (cc, one m), successfully (cc, ss, ll), totally (one t + ll), appropriate (pp), etiquette (one t, tt at the end), stressful (one l), too (= zu, auch). single: afraid, professional (one f, ss, one n), internationally (one n before -al).",
       "note": "-ful always has one l: stressful, useful. too = zu / auch, to = zu (Präposition / Infinitiv).",
@@ -581,43 +1126,93 @@
       "pairs": [
         {
           "front": "Unterkunft",
-          "back": "accommodation"
+          "back": "accommodation",
+          "tip": {
+            "en": "Two double pairs.",
+            "de": "Zwei Doppelpaare."
+          },
+          "step": 0
         },
         {
           "front": "Adresse",
-          "back": "address"
+          "back": "address",
+          "tip": {
+            "en": "Two double pairs.",
+            "de": "Zwei Doppelpaare."
+          },
+          "step": 0
         },
         {
           "front": "ängstlich, besorgt",
-          "back": "afraid"
+          "back": "afraid",
+          "tip": {
+            "en": "One f only.",
+            "de": "Nur ein f."
+          },
+          "step": 1
         },
         {
           "front": "erreichen, vollbringen",
-          "back": "accomplish"
+          "back": "accomplish",
+          "tip": {
+            "en": "Double c, single m.",
+            "de": "Doppel-c, einfaches m."
+          },
+          "step": 0
         },
         {
           "front": "angemessen",
-          "back": "appropriate"
+          "back": "appropriate",
+          "tip": {
+            "en": "Double p.",
+            "de": "Doppel-p."
+          },
+          "step": 0
         },
         {
           "front": "Etikette",
-          "back": "etiquette"
+          "back": "etiquette",
+          "tip": {
+            "en": "One t, then tt.",
+            "de": "Ein t, dann tt."
+          },
+          "step": 0
         },
         {
           "front": "professionell",
-          "back": "professional"
+          "back": "professional",
+          "tip": {
+            "en": "One f, double s.",
+            "de": "Ein f, Doppel-s."
+          },
+          "step": 1
         },
         {
           "front": "international (Adverb)",
-          "back": "internationally"
+          "back": "internationally",
+          "tip": {
+            "en": "One n before -al.",
+            "de": "Ein n vor -al."
+          },
+          "step": 1
         },
         {
           "front": "erfolgreich (Adverb)",
-          "back": "successfully"
+          "back": "successfully",
+          "tip": {
+            "en": "cc, ss and ll.",
+            "de": "cc, ss und ll."
+          },
+          "step": 0
         },
         {
           "front": "viel zu stressig",
-          "back": "much too stressful"
+          "back": "much too stressful",
+          "tip": {
+            "en": "Double o; -ful with one l.",
+            "de": "Doppel-o; -ful mit einem l."
+          },
+          "step": 1
         }
       ],
       "examples": [
@@ -648,7 +1243,12 @@
             "affraid",
             "afrayed"
           ],
-          "hint": "(leider)"
+          "hint": "(leider)",
+          "tip": {
+            "en": "How many f?",
+            "de": "Wie viele f?"
+          },
+          "step": 1
         },
         {
           "sentence": "Please update your ___ in the system.",
@@ -659,7 +1259,12 @@
             "adress",
             "addres"
           ],
-          "hint": "(Adresse)"
+          "hint": "(Adresse)",
+          "tip": {
+            "en": "Count the d and the s.",
+            "de": "Zähl d und s."
+          },
+          "step": 0
         },
         {
           "sentence": "Is this outfit ___ for the interview?",
@@ -670,7 +1275,12 @@
             "approppriate",
             "apropriate"
           ],
-          "hint": "(angemessen)"
+          "hint": "(angemessen)",
+          "tip": {
+            "en": "Count the p.",
+            "de": "Zähl die p."
+          },
+          "step": 0
         },
         {
           "sentence": "The ___ was very expensive.",
@@ -681,7 +1291,12 @@
             "accomodation",
             "acommodation"
           ],
-          "hint": "(Unterkunft)"
+          "hint": "(Unterkunft)",
+          "tip": {
+            "en": "Count the c and the m.",
+            "de": "Zähl c und m."
+          },
+          "step": 0
         },
         {
           "sentence": "She is a very ___ speaker.",
@@ -692,7 +1307,12 @@
             "proffessional",
             "professionnal"
           ],
-          "hint": "(professionell)"
+          "hint": "(professionell)",
+          "tip": {
+            "en": "How many f?",
+            "de": "Wie viele f?"
+          },
+          "step": 1
         },
         {
           "sentence": "Business ___ differs from country to country.",
@@ -703,7 +1323,12 @@
             "ettiquette",
             "etiquete"
           ],
-          "hint": "(Etikette)"
+          "hint": "(Etikette)",
+          "tip": {
+            "en": "Count the t at the start.",
+            "de": "Zähl die t am Anfang."
+          },
+          "step": 0
         },
         {
           "sentence": "Our brand is known ___.",
@@ -714,7 +1339,12 @@
             "internationnally",
             "internationaly"
           ],
-          "hint": "(international)"
+          "hint": "(international)",
+          "tip": {
+            "en": "How many n before -al?",
+            "de": "Wie viele n vor -al?"
+          },
+          "step": 1
         }
       ],
       "translate": [
@@ -723,7 +1353,12 @@
           "answer": [
             "What is your address?",
             "What's your address?"
-          ]
+          ],
+          "tip": {
+            "en": "Count the d and the s.",
+            "de": "Zähl d und s."
+          },
+          "step": 0
         },
         {
           "de": "Wir brauchen eine Unterkunft.",
@@ -731,7 +1366,12 @@
             "We need accommodation.",
             "We need somewhere to stay.",
             "We need a place to stay."
-          ]
+          ],
+          "tip": {
+            "en": "Count the c and the m.",
+            "de": "Zähl c und m."
+          },
+          "step": 0
         },
         {
           "de": "Das war total stressig.",
@@ -740,7 +1380,12 @@
             "It was totally stressful.",
             "That was really stressful.",
             "It was really stressful."
-          ]
+          ],
+          "tip": {
+            "en": "Count the t and the l.",
+            "de": "Zähl t und l."
+          },
+          "step": 1
         },
         {
           "de": "Wir haben das Ziel erfolgreich erreicht.",
@@ -751,7 +1396,12 @@
             "We have successfully reached the goal.",
             "We successfully achieved the goal.",
             "We have successfully achieved the goal."
-          ]
+          ],
+          "tip": {
+            "en": "Count the c, s and l.",
+            "de": "Zähl c, s und l."
+          },
+          "step": 0
         }
       ],
       "fixes": [
@@ -760,28 +1410,52 @@
           "correct": [
             "Please confirm your address."
           ],
-          "why": "double letters: dd + ss"
+          "why": "double letters: dd + ss",
+          "tip": {
+            "en": "Count the d and the s.",
+            "de": "Zähl d und s."
+          },
+          "step": 0,
+          "whyDe": "doppelt: dd + ss"
         },
         {
           "wrong": "The acomodation was excellent.",
           "correct": [
             "The accommodation was excellent."
           ],
-          "why": "double letters: cc + mm"
+          "why": "double letters: cc + mm",
+          "tip": {
+            "en": "Count the c and the m.",
+            "de": "Zähl c und m."
+          },
+          "step": 0,
+          "whyDe": "doppelt: cc + mm"
         },
         {
           "wrong": "It was a proffessional presentation.",
           "correct": [
             "It was a professional presentation."
           ],
-          "why": "one f in professional"
+          "why": "one f in professional",
+          "tip": {
+            "en": "How many f?",
+            "de": "Wie viele f?"
+          },
+          "step": 1,
+          "whyDe": "professional hat ein f"
         },
         {
           "wrong": "This is to stressfull.",
           "correct": [
             "This is too stressful."
           ],
-          "why": "too = zu; -ful has one l"
+          "why": "too = zu; -ful has one l",
+          "tip": {
+            "en": "zu or to? And -ful?",
+            "de": "zu oder to? Und -ful?"
+          },
+          "step": 1,
+          "whyDe": "too = zu; -ful hat ein l"
         }
       ]
     },
@@ -789,6 +1463,88 @@
       "id": "silent-letters-and-ie",
       "learnType": "rule",
       "name": "Silent letters, -ely and i before e",
+      "intro": {
+        "en": "Some letters are silent and easy to forget. Keep the e before -ly (definitely), and for the long ee sound write i before e – except after c (receive).",
+        "de": "Manche Buchstaben hört man nicht und vergisst sie leicht. Das e vor -ly bleibt (definitely), und für den langen ee-Laut gilt i vor e – außer nach c (receive)."
+      },
+      "build": {
+        "text": {
+          "en": "-e + ly: definitely, sincerely. i before e: believe, achieve. After c: ei: receive. whether = ob, weather = Wetter; were = waren, where = wo.",
+          "de": "-e + ly: definitely, sincerely. i vor e: believe, achieve. Nach c: ei: receive. whether = ob, weather = Wetter; were = waren, where = wo."
+        },
+        "example": "We received your payment."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Keep the -e",
+            "de": "Das -e bleibt"
+          },
+          "text": {
+            "en": "Adjective ends in -e? Keep it and add -ly: definitely, unfortunately, sincerely.",
+            "de": "Endet das Adjektiv auf -e? Behalten und -ly anhängen: definitely, unfortunately, sincerely."
+          },
+          "example": "Unfortunately, the flight was cancelled."
+        },
+        {
+          "title": {
+            "en": "i before e",
+            "de": "i vor e"
+          },
+          "text": {
+            "en": "believe, achieve, relieve. Except after c: receive, perceive.",
+            "de": "believe, achieve, relieve. Außer nach c: receive, perceive."
+          },
+          "example": "I believe she is right."
+        },
+        {
+          "title": {
+            "en": "Sound-alikes",
+            "de": "Gleich klingend"
+          },
+          "text": {
+            "en": "whether (ob) – weather (Wetter). were (waren) – where (wo). Don't drop unstressed letters: different, previous.",
+            "de": "whether (ob) – weather (Wetter). were (waren) – where (wo). Unbetonte Buchstaben nicht weglassen: different, previous."
+          },
+          "example": "I don't know whether she will come."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "I will definitely call you.",
+          "mark": [
+            "definitely"
+          ],
+          "why": {
+            "en": "definite + ly: the e stays.",
+            "de": "definite + ly: das e bleibt."
+          }
+        },
+        "wrong": {
+          "sentence": "Did you recieve my e-mail?",
+          "mark": [
+            "recieve"
+          ],
+          "why": {
+            "en": "After c: ei.",
+            "de": "Nach c: ei."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "-e + ly: definitely, sincerely",
+          "de": "-e + ly: definitely, sincerely"
+        },
+        {
+          "en": "i before e – except after c",
+          "de": "i vor e – außer nach c"
+        },
+        {
+          "en": "whether = ob, were = waren, where = wo",
+          "de": "whether = ob, were = waren, where = wo"
+        }
+      ],
       "use": "Some letters are silent or unstressed and are easily left out. Keep the -e before -ly. For the long ee sound write i before e, except after c.",
       "form": "-e + ly: definitely, unfortunately, sincerely, adequately. silent / unstressed letters: previous, different, debt (silent b). whether (ob) vs. weather (Wetter); were (waren) vs. where (wo). i before e: believe, achieve, relieve. except after c: receive, deceive, perceive.",
       "signalWords": [
@@ -830,7 +1586,12 @@
             "recieved",
             "receeved"
           ],
-          "hint": "(erhalten)"
+          "hint": "(erhalten)",
+          "tip": {
+            "en": "What comes after c?",
+            "de": "Was kommt nach c?"
+          },
+          "step": 1
         },
         {
           "sentence": "I ___ we can win this client.",
@@ -841,7 +1602,12 @@
             "beleive",
             "belive"
           ],
-          "hint": "(glauben)"
+          "hint": "(glauben)",
+          "tip": {
+            "en": "i before e.",
+            "de": "i vor e."
+          },
+          "step": 1
         },
         {
           "sentence": "___, the hotel is fully booked.",
@@ -852,7 +1618,12 @@
             "Unfortunatly",
             "Unfortunatelly"
           ],
-          "hint": "(leider)"
+          "hint": "(leider)",
+          "tip": {
+            "en": "unfortunate + ly.",
+            "de": "unfortunate + ly."
+          },
+          "step": 0
         },
         {
           "sentence": "Yours ___,",
@@ -863,7 +1634,12 @@
             "sincerly",
             "sincerelly"
           ],
-          "hint": "(Briefschluss)"
+          "hint": "(Briefschluss)",
+          "tip": {
+            "en": "sincere + ly.",
+            "de": "sincere + ly."
+          },
+          "step": 0
         },
         {
           "sentence": "I don't know ___ she will come.",
@@ -874,7 +1650,12 @@
             "weather",
             "wether"
           ],
-          "hint": "(ob)"
+          "hint": "(ob)",
+          "tip": {
+            "en": "ob, not Wetter.",
+            "de": "ob, nicht Wetter."
+          },
+          "step": 2
         },
         {
           "sentence": "We ___ in Paris last week.",
@@ -885,7 +1666,12 @@
             "where",
             "wer"
           ],
-          "hint": "(waren)"
+          "hint": "(waren)",
+          "tip": {
+            "en": "waren, not wo.",
+            "de": "waren, nicht wo."
+          },
+          "step": 2
         },
         {
           "sentence": "We have a very ___ approach.",
@@ -896,7 +1682,12 @@
             "diffrent",
             "diferent"
           ],
-          "hint": "(anders)"
+          "hint": "(anders)",
+          "tip": {
+            "en": "Say it slowly: three syllables.",
+            "de": "Langsam sprechen: drei Silben."
+          },
+          "step": 2
         }
       ],
       "translate": [
@@ -907,7 +1698,12 @@
             "I am definitely coming.",
             "I will definitely come.",
             "I'll definitely come."
-          ]
+          ],
+          "tip": {
+            "en": "definite + ly.",
+            "de": "definite + ly."
+          },
+          "step": 0
         },
         {
           "de": "Wir haben Ihre E-Mail erhalten.",
@@ -918,7 +1714,12 @@
             "We have received your email.",
             "We've received your email.",
             "We received your email."
-          ]
+          ],
+          "tip": {
+            "en": "What comes after c?",
+            "de": "Was kommt nach c?"
+          },
+          "step": 1
         },
         {
           "de": "Leider bin ich krank.",
@@ -930,13 +1731,23 @@
             "Unfortunately, I'm sick.",
             "Unfortunately, I am sick.",
             "Unfortunately I'm sick."
-          ]
+          ],
+          "tip": {
+            "en": "unfortunate + ly.",
+            "de": "unfortunate + ly."
+          },
+          "step": 0
         },
         {
           "de": "Wo warst du gestern?",
           "answer": [
             "Where were you yesterday?"
-          ]
+          ],
+          "tip": {
+            "en": "wo and waren.",
+            "de": "wo und waren."
+          },
+          "step": 2
         }
       ],
       "fixes": [
@@ -945,28 +1756,52 @@
           "correct": [
             "I will definitely call you."
           ],
-          "why": "keep the -e before -ly"
+          "why": "keep the -e before -ly",
+          "tip": {
+            "en": "definite + ly.",
+            "de": "definite + ly."
+          },
+          "step": 0,
+          "whyDe": "das -e vor -ly bleibt"
         },
         {
           "wrong": "Unfortunatly, we lost the client.",
           "correct": [
             "Unfortunately, we lost the client."
           ],
-          "why": "keep the -e before -ly"
+          "why": "keep the -e before -ly",
+          "tip": {
+            "en": "unfortunate + ly.",
+            "de": "unfortunate + ly."
+          },
+          "step": 0,
+          "whyDe": "das -e vor -ly bleibt"
         },
         {
           "wrong": "Did you recieve my e-mail?",
           "correct": [
             "Did you receive my e-mail?"
           ],
-          "why": "i before e, except after c"
+          "why": "i before e, except after c",
+          "tip": {
+            "en": "What comes after c?",
+            "de": "Was kommt nach c?"
+          },
+          "step": 1,
+          "whyDe": "i vor e, außer nach c"
         },
         {
           "wrong": "I beleive she is right.",
           "correct": [
             "I believe she is right."
           ],
-          "why": "i before e"
+          "why": "i before e",
+          "tip": {
+            "en": "i before e.",
+            "de": "i vor e."
+          },
+          "step": 1,
+          "whyDe": "i vor e"
         }
       ]
     },
@@ -974,6 +1809,88 @@
       "id": "no-german-or-french-spelling",
       "learnType": "rule",
       "name": "No German or French spelling",
+      "intro": {
+        "en": "Don't carry German or French spelling into English. Many compounds are written apart (small talk, dress code), and consonant + y becomes -ies in the plural.",
+        "de": "Keine deutsche oder französische Schreibung ins Englische mitnehmen. Viele Komposita schreibt man getrennt (small talk, dress code), und Konsonant + y wird im Plural zu -ies."
+      },
+      "build": {
+        "text": {
+          "en": "Compounds: separate or hyphen (dress code, eye-catcher). Consonant + y -> -ies (companies). -ibility / -ence: responsibility, independence.",
+          "de": "Komposita: getrennt oder mit Bindestrich (dress code, eye-catcher). Konsonant + y -> -ies (companies). -ibility / -ence: responsibility, independence."
+        },
+        "example": "Is there a dress code for the dinner?"
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Compounds",
+            "de": "Zusammensetzungen"
+          },
+          "text": {
+            "en": "German writes one word – English often two: small talk, fast food, dress code. Some take a hyphen: eye-catcher.",
+            "de": "Deutsch schreibt ein Wort – Englisch oft zwei: small talk, fast food, dress code. Manche mit Bindestrich: eye-catcher."
+          },
+          "example": "Small talk is important in business."
+        },
+        {
+          "title": {
+            "en": "-y -> -ies",
+            "de": "-y -> -ies"
+          },
+          "text": {
+            "en": "Consonant + y: the plural is -ies: companies, parties, communities. Not -ys like German Partys.",
+            "de": "Konsonant + y: Plural auf -ies: companies, parties, communities. Nicht -ys wie im deutschen Partys."
+          },
+          "example": "Three companies applied."
+        },
+        {
+          "title": {
+            "en": "No French or guesswork",
+            "de": "Kein Französisch, kein Raten"
+          },
+          "text": {
+            "en": "responsibility (not -abi-), independence (not -ance), bankrupt, lose (verlieren).",
+            "de": "responsibility (nicht -abi-), independence (nicht -ance), bankrupt, lose (verlieren)."
+          },
+          "example": "Customer service is our responsibility."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "Is there a dress code?",
+          "mark": [
+            "dress code"
+          ],
+          "why": {
+            "en": "Two words in English.",
+            "de": "Im Englischen zwei Wörter."
+          }
+        },
+        "wrong": {
+          "sentence": "Many local communitys support the project.",
+          "mark": [
+            "communitys"
+          ],
+          "why": {
+            "en": "Consonant + y -> -ies.",
+            "de": "Konsonant + y -> -ies."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "Compounds often separate or with a hyphen",
+          "de": "Komposita oft getrennt oder mit Bindestrich"
+        },
+        {
+          "en": "Consonant + y -> -ies",
+          "de": "Konsonant + y -> -ies"
+        },
+        {
+          "en": "responsibility, independence – no French",
+          "de": "responsibility, independence – kein Französisch"
+        }
+      ],
       "use": "Do not transfer German or French spelling rules to English. English writes most compounds separately or with a hyphen and forms -ies plurals after a consonant.",
       "form": "responsibility (not responsability), independence (not independance). dress code, fast food, small talk, eye-catcher (not dresscode, fastfood, smalltalk, eyecatcher). companies, parties, babies, communities (consonant + y -> -ies). Avoid guesswork spelling: criticized, supervised, bankrupt, uncaring, expensive.",
       "note": "criticized / supervised: -ize is AmE and also accepted BrE (criticised is BrE too).",
@@ -1009,7 +1926,12 @@
             "independance",
             "indipendence"
           ],
-          "hint": "(Unabhängigkeit)"
+          "hint": "(Unabhängigkeit)",
+          "tip": {
+            "en": "-ence or -ance?",
+            "de": "-ence oder -ance?"
+          },
+          "step": 2
         },
         {
           "sentence": "Let's start with some ___ before the meeting.",
@@ -1020,7 +1942,12 @@
             "smalltalk",
             "smal talk"
           ],
-          "hint": "(Smalltalk)"
+          "hint": "(Smalltalk)",
+          "tip": {
+            "en": "One word or two?",
+            "de": "Ein Wort oder zwei?"
+          },
+          "step": 0
         },
         {
           "sentence": "Three ___ applied for the contract.",
@@ -1031,7 +1958,12 @@
             "companys",
             "companyes"
           ],
-          "hint": "(company)"
+          "hint": "(company)",
+          "tip": {
+            "en": "Consonant + y in the plural.",
+            "de": "Konsonant + y im Plural."
+          },
+          "step": 1
         },
         {
           "sentence": "Eating ___ every day is unhealthy.",
@@ -1042,7 +1974,12 @@
             "fastfood",
             "fasfood"
           ],
-          "hint": "(Fastfood)"
+          "hint": "(Fastfood)",
+          "tip": {
+            "en": "One word or two?",
+            "de": "Ein Wort oder zwei?"
+          },
+          "step": 0
         },
         {
           "sentence": "The new logo is a real ___.",
@@ -1053,7 +1990,12 @@
             "eyecatcher",
             "eye catcher"
           ],
-          "hint": "(Hingucker)"
+          "hint": "(Hingucker)",
+          "tip": {
+            "en": "This compound takes a hyphen.",
+            "de": "Dieses Kompositum hat einen Bindestrich."
+          },
+          "step": 0
         },
         {
           "sentence": "Who has ___ for this project?",
@@ -1064,7 +2006,12 @@
             "responsability",
             "responsibilty"
           ],
-          "hint": "(Verantwortung)"
+          "hint": "(Verantwortung)",
+          "tip": {
+            "en": "-ibility or -ability?",
+            "de": "-ibility oder -ability?"
+          },
+          "step": 2
         },
         {
           "sentence": "If the firm goes ___, many jobs will be lost.",
@@ -1075,7 +2022,12 @@
             "bankrot",
             "bancrupt"
           ],
-          "hint": "(pleite)"
+          "hint": "(pleite)",
+          "tip": {
+            "en": "Ends like corrupt.",
+            "de": "Endet wie corrupt."
+          },
+          "step": 2
         }
       ],
       "translate": [
@@ -1085,13 +2037,23 @@
             "That is your responsibility.",
             "That's your responsibility.",
             "This is your responsibility."
-          ]
+          ],
+          "tip": {
+            "en": "-ibility.",
+            "de": "-ibility."
+          },
+          "step": 2
         },
         {
           "de": "Gibt es einen Dresscode?",
           "answer": [
             "Is there a dress code?"
-          ]
+          ],
+          "tip": {
+            "en": "One word or two?",
+            "de": "Ein Wort oder zwei?"
+          },
+          "step": 0
         },
         {
           "de": "Viele Firmen haben Probleme.",
@@ -1100,7 +2062,12 @@
             "Many companies are having problems.",
             "A lot of companies have problems.",
             "Lots of companies have problems."
-          ]
+          ],
+          "tip": {
+            "en": "Consonant + y in the plural.",
+            "de": "Konsonant + y im Plural."
+          },
+          "step": 1
         },
         {
           "de": "Wir feiern zwei Partys.",
@@ -1111,7 +2078,12 @@
             "We're throwing two parties.",
             "We are holding two parties.",
             "We're holding two parties."
-          ]
+          ],
+          "tip": {
+            "en": "Consonant + y in the plural.",
+            "de": "Konsonant + y im Plural."
+          },
+          "step": 1
         }
       ],
       "fixes": [
@@ -1120,28 +2092,52 @@
           "correct": [
             "Quality is everybody's responsibility."
           ],
-          "why": "not French spelling"
+          "why": "not French spelling",
+          "tip": {
+            "en": "Not the French form.",
+            "de": "Nicht die französische Form."
+          },
+          "step": 2,
+          "whyDe": "nicht französisch schreiben: -ibility"
         },
         {
           "wrong": "The dresscode is business casual.",
           "correct": [
             "The dress code is business casual."
           ],
-          "why": "compounds written separately"
+          "why": "compounds written separately",
+          "tip": {
+            "en": "One word or two?",
+            "de": "Ein Wort oder zwei?"
+          },
+          "step": 0,
+          "whyDe": "Kompositum getrennt schreiben"
         },
         {
           "wrong": "Many local communitys support the project.",
           "correct": [
             "Many local communities support the project."
           ],
-          "why": "consonant + y -> -ies"
+          "why": "consonant + y -> -ies",
+          "tip": {
+            "en": "Consonant + y in the plural.",
+            "de": "Konsonant + y im Plural."
+          },
+          "step": 1,
+          "whyDe": "Konsonant + y -> -ies"
         },
         {
           "wrong": "Managers need to be supervized so they don't loose sight of costs.",
           "correct": [
             "Managers need to be supervised so they don't lose sight of costs."
           ],
-          "why": "no guesswork spelling; lose = verlieren"
+          "why": "no guesswork spelling; lose = verlieren",
+          "tip": {
+            "en": "z or s? And verlieren has one o.",
+            "de": "z oder s? Und verlieren hat ein o."
+          },
+          "step": 2,
+          "whyDe": "supervised; lose = verlieren"
         }
       ]
     },
@@ -1149,6 +2145,88 @@
       "id": "spelling-rules-to-learn",
       "learnType": "memo",
       "name": "Spelling rules to learn",
+      "intro": {
+        "en": "Some spelling rules just have to be learned. British English doubles the l (cancelled), American does not (canceled). Before -able, a silent e usually goes – but not after soft c or g.",
+        "de": "Manche Regeln muss man einfach lernen. Britisch verdoppelt das l (cancelled), Amerikanisch nicht (canceled). Vor -able fällt ein stummes e meist weg – aber nicht nach weichem c oder g."
+      },
+      "build": {
+        "text": {
+          "en": "BrE: cancelled, travelled. AmE: canceled, traveled. cancellation in both. -able: believable (e drops), noticeable, manageable (e stays after soft c / g). lose = verlieren, loose = locker.",
+          "de": "BrE: cancelled, travelled. AmE: canceled, traveled. cancellation in beiden. -able: believable (e fällt), noticeable, manageable (e bleibt nach weichem c / g). lose = verlieren, loose = locker."
+        },
+        "example": "There was a noticeable drop in sales."
+      },
+      "steps": [
+        {
+          "title": {
+            "en": "Double l",
+            "de": "Doppel-l"
+          },
+          "text": {
+            "en": "BrE doubles l before -ed / -ing: cancelled, travelled, modelling. AmE: one l. cancellation always has ll.",
+            "de": "BrE verdoppelt l vor -ed / -ing: cancelled, travelled, modelling. AmE: ein l. cancellation immer mit ll."
+          },
+          "example": "The flight was cancelled."
+        },
+        {
+          "title": {
+            "en": "-able",
+            "de": "-able"
+          },
+          "text": {
+            "en": "Silent e drops: believable, usable. After soft c / g it stays: noticeable, manageable.",
+            "de": "Stummes e fällt weg: believable, usable. Nach weichem c / g bleibt es: noticeable, manageable."
+          },
+          "example": "The workload is manageable."
+        },
+        {
+          "title": {
+            "en": "lose or loose?",
+            "de": "lose oder loose?"
+          },
+          "text": {
+            "en": "lose (one o) = verlieren. loose (two o) = locker.",
+            "de": "lose (ein o) = verlieren. loose (zwei o) = locker."
+          },
+          "example": "We can't afford to lose this client."
+        }
+      ],
+      "contrast": {
+        "right": {
+          "sentence": "The change was hardly noticeable.",
+          "mark": [
+            "noticeable"
+          ],
+          "why": {
+            "en": "Soft c: the e stays.",
+            "de": "Weiches c: das e bleibt."
+          }
+        },
+        "wrong": {
+          "sentence": "We could loose a lot of money.",
+          "mark": [
+            "loose"
+          ],
+          "why": {
+            "en": "verlieren = lose, one o.",
+            "de": "verlieren = lose, ein o."
+          }
+        }
+      },
+      "summary": [
+        {
+          "en": "BrE cancelled, AmE canceled",
+          "de": "BrE cancelled, AmE canceled"
+        },
+        {
+          "en": "-able: e drops – except after soft c / g",
+          "de": "-able: e fällt – außer nach weichem c / g"
+        },
+        {
+          "en": "lose = verlieren, loose = locker",
+          "de": "lose = verlieren, loose = locker"
+        }
+      ],
       "use": "Some spelling rules are unsystematic and differ between BrE and AmE. Learn the common words.",
       "form": "BrE doubles l: cancelled, travelled, labelled, modelling (AmE: canceled, traveled, labeled, modeling); cancellation in both. -able after silent -e: drop the e (believable, solvable, desirable, usable). Keep the e after soft c / g: noticeable, replaceable, traceable, pronounceable, changeable, manageable, chargeable, challengeable. lose (verlieren) vs. loose (locker).",
       "groups": [
@@ -1188,43 +2266,93 @@
       "pairs": [
         {
           "front": "absagen (BrE, Vergangenheit)",
-          "back": "cancelled"
+          "back": "cancelled",
+          "tip": {
+            "en": "BrE: double l.",
+            "de": "BrE: Doppel-l."
+          },
+          "step": 0
         },
         {
           "front": "reisen (BrE, Vergangenheit)",
-          "back": "travelled"
+          "back": "travelled",
+          "tip": {
+            "en": "BrE: double l.",
+            "de": "BrE: Doppel-l."
+          },
+          "step": 0
         },
         {
           "front": "bemerkbar",
-          "back": "noticeable"
+          "back": "noticeable",
+          "tip": {
+            "en": "Soft c keeps the e.",
+            "de": "Weiches c behält das e."
+          },
+          "step": 1
         },
         {
           "front": "überschaubar",
-          "back": "manageable"
+          "back": "manageable",
+          "tip": {
+            "en": "Soft g keeps the e.",
+            "de": "Weiches g behält das e."
+          },
+          "step": 1
         },
         {
           "front": "glaubwürdig",
-          "back": "believable"
+          "back": "believable",
+          "tip": {
+            "en": "Silent e drops.",
+            "de": "Stummes e fällt weg."
+          },
+          "step": 1
         },
         {
           "front": "lösbar",
-          "back": "solvable"
+          "back": "solvable",
+          "tip": {
+            "en": "Silent e drops.",
+            "de": "Stummes e fällt weg."
+          },
+          "step": 1
         },
         {
           "front": "austauschbar",
-          "back": "replaceable"
+          "back": "replaceable",
+          "tip": {
+            "en": "Soft c keeps the e.",
+            "de": "Weiches c behält das e."
+          },
+          "step": 1
         },
         {
           "front": "verlieren",
-          "back": "lose"
+          "back": "lose",
+          "tip": {
+            "en": "One o.",
+            "de": "Ein o."
+          },
+          "step": 2
         },
         {
           "front": "locker",
-          "back": "loose"
+          "back": "loose",
+          "tip": {
+            "en": "Two o.",
+            "de": "Zwei o."
+          },
+          "step": 2
         },
         {
           "front": "Absage",
-          "back": "cancellation"
+          "back": "cancellation",
+          "tip": {
+            "en": "Double l in both BrE and AmE.",
+            "de": "Doppel-l in BrE und AmE."
+          },
+          "step": 0
         }
       ],
       "examples": [
@@ -1255,7 +2383,12 @@
             "canceled",
             "cancelld"
           ],
-          "hint": "(absagen, BrE)"
+          "hint": "(absagen, BrE)",
+          "tip": {
+            "en": "BrE: how many l?",
+            "de": "BrE: wie viele l?"
+          },
+          "step": 0
         },
         {
           "sentence": "AmE: She ___ to Chicago last week.",
@@ -1266,7 +2399,12 @@
             "travelled",
             "travelt"
           ],
-          "hint": "(reisen, AmE)"
+          "hint": "(reisen, AmE)",
+          "tip": {
+            "en": "AmE: how many l?",
+            "de": "AmE: wie viele l?"
+          },
+          "step": 0
         },
         {
           "sentence": "The problem is ___.",
@@ -1277,7 +2415,12 @@
             "solveable",
             "solvible"
           ],
-          "hint": "(lösbar)"
+          "hint": "(lösbar)",
+          "tip": {
+            "en": "Silent e before -able?",
+            "de": "Stummes e vor -able?"
+          },
+          "step": 1
         },
         {
           "sentence": "The difference is hardly ___.",
@@ -1288,7 +2431,12 @@
             "noticable",
             "noticeble"
           ],
-          "hint": "(bemerkbar)"
+          "hint": "(bemerkbar)",
+          "tip": {
+            "en": "Soft c before -able.",
+            "de": "Weiches c vor -able."
+          },
+          "step": 1
         },
         {
           "sentence": "Is the battery ___?",
@@ -1299,7 +2447,12 @@
             "replacable",
             "replaceble"
           ],
-          "hint": "(austauschbar)"
+          "hint": "(austauschbar)",
+          "tip": {
+            "en": "Soft c before -able.",
+            "de": "Weiches c vor -able."
+          },
+          "step": 1
         },
         {
           "sentence": "We can't afford to ___ this client.",
@@ -1310,7 +2463,12 @@
             "loose",
             "loos"
           ],
-          "hint": "(verlieren)"
+          "hint": "(verlieren)",
+          "tip": {
+            "en": "verlieren or locker?",
+            "de": "verlieren oder locker?"
+          },
+          "step": 2
         },
         {
           "sentence": "A ___ fee applies.",
@@ -1321,7 +2479,12 @@
             "cancelation",
             "cancellacion"
           ],
-          "hint": "(Stornogebühr)"
+          "hint": "(Stornogebühr)",
+          "tip": {
+            "en": "The noun: same in BrE and AmE.",
+            "de": "Das Nomen: in BrE und AmE gleich."
+          },
+          "step": 0
         }
       ],
       "translate": [
@@ -1332,7 +2495,12 @@
             "The meeting was canceled.",
             "The meeting has been cancelled.",
             "The meeting has been canceled."
-          ]
+          ],
+          "tip": {
+            "en": "BrE: double l.",
+            "de": "BrE: Doppel-l."
+          },
+          "step": 0
         },
         {
           "de": "Das ist machbar.",
@@ -1342,7 +2510,12 @@
             "That is doable.",
             "That's doable.",
             "This is manageable."
-          ]
+          ],
+          "tip": {
+            "en": "Soft g before -able.",
+            "de": "Weiches g vor -able."
+          },
+          "step": 1
         },
         {
           "de": "Wir dürfen keine Zeit verlieren.",
@@ -1353,13 +2526,23 @@
             "We mustn't lose any time.",
             "We can't lose any time.",
             "We cannot lose any time."
-          ]
+          ],
+          "tip": {
+            "en": "verlieren.",
+            "de": "verlieren."
+          },
+          "step": 2
         },
         {
           "de": "Die Schraube ist locker.",
           "answer": [
             "The screw is loose."
-          ]
+          ],
+          "tip": {
+            "en": "locker.",
+            "de": "locker."
+          },
+          "step": 2
         }
       ],
       "fixes": [
@@ -1368,21 +2551,39 @@
           "correct": [
             "We could lose a lot of money."
           ],
-          "why": "lose = verlieren, loose = locker"
+          "why": "lose = verlieren, loose = locker",
+          "tip": {
+            "en": "verlieren or locker?",
+            "de": "verlieren oder locker?"
+          },
+          "step": 2,
+          "whyDe": "lose = verlieren, loose = locker"
         },
         {
           "wrong": "The change was hardly noticable.",
           "correct": [
             "The change was hardly noticeable."
           ],
-          "why": "keep the e after soft c"
+          "why": "keep the e after soft c",
+          "tip": {
+            "en": "Soft c before -able.",
+            "de": "Weiches c vor -able."
+          },
+          "step": 1,
+          "whyDe": "nach weichem c bleibt das e"
         },
         {
           "wrong": "The story is not believeable.",
           "correct": [
             "The story is not believable."
           ],
-          "why": "drop the -e before -able"
+          "why": "drop the -e before -able",
+          "tip": {
+            "en": "Silent e before -able.",
+            "de": "Stummes e vor -able."
+          },
+          "step": 1,
+          "whyDe": "stummes e fällt vor -able weg"
         }
       ]
     }
